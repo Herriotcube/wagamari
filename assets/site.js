@@ -72,7 +72,7 @@
   var heroMedia = hero && hero.querySelector(".hero__media img");
   var heroInner = hero && hero.querySelector(".hero__inner");
   var parallax = lite ? [] : [].slice.call(document.querySelectorAll("[data-speed]"));
-  var marquees = [].slice.call(document.querySelectorAll(".marquee"));
+  var marquees = [].slice.call(document.querySelectorAll(".marquee:not(.marquee--ticker)"));
   var drifts = [].slice.call(document.querySelectorAll("[data-drift]"));
   var statement = document.querySelector(".statement");
   var words = [];

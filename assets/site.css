@@ -144,6 +144,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .marquee__track { display: flex; gap: 0; white-space: nowrap; }
 .marquee__track span { font: 900 clamp(28px, 4.6vw, 64px)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; padding-right: .5em; }
 .marquee__track span i { font-style: normal; color: var(--white); }
+/* Ticker tape: runs on its own clock, not tied to scrolling */
+.marquee--ticker .marquee__track { width: max-content; animation: ticker 30s linear infinite; }
+@keyframes ticker { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-33.333%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .marquee--ticker .marquee__track { animation: none; } }
 .marquee--pink .marquee__track span i { color: var(--navy); }
 
 /* ---------- Statement ---------- */
