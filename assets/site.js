@@ -332,10 +332,10 @@
       fd.forEach(function (v, k) { o[k] = o[k] ? o[k] + ", " + v : v; });
       return o;
     };
-    var compose = function (o) {
+    var compose = function (o, via) {
       return [
-        "Hi Waga Mari, I'd like to enquire about a charter.",
-        "",
+        via === "email" ? "WAGA MARI WEBSITE ENQUIRY\n" : "*WAGA MARI WEBSITE ENQUIRY*\n",
+        "Hi Waga Mari, I'd like to enquire about a charter.\n",
         "Name: " + (o.name || ""),
         o.email ? "Email: " + o.email : "",
         o.phone ? "Phone: " + o.phone : "",
@@ -361,7 +361,7 @@
         });
         return;
       }
-      var text = compose(o);
+      var text = compose(o, via);
       if (via === "email") openLink("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Charter enquiry: " + (o.date || "")) + "&body=" + encodeURIComponent(text));
       else openLink("https://wa.me/" + WA + "?text=" + encodeURIComponent(text));
       msg.textContent = "Your enquiry is written out and ready to send in " + (via === "email" ? "your email app" : "WhatsApp") + ". Press send there and we'll reply soon.";
