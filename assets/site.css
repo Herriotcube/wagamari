@@ -1,3 +1,5 @@
+/* Unbounded 900 with overlapping contours merged, so outlined text has no inner lines */
+@font-face { font-family: 'Unbounded Outline'; src: url('unbounded-outline.woff2') format('woff2'); font-weight: 900; font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022; }
 /* Waga Mari — single-page site.
    Layout concept: full-bleed ocean bands that alternate deep navy and bright foam,
    with oversized display type sliding across them as you scroll. */
@@ -129,7 +131,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .hero h1 .line { display: block; overflow: hidden; }
 .hero h1 .line > span { display: inline-block; }
-.hero h1 .outline { color: transparent; -webkit-text-stroke: 2px var(--white); }
+.hero h1 .outline { font-family: 'Unbounded Outline', var(--display); color: transparent; -webkit-text-stroke: 2px var(--white); }
 .hero__sub { max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); color: rgba(255,255,255,.9); }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__meta { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--aqua); }
@@ -302,7 +304,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Water toys ---------- */
 .toys { overflow: hidden; }
-.toys__big { font: 900 clamp(70px, 17vw, 260px)/.8 var(--display); text-transform: uppercase; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px rgba(166, 242, 236, .5); white-space: nowrap; will-change: transform; margin-bottom: clamp(30px, 5vw, 60px); }
+.toys__big { font: 900 clamp(70px, 17vw, 260px)/.8 'Unbounded Outline', var(--display); text-transform: uppercase; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px rgba(166, 242, 236, .5); white-space: nowrap; will-change: transform; margin-bottom: clamp(30px, 5vw, 60px); }
 .toys__big span { color: var(--pink); -webkit-text-stroke: 0; }
 .toys__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .toy { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; padding: 26px; display: grid; gap: 12px; align-content: start; transition: background .3s, transform .4s var(--ease); }
@@ -329,7 +331,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .food__photo .ph { position: absolute; border-radius: 26px; }
 .food__photo .f1 { inset: 0 18% 14% 0; }
 .food__photo .f2 { inset: 46% 0 0 40%; border: 8px solid var(--white); box-shadow: 0 30px 60px rgba(13,42,87,.2); }
-.food__sticker { position: absolute; top: 6%; right: 4%; width: 130px; height: 130px; border-radius: 50%; background: var(--pink); color: var(--white); display: grid; place-items: center; text-align: center; font: 800 14px/1.15 var(--display); text-transform: uppercase; transform: rotate(10deg); z-index: 2; box-shadow: 0 16px 30px rgba(255,79,139,.4); }
+.food__sticker { position: absolute; top: calc(46% - 56px); right: 2%; width: 130px; height: 130px; border-radius: 50%; background: var(--pink); color: var(--white); display: grid; place-items: center; text-align: center; font: 800 14px/1.15 var(--display); text-transform: uppercase; transform: rotate(10deg); z-index: 3; box-shadow: 0 16px 30px rgba(255,79,139,.4); }
 .food__sticker b { display: block; font-size: 30px; }
 @media (max-width: 860px) { .food__hero { grid-template-columns: 1fr; } .food__photo { max-width: 520px; } }
 
@@ -354,6 +356,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .menu--slushy { background: linear-gradient(140deg, var(--pink), #ff8db3 60%, var(--turq)); color: var(--white); }
 .menu--slushy p.desc, .menu--slushy .menu__price { color: var(--white); }
 .menu--slushy .chips span { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.35); color: var(--white); }
+.menu--slushy { grid-column: 1 / -1; position: relative; overflow: hidden; padding-right: 50%; }
+.slushy__art { position: absolute; right: 4%; top: 50%; width: 42%; transform: translateY(-50%); color: var(--white); opacity: .9; }
+.slushy__art g { animation: glass-bob 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.slushy__art .g2 { animation-delay: -1.2s; } .slushy__art .g3 { animation-delay: -2.5s; } .slushy__art .g4 { animation-delay: -3.7s; }
+@keyframes glass-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .slushy__art g { animation: none; } }
+@media (max-width: 860px) { .menu--slushy { padding-right: clamp(24px, 3.4vw, 44px); } .slushy__art { position: static; width: 100%; transform: none; margin-top: 8px; } }
 .food__note { margin-top: 26px; color: var(--muted); font-size: 14px; }
 @media (max-width: 860px) { .menus { grid-template-columns: 1fr; } .menu--bbq { grid-row: auto; } }
 
@@ -512,7 +521,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .site-footer a:hover { color: var(--turq); }
 .footer__big { margin-top: 60px; overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); }
 .footer__big-track { display: flex; width: max-content; animation: footer-scroll 28s linear infinite; }
-.footer__big-track span { font: 900 clamp(48px, 13vw, 200px)/.9 var(--display); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(166,242,236,.32); white-space: nowrap; padding-right: .35em; }
+.footer__big-track span { font: 900 clamp(48px, 13vw, 200px)/.9 'Unbounded Outline', var(--display); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(166,242,236,.32); white-space: nowrap; padding-right: .35em; }
 .footer__big-track span i { font-style: normal; -webkit-text-stroke: 0; color: var(--pink); }
 @keyframes footer-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .footer__bottom { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; font-size: 13px; }
