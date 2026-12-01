@@ -54,7 +54,7 @@
   });
 
   /* ---------- Scroll state ---------- */
-  var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0;
+  var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0, headerAnchor = sy;
   var header = document.querySelector(".site-header");
   var hero = document.querySelector(".hero");
   var heroMedia = hero && hero.querySelector(".hero__media img");
@@ -99,15 +99,18 @@
     islands.style.height = (window.innerHeight + pinDist) + "px";
   }
 
-  function rectTop(el) { var r = el.getBoundingClientRect(); return r; }
-
   function onScroll() {
     sy = window.scrollY;
     // Header
     if (header) {
       header.classList.toggle("is-solid", sy > 40);
-      var goingDown = sy > lastSy;
-      header.classList.toggle("is-hidden", goingDown && sy > vh * 0.9 && !doc.classList.contains("menu-open"));
+      // Hide on a deliberate scroll down, show on a deliberate scroll up. Small moves
+      // (trackpad jitter, widgets resizing the page) are ignored so the header doesn't flicker.
+      var delta = sy - headerAnchor;
+      if (sy < vh * 0.9 || doc.classList.contains("menu-open")) { header.classList.remove("is-hidden"); headerAnchor = sy; }
+      else if (delta > 80) { header.classList.add("is-hidden"); headerAnchor = sy; }
+      else if (delta < -80) { header.classList.remove("is-hidden"); headerAnchor = sy; }
+      else if ((delta > 0 && header.classList.contains("is-hidden")) || (delta < 0 && !header.classList.contains("is-hidden"))) headerAnchor = sy;
     }
     velocity = Math.min(1, Math.abs(sy - lastSy) / 60);
     lastSy = sy;
@@ -168,7 +171,11 @@
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); }
   }, { passive: true });
-  window.addEventListener("resize", function () { vh = window.innerHeight; layoutIslands(); onScroll(); });
+  var lastW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth !== lastW) { lastW = window.innerWidth; vh = window.innerHeight; layoutIslands(); }
+    onScroll();
+  });
   window.addEventListener("load", function () { layoutIslands(); onScroll(); });
   layoutIslands();
   onScroll();
@@ -328,15 +335,26 @@
   });
   function selectText(el) { if (!el) return; var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 
-  /* ---------- Elfsight widgets: show a friendly note if they can't load ---------- */
-  setTimeout(function () {
+  /* ---------- Elfsight widgets ----------
+     Show the friendly note only if Elfsight's script itself fails to load (e.g. a blocked preview),
+     never as a timer, so it can't pop in and then be pushed away when the widget arrives. */
+  var elfScript = document.querySelector("script[src*='elfsight.com']");
+  if (elfScript) {
+    elfScript.addEventListener("error", function () {
+      document.querySelectorAll(".widget-fallback").forEach(function (fb) { fb.classList.add("show"); });
+      document.querySelectorAll(".widget").forEach(function (w) { w.classList.add("is-empty"); });
+    });
+  }
+  // Once a widget has drawn itself, let it size naturally.
+  if ("ResizeObserver" in window) {
     document.querySelectorAll(".widget").forEach(function (w) {
       var app = w.querySelector("[class^='elfsight-app-']");
-      if (!app || app.children.length === 0 || app.offsetHeight < 40) {
-        var fb = w.querySelector(".widget-fallback"); if (fb) fb.classList.add("show");
-      }
+      if (!app) return;
+      new ResizeObserver(function () {
+        if (app.offsetHeight > 120) { w.classList.add("is-ready"); }
+      }).observe(app);
     });
-  }, 7000);
+  }
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
