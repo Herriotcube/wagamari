@@ -157,6 +157,26 @@
     islands.style.height = (window.innerHeight + pinDist) + "px";
   }
 
+
+  /* ---------- Island ticker links scroll the pinned islands track to that card ---------- */
+  document.querySelectorAll('a[href^="#isle-"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var card = document.getElementById(a.getAttribute("href").slice(1));
+      if (!card || !islands) return;
+      e.preventDefault();
+      var y;
+      if (pinDist > 0) {
+        var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        var p = Math.min(1, Math.max(0, (card.offsetLeft - pad) / pinDist));
+        y = islands.getBoundingClientRect().top + window.scrollY + p * pinDist + 2;
+      } else {
+        y = card.getBoundingClientRect().top + window.scrollY - 90;
+        card.parentNode.scrollTo && card.parentNode.scrollTo({ left: card.offsetLeft - 20, behavior: "smooth" });
+      }
+      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+
   function onScroll() {
     sy = window.scrollY;
     // Header

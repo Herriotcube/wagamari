@@ -608,3 +608,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn:hover::after, .btn:focus-visible::after { transform: scaleX(1); }
 .btn:hover::before, .btn:focus-visible::before { clip-path: inset(0); animation: wave-run 1.4s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .hdr-progress .wv, .btn:hover::before, .nav a:hover::before { animation: none !important; } }
+
+/* Island ticker links */
+.marquee--ticker a { color: inherit; text-decoration: none; transition: color .25s; }
+.marquee--ticker a:hover, .marquee--ticker a:focus-visible { color: var(--navy); }
+.marquee--ticker:hover .marquee__track, .marquee--ticker:focus-within .marquee__track { animation-play-state: paused; }
+.site-footer .ig-link { display: inline-flex; align-items: center; gap: 8px; }
+.site-footer .ig-link svg { flex: none; }
