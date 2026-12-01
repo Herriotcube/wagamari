@@ -117,11 +117,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; background: var(--deep); }
-.hero__slides { display: grid; min-height: 100svh; }
-.slide { grid-area: 1 / 1; position: relative; overflow: hidden; min-height: 100svh; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
+.hero__slides { display: grid; min-height: 85svh; }
+.slide { grid-area: 1 / 1; position: relative; overflow: hidden; min-height: 85svh; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
 .slide.is-active { opacity: 1; visibility: visible; transition: opacity .9s ease; z-index: 1; }
-.slide--hero { display: grid; align-items: end; color: var(--white); padding-bottom: clamp(64px, 10vh, 120px); }
-.slide--own.statement { display: grid; align-content: center; padding-block: 120px 100px; }
+.slide--hero { display: grid; align-items: end; color: var(--white); padding-bottom: clamp(56px, 8vh, 96px); }
+.slide--own.statement { display: grid; align-content: center; padding-block: 110px 80px; }
 .hero__dots { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 5; display: flex; gap: 10px; }
 .hero__dots button { width: 34px; height: 4px; padding: 10px 0; box-sizing: content-box; border: 0; cursor: pointer; background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)) center / 100% 4px no-repeat; border-radius: 4px; transition: background-color .3s, width .3s var(--ease); }
 .hero__dots button.is-active { width: 56px; background-image: linear-gradient(var(--pink), var(--pink)); }
@@ -135,7 +135,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   linear-gradient(90deg, rgba(7,26,56,.55) 0%, rgba(7,26,56,0) 60%); }
 .hero__inner { position: relative; z-index: 2; display: grid; gap: 26px; padding-top: 120px; }
 .hero h1 {
-  font-size: clamp(44px, 9.4vw, 148px); font-weight: 900; line-height: .9; letter-spacing: -.03em;
+  font-size: clamp(40px, min(8.2vw, 12svh), 136px); font-weight: 900; line-height: .9; letter-spacing: -.03em;
   text-transform: uppercase;
 }
 .hero h1 .line { display: block; overflow: hidden; }
