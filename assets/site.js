@@ -310,6 +310,10 @@
     });
   }
 
+  /* Web3Forms access key. With a key, "Send by email" posts the enquiry straight to the inbox the key was made for.
+     Left empty, it falls back to opening the visitor email app. */
+  var W3F_KEY = "bd2d9ee9-fc77-4b9f-a568-3cc030022b07";
+
   /* ---------- Helpers ---------- */
   function openLink(href) {
     var a = document.createElement("a");
@@ -329,7 +333,7 @@
     var msg = form.querySelector(".form__msg");
     var collect = function () {
       var fd = new FormData(form), o = {};
-      fd.forEach(function (v, k) { o[k] = o[k] ? o[k] + ", " + v : v; });
+      fd.forEach(function (v, k) { if (k === "botcheck") return; o[k] = o[k] ? o[k] + ", " + v : v; });
       return o;
     };
     var compose = function (o, via) {
@@ -362,11 +366,38 @@
         return;
       }
       var text = compose(o, via);
+      if (via === "email" && W3F_KEY) {
+        var btns = form.querySelectorAll("button[type=submit]");
+        btns.forEach(function (b) { b.disabled = true; });
+        msg.className = "form__msg"; msg.textContent = "Sending…";
+        var hp = form.querySelector("[name=botcheck]");
+        var data = {
+          access_key: W3F_KEY,
+          subject: "Waga Mari website enquiry" + (o.date ? ": " + o.date : "") + " (" + (o.name || "") + ")",
+          from_name: "Waga Mari website",
+          replyto: o.email || "",
+          botcheck: hp && hp.checked ? "on" : "",
+          "Name": o.name || "", "Email": o.email || "", "Phone / WhatsApp": o.phone || "",
+          "Preferred date": o.date || "", "Guests": o.guests || "", "Charter": o.charter || "",
+          "Food & drinks": o.food || "", "Message": o.message || ""
+        };
+        post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
+          if (!j.success) throw new Error(j.message || "failed");
+          msg.textContent = "Thank you, we've received your enquiry. Captain Martijn will be in touch shortly."; msg.className = "form__msg ok"; form.reset();
+        }).catch(function () {
+          msg.textContent = "Sorry, that didn't send. Please try WhatsApp, or email us at " + EMAIL + "."; msg.className = "form__msg";
+        }).then(function () { btns.forEach(function (b) { b.disabled = false; }); });
+        return;
+      }
       if (via === "email") openLink("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Charter enquiry: " + (o.date || "")) + "&body=" + encodeURIComponent(text));
       else openLink("https://wa.me/" + WA + "?text=" + encodeURIComponent(text));
-      msg.textContent = "Your enquiry is written out and ready to send in " + (via === "email" ? "your email app" : "WhatsApp") + ". Press send there and we'll reply soon.";
+      msg.textContent = via === "email"
+        ? "We've opened your email app with the enquiry written out. If nothing opened, email us at " + EMAIL + "."
+        : "We've opened WhatsApp with your enquiry written out. Press send there and we'll reply soon.";
       msg.className = "form__msg ok";
     });
+    var dateIn = form.querySelector("input[type=date]");
+    if (dateIn) { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); dateIn.min = d.toISOString().slice(0, 10); }
   }
 
   /* ---------- Sign-up: WhatsApp or email ---------- */
