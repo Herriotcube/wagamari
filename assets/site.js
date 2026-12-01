@@ -4,6 +4,9 @@
   var doc = document.documentElement;
   doc.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Phones and tablets get a calmer version: no scroll-linked photo parallax, no clip reveals,
+  // and a header that stays put. These repaint on every scroll frame and flicker on mobile GPUs.
+  var lite = window.matchMedia("(pointer: coarse), (max-width: 860px)").matches;
   var WA = "6596406311";
   var EMAIL = "contact@yachtcharters.sg";
 
@@ -30,7 +33,7 @@
     }
     return d;
   }
-  document.querySelectorAll("svg[data-logo]").forEach(function (svg) {
+  document.querySelectorAll("svg[data-logo][data-intro]").forEach(function (svg) {
     var top = svg.querySelector(".lg-top"), bot = svg.querySelector(".lg-bot"), line = svg.querySelector(".lg-line");
     if (!top || !bot) return;
     var entry = { svg: svg, top: top, bot: bot, line: line, intro: svg.hasAttribute("data-intro"), visible: true, energy: 0 };
@@ -59,7 +62,7 @@
   var hero = document.querySelector(".hero");
   var heroMedia = hero && hero.querySelector(".hero__media img");
   var heroInner = hero && hero.querySelector(".hero__inner");
-  var parallax = [].slice.call(document.querySelectorAll("[data-speed]"));
+  var parallax = lite ? [] : [].slice.call(document.querySelectorAll("[data-speed]"));
   var marquees = [].slice.call(document.querySelectorAll(".marquee"));
   var drifts = [].slice.call(document.querySelectorAll("[data-drift]"));
   var statement = document.querySelector(".statement");
@@ -107,7 +110,7 @@
       // Hide on a deliberate scroll down, show on a deliberate scroll up. Small moves
       // (trackpad jitter, widgets resizing the page) are ignored so the header doesn't flicker.
       var delta = sy - headerAnchor;
-      if (sy < vh * 0.9 || doc.classList.contains("menu-open")) { header.classList.remove("is-hidden"); headerAnchor = sy; }
+      if (lite || sy < vh * 0.9 || doc.classList.contains("menu-open")) { header.classList.remove("is-hidden"); headerAnchor = sy; }
       else if (delta > 80) { header.classList.add("is-hidden"); headerAnchor = sy; }
       else if (delta < -80) { header.classList.remove("is-hidden"); headerAnchor = sy; }
       else if ((delta > 0 && header.classList.contains("is-hidden")) || (delta < 0 && !header.classList.contains("is-hidden"))) headerAnchor = sy;
@@ -204,7 +207,7 @@
     document.querySelectorAll(".rv, .clip").forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < vh) { el.classList.add("in"); return; } // already on screen: leave it be
-      if (el.classList.contains("clip")) el.classList.add("pre");
+      if (el.classList.contains("clip") && !lite) el.classList.add("pre");
       io.observe(el);
     });
   } else {
