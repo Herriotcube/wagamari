@@ -96,7 +96,7 @@
         } else if (ch.nodeType === 1) walk(ch);
       });
     };
-    if (!reduce) { walk(big); words = [].slice.call(big.querySelectorAll(".w")); }
+    if (big && !reduce) { walk(big); words = [].slice.call(big.querySelectorAll(".w")); }
   }
 
   // Islands: pin the section and slide the cards sideways.
