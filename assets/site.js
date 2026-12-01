@@ -312,7 +312,7 @@
 
   /* Web3Forms access key. With a key, "Send by email" posts the enquiry straight to the inbox the key was made for.
      Left empty, it falls back to opening the visitor email app. */
-  var W3F_KEY = "";
+  var W3F_KEY = "bd2d9ee9-fc77-4b9f-a568-3cc030022b07";
 
   /* ---------- Helpers ---------- */
   function openLink(href) {
