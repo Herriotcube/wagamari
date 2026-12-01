@@ -619,3 +619,5 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .marquee--ticker:hover .marquee__track, .marquee--ticker:focus-within .marquee__track { animation-play-state: paused; }
 .site-footer .ig-link { display: inline-flex; align-items: center; gap: 8px; }
 .site-footer .ig-link svg { flex: none; }
+.page-hero--slim { padding-block: calc(env(safe-area-inset-top, 0px) + 115px) 40px; }
+.qr__card { display: block; width: 100%; height: auto; }
