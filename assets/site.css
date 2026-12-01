@@ -358,8 +358,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .reviews {
   position: relative; color: var(--white); padding-block: clamp(60px, 8vw, 110px);
   background-color: var(--deep);
-  background-image: linear-gradient(rgba(7, 26, 56, .7), rgba(7, 26, 56, .78)),
-    url("https://cdn.shopify.com/s/files/1/0520/3250/3979/files/20220321_032325160_iOS_7c05af16-da9a-41e7-86d4-e9171d4fb0f7_2000x.jpg");
+  background-image: linear-gradient(rgba(7, 26, 56, .55), rgba(7, 26, 56, .7)),
+    url("img/reviews-bg.jpg");
   background-size: cover; background-position: center;
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 861px) { .reviews { background-attachment: fixed; } }
