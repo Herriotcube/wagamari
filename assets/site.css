@@ -452,7 +452,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .contact-list svg { width: 20px; height: 20px; stroke: var(--turq); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .contact-list small { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); font-weight: 700; }
 .contact-list a, .contact-list span.v { color: var(--white); text-decoration: none; font-weight: 600; word-break: break-word; }
-.form { background: var(--white); color: var(--ink); border-radius: 28px; padding: clamp(22px, 3.4vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; box-shadow: 0 40px 80px rgba(0,0,0,.25); }
+.form { position: relative; background: var(--white); color: var(--ink); border-radius: 28px; padding: clamp(22px, 3.4vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; box-shadow: 0 40px 80px rgba(0,0,0,.25); }
 .form .full { grid-column: 1 / -1; }
 .field { display: grid; gap: 6px; min-width: 0; }
 .field label, .field legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
@@ -671,3 +671,29 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .share-btn--pdf { width: auto; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; gap: 6px; background: var(--pink); color: #fff; font: 800 13px/1 var(--display); letter-spacing: .06em; text-decoration: none; }
 .share-toast { min-height: 18px; margin: 0; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .2s; }
 .share-toast.is-on { opacity: 1; }
+/* Enquiry sent: overlay on the form */
+.form-done { position: absolute; inset: 0; z-index: 5; border-radius: inherit; display: grid; place-items: center; padding: 18px; background: rgba(7,26,56,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.form-done[hidden] { display: none; }
+.form-done.is-on { opacity: 1; }
+.form-done:focus { outline: none; }
+.form-done__card { width: min(440px, 100%); max-height: 100%; overflow: auto; background: var(--white); border-radius: 24px; padding: clamp(22px, 3vw, 34px); text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,.35); transform: translateY(14px) scale(.97); transition: transform .4s cubic-bezier(.2,.9,.3,1.2); }
+.form-done.is-on .form-done__card { transform: none; }
+.form-done__icon { width: 64px; height: 64px; margin: 0 auto 12px; }
+.form-done__icon svg { width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.form-done__icon circle { stroke: var(--turq); stroke-width: 3; fill: rgba(25,198,193,.12); stroke-dasharray: 151; stroke-dashoffset: 151; }
+.form-done__icon path { stroke: var(--navy); stroke-width: 4; stroke-dasharray: 40; stroke-dashoffset: 40; }
+.form-done.is-on .form-done__icon circle { animation: fd-draw .6s .1s ease-out forwards; }
+.form-done.is-on .form-done__icon path { animation: fd-draw .4s .6s ease-out forwards; }
+@keyframes fd-draw { to { stroke-dashoffset: 0; } }
+.form-done__eyebrow { margin: 0; font: 800 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+.form-done h3 { margin: 8px 0 8px; font: 900 clamp(24px, 3vw, 30px)/1.05 var(--display); text-transform: uppercase; color: var(--navy); }
+.form-done__lead { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.form-done__lead b { color: var(--navy); word-break: break-all; }
+.form-done__sum { list-style: none; margin: 0 0 14px; padding: 12px 16px; background: var(--foam); border-radius: 14px; display: grid; gap: 6px; text-align: left; font-size: 14px; }
+.form-done__sum:empty { display: none; }
+.form-done__sum li { display: flex; justify-content: space-between; gap: 12px; }
+.form-done__sum span { color: var(--muted); }
+.form-done__sum b { color: var(--navy); text-align: right; }
+.form-done__small { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.form-done__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .form-done, .form-done__card { transition: none; } .form-done__icon circle, .form-done__icon path { animation: none !important; stroke-dashoffset: 0; } }

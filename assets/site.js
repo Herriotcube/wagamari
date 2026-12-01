@@ -383,7 +383,7 @@
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.success) throw new Error(j.message || "failed");
-          msg.textContent = "Thank you, we've received your enquiry. Captain Martijn will be in touch shortly."; msg.className = "form__msg ok"; form.reset();
+          msg.textContent = ""; msg.className = "form__msg"; showDone(o); form.reset();
         }).catch(function () {
           msg.textContent = "Sorry, that didn't send. Please try WhatsApp, or email us at " + EMAIL + "."; msg.className = "form__msg";
         }).then(function () { btns.forEach(function (b) { b.disabled = false; }); });
@@ -396,6 +396,24 @@
         : "We've opened WhatsApp with your enquiry written out. Press send there and we'll reply soon.";
       msg.className = "form__msg ok";
     });
+    var done = form.querySelector(".form-done");
+    var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+    var showDone = function (o) {
+      if (!done) return;
+      var first = (o.name || "").trim().split(/\s+/)[0];
+      done.querySelector(".fd-name").textContent = first ? ", " + first : "";
+      done.querySelector(".fd-email").innerHTML = o.email ? ' at <b>' + esc(o.email) + '</b>' : "";
+      var rows = [["Charter", o.charter], ["Date", o.date ? new Date(o.date + "T00:00").toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : ""], ["Guests", o.guests], ["Food & drinks", o.food]];
+      done.querySelector(".form-done__sum").innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return "<li><span>" + r[0] + "</span><b>" + esc(r[1]) + "</b></li>"; }).join("");
+      done.hidden = false; form.classList.add("is-done");
+      var card = done.querySelector(".form-done__card"); if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      requestAnimationFrame(function () { done.classList.add("is-on"); done.focus(); });
+    };
+    var hideDone = function () { done.classList.remove("is-on"); form.classList.remove("is-done"); setTimeout(function () { done.hidden = true; }, 300); };
+    if (done) {
+      done.querySelector(".fd-close").addEventListener("click", hideDone);
+      done.addEventListener("keydown", function (e) { if (e.key === "Escape") hideDone(); });
+    }
     var dateIn = form.querySelector("input[type=date]");
     if (dateIn) { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); dateIn.min = d.toISOString().slice(0, 10); }
   }
