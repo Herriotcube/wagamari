@@ -117,8 +117,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; background: var(--deep); }
-.hero__slides { display: grid; min-height: 85svh; }
-.slide { grid-area: 1 / 1; position: relative; overflow: hidden; min-height: 85svh; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
+.hero__slides { display: grid; min-height: calc(100svh - clamp(34px, 4vw, 50px)); }
+.slide { grid-area: 1 / 1; position: relative; overflow: hidden; min-height: calc(100svh - clamp(34px, 4vw, 50px)); opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
 .slide.is-active { opacity: 1; visibility: visible; transition: opacity .9s ease; z-index: 1; }
 .slide--hero { display: grid; align-items: end; color: var(--white); padding-bottom: clamp(56px, 8vh, 96px); }
 .slide--own.statement { display: grid; align-content: center; padding-block: 110px 80px; }
