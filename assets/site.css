@@ -290,6 +290,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- Food ---------- */
 .food { background: var(--white); overflow: hidden; }
 .food__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-bottom: clamp(60px, 9vw, 120px); }
+.food__hero > div:first-child { position: relative; z-index: 3; }
 .food__hero h2 { font-size: clamp(54px, 10vw, 156px); font-weight: 900; text-transform: uppercase; letter-spacing: -.04em; line-height: .85; }
 .food__hero h2 em { font-style: normal; color: var(--pink); display: block; }
 .food__hero p.lead { margin-top: 24px; max-width: 480px; font-size: 19px; color: var(--muted); }
