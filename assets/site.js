@@ -74,7 +74,7 @@
     if (!root) return;
     var slides = [].slice.call(root.querySelectorAll(".slide"));
     var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
-    var cur = 0, timer = null, paused = false, DELAY = 8000;
+    var cur = 0, timer = null, paused = false, DELAY = 5000;
     function show(n) {
       n = (n + slides.length) % slides.length;
       if (n === cur) return;
@@ -92,9 +92,7 @@
     }
     function schedule() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { show(cur + 1); schedule(); }, DELAY); }
     dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); schedule(); }); });
-    root.addEventListener("mouseenter", function () { paused = true; clearTimeout(timer); });
-    root.addEventListener("mouseleave", function () { paused = false; schedule(); });
-    root.addEventListener("focusin", function () { paused = true; clearTimeout(timer); });
+    root.addEventListener("focusin", function (e) { var kb = false; try { kb = e.target.matches(":focus-visible"); } catch (x) {} if (kb) { paused = true; clearTimeout(timer); } });
     root.addEventListener("focusout", function () { paused = false; schedule(); });
     var x0 = null;
     root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
