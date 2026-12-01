@@ -45,11 +45,20 @@
         p.style.strokeDashoffset = "1";
         p.style.transition = "stroke-dashoffset " + (i === 0 ? 1.0 : 1.5) + "s cubic-bezier(.6,0,.2,1) " + [0.15, 0.85, 1.35][i] + "s";
       });
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        [line, top, bot].forEach(function (p) { p.style.strokeDashoffset = "0"; });
-      }); });
-      // Remove the dash once drawn so the swell can reshape the path freely.
-      setTimeout(function () { [line, top, bot].forEach(function (p) { p.style.strokeDasharray = "none"; p.style.transition = "none"; }); }, 3100);
+      var draw = function () {
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          [line, top, bot].forEach(function (p) { p.style.strokeDashoffset = "0"; });
+        }); });
+        // Remove the dash once drawn so the swell can reshape the path freely.
+        setTimeout(function () { [line, top, bot].forEach(function (p) { p.style.strokeDasharray = "none"; p.style.transition = "none"; }); }, 3100);
+      };
+      // A watermark further down the page draws itself in when it scrolls into view.
+      if (svg.hasAttribute("data-intro-on-view") && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es[0].intersectionRatio > 0.35) { io.disconnect(); draw(); }
+        }, { threshold: [0, 0.35] });
+        io.observe(svg);
+      } else draw();
     }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { entry.visible = es[0].isIntersecting; }).observe(svg);

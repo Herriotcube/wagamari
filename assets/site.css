@@ -122,8 +122,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   linear-gradient(180deg, rgba(7,26,56,.55) 0%, rgba(7,26,56,.05) 35%, rgba(7,26,56,.25) 60%, rgba(7,26,56,.92) 100%),
   linear-gradient(90deg, rgba(7,26,56,.55) 0%, rgba(7,26,56,0) 60%); }
 .hero__inner { position: relative; z-index: 2; display: grid; gap: 26px; padding-top: 120px; }
-.hero__logo { width: clamp(150px, 22vw, 260px); }
-.hero__logo svg { width: 100%; height: auto; overflow: visible; }
 .hero h1 {
   font-size: clamp(44px, 9.4vw, 148px); font-weight: 900; line-height: .9; letter-spacing: -.03em;
   text-transform: uppercase;
@@ -149,7 +147,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .marquee--pink .marquee__track span i { color: var(--navy); }
 
 /* ---------- Statement ---------- */
-.statement { padding-block: clamp(90px, 14vw, 180px); background: var(--foam); }
+.statement { position: relative; overflow: hidden; padding-block: clamp(90px, 14vw, 180px); background: var(--foam); }
+.statement > .wrap { position: relative; z-index: 1; }
+.statement__mark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: .09; }
+.statement__mark svg { width: min(88vw, 900px); height: auto; overflow: visible; }
 .statement p.big {
   font: 800 clamp(30px, 5.2vw, 76px)/1.06 var(--display); letter-spacing: -.02em; max-width: 15ch;
 }
