@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=36">
+<link rel="stylesheet" href="assets/site.css?v=37">
 </head>
 <body>
 <header class="site-header is-solid">
@@ -37,10 +37,9 @@
   </div>
 </header>
 <main>
-<section class="page-hero">
+<section class="page-hero page-hero--slim">
   <div class="wrap">
-    <span class="eyebrow">Payment</span>
-    <h1 style="margin-top:18px">Pay with <span class="turq">PayNow</span></h1>
+    <h1>Pay with <span class="turq">PayNow</span></h1>
     <p>Pay instantly by bank transfer, with no card fees. Scan our SGQR code with PayNow, DBS PayLah! or any Singapore banking app.</p>
   </div>
   <svg class="waves" viewBox="0 0 200 140" fill="none" stroke-linecap="round" aria-hidden="true"><path stroke="#fff" stroke-width="13" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/><path stroke="#fff" stroke-width="8" d="M6 70H194"/><path stroke="#fff" stroke-width="13" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></svg>
@@ -58,10 +57,7 @@
       <p style="margin-top:20px;color:var(--muted);font-size:14.5px;max-width:520px">Your charter is confirmed once we've received payment in full, which is due one week before your charter date. See our <a href="terms.html">Terms of Service</a> for cancellation and rescheduling. Questions? WhatsApp +65 9640 6311 or email contact@yachtcharters.sg.</p>
     </div>
     <figure class="qr">
-      <div class="qr__box ph-qr">
-        <img src="assets/paynow-qr.png" alt="PayNow QR code for Waga Mari Yacht Charters Pte Ltd" onerror="this.remove();document.querySelector('.qr__ph').hidden=false">
-        <div class="qr__ph" hidden><b>PayNow QR</b>Your SGQR code goes here. Save it as assets/paynow-qr.png.</div>
-      </div>
+      <img class="qr__card" src="assets/paynow-card.png" alt="PayNow QR code for Waga Mari Yacht Charters Pte Ltd. Scan to pay with any supported Singapore banking app." width="1301" height="1376">
       <figcaption>PayNow to Waga Mari Yacht Charters Pte Ltd</figcaption>
       <div class="uen"><code>202039366R</code><button class="copy-btn" type="button" data-copy="202039366R">Copy UEN</button></div>
     </figure>
@@ -84,6 +80,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=36"></script>
+<script src="assets/site.js?v=37"></script>
 </body>
 </html>
