@@ -327,6 +327,67 @@
     });
   }
 
+  /* ---------- Branded dropdowns ----------
+     Native select menus are drawn by the phone or browser and can't be styled, so each
+     select.wm-select gets a button and option list in the site's colours. The real select stays
+     in the form (hidden) and holds the value. Keyboard: arrows, Home/End, Enter/Space, Escape, type-ahead. */
+  document.querySelectorAll("select.wm-select").forEach(function (sel, n) {
+    var wrap = document.createElement("div"); wrap.className = "dd";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "dd__btn";
+    var listId = "dd-list-" + n;
+    btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", listId);
+    var lab = document.querySelector("label[for='" + sel.id + "']");
+    if (lab) { lab.id = lab.id || sel.id + "-label"; btn.setAttribute("aria-labelledby", lab.id + " " + sel.id + "-btn"); lab.setAttribute("for", sel.id + "-btn"); }
+    btn.id = sel.id + "-btn";
+    var val = document.createElement("span"); val.className = "dd__val";
+    btn.appendChild(val);
+    btn.insertAdjacentHTML("beforeend", '<svg class="dd__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    var list = document.createElement("ul"); list.className = "dd__list"; list.id = listId; list.setAttribute("role", "listbox"); list.tabIndex = -1; list.hidden = true;
+    var opts = [].slice.call(sel.options).map(function (o, i) {
+      var li = document.createElement("li"); li.setAttribute("role", "option"); li.id = listId + "-" + i; li.textContent = o.text;
+      li.addEventListener("click", function () { choose(i); close(true); });
+      li.addEventListener("mousemove", function () { setActive(i); });
+      list.appendChild(li); return li;
+    });
+    var active = sel.selectedIndex;
+    function render() {
+      val.textContent = sel.options[sel.selectedIndex].text;
+      opts.forEach(function (li, i) { li.setAttribute("aria-selected", String(i === sel.selectedIndex)); });
+    }
+    function setActive(i) {
+      active = Math.max(0, Math.min(opts.length - 1, i));
+      opts.forEach(function (li, j) { li.classList.toggle("is-active", j === active); });
+      list.setAttribute("aria-activedescendant", opts[active].id);
+      var li = opts[active]; if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
+    }
+    function choose(i) { sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); render(); }
+    function open() { list.hidden = false; wrap.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); setActive(sel.selectedIndex); list.focus({ preventScroll: true }); }
+    function close(focusBtn) { list.hidden = true; wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus({ preventScroll: true }); }
+    btn.addEventListener("click", function () { list.hidden ? open() : close(true); });
+    btn.addEventListener("keydown", function (e) { if (["ArrowDown", "ArrowUp", "Enter", " "].indexOf(e.key) > -1) { e.preventDefault(); open(); } });
+    var typed = "", typedT;
+    list.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === "Home") { e.preventDefault(); setActive(0); }
+      else if (e.key === "End") { e.preventDefault(); setActive(opts.length - 1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(active); close(true); }
+      else if (e.key === "Escape") { e.preventDefault(); close(true); }
+      else if (e.key === "Tab") { close(false); }
+      else if (e.key.length === 1) {
+        typed += e.key.toLowerCase(); clearTimeout(typedT); typedT = setTimeout(function () { typed = ""; }, 600);
+        for (var i = 0; i < opts.length; i++) if (opts[i].textContent.toLowerCase().indexOf(typed) === 0) { setActive(i); break; }
+      }
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target) && !list.hidden) close(false); });
+    sel.addEventListener("change", render);
+    sel.closest("form") && sel.closest("form").addEventListener("reset", function () { setTimeout(render, 0); });
+    sel.classList.add("dd__native"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(btn); wrap.appendChild(list); wrap.appendChild(sel);
+    render();
+  });
+
   /* ---------- Copy buttons (PayNow UEN) ---------- */
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
