@@ -668,6 +668,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .share-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--c, var(--navy)); color: var(--f, #fff); transition: transform .2s, box-shadow .2s; }
 .share-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(13,42,87,.5); }
 .share-btn svg { width: 21px; height: 21px; }
-.share-btn--pdf { background: var(--navy); color: #fff; }
+.share-btn--pdf { width: auto; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; gap: 6px; background: var(--pink); color: #fff; font: 800 13px/1 var(--display); letter-spacing: .06em; text-decoration: none; }
 .share-toast { min-height: 18px; margin: 0; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .2s; }
 .share-toast.is-on { opacity: 1; }
