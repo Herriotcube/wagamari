@@ -624,4 +624,5 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .page-hero--slim { padding-block: calc(env(safe-area-inset-top, 0px) + 115px) 40px; }
 .qr__card { display: block; width: 100%; height: auto; }
 .copy-btn:hover, .copy-btn:focus-visible { background: var(--navy); color: var(--white); }
-.footer__alc { margin-top: 14px; max-width: 340px; font-size: 13px; opacity: .7; }
+.footer__alc { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,.6); }
+.footer__alc .age-badge { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.5); font-size: 11px; padding: 4px 6px; }
