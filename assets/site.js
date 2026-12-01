@@ -53,7 +53,9 @@
         setTimeout(function () { [line, top, bot].forEach(function (p) { p.style.strokeDasharray = "none"; p.style.transition = "none"; }); }, 3100);
       };
       // A watermark further down the page draws itself in when it scrolls into view.
-      if (svg.hasAttribute("data-intro-on-view") && "IntersectionObserver" in window) {
+      if (svg.hasAttribute("data-intro-on-slide")) {
+        svg.addEventListener("slide-shown", draw, { once: true });
+      } else if (svg.hasAttribute("data-intro-on-view") && "IntersectionObserver" in window) {
         var io = new IntersectionObserver(function (es) {
           if (es[0].intersectionRatio > 0.35) { io.disconnect(); draw(); }
         }, { threshold: [0, 0.35] });
@@ -64,6 +66,46 @@
       new IntersectionObserver(function (es) { entry.visible = es[0].isIntersecting; }).observe(svg);
     }
   });
+
+
+  /* ---------- Hero carousel ---------- */
+  (function () {
+    var root = document.querySelector(".hero[aria-roledescription=carousel]");
+    if (!root) return;
+    var slides = [].slice.call(root.querySelectorAll(".slide"));
+    var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
+    var cur = 0, timer = null, paused = false, DELAY = 8000;
+    function show(n) {
+      n = (n + slides.length) % slides.length;
+      if (n === cur) return;
+      slides[cur].classList.remove("is-active"); slides[cur].setAttribute("inert", "");
+      dots[cur].classList.remove("is-active"); dots[cur].setAttribute("aria-selected", "false");
+      cur = n;
+      var s = slides[cur];
+      s.classList.add("is-active"); s.removeAttribute("inert");
+      dots[cur].classList.add("is-active"); dots[cur].setAttribute("aria-selected", "true");
+      root.classList.toggle("is-light", s.classList.contains("slide--own"));
+      var hd = document.querySelector(".site-header"); if (hd) hd.classList.toggle("on-light", s.classList.contains("slide--own"));
+      var logo = s.querySelector("svg[data-intro-on-slide]");
+      if (logo) logo.dispatchEvent(new Event("slide-shown"));
+      s.querySelectorAll(".own__item").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+    }
+    function schedule() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { show(cur + 1); schedule(); }, DELAY); }
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); schedule(); }); });
+    root.addEventListener("mouseenter", function () { paused = true; clearTimeout(timer); });
+    root.addEventListener("mouseleave", function () { paused = false; schedule(); });
+    root.addEventListener("focusin", function () { paused = true; clearTimeout(timer); });
+    root.addEventListener("focusout", function () { paused = false; schedule(); });
+    var x0 = null;
+    root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); schedule(); }
+    });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+    schedule();
+  })();
 
   /* ---------- Scroll state ---------- */
   var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0;
