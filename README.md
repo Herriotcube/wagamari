@@ -18,3 +18,9 @@ Deploy the repository root as a static site on Netlify, Vercel, Cloudflare Pages
 - **Enquiry and sign-up forms** open WhatsApp (+65 9640 6311) or email with the message written out. To collect submissions instead, set `data-endpoint` on `#enquiry-form` or `#signup-form` to a Formspree (or similar) URL; the script posts JSON there.
 - **Animated logo**: `svg[data-logo]` elements are animated by `assets/site.js` (draw-in on the hero, then a gentle swell). `assets/logo.svg` is the static mark.
 - Motion respects `prefers-reduced-motion`.
+
+## Publishing (GitHub Pages, same as the Bacino site)
+1. Make the repository public (Settings → General → Danger Zone → Change visibility), or use a paid plan.
+2. Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
+3. Custom domain is set by the `CNAME` file (`wagamari.com`). At your DNS provider, point the apex `wagamari.com` to GitHub's A records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and add a `www` CNAME to `herriotcube.github.io`. Remove the Shopify DNS records for the same names.
+4. Tick "Enforce HTTPS" once the certificate is issued.
