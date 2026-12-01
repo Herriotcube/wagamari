@@ -499,7 +499,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 520px) { .form { grid-template-columns: 1fr; } }
 
 /* ---------- Sign up ---------- */
-.signup { background: var(--turq); color: var(--navy); padding-block: clamp(60px, 8vw, 100px); }
+.signup { background: var(--turq); color: var(--navy); padding-block: clamp(24px, 3.2vw, 40px); }
 .signup__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 30px 60px; align-items: center; }
 .signup h2 { font-size: clamp(34px, 5vw, 70px); font-weight: 900; text-transform: uppercase; line-height: .95; }
 .signup p { margin-top: 14px; max-width: 520px; font-size: 18px; }
