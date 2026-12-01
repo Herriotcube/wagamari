@@ -105,6 +105,12 @@
     schedule();
   })();
 
+
+  /* ---------- Water toys stay put while the food section slides over them ---------- */
+  var toysSec = document.getElementById("toys"), foodSec = document.getElementById("food");
+  function setStick() { if (toysSec) toysSec.style.setProperty("--stick", Math.min(0, window.innerHeight - toysSec.offsetHeight) + "px"); }
+  setStick(); window.addEventListener("resize", setStick); window.addEventListener("load", setStick);
+
   /* ---------- Scroll state ---------- */
   var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0;
   var header = document.querySelector(".site-header");
@@ -159,6 +165,7 @@
       var max = document.documentElement.scrollHeight - window.innerHeight;
       header.style.setProperty("--p", max > 0 ? Math.min(1, sy / max).toFixed(4) : 0);
     }
+    if (toysSec && foodSec) { var ft = foodSec.getBoundingClientRect().top; toysSec.style.setProperty("--cover", Math.min(1, Math.max(0, 1 - ft / window.innerHeight)).toFixed(3)); }
     velocity = Math.min(1, Math.abs(sy - lastSy) / 60);
     lastSy = sy;
     if (reduce) return;
