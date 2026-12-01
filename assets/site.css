@@ -305,8 +305,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .y1, .y4 { grid-column: 1 / -1; }
 }
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-.feature { padding: 26px 26px 26px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: start; }
-.feature svg { width: 40px; height: 40px; stroke: var(--turq); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.feature { padding: 26px 26px 26px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; }
+.feature__ic { width: 72px; height: 56px; object-fit: contain; object-position: center top; }
+.feature__ic--raymarine { height: 22px; margin-top: 14px; }
 .feature h4 { font-size: 17px; text-transform: uppercase; margin-bottom: 6px; }
 .feature p { color: var(--muted); font-size: 15.5px; }
 @media (max-width: 860px) { .features { grid-template-columns: 1fr 1fr; } }
