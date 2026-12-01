@@ -279,7 +279,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .toys__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .toy { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; padding: 26px; display: grid; gap: 12px; align-content: start; transition: background .3s, transform .4s var(--ease); }
 .toy:hover { background: rgba(25, 198, 193, .14); transform: translateY(-4px); }
-.toy svg { width: 46px; height: 46px; stroke: var(--turq); stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.toy svg { width: 60px; height: 78px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.toy svg .ic { stroke: var(--white); stroke-width: 2.6; }
+.toy svg .ln { stroke: var(--pink); stroke-width: 2.6; }
+.toy svg .wv { stroke: var(--turq); stroke-width: 2.6; }
 .toy h4 { font-size: 20px; text-transform: uppercase; }
 .toy p { color: rgba(255,255,255,.75); font-size: 15.5px; }
 .toy__price { font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--aqua); }
