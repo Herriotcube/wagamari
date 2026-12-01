@@ -331,6 +331,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Food ---------- */
 .food { background: var(--white); overflow: hidden; z-index: 2; box-shadow: 0 -24px 60px rgba(0,0,0,.35); border-radius: 32px 32px 0 0; }
+.food { padding-bottom: clamp(40px, 5.5vw, 75px); }
+#captain { padding-top: clamp(40px, 5.5vw, 75px); }
 .food__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-bottom: clamp(60px, 9vw, 120px); }
 .food__hero > div:first-child { position: relative; z-index: 3; }
 .food__hero h2 { font-size: clamp(54px, 10vw, 156px); font-weight: 900; text-transform: uppercase; letter-spacing: -.04em; line-height: .85; }
