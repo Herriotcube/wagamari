@@ -90,7 +90,7 @@
       if (logo) logo.dispatchEvent(new Event("slide-shown"));
       s.querySelectorAll(".own__item").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
     }
-    function schedule() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { show(cur + 1); schedule(); }, DELAY); }
+    function schedule() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { show(cur + 1); schedule(); }, +slides[cur].getAttribute("data-delay") || DELAY); }
     dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); schedule(); }); });
     root.addEventListener("focusin", function (e) { var kb = false; try { kb = e.target.matches(":focus-visible"); } catch (x) {} if (kb) { paused = true; clearTimeout(timer); } });
     root.addEventListener("focusout", function () { paused = false; schedule(); });
