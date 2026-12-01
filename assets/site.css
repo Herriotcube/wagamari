@@ -86,8 +86,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .brand span { font: 800 17px/1 var(--display); letter-spacing: .06em; }
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav a { color: var(--white); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: .02em; position: relative; }
-.nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--turq); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--pink); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.nav a:not(.btn)::before { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 6px; background: var(--wave) 0 50% / 17px 6px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path .5s var(--ease) .12s; }
 .nav a:not(.btn):hover::after, .nav a.is-active::after { transform: scaleX(1); }
+.nav a:not(.btn):hover::before, .nav a.is-active::before { clip-path: inset(0); animation: wave-run 1.6s linear infinite; }
 .nav .btn { padding: 12px 20px; font-size: 13px; }
 .nav-toggle { display: none; background: none; border: 0; color: var(--white); padding: 8px; cursor: pointer; }
 .nav-toggle svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
@@ -578,3 +580,25 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .js .rv, .js .clip.pre { transform: none; clip-path: none; }
   .footer__big-track { animation: none; }
 }
+
+/* ---------- Logo motif: pink line over the turquoise wave ---------- */
+:root { --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M0 6Q7-1 14 6T28 6' fill='none' stroke='%2319c6c1' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@keyframes wave-run { to { background-position-x: 34px; } }
+.motif { position: relative; height: 0; z-index: 6; pointer-events: none; }
+.motif .ln, .motif .wv { position: absolute; left: 50%; width: min(1100px, calc(100% - 48px)); transform: translateX(-50%); display: block; }
+.motif .ln { top: -2px; height: 4px; border-radius: 4px; background: var(--pink); transform-origin: left; }
+.motif .wv { top: 10px; height: 15px; background: var(--wave) 0 50% / 34px 15px repeat-x; animation: wave-run 3.5s linear infinite; }
+.js .motif .ln { transform: translateX(-50%) scaleX(0); transition: transform 1.2s var(--ease); }
+.js .motif .wv { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s var(--ease) .35s; }
+.js .motif.in .ln { transform: translateX(-50%) scaleX(1); }
+.js .motif.in .wv { clip-path: inset(0); }
+.hdr-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; }
+.hdr-progress .ln { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--pink); border-radius: 0 3px 3px 0; display: block; }
+.hdr-progress .wv { position: absolute; bottom: -11px; left: calc(var(--p, 0) * 100% - 56px); width: 56px; height: 8px; background: var(--wave) 0 50% / 17px 8px repeat-x; animation: wave-run 1.2s linear infinite; opacity: calc(min(1, var(--p, 0) * 40)); display: block; }
+.btn { position: relative; }
+.btn::after, .btn::before { content: ""; position: absolute; left: 18px; right: 18px; pointer-events: none; }
+.btn::after { bottom: -8px; height: 3px; border-radius: 3px; background: var(--pink); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.btn::before { bottom: -16px; height: 6px; background: var(--wave) 0 50% / 17px 6px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path .5s var(--ease) .12s; }
+.btn:hover::after, .btn:focus-visible::after { transform: scaleX(1); }
+.btn:hover::before, .btn:focus-visible::before { clip-path: inset(0); animation: wave-run 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .motif .wv, .hdr-progress .wv, .btn:hover::before, .nav a:hover::before { animation: none !important; } }

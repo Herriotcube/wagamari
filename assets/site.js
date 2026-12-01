@@ -116,6 +116,8 @@
     // Header
     if (header) {
       header.classList.toggle("is-solid", sy > 40);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      header.style.setProperty("--p", max > 0 ? Math.min(1, sy / max).toFixed(4) : 0);
     }
     velocity = Math.min(1, Math.abs(sy - lastSy) / 60);
     lastSy = sy;
@@ -206,6 +208,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".motif").forEach(function (el) { io.observe(el); });
     document.querySelectorAll(".rv, .clip").forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < vh) { el.classList.add("in"); return; } // already on screen: leave it be
@@ -213,7 +216,7 @@
       io.observe(el);
     });
   } else {
-    document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); });
+    document.querySelectorAll(".rv, .motif").forEach(function (el) { el.classList.add("in"); });
   }
 
   /* ---------- Active nav link ---------- */
