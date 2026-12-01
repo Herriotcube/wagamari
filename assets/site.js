@@ -66,7 +66,7 @@
   });
 
   /* ---------- Scroll state ---------- */
-  var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0, headerAnchor = sy;
+  var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0;
   var header = document.querySelector(".site-header");
   var hero = document.querySelector(".hero");
   var heroMedia = hero && hero.querySelector(".hero__media img");
@@ -116,13 +116,6 @@
     // Header
     if (header) {
       header.classList.toggle("is-solid", sy > 40);
-      // Hide on a deliberate scroll down, show on a deliberate scroll up. Small moves
-      // (trackpad jitter, widgets resizing the page) are ignored so the header doesn't flicker.
-      var delta = sy - headerAnchor;
-      if (lite || sy < vh * 0.9 || doc.classList.contains("menu-open")) { header.classList.remove("is-hidden"); headerAnchor = sy; }
-      else if (delta > 80) { header.classList.add("is-hidden"); headerAnchor = sy; }
-      else if (delta < -80) { header.classList.remove("is-hidden"); headerAnchor = sy; }
-      else if ((delta > 0 && header.classList.contains("is-hidden")) || (delta < 0 && !header.classList.contains("is-hidden"))) headerAnchor = sy;
     }
     velocity = Math.min(1, Math.abs(sy - lastSy) / 60);
     lastSy = sy;
