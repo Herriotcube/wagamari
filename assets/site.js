@@ -1,0 +1,343 @@
+/* Waga Mari — scroll effects, animated logo, enquiry and sign-up. No dependencies. */
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  doc.classList.add("js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var WA = "6596406311";
+  var EMAIL = "contact@yachtcharters.sg";
+
+  /* ---------- Photos: show the sea gradient if a photo can't load ---------- */
+  document.querySelectorAll(".ph img").forEach(function (img) {
+    var mark = function () { img.closest(".ph").classList.add("no-img"); };
+    img.addEventListener("error", mark);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) mark();
+  });
+
+  /* ---------- Animated logo ----------
+     The mark is two catamaran hulls (the waves) reflected in the water (the line).
+     It draws itself in: horizon first, then the hulls, then the reflection.
+     Afterwards the hulls sway on a gentle swell and the reflection ripples a beat behind. */
+  var logos = [];
+  var X0 = 14, W = 172, AMP = 20;
+  function wavePath(cy, dir, phase, ripple, t) {
+    var d = "", n = 64;
+    for (var i = 0; i <= n; i++) {
+      var u = i / n, x = X0 + W * u;
+      var y = cy - dir * AMP * Math.cos(4 * Math.PI * u + phase);
+      if (ripple) y += ripple * Math.sin(u * 22 - t * 3.2) * Math.sin(Math.PI * u);
+      d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+    }
+    return d;
+  }
+  document.querySelectorAll("svg[data-logo]").forEach(function (svg) {
+    var top = svg.querySelector(".lg-top"), bot = svg.querySelector(".lg-bot"), line = svg.querySelector(".lg-line");
+    if (!top || !bot) return;
+    var entry = { svg: svg, top: top, bot: bot, line: line, intro: svg.hasAttribute("data-intro"), visible: true, energy: 0 };
+    logos.push(entry);
+    if (entry.intro && !reduce) {
+      [line, top, bot].forEach(function (p, i) {
+        p.setAttribute("pathLength", "1");
+        p.style.strokeDasharray = "1 1";
+        p.style.strokeDashoffset = "1";
+        p.style.transition = "stroke-dashoffset " + (i === 0 ? 1.0 : 1.5) + "s cubic-bezier(.6,0,.2,1) " + [0.15, 0.85, 1.35][i] + "s";
+      });
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        [line, top, bot].forEach(function (p) { p.style.strokeDashoffset = "0"; });
+      }); });
+      // Remove the dash once drawn so the swell can reshape the path freely.
+      setTimeout(function () { [line, top, bot].forEach(function (p) { p.style.strokeDasharray = "none"; p.style.transition = "none"; }); }, 3100);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { entry.visible = es[0].isIntersecting; }).observe(svg);
+    }
+  });
+
+  /* ---------- Scroll state ---------- */
+  var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0;
+  var header = document.querySelector(".site-header");
+  var hero = document.querySelector(".hero");
+  var heroMedia = hero && hero.querySelector(".hero__media img");
+  var heroInner = hero && hero.querySelector(".hero__inner");
+  var parallax = [].slice.call(document.querySelectorAll("[data-speed]"));
+  var marquees = [].slice.call(document.querySelectorAll(".marquee"));
+  var drifts = [].slice.call(document.querySelectorAll("[data-drift]"));
+  var statement = document.querySelector(".statement");
+  var words = [];
+
+  // Split the statement into words that light up as you read down the page.
+  if (statement) {
+    var big = statement.querySelector(".big");
+    var walk = function (node) {
+      [].slice.call(node.childNodes).forEach(function (ch) {
+        if (ch.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var s = document.createElement("span");
+            s.className = "w" + (node.classList && node.classList.contains("turq") ? " hl" : "") + (node.classList && node.classList.contains("pink") ? " hp" : "");
+            s.textContent = part;
+            frag.appendChild(s);
+          });
+          ch.parentNode.replaceChild(frag, ch);
+        } else if (ch.nodeType === 1) walk(ch);
+      });
+    };
+    if (!reduce) { walk(big); words = [].slice.call(big.querySelectorAll(".w")); }
+  }
+
+  // Islands: pin the section and slide the cards sideways.
+  var islands = document.querySelector(".islands");
+  var track = islands && islands.querySelector(".islands__track");
+  var bar = islands && islands.querySelector(".islands__progress i");
+  var pinDist = 0;
+  function layoutIslands() {
+    if (!islands) return;
+    if (reduce) { doc.classList.add("no-pin"); return; }
+    pinDist = Math.max(0, track.scrollWidth - window.innerWidth);
+    islands.style.height = (window.innerHeight + pinDist) + "px";
+  }
+
+  function rectTop(el) { var r = el.getBoundingClientRect(); return r; }
+
+  function onScroll() {
+    sy = window.scrollY;
+    // Header
+    if (header) {
+      header.classList.toggle("is-solid", sy > 40);
+      var goingDown = sy > lastSy;
+      header.classList.toggle("is-hidden", goingDown && sy > vh * 0.9 && !doc.classList.contains("menu-open"));
+    }
+    velocity = Math.min(1, Math.abs(sy - lastSy) / 60);
+    lastSy = sy;
+    if (reduce) return;
+
+    // Hero parallax
+    if (hero && sy < vh * 1.2) {
+      if (heroMedia) heroMedia.style.transform = "translate3d(0," + (sy * 0.35).toFixed(1) + "px,0) scale(1.08)";
+      if (heroInner) {
+        heroInner.style.transform = "translate3d(0," + (sy * 0.18).toFixed(1) + "px,0)";
+        heroInner.style.opacity = String(Math.max(0, 1 - sy / (vh * 0.85)));
+      }
+    }
+    // Generic parallax
+    parallax.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var speed = parseFloat(el.getAttribute("data-speed")) || 0.1;
+      var off = (r.top + r.height / 2 - vh / 2) * speed;
+      var target = el.classList.contains("ph") ? el.querySelector("img") : el;
+      if (target) target.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
+    });
+    // Marquees move with the scroll, alternating direction
+    marquees.forEach(function (m, i) {
+      var r = m.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var t = m.querySelector(".marquee__track");
+      var dir = m.hasAttribute("data-reverse") ? 1 : -1;
+      var x = ((vh - r.top) * 0.45 * dir) % (t.scrollWidth / 2);
+      if (dir > 0) x -= t.scrollWidth / 2;
+      t.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+    });
+    // Oversized words that drift sideways
+    drifts.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (vh - r.top) / (vh + r.height);
+      var amt = parseFloat(el.getAttribute("data-drift")) || 30;
+      el.style.transform = "translate3d(" + ((0.5 - p) * amt).toFixed(2) + "%,0,0)";
+    });
+    // Statement word fill
+    if (words.length) {
+      var sr = statement.getBoundingClientRect();
+      var p2 = Math.min(1, Math.max(0, (vh * 0.85 - sr.top) / (sr.height * 0.75)));
+      var lit = Math.round(p2 * words.length);
+      for (var i = 0; i < words.length; i++) words[i].classList.toggle("lit", i < lit);
+    }
+    // Islands pin
+    if (islands && pinDist > 0) {
+      var ir = islands.getBoundingClientRect();
+      var p3 = Math.min(1, Math.max(0, -ir.top / pinDist));
+      track.style.transform = "translate3d(" + (-p3 * pinDist).toFixed(1) + "px,0,0)";
+      if (bar) bar.style.transform = "scaleX(" + p3.toFixed(3) + ")";
+    }
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); }
+  }, { passive: true });
+  window.addEventListener("resize", function () { vh = window.innerHeight; layoutIslands(); onScroll(); });
+  window.addEventListener("load", function () { layoutIslands(); onScroll(); });
+  layoutIslands();
+  onScroll();
+
+  /* ---------- Logo swell loop ---------- */
+  var t0 = performance.now();
+  function frame(now) {
+    var t = (now - t0) / 1000;
+    logos.forEach(function (L) {
+      if (!L.visible) return;
+      if (L.intro && t < 3.1) return; // let the draw-in finish first
+      L.energy += (velocity - L.energy) * 0.06;
+      var sway = Math.sin(t * 0.9) * (0.22 + L.energy * 0.5);
+      L.top.setAttribute("d", wavePath(32, 1, sway, 0, t));
+      L.bot.setAttribute("d", wavePath(108, -1, Math.sin(t * 0.9 - 0.6) * (0.22 + L.energy * 0.5), 1.6 + L.energy * 2.4, t));
+    });
+    requestAnimationFrame(frame);
+  }
+  if (!reduce && logos.length) requestAnimationFrame(frame);
+
+  /* ---------- Reveal on scroll (elements are visible at rest; this only adds lift) ---------- */
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rv, .clip").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh) { el.classList.add("in"); return; } // already on screen: leave it be
+      if (el.classList.contains("clip")) el.classList.add("pre");
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- Active nav link ---------- */
+  var links = [].slice.call(document.querySelectorAll(".nav a[href^='#']"));
+  if ("IntersectionObserver" in window && links.length) {
+    var nio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) nio.observe(s); });
+  }
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var open = doc.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".nav a").forEach(function (a) {
+      a.addEventListener("click", function () { doc.classList.remove("menu-open"); toggle.setAttribute("aria-expanded", "false"); });
+    });
+  }
+
+  /* ---------- Helpers ---------- */
+  function openLink(href) {
+    var a = document.createElement("a");
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function post(endpoint, data) {
+    return fetch(endpoint, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r; });
+  }
+
+  /* ---------- Enquiry form ----------
+     If the form has a data-endpoint (for example a Formspree or Netlify Forms URL) it posts there.
+     Otherwise it opens WhatsApp (or email) with the enquiry written out, ready to send. */
+  var form = document.getElementById("enquiry-form");
+  if (form) {
+    var msg = form.querySelector(".form__msg");
+    var collect = function () {
+      var fd = new FormData(form), o = {};
+      fd.forEach(function (v, k) { o[k] = o[k] ? o[k] + ", " + v : v; });
+      return o;
+    };
+    var compose = function (o) {
+      return [
+        "Hi Waga Mari, I'd like to enquire about a charter.",
+        "",
+        "Name: " + (o.name || ""),
+        o.email ? "Email: " + o.email : "",
+        o.phone ? "Phone: " + o.phone : "",
+        o.date ? "Preferred date: " + o.date : "",
+        o.guests ? "Guests: " + o.guests : "",
+        o.charter ? "Charter: " + o.charter : "",
+        o.food ? "Food & drinks: " + o.food : "",
+        o.message ? "\n" + o.message : ""
+      ].filter(Boolean).join("\n");
+    };
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var o = collect();
+      var endpoint = form.getAttribute("data-endpoint");
+      var via = (e.submitter && e.submitter.value) || "whatsapp";
+      if (endpoint) {
+        msg.textContent = "Sending…";
+        post(endpoint, o).then(function () {
+          msg.textContent = "Thank you. Captain Martijn will be in touch shortly."; msg.className = "form__msg ok"; form.reset();
+        }).catch(function () {
+          msg.textContent = "That didn't send. Please WhatsApp us on +65 9640 6311 instead.";
+        });
+        return;
+      }
+      var text = compose(o);
+      if (via === "email") openLink("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Charter enquiry: " + (o.date || "")) + "&body=" + encodeURIComponent(text));
+      else openLink("https://wa.me/" + WA + "?text=" + encodeURIComponent(text));
+      msg.textContent = "Your enquiry is written out and ready to send in " + (via === "email" ? "your email app" : "WhatsApp") + ". Press send there and we'll reply soon.";
+      msg.className = "form__msg ok";
+    });
+  }
+
+  /* ---------- Sign-up: WhatsApp or email ---------- */
+  var su = document.getElementById("signup-form");
+  if (su) {
+    var input = su.querySelector("input[name='contact']");
+    var note = document.getElementById("signup-note");
+    var setVia = function (v) {
+      su.setAttribute("data-via", v);
+      if (v === "whatsapp") { input.type = "tel"; input.placeholder = "Your WhatsApp number"; input.autocomplete = "tel"; }
+      else { input.type = "email"; input.placeholder = "Your email address"; input.autocomplete = "email"; }
+    };
+    document.querySelectorAll("input[name='signup-via']").forEach(function (r) {
+      r.addEventListener("change", function () { setVia(r.value); });
+      if (r.checked) setVia(r.value);
+    });
+    su.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!su.reportValidity()) return;
+      var v = su.getAttribute("data-via"), val = input.value.trim();
+      var endpoint = su.getAttribute("data-endpoint");
+      if (endpoint) {
+        post(endpoint, { via: v, contact: val }).then(function () { note.textContent = "You're on the list. Welcome aboard."; su.reset(); })
+          .catch(function () { note.textContent = "That didn't go through. Please try again, or WhatsApp us."; });
+        return;
+      }
+      if (v === "whatsapp") openLink("https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Waga Mari! Please add me to your news list for new charters, sunset sails and camp dates. My number: " + val));
+      else openLink("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Add me to the Waga Mari news list") + "&body=" + encodeURIComponent("Please add " + val + " to the Waga Mari news list."));
+      note.textContent = "Nearly there: press send in " + (v === "whatsapp" ? "WhatsApp" : "your email app") + " and you're on the list.";
+    });
+  }
+
+  /* ---------- Copy buttons (PayNow UEN) ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy"), label = b.textContent;
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { selectText(b.previousElementSibling); });
+      else selectText(b.previousElementSibling);
+    });
+  });
+  function selectText(el) { if (!el) return; var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+  /* ---------- Elfsight widgets: show a friendly note if they can't load ---------- */
+  setTimeout(function () {
+    document.querySelectorAll(".widget").forEach(function (w) {
+      var app = w.querySelector("[class^='elfsight-app-']");
+      if (!app || app.children.length === 0 || app.offsetHeight < 40) {
+        var fb = w.querySelector(".widget-fallback"); if (fb) fb.classList.add("show");
+      }
+    });
+  }, 7000);
+
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
