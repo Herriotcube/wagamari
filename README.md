@@ -22,5 +22,5 @@ Deploy the repository root as a static site on Netlify, Vercel, Cloudflare Pages
 ## Publishing (GitHub Pages, same as the Bacino site)
 1. Make the repository public (Settings → General → Danger Zone → Change visibility), or use a paid plan.
 2. Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. Custom domain is set by the `CNAME` file (`wagamari.com`). At your DNS provider, point the apex `wagamari.com` to GitHub's A records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and add a `www` CNAME to `herriotcube.github.io`. Remove the Shopify DNS records for the same names.
+3. While the domain still points at Shopify, the site lives at https://herriotcube.github.io/wagamari/. When you're ready to switch, add a `CNAME` file containing `wagamari.com` (or set the custom domain under Settings → Pages). Then, at your DNS provider, point the apex `wagamari.com` to GitHub's A records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and add a `www` CNAME to `herriotcube.github.io`. Remove the Shopify DNS records for the same names.
 4. Tick "Enforce HTTPS" once the certificate is issued.
