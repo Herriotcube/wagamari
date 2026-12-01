@@ -375,11 +375,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .field textarea { min-height: 110px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--turq); background: var(--white); }
-.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .pills input { position: absolute; opacity: 0; pointer-events: none; }
-.pills label { padding: 10px 14px; border-radius: 999px; background: var(--foam); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer; border: 2px solid transparent; transition: .2s; }
-.pills input:checked + label { background: var(--navy); color: var(--white); }
-.pills input:focus-visible + label { border-color: var(--pink); }
+/* Choice chips: solid turquoise so they read as options to tap, not boxes to type in */
+.field .pills label {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: var(--turq); border: 2px solid var(--turq); color: var(--navy);
+  font: 700 14px/1.2 var(--body); letter-spacing: .01em; text-transform: none;
+  cursor: pointer; user-select: none; transition: background .2s, border-color .2s, color .2s, transform .2s var(--ease);
+}
+.field .pills label::before {
+  content: "+"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--white); color: var(--turq); font: 800 15px/1 var(--body); transition: background .2s, transform .3s var(--ease);
+}
+.field .pills label:hover { background: #14b3ae; border-color: #14b3ae; transform: translateY(-1px); }
+.field .pills input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.field .pills input:checked + label::before { content: "✓"; background: var(--pink); color: var(--white); font-size: 12px; transform: rotate(360deg); }
+.field .pills input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; }
 .form__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .form__msg { font-size: 14px; color: var(--muted); }
 .form__msg.ok { color: #0b8a6c; font-weight: 600; }
