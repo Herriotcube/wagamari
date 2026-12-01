@@ -1,0 +1,20 @@
+# Waga Mari Yacht Charters website
+
+Single-page static site for Waga Mari Yacht Charters, replacing the Shopify site at wagamari.com.
+Plain HTML, CSS and JavaScript with no build step and no dependencies.
+
+## Pages
+- `index.html`: the one-page site (charters, islands, yacht, water toys, food, captain, reviews, Instagram, enquiry, sign-up)
+- `paynow.html`: PayNow payment page (QR in `assets/paynow-qr.png`)
+- `terms.html`: Terms of Service (rewritten from the General Terms and Conditions v1.0, 2021)
+- `privacy.html`: Privacy Policy (Singapore PDPA)
+
+## Hosting
+Deploy the repository root as a static site on Netlify, Vercel, Cloudflare Pages or GitHub Pages. No build command; publish directory is `/`.
+
+## Things to know
+- **Photos** are linked from the Shopify CDN (`cdn.shopify.com/s/files/1/0520/3250/3979/files/...`). Copy them into `assets/img/` and update the `src` paths before the Shopify store is closed.
+- **Elfsight widgets**: Google reviews `elfsight-app-fe019a03-79ec-4128-8702-955439b509e4`, Instagram `elfsight-app-88493e86-e26f-4e0b-8e22-f0b47b49eff1`. They load from `static.elfsight.com`.
+- **Enquiry and sign-up forms** open WhatsApp (+65 9640 6311) or email with the message written out. To collect submissions instead, set `data-endpoint` on `#enquiry-form` or `#signup-form` to a Formspree (or similar) URL; the script posts JSON there.
+- **Animated logo**: `svg[data-logo]` elements are animated by `assets/site.js` (draw-in on the hero, then a gentle swell). `assets/logo.svg` is the static mark.
+- Motion respects `prefers-reduced-motion`.
