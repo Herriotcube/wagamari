@@ -661,6 +661,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 .page-hero h1 { font-size: clamp(42px, 7vw, 100px); font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; line-height: .92; }
 .page-hero p { margin-top: 18px; max-width: 620px; color: rgba(255,255,255,.8); font-size: 18px; }
 .page-hero .waves { position: absolute; right: -40px; bottom: -30px; width: min(520px, 60vw); opacity: .12; }
+.page-hero .waves--anim { overflow: visible; opacity: .2; }
 .legal { padding-block: 70px 110px; background: var(--white); }
 .legal__grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 60px; align-items: start; }
 .legal__toc { position: sticky; top: 100px; font-size: 14px; }
