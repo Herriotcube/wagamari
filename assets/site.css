@@ -629,7 +629,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 @media (max-width: 860px) { .signup__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Footer ---------- */
-.site-footer { background: radial-gradient(70% 55% at 50% 108%, rgba(25,198,193,.22) 0%, rgba(30,86,160,.2) 40%, rgba(7,26,56,0) 75%), radial-gradient(45% 35% at 12% 0%, rgba(255,79,139,.06) 0%, rgba(7,26,56,0) 70%), var(--deep); color: rgba(255,255,255,.75); padding-block: 70px 40px; font-size: 15px; }
+.site-footer { background: radial-gradient(80% 80% at 50% 112%, rgba(25,198,193,.3) 0%, rgba(30,86,160,.24) 40%, rgba(7,26,56,0) 75%), radial-gradient(45% 35% at 12% 0%, rgba(255,79,139,.06) 0%, rgba(7,26,56,0) 70%), var(--deep); color: rgba(255,255,255,.75); padding-block: 35px 16px; font-size: 15px; }
 .footer__top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
 .footer__brand svg { width: 120px; height: auto; margin-bottom: 18px; }
 .footer__brand p { max-width: 340px; }
