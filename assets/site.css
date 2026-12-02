@@ -385,15 +385,33 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tour__ic { width: 60px; height: 46px; object-fit: contain; object-position: left center; margin-bottom: 10px; }
 .tour__txt h4 { font-size: 20px; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
 .tour__txt p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.tour__progress { display: flex; gap: 6px; margin-top: 16px; justify-content: center; }
+.tour__progress i { width: 26px; height: 4px; border-radius: 2px; background: var(--line); transition: background .3s; }
+.tour__progress i.on { background: var(--pink); }
 html:not(.js) .tour__cards { gap: 18px; grid-template-columns: 1fr 1fr; }
 html:not(.js) .tour__card { grid-area: auto; }
 @media (max-width: 900px) {
   .tour__body { grid-template-columns: 1fr; }
+  .tour { margin-top: 56px; }
+  .tour__head { margin-bottom: 18px; }
+  .tour__head p { font-size: 15px; }
+  .tour__body { gap: 16px; }
+  .tour__plan { padding: 10px; border-radius: 18px; }
+  .tour__ph { aspect-ratio: 16 / 8; }
+  .tour__txt { padding: 18px 20px 20px; }
+  .tour__n { width: 42px; height: 42px; top: -21px; right: 18px; font-size: 16px; }
+  .tour__ic { width: 44px; height: 34px; margin-bottom: 6px; }
+  .tour__txt h4 { font-size: 17px; margin-bottom: 4px; }
+  .tour__txt p { font-size: 15px; line-height: 1.5; }
   .tour__spot { width: 32px; height: 32px; margin: -16px 0 0 -16px; font-size: 13px; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(13, 42, 87, .3); }
 }
 
 /* ---------- Water toys ---------- */
-.toys { overflow: hidden; position: sticky; top: var(--stick, 0px); z-index: 0; }
+#yacht { position: sticky; top: var(--ystick, 0px); z-index: 0; background: var(--foam); }
+#yacht::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--cover, 0) * .55); pointer-events: none; z-index: 3; }
+.tour-runway { height: 0; }
+.js .tour-runway { height: 240svh; }
+.toys { overflow: hidden; position: sticky; top: var(--stick, 0px); z-index: 1; border-radius: 32px 32px 0 0; box-shadow: 0 -24px 60px rgba(0,0,0,.35); }
 #yacht { padding-bottom: clamp(40px, 5.5vw, 75px); }
 #toys { padding-top: clamp(40px, 5.5vw, 75px); }
 .toys::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--cover, 0) * .55); pointer-events: none; z-index: 3; }
