@@ -545,14 +545,38 @@
   if (year) year.textContent = new Date().getFullYear();
 })();
 
-/* Deck tour: numbered spots on the boat plan swap the card beside it */
+/* Deck tour: numbered spots on the boat plan swap the card beside it.
+   While the yacht section is pinned, scrolling the runway below it steps through spots 1-6,
+   then the water toys section slides over it. */
 (function () {
   var tour = document.querySelector("[data-tour]");
   if (!tour) return;
-  var spots = tour.querySelectorAll(".tour__spot"), cards = tour.querySelectorAll(".tour__card");
+  var yacht = document.getElementById("yacht"), runway = document.querySelector(".tour-runway"), toys = document.getElementById("toys");
+  var spots = tour.querySelectorAll(".tour__spot"), cards = tour.querySelectorAll(".tour__card"), bars = tour.querySelectorAll(".tour__progress i");
+  var cur = 0, lastScrollStep = -1;
   function pick(n) {
+    cur = n;
     spots.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
     cards.forEach(function (c, i) { c.classList.toggle("is-on", i === n); });
+    bars.forEach(function (b, i) { b.classList.toggle("on", i <= n); });
   }
   spots.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
+
+  function setStick() { if (yacht) yacht.style.setProperty("--ystick", Math.min(0, window.innerHeight - yacht.offsetHeight) + "px"); }
+  setStick(); window.addEventListener("resize", setStick); window.addEventListener("load", setStick);
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    if (runway && runway.offsetHeight) {
+      var r = runway.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh - r.top) / r.height));
+      var step = Math.min(spots.length - 1, Math.floor(p * spots.length));
+      if (step !== lastScrollStep) { lastScrollStep = step; if (step !== cur) pick(step); }
+    }
+    if (toys && yacht) { var tt = toys.getBoundingClientRect().top; yacht.style.setProperty("--cover", Math.min(1, Math.max(0, 1 - tt / vh)).toFixed(3)); }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 })();
