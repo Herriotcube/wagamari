@@ -793,3 +793,6 @@ html:not(.js) .tour__card { grid-area: auto; }
 .form-done__small { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
 .form-done__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .form-done, .form-done__card { transition: none; } .form-done__icon circle, .form-done__icon path { animation: none !important; stroke-dashoffset: 0; } }
+.footer__legal { display: inline-flex; gap: 22px; }
+.footer__legal a { color: inherit; text-decoration: none; transition: color .2s; }
+.footer__legal a:hover { color: var(--turq); }
