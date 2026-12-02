@@ -536,7 +536,10 @@ html:not(.js) .tour__card { grid-area: auto; }
 
 /* ---------- Enquiry ---------- */
 .enquire { background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
-.enquire__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 6vw, 90px); }
+.enquire__mark { position: absolute; top: 50%; left: 50%; width: min(105vw, 1500px); transform: translate(-50%, -50%); opacity: .1; pointer-events: none; }
+@media (max-width: 860px) { .enquire__mark { top: 40px; width: 150vw; transform: translateX(-50%); } }
+.enquire__mark svg { width: 100%; height: auto; overflow: visible; display: block; }
+.enquire__grid { position: relative; z-index: 1;  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 6vw, 90px); }
 .enquire h2 { font-size: clamp(44px, 7vw, 104px); font-weight: 900; text-transform: uppercase; line-height: .9; letter-spacing: -.03em; }
 .enquire h2 span { color: var(--turq); }
 .contact-list { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 14px; }
