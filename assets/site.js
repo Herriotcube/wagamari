@@ -88,7 +88,7 @@
       var hd = document.querySelector(".site-header"); if (hd) hd.classList.toggle("on-light", s.classList.contains("slide--own"));
       var logo = s.querySelector("svg[data-intro-on-slide]");
       if (logo) logo.dispatchEvent(new Event("slide-shown"));
-      s.querySelectorAll(".own__item").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+      s.querySelectorAll(".own__item, .own__ph, .own__ph img").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
     }
     function schedule() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { show(cur + 1); schedule(); }, +slides[cur].getAttribute("data-delay") || DELAY); }
     dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); schedule(); }); });
@@ -543,4 +543,16 @@
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+})();
+
+/* Deck tour: numbered spots on the boat plan swap the card beside it */
+(function () {
+  var tour = document.querySelector("[data-tour]");
+  if (!tour) return;
+  var spots = tour.querySelectorAll(".tour__spot"), cards = tour.querySelectorAll(".tour__card");
+  function pick(n) {
+    spots.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
+    cards.forEach(function (c, i) { c.classList.toggle("is-on", i === n); });
+  }
+  spots.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
 })();

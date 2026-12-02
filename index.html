@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=53">
+<link rel="stylesheet" href="assets/site.css?v=54">
 </head>
 <body>
 
@@ -82,11 +82,18 @@
         <path class="lg-bot" stroke="#19c6c1" stroke-width="13" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/>
       </svg>
     </div>
-    <div class="wrap">
-      <h2 class="own" aria-label="Your own catamaran. Your own island. Your own BBQ on the water."><span class="own__lead" aria-hidden="true">Your own</span><span class="own__rot" aria-hidden="true"><span class="own__item">catamaran.</span><span class="own__item turq">island.</span><span class="own__item"><span class="pink">BBQ</span> on the water.</span></span></h2>
+    <div class="wrap own-grid">
+      <div class="own-copy">
+      <h2 class="own" aria-label="Your own catamaran. Your own island. Your own BBQ on the water."><span class="own__lead" aria-hidden="true">Your own</span><span class="own__rot" aria-hidden="true"><span class="own__item">catamaran.</span><span class="own__item turq">island.</span><span class="own__item"><span class="pink">BBQ</span><br class="own__br"> on the water.</span></span></h2>
       <div class="statement__foot">
         <p>We design individually tailored days on the water around the island of Singapore. Pick the islands, pick the menu, bring the people you love. We take care of the rest.</p>
         <a class="btn btn--navy" href="#islands">Where we sail <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+      </div>
+      <div class="own-pics" aria-hidden="true">
+        <figure class="own__ph"><img src="assets/img/island-stjohns.jpg" alt="" loading="lazy"><figcaption><i></i>Anchored at sunset</figcaption></figure>
+        <figure class="own__ph"><img src="assets/img/island-kusu.jpg" alt="" loading="lazy"><figcaption><i></i>Kusu Island</figcaption></figure>
+        <figure class="own__ph"><img src="assets/img/food-bbq.jpg" alt="" loading="lazy"><figcaption><i></i>Lunch on the grill</figcaption></figure>
       </div>
     </div>
     </div>
@@ -288,35 +295,94 @@
   <!-- ============ THE YACHT ============ -->
   <section class="section" id="yacht">
     <div class="wrap">
-      <div class="head head--split">
-        <div>
-          <h2>Lagoon<br><span class="turq">450F</span></h2>
+      <div class="lg-hero clip">
+        <img class="lg-hero__img" loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/Screen_shot_WAGA_1600x.jpg" alt="Waga Mari, a Lagoon 450F catamaran, at anchor seen from above">
+        <div class="lg-hero__copy">
+          <p class="lg-hero__kicker">Meet the boat</p>
+          <h2 class="lg-hero__title"><span class="lg-hero__outline">Lagoon</span> <span class="turq">450F</span></h2>
+          <p class="lg-hero__lede">Waga Mari is a stunning Lagoon 450F, built in France. Two hulls mean a stable, spacious deck, so everyone gets a spot in the sun or in the shade, and nobody fights for the view.</p>
         </div>
-        <p>Waga Mari is a stunning Lagoon 450F, built in France. Two hulls mean a stable, spacious deck, so everyone gets a spot in the sun or in the shade, and nobody fights for the view.</p>
+        <div class="lg-stats">
+          <div class="lg-stat"><b>14<sup>m</sup></b><span>Twin-hull catamaran</span></div>
+          <div class="lg-stat"><b>28</b><span>Guests on day charters</span></div>
+          <div class="lg-stat"><b>4</b><span>Ensuite cabins</span></div>
+          <div class="lg-stat"><b>2</b><span>Bow nets to lie on</span></div>
+          <div class="lg-stat"><b>1</b><span>Giant slide</span></div>
+        </div>
       </div>
 
-      <div class="yacht__grid">
-        <div class="ph clip y1" data-speed="0.08"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/L450-i_45R0130_1600x.jpg" alt="The air-conditioned saloon"></div>
-        <div class="ph clip y2" data-speed="-0.06"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/2-f2_1_cd4b005c-11bd-4667-824d-1765c2b5f578_1200x.jpg" alt="The stern and swim platforms"></div>
-        <div class="ph clip y3" data-speed="0.1"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/9-f2_1_1000x.jpg" alt="A double cabin"></div>
-        <div class="ph clip y4" data-speed="-0.04"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/3-f2_1_1600x.jpg" alt="Guests on the bow"></div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b>14<sup>m</sup></b><span>Twin-hull catamaran</span></div>
-        <div class="stat"><b>28</b><span>Guests on day charters</span></div>
-        <div class="stat"><b>4</b><span>Ensuite cabins</span></div>
-        <div class="stat"><b>2</b><span>Bow nets to lie on</span></div>
-        <div class="stat"><b>1</b><span>Giant slide</span></div>
-      </div>
-
-      <div class="features">
-        <div class="feature"><img class="feature__ic feature__ic--aircon" src="assets/img/features/aircon.png" alt="" aria-hidden="true" loading="lazy"><div><h4>Air-conditioned saloon</h4><p>Bright, cool and open to the cockpit, with big windows onto the sea.</p></div></div>
-        <div class="feature"><img class="feature__ic feature__ic--bbq" src="assets/img/features/bbq.png" alt="" aria-hidden="true" loading="lazy"><div><h4>Cockpit dining</h4><p>A shaded long table for lunch at anchor, right next to the BBQ.</p></div></div>
-        <div class="feature"><img class="feature__ic feature__ic--lounge" src="assets/img/features/lounge.png" alt="" aria-hidden="true" loading="lazy"><div><h4>Helm lounge</h4><p>A covered seating area by the helm with sun loungers, sheltered from sun and rain.</p></div></div>
-        <div class="feature"><img class="feature__ic feature__ic--bownets" src="assets/img/features/bownets.png" alt="" aria-hidden="true" loading="lazy"><div><h4>Bow nets</h4><p>Stretch out over the water on our front bow nets.</p></div></div>
-        <div class="feature"><img class="feature__ic feature__ic--cabin" src="assets/img/features/cabin.png" alt="" aria-hidden="true" loading="lazy"><div><h4>Ensuite cabins</h4><p>Four air-conditioned doubles with bathrooms. Two open on day charters, all four overnight.</p></div></div>
-        <div class="feature"><img class="feature__ic feature__ic--raymarine" src="assets/img/features/raymarine.png" alt="Raymarine" loading="lazy"><div><h4>Modern navigation</h4><p>Advanced Raymarine navigation systems for a safe and seamless journey.</p></div></div>
+      <div class="tour" data-tour>
+        <div class="tour__head">
+          <h3>Take the <span class="pink">deck tour</span></h3>
+          <p>Tap a number to look around, from the swim platforms at the back to the nets at the front.</p>
+        </div>
+        <div class="tour__body">
+          <div class="tour__plan"><div class="tour__map">
+            <svg class="tour__svg" viewBox="0 0 760 360" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="tour-net" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12M0 0H12" stroke="#19c6c1" stroke-width="1.4" opacity=".7"/></pattern>
+              </defs>
+              <!-- water wake -->
+              <path d="M10 70 C-20 120 -20 240 10 290" fill="none" stroke="#19c6c1" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".5"/>
+              <!-- hulls -->
+              <path class="tour__hull" d="M40 34 H560 C640 34 700 50 740 82 C700 112 640 120 560 120 H40 Z"/>
+              <path class="tour__hull" d="M40 240 H560 C640 240 700 248 740 278 C700 310 640 326 560 326 H40 Z"/>
+              <!-- swim steps -->
+              <g class="tour__steps"><path d="M40 46 H60 M40 62 H60 M40 78 H60 M40 94 H60 M40 110 H60"/><path d="M40 250 H60 M40 266 H60 M40 282 H60 M40 298 H60 M40 314 H60"/></g>
+              <!-- bow nets -->
+              <path d="M528 104 H612 C650 104 676 140 682 180 C676 220 650 256 612 256 H528 Z" fill="url(#tour-net)" stroke="#19c6c1" stroke-width="2"/>
+              <!-- bridge deck -->
+              <rect class="tour__deck" x="62" y="70" width="470" height="220" rx="26"/>
+              <!-- coachroof / saloon -->
+              <path class="tour__roof" d="M270 84 H452 C500 84 526 130 526 180 C526 230 500 276 452 276 H270 Z"/>
+              <path d="M470 98 C506 118 514 150 514 180 C514 210 506 242 470 262" fill="none" stroke="#19c6c1" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+              <!-- helm + loungers -->
+              <rect x="286" y="100" width="76" height="40" rx="10" fill="#fff" stroke="#0d2a57" stroke-width="2"/>
+              <circle cx="324" cy="120" r="11" fill="none" stroke="#0d2a57" stroke-width="3"/>
+              <!-- cockpit table + benches -->
+              <rect x="140" y="146" width="104" height="68" rx="14" fill="#fff" stroke="#0d2a57" stroke-width="2.5"/>
+              <path d="M126 140 V220 M258 140 V220" stroke="#0d2a57" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+              <!-- cabin hatches -->
+              <rect x="420" y="50" width="34" height="30" rx="6" class="tour__hatch"/><rect x="600" y="64" width="30" height="28" rx="6" class="tour__hatch"/>
+              <rect x="420" y="280" width="34" height="30" rx="6" class="tour__hatch"/><rect x="600" y="268" width="30" height="28" rx="6" class="tour__hatch"/>
+              <!-- slide -->
+              <path d="M96 290 C96 318 84 338 66 350" fill="none" stroke="#ff4f8b" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+              <text x="736" y="186" class="tour__bow">BOW</text>
+            </svg>
+            <button type="button" class="tour__spot" style="--x:85%;--y:50%" data-spot="0" aria-label="Bow nets" aria-pressed="true">1</button>
+            <button type="button" class="tour__spot" style="--x:42.6%;--y:33.3%" data-spot="1" aria-label="Helm lounge" aria-pressed="false">2</button>
+            <button type="button" class="tour__spot" style="--x:56%;--y:58%" data-spot="2" aria-label="Air-conditioned saloon" aria-pressed="false">3</button>
+            <button type="button" class="tour__spot" style="--x:25.3%;--y:50%" data-spot="3" aria-label="Cockpit dining" aria-pressed="false">4</button>
+            <button type="button" class="tour__spot" style="--x:81%;--y:21%" data-spot="4" aria-label="Ensuite cabins" aria-pressed="false">5</button>
+            <button type="button" class="tour__spot" style="--x:10%;--y:85%" data-spot="5" aria-label="Swim platforms and slide" aria-pressed="false">6</button>
+          </div></div>
+          <div class="tour__cards" aria-live="polite">
+            <article class="tour__card is-on" data-card="0">
+              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/3-f2_1_1600x.jpg" alt="Guests relaxing on the bow nets"></div>
+              <div class="tour__txt"><span class="tour__n">1</span><img class="tour__ic" src="assets/img/features/bownets.png" alt="" loading="lazy"><h4>Bow nets</h4><p>Stretch out over the water on our two front bow nets, with the sea rushing past underneath.</p></div>
+            </article>
+            <article class="tour__card" data-card="1">
+              <div class="tour__ph ph"><img loading="lazy" src="assets/img/island-sisters.jpg" alt="Friends raising a drink in the lounge"></div>
+              <div class="tour__txt"><span class="tour__n">2</span><img class="tour__ic" src="assets/img/features/lounge.png" alt="" loading="lazy"><h4>Helm lounge</h4><p>A covered seating area by the helm with sun loungers, sheltered from sun and rain. Our skipper navigates with modern Raymarine systems.</p></div>
+            </article>
+            <article class="tour__card" data-card="2">
+              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/L450-i_45R0130_1600x.jpg" alt="The air-conditioned saloon"></div>
+              <div class="tour__txt"><span class="tour__n">3</span><img class="tour__ic" src="assets/img/features/aircon.png" alt="" loading="lazy"><h4>Air-conditioned saloon</h4><p>Bright, cool and open to the cockpit, with big windows onto the sea.</p></div>
+            </article>
+            <article class="tour__card" data-card="3">
+              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/20210918_050531000_iOS_1600x.jpg" alt="The cockpit dining table set for guests"></div>
+              <div class="tour__txt"><span class="tour__n">4</span><img class="tour__ic" src="assets/img/features/bbq.png" alt="" loading="lazy"><h4>Cockpit dining</h4><p>A shaded long table for lunch at anchor, right next to the BBQ.</p></div>
+            </article>
+            <article class="tour__card" data-card="4">
+              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/9-f2_1_1000x.jpg" alt="A double cabin"></div>
+              <div class="tour__txt"><span class="tour__n">5</span><img class="tour__ic" src="assets/img/features/cabin.png" alt="" loading="lazy"><h4>Ensuite cabins</h4><p>Four air-conditioned doubles with bathrooms. Two open on day charters, all four overnight.</p></div>
+            </article>
+            <article class="tour__card" data-card="5">
+              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/2-f2_1_cd4b005c-11bd-4667-824d-1765c2b5f578_1200x.jpg" alt="The stern and swim platforms"></div>
+              <div class="tour__txt"><span class="tour__n">6</span><img class="tour__ic" src="assets/img/toys/slide.png" alt="" loading="lazy"><h4>Swim platforms and slide</h4><p>Steps straight down into the sea from both hulls, and a giant slide for the bravest way in.</p></div>
+            </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -607,7 +673,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm0 17.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.7zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.2z"/></svg>
 </a>
 
-<script src="assets/site.js?v=53"></script>
+<script src="assets/site.js?v=54"></script>
 <script src="https://static.elfsight.com/platform/platform.js" async></script>
 </body>
 </html>
