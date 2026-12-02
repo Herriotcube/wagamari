@@ -84,11 +84,11 @@
       var s = slides[cur];
       s.classList.add("is-active"); s.removeAttribute("inert");
       dots[cur].classList.add("is-active"); dots[cur].setAttribute("aria-selected", "true");
-      root.classList.toggle("is-light", s.classList.contains("slide--own"));
-      var hd = document.querySelector(".site-header"); if (hd) hd.classList.toggle("on-light", s.classList.contains("slide--own"));
+      root.classList.toggle("is-light", s.classList.contains("slide--light"));
+      var hd = document.querySelector(".site-header"); if (hd) hd.classList.toggle("on-light", s.classList.contains("slide--light"));
       var logo = s.querySelector("svg[data-intro-on-slide]");
       if (logo) logo.dispatchEvent(new Event("slide-shown"));
-      s.querySelectorAll(".own__item, .own__ph, .own__ph img").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+      s.querySelectorAll(".own__item, .own__bg, .own__bg img, .own-tags span").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
     }
     function schedule() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { show(cur + 1); schedule(); }, +slides[cur].getAttribute("data-delay") || DELAY); }
     dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); schedule(); }); });
