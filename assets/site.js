@@ -580,3 +580,15 @@
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
+
+// Playlist scroll hold: centre the pinned band below the header (or just below the header if it is taller than the screen).
+(function () {
+  var band = document.querySelector(".playlist-band"); if (!band) return;
+  function place() {
+    var hd = document.querySelector(".site-header"), hh = hd ? hd.offsetHeight : 0;
+    var vh = window.innerHeight, h = band.offsetHeight, room = vh - hh;
+    var top = h <= room - 32 ? hh + (room - h) / 2 : hh + 12;
+    band.style.setProperty("--hold-top", Math.round(top) + "px");
+  }
+  place(); window.addEventListener("resize", place); window.addEventListener("load", place);
+})();

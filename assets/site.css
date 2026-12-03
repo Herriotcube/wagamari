@@ -427,7 +427,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 @media (max-width: 560px) { .toys__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Food ---------- */
-.food { background: var(--white); overflow: hidden; z-index: 2; box-shadow: 0 -24px 60px rgba(0,0,0,.35); border-radius: 32px 32px 0 0; }
+.food { background: var(--white); overflow: hidden; overflow: clip; z-index: 2; box-shadow: 0 -24px 60px rgba(0,0,0,.35); border-radius: 32px 32px 0 0; }
 .food { padding-bottom: clamp(40px, 5.5vw, 75px); }
 #captain { padding-top: clamp(40px, 5.5vw, 75px); }
 .food__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-bottom: clamp(60px, 9vw, 120px); }
@@ -496,7 +496,12 @@ html:not(.js) .tour__card { grid-area: auto; }
 @keyframes eq4 { 0% { clip-path: inset(85% 0 0 0); } 20% { clip-path: inset(50% 0 0 0); } 40% { clip-path: inset(28% 0 0 0); } 60% { clip-path: inset(75% 0 0 0); } 80% { clip-path: inset(45% 0 0 0); } }
 @media (max-width: 860px) { .playlist__eq { bottom: auto; top: 6%; height: 34%; gap: 4px; opacity: .2; } .playlist__eq i:nth-child(n+29) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .playlist__eq i { animation: none; } }
-.playlist-band { position: relative; margin-top: clamp(50px, 7vw, 90px); margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
+/* Short scroll hold: the band pins in view while you scroll through the extra runway below it */
+.playlist-hold { margin-top: clamp(50px, 7vw, 90px); }
+.playlist-hold::after { content: ""; display: block; height: 50svh; }
+@media (max-width: 860px) { .playlist-hold::after { height: 35svh; } }
+@media (prefers-reduced-motion: reduce) { .playlist-hold::after { display: none; } .playlist-band { position: relative !important; } }
+.playlist-band { position: sticky; top: var(--hold-top, 15svh); z-index: 1; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
 .playlist-band__eq { opacity: .75; bottom: 34%; height: 56%; -webkit-box-reflect: below 4px linear-gradient(transparent 50%, rgba(0,0,0,.25)); }
 @media (max-width: 860px) { .playlist-band__eq { display: none; } }
 .food__alc { margin-top: 12px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 14px; text-align: center; }
