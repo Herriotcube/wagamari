@@ -581,13 +581,13 @@
   update();
 })();
 
-// Playlist scroll hold: centre the pinned band below the header (or pin with its bottom in view if it is taller than the screen).
+// Playlist scroll hold: centre the pinned band below the header (or just below the header if it is taller than the screen).
 (function () {
   var band = document.querySelector(".playlist-band"); if (!band) return;
   function place() {
     var hd = document.querySelector(".site-header"), hh = hd ? hd.offsetHeight : 0;
     var vh = window.innerHeight, h = band.offsetHeight, room = vh - hh;
-    var top = h <= room - 32 ? hh + (room - h) / 2 : vh - h - 16;
+    var top = h <= room - 32 ? hh + (room - h) / 2 : hh + 12;
     band.style.setProperty("--hold-top", Math.round(top) + "px");
   }
   place(); window.addEventListener("resize", place); window.addEventListener("load", place);
