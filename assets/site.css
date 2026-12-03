@@ -485,6 +485,17 @@ html:not(.js) .tour__card { grid-area: auto; }
 .playlist .btn--navy { background: var(--white); color: var(--navy); }
 .playlist__embed { width: 100%; height: 380px; border: 0; border-radius: 14px; display: block; background: rgba(255, 255, 255, .06); }
 @media (max-width: 860px) { .playlist { grid-template-columns: 1fr; } .playlist__embed { height: 352px; } }
+/* Decorative equaliser behind the playlist card */
+.playlist { position: relative; overflow: hidden; isolation: isolate; }
+.playlist > :not(.playlist__eq) { position: relative; z-index: 1; }
+.playlist__eq { position: absolute; left: 0; right: 0; bottom: 34%; height: 56%; display: flex; align-items: flex-end; gap: 6px; padding-inline: 10px; opacity: .3; pointer-events: none; z-index: 0; -webkit-box-reflect: below 4px linear-gradient(transparent 55%, rgba(0,0,0,.35)); }
+.playlist__eq i { flex: 1; height: 100%; background: linear-gradient(0deg, #19c6c1 0%, #7be3a1 45%, #ffd25a 75%, #ff4f8b 100%); -webkit-mask: repeating-linear-gradient(0deg, #000 0 6px, transparent 6px 9px); mask: repeating-linear-gradient(0deg, #000 0 6px, transparent 6px 9px); clip-path: inset(70% 0 0 0); animation-duration: var(--d, 1.4s); animation-delay: var(--l, 0s); animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+@keyframes eq1 { 0% { clip-path: inset(72% 0 0 0); } 20% { clip-path: inset(30% 0 0 0); } 40% { clip-path: inset(55% 0 0 0); } 60% { clip-path: inset(12% 0 0 0); } 80% { clip-path: inset(48% 0 0 0); } }
+@keyframes eq2 { 0% { clip-path: inset(40% 0 0 0); } 20% { clip-path: inset(80% 0 0 0); } 40% { clip-path: inset(22% 0 0 0); } 60% { clip-path: inset(60% 0 0 0); } 80% { clip-path: inset(35% 0 0 0); } }
+@keyframes eq3 { 0% { clip-path: inset(58% 0 0 0); } 20% { clip-path: inset(18% 0 0 0); } 40% { clip-path: inset(66% 0 0 0); } 60% { clip-path: inset(40% 0 0 0); } 80% { clip-path: inset(5% 0 0 0); } }
+@keyframes eq4 { 0% { clip-path: inset(85% 0 0 0); } 20% { clip-path: inset(50% 0 0 0); } 40% { clip-path: inset(28% 0 0 0); } 60% { clip-path: inset(75% 0 0 0); } 80% { clip-path: inset(45% 0 0 0); } }
+@media (max-width: 860px) { .playlist__eq { bottom: auto; top: 6%; height: 34%; gap: 4px; opacity: .2; } .playlist__eq i:nth-child(n+29) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .playlist__eq i { animation: none; } }
 .food__alc { margin-top: 12px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 14px; text-align: center; }
 .age-badge { display: inline-block; font: 800 12px/1 var(--body); color: var(--navy); border: 1.5px solid var(--navy); border-radius: 6px; padding: 5px 7px; }
 @media (max-width: 860px) { .menus { grid-template-columns: 1fr; } .menu--bbq { grid-row: auto; } }
