@@ -579,6 +579,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 .tri-p { color: var(--pink); }
 .reviews__sign { margin-top: clamp(28px, 4vw, 48px); text-align: center; font: 900 clamp(34px, 6vw, 88px)/.95 var(--display); text-transform: uppercase; letter-spacing: -.03em; color: var(--white); }
 .reviews__sign span { color: var(--turq); }
+.reviews__cta { margin-top: clamp(20px, 3vw, 32px); text-align: center; }
 .reviews .widget-fallback { border-color: rgba(255,255,255,.3); color: rgba(255,255,255,.8); }
 .reviews .widget-fallback b { color: var(--white); }
 @media (max-width: 700px) { .tri { flex-direction: column; } }
