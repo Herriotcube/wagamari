@@ -557,7 +557,7 @@
 })();
 
 /* Deck tour: numbered spots on the boat plan swap the card beside it.
-   While the yacht section is pinned, scrolling the runway below it steps through spots 1-9 (8 and 9 on the below-deck plan),
+   While the yacht section is pinned, scrolling the runway below it steps through spots 1-8 (7 and 8 on the below-deck plan),
    then the water toys section slides over it. */
 (function () {
   var tour = document.querySelector("[data-tour]");
@@ -573,7 +573,7 @@
     bars.forEach(function (b, i) { b.classList.toggle("on", i <= n); });
     var below = spots[n] && spots[n].getAttribute("data-plan") === "2";
     if (map) map.setAttribute("data-plan", below ? "2" : "1");
-    tabs.forEach(function (t) { t.setAttribute("aria-pressed", (t.getAttribute("data-goto") === "7") === below ? "true" : "false"); });
+    tabs.forEach(function (t) { t.setAttribute("aria-pressed", (spots[+t.getAttribute("data-goto")].getAttribute("data-plan") === "2") === below ? "true" : "false"); });
   }
   spots.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
   tabs.forEach(function (t) { t.addEventListener("click", function () { pick(+t.getAttribute("data-goto")); }); });
