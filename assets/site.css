@@ -204,10 +204,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @keyframes own-kb { 0% { transform: scale(1.16); } 40%, 100% { transform: scale(1.02); } }
 .own-shade { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(7, 22, 48, .82) 0%, rgba(7, 22, 48, .55) 45%, rgba(7, 22, 48, .1) 80%), linear-gradient(0deg, rgba(7, 22, 48, .6) 0%, rgba(7, 22, 48, 0) 35%); }
 .own-inner { position: relative; z-index: 1; }
-.slide--own .own { text-align: left; color: var(--white); font-size: clamp(44px, 7.6vw, 122px); text-shadow: 0 6px 40px rgba(0, 0, 0, .25); }
-.slide--own .own__lead { font-size: .3em; letter-spacing: .22em; }
-.slide--own .own__lead::after { margin-left: 0; }
+/* Same headline treatment as the video slide: Unbounded 900 caps, a solid line over an outline line */
+.slide--own .own { text-align: left; color: var(--white); font: 900 clamp(40px, min(8.2vw, 12svh), 136px)/.9 var(--display); letter-spacing: -.03em; text-transform: uppercase; }
+.slide--own .own__lead { font-size: 1em; letter-spacing: inherit; margin-bottom: 0; }
+.slide--own .own__lead::after { display: none; }
 .slide--own .own__rot { justify-items: start; align-items: start; }
+.slide--own .own__item { font-family: 'Unbounded Outline', var(--display); color: transparent; -webkit-text-stroke: 2px var(--white); }
+.slide--own .own__item.turq { -webkit-text-stroke-color: var(--turq); }
+.slide--own .own__item .pink { color: transparent; -webkit-text-stroke-color: var(--pink); }
 .own__br { display: inline; }
 .own-foot { margin-top: clamp(26px, 4vh, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 22px 40px; }
 .own-foot p { max-width: 500px; margin: 0; font-size: 18px; color: rgba(255, 255, 255, .88); }
@@ -221,7 +225,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 760px) {
   .slide--own { align-items: end; padding-block: 100px 70px; }
   .own-shade { background: linear-gradient(0deg, rgba(7, 22, 48, .9) 0%, rgba(7, 22, 48, .55) 55%, rgba(7, 22, 48, .25) 100%); }
-  .slide--own .own { font-size: 11vw; }
   .slide--own .own__item { white-space: normal; }
   .own__br { display: none; }
   .own-foot p { font-size: 16px; }
