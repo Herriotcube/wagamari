@@ -39,25 +39,39 @@
     var entry = { svg: svg, top: top, bot: bot, line: line, intro: svg.hasAttribute("data-intro"), visible: true, energy: 0 };
     logos.push(entry);
     if (entry.intro && !reduce) {
-      [line, top, bot].forEach(function (p, i) {
-        p.setAttribute("pathLength", "1");
-        p.style.strokeDasharray = "1 1";
-        p.style.strokeDashoffset = "1";
-        p.style.transition = "stroke-dashoffset " + (i === 0 ? 1.0 : 1.5) + "s cubic-bezier(.6,0,.2,1) " + [0.15, 0.85, 1.35][i] + "s";
-      });
+      // The footer mark repaints itself every time it comes into view: white wave, pink line, turquoise wave.
+      var replay = svg.hasAttribute("data-intro-replay");
+      var order = replay ? [top, line, bot] : [line, top, bot];
+      var timing = replay ? [[1.1, 0.1], [0.7, 0.95], [1.1, 1.4]] : [[1.0, 0.15], [1.5, 0.85], [1.5, 1.35]];
+      var settle = null;
+      var reset = function () {
+        clearTimeout(settle);
+        order.forEach(function (p, i) {
+          p.setAttribute("pathLength", "1");
+          p.style.transition = "none";
+          p.style.strokeDasharray = "1 1";
+          p.style.strokeDashoffset = "1";
+          void p.getBoundingClientRect();
+          p.style.transition = "stroke-dashoffset " + timing[i][0] + "s cubic-bezier(.6,0,.2,1) " + timing[i][1] + "s";
+        });
+      };
+      reset();
       var draw = function () {
         requestAnimationFrame(function () { requestAnimationFrame(function () {
-          [line, top, bot].forEach(function (p) { p.style.strokeDashoffset = "0"; });
+          order.forEach(function (p) { p.style.strokeDashoffset = "0"; });
         }); });
         // Remove the dash once drawn so the swell can reshape the path freely.
-        setTimeout(function () { [line, top, bot].forEach(function (p) { p.style.strokeDasharray = "none"; p.style.transition = "none"; }); }, 3100);
+        settle = setTimeout(function () { order.forEach(function (p) { p.style.strokeDasharray = "none"; p.style.transition = "none"; }); }, 3100);
       };
       // A watermark further down the page draws itself in when it scrolls into view.
       if (svg.hasAttribute("data-intro-on-slide")) {
         svg.addEventListener("slide-shown", draw, { once: true });
       } else if (svg.hasAttribute("data-intro-on-view") && "IntersectionObserver" in window) {
+        var shown = false;
         var io = new IntersectionObserver(function (es) {
-          if (es[0].intersectionRatio > 0.35) { io.disconnect(); draw(); }
+          var e = es[0];
+          if (!shown && e.intersectionRatio > 0.35) { shown = true; if (!replay) io.disconnect(); draw(); }
+          else if (shown && replay && !e.isIntersecting) { shown = false; reset(); }
         }, { threshold: [0, 0.35] });
         io.observe(svg);
       } else draw();
