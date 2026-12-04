@@ -441,11 +441,15 @@ html:not(.js) .tour__card { grid-area: auto; }
 @media (prefers-reduced-motion: reduce) { .food__wave-b, .food__wave-m { animation: none; } }
 /* White outline catamaran that sails along the wave crest (positioned by site.js) */
 @supports (overflow: clip) { .food { overflow-x: clip; overflow-y: visible; } }
-.food__boat { position: absolute; top: 0; left: 0; width: clamp(64px, 8vw, 112px); height: auto; aspect-ratio: 100/80; overflow: visible; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s; transform-origin: 50% 88%; will-change: transform; }
+.food__boat { position: absolute; top: 0; left: 0; width: clamp(72px, 9vw, 128px); height: auto; aspect-ratio: 100/80; overflow: visible; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s; transform-origin: 50% 88%; will-change: transform; }
 .food__boat.is-on { opacity: 1; }
 .food__boat path { fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .food__boat .food__boat-sail { fill: rgba(255,255,255,.14); }
 .food__boat .food__boat-flag { fill: var(--pink); stroke: var(--pink); }
+.food__boat .food__boat-logo { stroke-width: 5.2; vector-effect: none; }
+.food__boat .food__boat-deck { stroke-width: 4; vector-effect: none; }
+.food__boat .food__boat-line { stroke: var(--pink); stroke-width: 3.2; vector-effect: none; }
+.food__boat .food__boat-refl { stroke: var(--turq); }
 .food { padding-bottom: clamp(40px, 5.5vw, 75px); }
 #captain { padding-top: clamp(40px, 5.5vw, 75px); }
 .food__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-bottom: clamp(60px, 9vw, 120px); }

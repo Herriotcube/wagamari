@@ -609,7 +609,7 @@
       for (var i = 1; i < pts.length; i++) if (pts[i].x >= x) { var a = pts[i - 1], b = pts[i]; return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x || 1); }
       return pts[pts.length - 1].y;
     }
-    var W = 0, H = 0, bw = 0, bh = 0, DUR = 48000, t0 = null, running = false;
+    var W = 0, H = 0, bw = 0, bh = 0, DUR = 14000, START = .1, f = START, last = null, lastY = 0, running = false;
     function measure() { W = wave.clientWidth; H = wave.clientHeight - 2; bw = boat.clientWidth; bh = boat.clientHeight; }
     function place(f, t) { // f: 0..1 progress across the page
       var cx = -bw + f * (W + bw * 2), vx = cx / (W || 1) * 1440;
@@ -620,16 +620,19 @@
     }
     function frame(t) {
       if (!running) return;
-      if (t0 === null) t0 = t;
-      place(((t - t0) % DUR) / DUR, t);
+      // Sails on its own in about 14 seconds, and scrolling down gives it an extra push so it is seen in passing.
+      var dt = last === null ? 0 : Math.min(64, t - last), sy = window.scrollY, push = Math.max(0, sy - lastY) / (window.innerHeight * 1.6);
+      last = t; lastY = sy; f += dt / DUR + Math.min(.05, push);
+      if (f > 1) f -= 1;
+      place(f, t);
       requestAnimationFrame(frame);
     }
     measure();
     window.addEventListener("resize", function () { measure(); if (reduce) place(.24, 0); });
     if (reduce) { place(.24, 0); boat.classList.add("is-on"); return; }
-    place(0, 0); boat.classList.add("is-on");
+    place(START, 0); boat.classList.add("is-on");
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { var on = es[0].isIntersecting; if (on && !running) { running = true; t0 = null; requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: "120px 0px" }).observe(wave);
+      new IntersectionObserver(function (es) { var on = es[0].isIntersecting; if (on && !running) { running = true; last = null; lastY = window.scrollY; if (f > .85) f = START; requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: "120px 0px" }).observe(wave);
     } else { running = true; requestAnimationFrame(frame); }
   })();
 })();
