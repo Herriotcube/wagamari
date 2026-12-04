@@ -428,7 +428,17 @@ html:not(.js) .tour__card { grid-area: auto; }
 @media (max-width: 560px) { .toys__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Food ---------- */
-.food { background: var(--white); overflow: hidden; overflow: clip; z-index: 2; box-shadow: 0 -24px 60px rgba(0,0,0,.35); border-radius: 32px 32px 0 0; }
+.food { --wh: clamp(56px, 8vw, 120px); background: linear-gradient(to bottom, transparent var(--wh), var(--white) var(--wh)); overflow: hidden; overflow: clip; z-index: 2; margin-top: calc(var(--wh) * -1); padding-top: calc(clamp(80px, 11vw, 150px) + var(--wh)); }
+/* Layered wave top edge: translucent pink and turquoise swells drift behind the white crest, over the navy toys section */
+.food__wave { position: absolute; top: 0; left: 0; width: 100%; height: calc(var(--wh) + 2px); display: block; pointer-events: none; overflow: visible; }
+.food__wave path { transform-box: view-box; }
+.food__wave-b { fill: var(--pink); opacity: .5; animation: food-swell 26s linear infinite; }
+.food__wave-m { fill: var(--turq); opacity: .65; animation: food-swell-m 18s linear infinite; }
+.food__wave-f { fill: var(--white); }
+.food__wave-sh { fill: #000; }
+@keyframes food-swell { to { transform: translateX(-960px); } }
+@keyframes food-swell-m { from { transform: translateX(-720px); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .food__wave-b, .food__wave-m { animation: none; } }
 .food { padding-bottom: clamp(40px, 5.5vw, 75px); }
 #captain { padding-top: clamp(40px, 5.5vw, 75px); }
 .food__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-bottom: clamp(60px, 9vw, 120px); }
