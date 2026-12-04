@@ -38,6 +38,11 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
+/* Backstop against sideways scroll on phones: overflow on <body> is handed to the viewport,
+   which Chrome on Android ignores when it sizes the page, so anything wider than the screen
+   (the tilted ticker, the wave edge, third-party widgets) zooms the whole page out and leaves a strip on the right.
+   clip (not hidden) keeps these from becoming scroll boxes, so sticky sections still stick. */
+main, .site-footer { overflow-x: clip; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
