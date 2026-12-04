@@ -554,7 +554,8 @@ html:not(.js) .tour__card { grid-area: auto; }
 .head h2.ig-handle { font-size: clamp(16px, 4.1vw, 56px); line-height: 1.1; white-space: nowrap; }
 @media (max-width: 560px) { .head h2.ig-handle { font-size: 7.4vw; line-height: 1.25; white-space: normal; } .ig-handle__2 { display: block; } }
 .ig-handle__2 { color: var(--turq); }
-#instagram .head { margin-bottom: clamp(24px, 3vw, 40px); }
+#instagram .head { margin-bottom: clamp(24px, 3vw, 40px); justify-content: center; text-align: center; }
+#instagram .ig-handle { margin-inline: auto; }
 .widget.is-ready, .widget.is-empty { min-height: 0; }
 .widget-fallback { border: 2px dashed var(--line); border-radius: 22px; padding: 34px; text-align: center; color: var(--muted); display: none; }
 .widget-fallback.show { display: block; }
