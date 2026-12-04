@@ -68,6 +68,17 @@
   });
 
 
+  /* ---------- Hero video: still poster for reduced motion, pause when off screen ---------- */
+  (function () {
+    var v = document.querySelector(".hero__video");
+    if (!v) return;
+    if (reduce) { v.removeAttribute("autoplay"); v.pause(); return; }
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(); else v.pause(); }); }).observe(v);
+    }
+  })();
+
   /* ---------- Hero carousel ---------- */
   (function () {
     var root = document.querySelector(".hero[aria-roledescription=carousel]");
@@ -115,7 +126,7 @@
   var vh = window.innerHeight, sy = window.scrollY, lastSy = sy, velocity = 0;
   var header = document.querySelector(".site-header");
   var hero = document.querySelector(".hero");
-  var heroMedia = hero && hero.querySelector(".hero__media img");
+  var heroMedia = hero && hero.querySelector(".hero__media img, .hero__media video");
   var heroInner = hero && hero.querySelector(".hero__inner");
   var parallax = lite ? [] : [].slice.call(document.querySelectorAll("[data-speed]"));
   var marquees = [].slice.call(document.querySelectorAll(".marquee:not(.marquee--ticker)"));
