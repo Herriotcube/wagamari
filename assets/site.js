@@ -595,6 +595,43 @@
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
+
+  /* ---------- Catamaran sailing left to right along the Feast wave crest ---------- */
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var boat = document.querySelector(".food__boat"), crest = document.querySelector(".food__wave-f"), wave = document.querySelector(".food__wave");
+    if (!boat || !crest || !wave || !crest.getTotalLength) return;
+    // Sample the crest once in viewBox units (x 0..1440, y 0..120), stopping where it turns down into the fill.
+    var pts = [], len = crest.getTotalLength();
+    for (var l = 0; l <= len; l += 4) { var p = crest.getPointAtLength(l); if (pts.length && p.x < pts[pts.length - 1].x) break; pts.push(p); }
+    function crestY(x) { // x in viewBox units
+      if (x <= pts[0].x) return pts[0].y;
+      for (var i = 1; i < pts.length; i++) if (pts[i].x >= x) { var a = pts[i - 1], b = pts[i]; return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x || 1); }
+      return pts[pts.length - 1].y;
+    }
+    var W = 0, H = 0, bw = 0, bh = 0, DUR = 48000, t0 = null, running = false;
+    function measure() { W = wave.clientWidth; H = wave.clientHeight - 2; bw = boat.clientWidth; bh = boat.clientHeight; }
+    function place(f, t) { // f: 0..1 progress across the page
+      var cx = -bw + f * (W + bw * 2), vx = cx / (W || 1) * 1440;
+      var y = crestY(vx) / 120 * H, y2 = crestY(vx + 12) / 120 * H;
+      var ang = Math.max(-12, Math.min(12, Math.atan2(y2 - y, 12 / 1440 * W) * 180 / Math.PI));
+      var bob = reduce ? 0 : Math.sin(t / 650) * 1.6, rock = reduce ? 0 : Math.sin(t / 900) * 2;
+      boat.style.transform = "translate(" + (cx - bw / 2).toFixed(1) + "px," + (y - bh * .86 + bob).toFixed(1) + "px) rotate(" + (ang + rock).toFixed(2) + "deg)";
+    }
+    function frame(t) {
+      if (!running) return;
+      if (t0 === null) t0 = t;
+      place(((t - t0) % DUR) / DUR, t);
+      requestAnimationFrame(frame);
+    }
+    measure();
+    window.addEventListener("resize", function () { measure(); if (reduce) place(.24, 0); });
+    if (reduce) { place(.24, 0); boat.classList.add("is-on"); return; }
+    place(0, 0); boat.classList.add("is-on");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { var on = es[0].isIntersecting; if (on && !running) { running = true; t0 = null; requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: "120px 0px" }).observe(wave);
+    } else { running = true; requestAnimationFrame(frame); }
+  })();
 })();
 
 // Playlist scroll hold: centre the pinned band below the header (or just below the header if it is taller than the screen).
