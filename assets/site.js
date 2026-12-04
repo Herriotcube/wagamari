@@ -662,3 +662,64 @@
   }
   place(); window.addEventListener("resize", place); window.addEventListener("load", place);
 })();
+
+/* Instagram handle: shrink to fit when a phone's text-size setting makes it wider than the screen */
+(function () {
+  var h = document.querySelector(".ig-handle");
+  if (!h) return;
+  var box = h.parentElement;
+  function fit() {
+    h.style.fontSize = "";
+    var need = Math.max(h.scrollWidth, h.getBoundingClientRect().width), room = box.clientWidth;
+    if (need > room) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / need * 0.98).toFixed(2) + "px";
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener("load", fit);
+  window.addEventListener("resize", fit);
+})();
+
+/* Tap a photo to see it full size (Getting here photos) */
+(function () {
+  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img"));
+  if (!imgs.length) return;
+  var lb = document.createElement("div");
+  lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo"); lb.hidden = true;
+  lb.innerHTML = '<button class="lb__close" type="button" aria-label="Close">&times;</button>' +
+    '<button class="lb__nav lb__prev" type="button" aria-label="Previous photo">&#8249;</button>' +
+    '<figure class="lb__fig"><img class="lb__img" alt=""><figcaption class="lb__cap"></figcaption></figure>' +
+    '<button class="lb__nav lb__next" type="button" aria-label="Next photo">&#8250;</button>';
+  document.body.appendChild(lb);
+  var big = lb.querySelector(".lb__img"), cap = lb.querySelector(".lb__cap"), at = 0, opener = null;
+  function show(i) {
+    at = (i + imgs.length) % imgs.length;
+    var im = imgs[at], fc = im.closest("figure").querySelector("figcaption");
+    big.src = im.currentSrc || im.src; big.alt = im.alt;
+    cap.textContent = fc ? fc.textContent : "";
+  }
+  function open(i) { opener = document.activeElement; show(i); lb.hidden = false; document.documentElement.classList.add("lb-open"); requestAnimationFrame(function () { lb.classList.add("is-on"); }); lb.querySelector(".lb__close").focus(); }
+  function close() { lb.classList.remove("is-on"); document.documentElement.classList.remove("lb-open"); setTimeout(function () { lb.hidden = true; }, 200); if (opener && opener.focus) opener.focus(); }
+  imgs.forEach(function (im, i) {
+    var fig = im.closest("figure");
+    fig.classList.add("is-zoomable"); fig.tabIndex = 0; fig.setAttribute("role", "button"); fig.setAttribute("aria-label", "Enlarge photo: " + (im.alt || ""));
+    fig.addEventListener("click", function () { open(i); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+  });
+  lb.querySelector(".lb__close").addEventListener("click", close);
+  lb.querySelector(".lb__prev").addEventListener("click", function (e) { e.stopPropagation(); show(at - 1); });
+  lb.querySelector(".lb__next").addEventListener("click", function (e) { e.stopPropagation(); show(at + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb__fig")) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(at - 1);
+    else if (e.key === "ArrowRight") show(at + 1);
+  });
+  var x0 = null;
+  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  });
+})();
