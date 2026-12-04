@@ -867,3 +867,16 @@ html:not(.js) .tour__card { grid-area: auto; }
 .tour__map[data-plan="1"] .tour__spot[data-plan="2"], .tour__map[data-plan="2"] .tour__spot[data-plan="1"] { opacity: 0; visibility: hidden; transform: scale(.4); transition: background .25s, transform .35s, opacity .35s, visibility 0s .35s; }
 .tour__credit { position: absolute; left: 10px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(13, 42, 87, .55); color: #fff; font-size: 11px; line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) { .tour__layer { transition: opacity .2s; transform: none !important; filter: none !important; } }
+
+/* Island ticker: tilted band across the white/navy seam.
+   The wrapper overlaps the sections above and below by the band's rise, so the page background never shows,
+   and clips sideways only, so the over-wide band shows no corners and adds no horizontal scroll. */
+.ticker-tilt { position: relative; z-index: 4; margin-block: -3.2vw; overflow-x: clip; overflow-y: visible; }
+.marquee--ticker {
+  width: 112vw; margin-left: -6vw;
+  transform: rotate(-3deg);
+  border: 0;
+}
+/* Even the seam between repeats: same gap after the last dot as between the others */
+.marquee--ticker .marquee__track span { padding-right: 0; }
+.marquee--ticker .marquee__track span::after { content: "\00a0"; }
