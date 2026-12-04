@@ -406,6 +406,13 @@
 
   <!-- ============ FOOD ============ -->
   <section class="section food" id="food">
+    <svg class="food__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="food__wave-b" d="M0,46 Q240.0,10 480.0,46 T960,46 T1440,46 T1920,46 T2400,46 T2880,46 L2880,120 L0,120Z"/>
+      <path class="food__wave-m" d="M0,62 Q180.0,32 360.0,62 T720,62 T1080,62 T1440,62 T1800,62 T2160,62 T2520,62 T2880,62 L2880,120 L0,120Z"/>
+      <defs><filter id="food-wave-sh" filterUnits="userSpaceOnUse" x="-200" y="-120" width="1840" height="225"><feOffset in="SourceAlpha" dy="-8"/><feGaussianBlur stdDeviation="12"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer></filter></defs>
+      <path class="food__wave-sh" filter="url(#food-wave-sh)" d="M-20,82 C220,30 470,30 720,70 S1180,112 1460,54 L1460,122 L-20,122Z"/>
+      <path class="food__wave-f" d="M-20,82 C220,30 470,30 720,70 S1180,112 1460,54 L1460,122 L-20,122Z"/>
+    </svg>
     <div class="wrap">
       <div class="food__hero">
         <div>
