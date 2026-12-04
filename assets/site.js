@@ -557,21 +557,26 @@
 })();
 
 /* Deck tour: numbered spots on the boat plan swap the card beside it.
-   While the yacht section is pinned, scrolling the runway below it steps through spots 1-6,
+   While the yacht section is pinned, scrolling the runway below it steps through spots 1-9 (8 and 9 on the below-deck plan),
    then the water toys section slides over it. */
 (function () {
   var tour = document.querySelector("[data-tour]");
   if (!tour) return;
   var yacht = document.getElementById("yacht"), runway = document.querySelector(".tour-runway"), toys = document.getElementById("toys");
   var spots = tour.querySelectorAll(".tour__spot"), cards = tour.querySelectorAll(".tour__card"), bars = tour.querySelectorAll(".tour__progress i");
+  var map = tour.querySelector(".tour__map"), tabs = tour.querySelectorAll(".tour__tab");
   var cur = 0, lastScrollStep = -1;
   function pick(n) {
     cur = n;
     spots.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
     cards.forEach(function (c, i) { c.classList.toggle("is-on", i === n); });
     bars.forEach(function (b, i) { b.classList.toggle("on", i <= n); });
+    var below = spots[n] && spots[n].getAttribute("data-plan") === "2";
+    if (map) map.setAttribute("data-plan", below ? "2" : "1");
+    tabs.forEach(function (t) { t.setAttribute("aria-pressed", (t.getAttribute("data-goto") === "7") === below ? "true" : "false"); });
   }
   spots.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
+  tabs.forEach(function (t) { t.addEventListener("click", function () { pick(+t.getAttribute("data-goto")); }); });
 
   function setStick() { if (yacht) yacht.style.setProperty("--ystick", Math.min(0, window.innerHeight - yacht.offsetHeight) + "px"); }
   setStick(); window.addEventListener("resize", setStick); window.addEventListener("load", setStick);
