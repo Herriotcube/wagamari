@@ -316,11 +316,33 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .isle--end { background: var(--turq); color: var(--navy); grid-template-columns: 1fr; place-items: center; text-align: center; padding: 40px; flex-basis: min(60vw, 640px); }
 .isle--end h3 { color: var(--navy); }
 .isle--end p { color: var(--navy); max-width: 420px; margin: 16px auto 26px; }
+/* Frame each (portrait) island photo on its subject when it is cropped */
+.isle .ph img[src*="island-kusu"] { object-position: 50% 60%; }
+.isle .ph img[src*="island-stjohns"] { object-position: 50% 62%; }
+.isle .ph img[src*="island-sisters"] { object-position: 50% 45%; }
+.isle .ph img[src*="island-sentosa"] { object-position: 62% 45%; }
 @media (max-width: 760px) {
-  .isle { grid-template-columns: 1fr; grid-template-rows: 42% minmax(0, 1fr); flex-basis: 84vw; height: min(64svh, 600px); }
-  .isle__body { padding: 20px; gap: 10px; }
+  /* Stacked card: the text takes only the height it needs and the photo gets all the rest,
+     so it is never squeezed into a thin strip (and survives enlarged phone text). */
+  .isle { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; flex-basis: 84vw; height: min(70svh, 640px); }
+  .isle__body { padding: 20px; gap: 10px; justify-content: flex-start; }
+  .isle h3 { font-size: clamp(24px, 7vw, 34px); }
   .isle p { font-size: 15px; }
   .isle--end { grid-template-rows: 1fr; }
+}
+@media (max-width: 760px) and (max-height: 700px) and (max-aspect-ratio: 4/5) {
+  /* Short phones: keep at least ~40% for the photo; drop the coordinates and chips to make room */
+  .isle { grid-template-rows: minmax(40%, 1fr) auto; }
+  .isle__coords, .isle__facts { display: none; }
+  .isle__body { overflow: hidden; }
+}
+/* Wide-but-short phone screens (foldables, landscape): a stacked card would leave only a
+   letterbox strip for the photo, so keep photo and text side by side. */
+@media (max-width: 760px) and (min-aspect-ratio: 4/5) {
+  .isle { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 1fr; flex-basis: 86vw; height: min(64svh, 560px); }
+  .isle__body { justify-content: space-between; overflow: hidden; }
+  .isle h3 { font-size: clamp(22px, 4.2vw, 32px); }
+  .isle p { font-size: 14px; }
 }
 /* No-JS / reduced motion fallback: a native horizontal scroller */
 .no-pin .islands { height: auto !important; }
