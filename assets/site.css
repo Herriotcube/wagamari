@@ -409,7 +409,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 #yacht { position: sticky; top: var(--ystick, 0px); z-index: 0; background: var(--foam); }
 #yacht::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--cover, 0) * .55); pointer-events: none; z-index: 3; }
 .tour-runway { height: 0; }
-.js .tour-runway { height: 360svh; }
+.js .tour-runway { height: 320svh; }
 .toys { overflow: hidden; position: sticky; top: var(--stick, 0px); z-index: 1; border-radius: 32px 32px 0 0; box-shadow: 0 -24px 60px rgba(0,0,0,.35); }
 #yacht { padding-bottom: clamp(40px, 5.5vw, 75px); }
 #toys { padding-top: clamp(40px, 5.5vw, 75px); }
