@@ -871,7 +871,8 @@ html:not(.js) .tour__card { grid-area: auto; }
 /* Island ticker: tilted band across the white/navy seam.
    The wrapper overlaps the sections above and below by the band's rise, so the page background never shows,
    and clips sideways only, so the over-wide band shows no corners and adds no horizontal scroll. */
-.ticker-tilt { position: relative; z-index: 4; margin-block: -3.2vw; overflow-x: clip; overflow-y: visible; }
+.ticker-tilt { scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px) + 3vw + 20px); /* "#islands" lands with the band's raised right corner just below the fixed header */
+  position: relative; z-index: 4; margin-block: -3.2vw; overflow-x: clip; overflow-y: visible; }
 .marquee--ticker {
   width: 112vw; margin-left: -6vw;
   transform: rotate(-3deg);
