@@ -130,6 +130,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* The outgoing slide's words ease away first, and the incoming photos settle in from a slight zoom */
 .slide:not(.is-active) .hero__inner, .slide:not(.is-active) .own-inner { opacity: 0 !important; transition: opacity .5s ease; } /* !important beats the scroll fade set inline on .hero__inner */
 .slide.is-active .hero__inner, .slide.is-active .own-inner { transition: opacity .9s ease .7s; }
+/* A slide that is leaving freezes its animations, so "Your own BBQ" stays put while it fades
+   instead of the word and photo cycle looping back to "catamaran" mid-fade. */
+.slide:not(.is-active) *, .slide:not(.is-active) *::before, .slide:not(.is-active) *::after { animation-play-state: paused !important; }
 .slide--own .own-bgs { transform: scale(1.06); transition: transform 0s linear 1.8s; }
 .slide--own.is-active .own-bgs { transform: none; transition: transform 3s cubic-bezier(.2, .6, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .slide, .slide.is-active, .slide .hero__inner, .slide .own-inner, .slide--own .own-bgs { transition-duration: .3s; transition-delay: 0s; } .slide--own .own-bgs { transform: none; } }
