@@ -113,9 +113,25 @@
       var hd = document.querySelector(".site-header"); if (hd) hd.classList.toggle("on-light", s.classList.contains("slide--light"));
       var logo = s.querySelector("svg[data-intro-on-slide]");
       if (logo) logo.dispatchEvent(new Event("slide-shown"));
+      if (vid && s === vidSlide && !reduce) { lastT = 0; try { vid.currentTime = 0; } catch (x) {} var pp = vid.play(); if (pp && pp.catch) pp.catch(function () {}); }
       s.querySelectorAll(".own__item, .own__bg, .own__bg img, .own-tags span").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
     }
-    function schedule() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { show(cur + 1); schedule(); }, +slides[cur].getAttribute("data-delay") || DELAY); }
+    /* A slide with the hero video stays up until the video has played through once,
+       then moves on (detected by the loop wrapping back to the start). A long fallback
+       timer covers a video that never loads or plays. */
+    var vid = root.querySelector(".hero__video"), vidSlide = vid && vid.closest(".slide"), lastT = 0;
+    function onVideoSlide() { return vid && slides[cur] === vidSlide && !reduce; }
+    if (vid) vid.addEventListener("timeupdate", function () {
+      var t = vid.currentTime;
+      if (onVideoSlide() && !paused && t + 1 < lastT) { lastT = 0; show(cur + 1); schedule(); return; }
+      lastT = t;
+    });
+    function schedule() {
+      clearTimeout(timer);
+      if (reduce || paused) return;
+      if (onVideoSlide()) { timer = setTimeout(function () { show(cur + 1); schedule(); }, 40000); return; }
+      timer = setTimeout(function () { show(cur + 1); schedule(); }, +slides[cur].getAttribute("data-delay") || DELAY);
+    }
     dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); schedule(); }); });
     root.addEventListener("focusin", function (e) { var kb = false; try { kb = e.target.matches(":focus-visible"); } catch (x) {} if (kb) { paused = true; clearTimeout(timer); } });
     root.addEventListener("focusout", function () { paused = false; schedule(); });
