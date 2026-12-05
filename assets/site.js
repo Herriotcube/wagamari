@@ -123,7 +123,10 @@
     function onVideoSlide() { return vid && slides[cur] === vidSlide && !reduce; }
     if (vid) vid.addEventListener("timeupdate", function () {
       var t = vid.currentTime;
-      if (onVideoSlide() && !paused && t + 1 < lastT) { lastT = 0; show(cur + 1); schedule(); return; }
+      /* Start the crossfade 2s before the video ends, so it is still moving underneath
+         rather than freezing or jumping back to its first frame mid-fade. */
+      var ending = vid.duration && t > 2 && vid.duration - t < 2;
+      if (onVideoSlide() && !paused && (ending || t + 1 < lastT)) { lastT = 0; show(cur + 1); schedule(); return; }
       lastT = t;
     });
     function schedule() {
