@@ -574,7 +574,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 .camps__body { align-self: center; padding: clamp(26px, 4vw, 54px); }
 .camps h3 { font-size: clamp(26px, 3.4vw, 46px); font-weight: 900; text-transform: uppercase; }
 .camps p { margin-top: 10px; max-width: 640px; }
-.camps .btn { margin-top: 24px; }
+.camps .btn { margin-top: 24px; line-height: 1.25; text-align: center; justify-content: center; }
 @media (max-width: 760px) { .camps { grid-template-columns: 1fr; } .camps__ph { min-height: 0; aspect-ratio: 5 / 4; } }
 
 /* ---------- Social proof ---------- */
