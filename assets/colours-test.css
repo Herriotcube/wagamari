@@ -1,0 +1,39 @@
+/* Colour test page only (colours-test.html). Not loaded by the live site. */
+/* Logo waves follow the colour variables here, so they change with the panel */
+.lg-top { stroke: var(--white); }
+.lg-line { stroke: var(--pink); }
+.lg-bot { stroke: var(--turq); }
+
+.ct-toggle { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 2000;
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #fff; color: #0d2a57; font: 800 13px/1 Figtree, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  box-shadow: 0 8px 30px rgba(0,0,0,.28), 0 0 0 1px rgba(13,42,87,.1); }
+.ct-toggle i { display: flex; }
+.ct-toggle i b { width: 12px; height: 12px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 2px #fff; }
+.ct-panel { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 2000;
+  width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 110px); overflow: auto; display: none;
+  background: #fff; color: #0d2a57; border-radius: 18px; padding: 18px; font: 500 14px/1.4 Figtree, sans-serif;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(13,42,87,.1); }
+.ct-panel.is-open { display: block; }
+.ct-panel h3 { font: 800 15px/1.2 Unbounded, sans-serif; margin: 0 0 4px; }
+.ct-panel > p { margin: 0 0 14px; font-size: 12.5px; color: #4b6283; }
+.ct-row { display: grid; grid-template-columns: 40px 1fr 86px; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #e6edf3; }
+.ct-row input[type=color] { width: 40px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.ct-row input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.ct-row input[type=color]::-webkit-color-swatch { border: 1px solid rgba(13,42,87,.2); border-radius: 8px; }
+.ct-row label { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
+.ct-row label small { display: block; font-weight: 500; font-size: 11.5px; color: #4b6283; }
+.ct-row input[type=text] { width: 100%; font: 600 13px/1 ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; padding: 8px; border: 1px solid #d3dde9; border-radius: 8px; color: #0d2a57; }
+.ct-row.is-changed label::after { content: " •"; color: #ff4f8b; }
+.ct-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.ct-btns button { padding: 10px; border-radius: 10px; border: 1px solid #d3dde9; background: #f4f8fb; color: #0d2a57; font: 700 13px/1.1 Figtree, sans-serif; cursor: pointer; }
+.ct-btns button.ct-main { grid-column: 1 / -1; background: #0d2a57; border-color: #0d2a57; color: #fff; }
+.ct-msg { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; color: #0b8a6c; }
+
+/* The live CSS writes some see-through Deep navy shades as fixed numbers; here they follow the Deep navy setting */
+.site-header.on-light, .site-header.is-solid { background: color-mix(in srgb, var(--deep) 86%, transparent); }
+.hero__shade { background:
+  linear-gradient(180deg, color-mix(in srgb, var(--deep) 55%, transparent) 0%, color-mix(in srgb, var(--deep) 5%, transparent) 35%, color-mix(in srgb, var(--deep) 25%, transparent) 60%, color-mix(in srgb, var(--deep) 92%, transparent) 100%),
+  linear-gradient(90deg, color-mix(in srgb, var(--deep) 55%, transparent) 0%, transparent 60%); }
+.charter::before { background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--deep) 90%, transparent) 100%); }
+.charter--right::before { background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--deep) 88%, transparent) 100%), linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%); }
