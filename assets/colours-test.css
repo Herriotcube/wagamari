@@ -1,22 +1,119 @@
-/* Colour test page only (colours-test.html). Not loaded by the live site. */
-/* Logo waves follow the colour variables here, so they change with the panel */
-.lg-top { stroke: var(--white); }
-.lg-line { stroke: var(--pink); }
-.lg-bot { stroke: var(--turq); }
+/* Colour test page only (colours-test.html, faq.html draft). Not loaded by the live site.
+   Holds the owner's experiments: palette, calmer hero, header tweaks. */
 
+/* Text colour on accent (pink/gold) fills. White on the original pink, navy on gold. */
+:root { --on-pink: #ffffff; }
+
+/* ---------- Logo: plain white, no colours ---------- */
+.lg-top, .lg-line, .lg-bot { stroke: var(--white); }
+.page-hero .waves path { stroke: var(--white); }
+
+/* ---------- Header nav: same lettering as WAGA MARI beside the logo ---------- */
+.nav { gap: 22px; }
+.nav a:not(.btn) { font: 800 12.5px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 1180px) { .nav { gap: 14px; } .nav a { white-space: nowrap; } .nav a:not(.btn) { font-size: 10.5px; letter-spacing: .05em; } .nav .btn { padding: 11px 16px; font-size: 12px; } .brand span { white-space: nowrap; } }
+@media (max-width: 980px) { .nav a:not(.btn) { font: 800 24px/1.1 var(--display); letter-spacing: .04em; } }
+
+/* ---------- Hero: the sailing video leads, the words step back ---------- */
+.hero__media video, .hero__media img { filter: brightness(1.12) saturate(1.1) contrast(1.03); }
+.hero__shade { background:
+  linear-gradient(180deg, color-mix(in srgb, var(--deep) 45%, transparent) 0%, transparent 22%, transparent 62%, color-mix(in srgb, var(--deep) 70%, transparent) 100%); }
+.slide--hero { align-items: stretch; padding-bottom: clamp(64px, 9vh, 100px); }
+.hero__inner { align-content: space-between; grid-template-columns: 1fr auto; column-gap: 40px; padding-top: 112px; }
+.hero h1 { grid-column: 1 / -1; font-size: clamp(28px, min(4.6vw, 7.5svh), 74px); text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+.hero h1 .outline { -webkit-text-stroke-width: 1.5px; }
+.hero__sub { grid-column: 1 / -1; max-width: 440px; font-size: clamp(15px, 1.2vw, 17px); text-shadow: 0 1px 12px rgba(0,0,0,.35); align-self: start; margin-top: -14px; }
+.hero__ctas { grid-column: 1; align-self: end; }
+.hero__meta { grid-column: 2; align-self: end; justify-content: flex-end; text-align: right; padding-right: 36px; font-size: 11.5px; gap: 8px 22px; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+/* Headline and intro show for a few seconds, then fade so the video has the stage.
+   They come back each time the slide returns. */
+.slide--hero.is-active h1, .slide--hero.is-active .hero__sub { animation: ct-hero-text 8s ease forwards; }
+@keyframes ct-hero-text { 0%, 72% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .slide--hero.is-active h1, .slide--hero.is-active .hero__sub { animation: none; } }
+@media (max-width: 700px) {
+  .hero__inner { grid-template-columns: 1fr; padding-top: 100px; }
+  .hero__ctas, .hero__meta { grid-column: 1; }
+  .hero__meta { justify-content: flex-start; text-align: left; }
+  .hero__sub { margin-top: -10px; }
+}
+
+/* ---------- Accent fills and glows follow the panel ---------- */
+.btn--pink { color: var(--on-pink); box-shadow: 0 10px 30px color-mix(in srgb, var(--pink) 30%, transparent); }
+.btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--pink) 40%, transparent); }
+.marquee--pink, .food__sticker, .charter__tag.hot, .isle__facts span.p, .tour__n, .steps .num,
+.dd__list li[aria-selected="true"]::after, .field .pills input:checked + label::before { color: var(--on-pink); }
+.marquee--pink .marquee__track span i { color: var(--on-pink); opacity: .6; }
+.tour__roof { fill: color-mix(in srgb, var(--turq) 12%, transparent); }
+.tour__hatch { fill: color-mix(in srgb, var(--turq) 35%, transparent); }
+.toys__big { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 50%, transparent); }
+.toy:hover, .dd__list li.is-active { background: color-mix(in srgb, var(--turq) 14%, transparent); }
+.dd__btn:hover { border-color: color-mix(in srgb, var(--turq) 50%, transparent); }
+.field .pills label:hover { background: color-mix(in srgb, var(--turq) 85%, black); border-color: color-mix(in srgb, var(--turq) 85%, black); }
+.press:hover, .press:focus-visible { box-shadow: 0 0 0 1px color-mix(in srgb, var(--turq) 45%, transparent); }
+.menu--slushy { background: linear-gradient(140deg, var(--pink), color-mix(in srgb, var(--pink) 55%, white) 60%, var(--turq)); }
+.playlist__eq i { background: linear-gradient(0deg, var(--turq) 0%, var(--aqua) 50%, var(--pink) 100%); }
+.footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 32%, transparent); }
+.form-done__icon circle { fill: color-mix(in srgb, var(--turq) 12%, transparent); }
+.site-footer { background: radial-gradient(80% 80% at 50% 112%, color-mix(in srgb, var(--turq) 30%, transparent) 0%, color-mix(in srgb, var(--ocean) 24%, transparent) 40%, transparent 75%), radial-gradient(45% 35% at 12% 0%, color-mix(in srgb, var(--pink) 6%, transparent) 0%, transparent 70%), var(--deep); }
+
+/* See-through Deep navy shades follow the Deep navy setting */
+.site-header.on-light, .site-header.is-solid { background: color-mix(in srgb, var(--deep) 88%, transparent); }
+.charter::before { background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--deep) 90%, transparent) 100%); }
+.charter--right::before { background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--deep) 88%, transparent) 100%), linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%); }
+
+/* ---------- Brushed metal band (Sail · Swim · Paddle ...) ---------- */
+html.ct-metal .marquee:not(.marquee--pink) {
+  color: var(--navy); border-block: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); padding-block: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px, rgba(0,0,0,.035) 3px 4px, transparent 4px 7px),
+    linear-gradient(180deg, #eef0f2 0%, #c9ced4 38%, #b3b9c0 52%, #d4d8dc 78%, #eceef0 100%);
+}
+html.ct-metal .marquee:not(.marquee--pink) .marquee__track span { font-size: clamp(22px, 3.2vw, 44px); letter-spacing: .04em; }
+html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pink); }
+
+/* ---------- FAQ page ---------- */
+.faq { padding-block: 60px 100px; background: var(--white); }
+.faq__grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+.faq__toc { position: sticky; top: 100px; display: grid; gap: 10px; font-size: 14px; }
+.faq__toc a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.faq__toc a:hover { color: var(--navy); }
+.faq__group { scroll-margin-top: 100px; }
+.faq__group + .faq__group { margin-top: 48px; }
+.faq__group h2 { font-size: 20px; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 14px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 18px 0; font-weight: 700; font-size: 17px; color: var(--navy); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); font: 600 18px/1 var(--body); color: var(--navy); transition: transform .3s var(--ease), background .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--foam); }
+.faq summary:hover { color: var(--ocean); }
+.faq details > div { padding: 0 50px 20px 0; color: var(--muted); }
+.faq details > div p + p { margin-top: 10px; }
+.faq details a { color: var(--navy); font-weight: 600; }
+.faq__more { margin-top: 56px; padding: 30px; border-radius: 22px; background: var(--foam); display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between; }
+.faq__more h3 { font-size: 20px; }
+.faq__more p { color: var(--muted); margin-top: 6px; }
+@media (max-width: 860px) { .faq__grid { grid-template-columns: 1fr; gap: 24px; } .faq__toc { position: static; display: flex; flex-wrap: wrap; gap: 8px 16px; } .faq details > div { padding-right: 0; } }
+
+/* ---------- Colour panel ---------- */
 .ct-toggle { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 2000;
   display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-radius: 999px; cursor: pointer;
   background: #fff; color: #0d2a57; font: 800 13px/1 Figtree, sans-serif; letter-spacing: .08em; text-transform: uppercase;
   box-shadow: 0 8px 30px rgba(0,0,0,.28), 0 0 0 1px rgba(13,42,87,.1); }
-.ct-toggle i { display: flex; }
+.ct-toggle i { display: flex; padding-left: 4px; }
 .ct-toggle i b { width: 12px; height: 12px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 2px #fff; }
 .ct-panel { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 2000;
-  width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 110px); overflow: auto; display: none;
+  width: min(350px, calc(100vw - 32px)); max-height: calc(100vh - 110px); overflow: auto; display: none;
   background: #fff; color: #0d2a57; border-radius: 18px; padding: 18px; font: 500 14px/1.4 Figtree, sans-serif;
   box-shadow: 0 20px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(13,42,87,.1); }
 .ct-panel.is-open { display: block; }
 .ct-panel h3 { font: 800 15px/1.2 Unbounded, sans-serif; margin: 0 0 4px; }
-.ct-panel > p { margin: 0 0 14px; font-size: 12.5px; color: #4b6283; }
+.ct-panel > p { margin: 0 0 12px; font-size: 12.5px; color: #4b6283; }
+.ct-presets { display: grid; gap: 6px; margin-bottom: 12px; }
+.ct-presets button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid #d3dde9; background: #fff; color: #0d2a57; font: 700 13px/1.2 Figtree, sans-serif; cursor: pointer; text-align: left; }
+.ct-presets button.is-on { border-color: #0d2a57; box-shadow: inset 0 0 0 1px #0d2a57; }
+.ct-presets button span { display: flex; flex: none; }
+.ct-presets button span b { width: 16px; height: 16px; border-radius: 50%; margin-right: -4px; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(13,42,87,.12); }
+.ct-check { display: flex; align-items: center; gap: 8px; padding: 8px 0 10px; font-size: 13px; font-weight: 600; border-top: 1px solid #e6edf3; cursor: pointer; }
 .ct-row { display: grid; grid-template-columns: 40px 1fr 86px; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #e6edf3; }
 .ct-row input[type=color] { width: 40px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
 .ct-row input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
@@ -24,16 +121,11 @@
 .ct-row label { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
 .ct-row label small { display: block; font-weight: 500; font-size: 11.5px; color: #4b6283; }
 .ct-row input[type=text] { width: 100%; font: 600 13px/1 ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; padding: 8px; border: 1px solid #d3dde9; border-radius: 8px; color: #0d2a57; }
-.ct-row.is-changed label::after { content: " •"; color: #ff4f8b; }
 .ct-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .ct-btns button { padding: 10px; border-radius: 10px; border: 1px solid #d3dde9; background: #f4f8fb; color: #0d2a57; font: 700 13px/1.1 Figtree, sans-serif; cursor: pointer; }
 .ct-btns button.ct-main { grid-column: 1 / -1; background: #0d2a57; border-color: #0d2a57; color: #fff; }
 .ct-msg { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; color: #0b8a6c; }
 
-/* The live CSS writes some see-through Deep navy shades as fixed numbers; here they follow the Deep navy setting */
-.site-header.on-light, .site-header.is-solid { background: color-mix(in srgb, var(--deep) 86%, transparent); }
-.hero__shade { background:
-  linear-gradient(180deg, color-mix(in srgb, var(--deep) 55%, transparent) 0%, color-mix(in srgb, var(--deep) 5%, transparent) 35%, color-mix(in srgb, var(--deep) 25%, transparent) 60%, color-mix(in srgb, var(--deep) 92%, transparent) 100%),
-  linear-gradient(90deg, color-mix(in srgb, var(--deep) 55%, transparent) 0%, transparent 60%); }
-.charter::before { background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--deep) 90%, transparent) 100%); }
-.charter--right::before { background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--deep) 88%, transparent) 100%), linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%); }
+/* Luxury palettes: on dark areas the second accent reads as silver */
+html.ct-metal :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq) { color: var(--aqua); }
+html.ct-metal .page-hero .waves { opacity: .07; }
