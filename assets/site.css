@@ -924,20 +924,12 @@ html:not(.js) .tour__card { grid-area: auto; }
 @media (max-width: 560px) { .lb__nav { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: none; } .lb__img { max-height: calc(100svh - 200px); } }
 html.lb-open { overflow: hidden; }
 
-/* Check availability pop-up (Calendly) */
-html.cal-lock { overflow: hidden; }
-.cal-pop { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 24px; background: rgba(7, 26, 56, .72); backdrop-filter: blur(4px); }
-.cal-pop.is-open { display: grid; }
-.cal-pop__panel { position: relative; width: min(1000px, 100%); height: min(760px, calc(100svh - 48px)); background: var(--white); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
-.cal-pop__panel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.cal-pop__load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-weight: 600; }
-.cal-pop.is-loaded .cal-pop__load { display: none; }
-.cal-pop__x { position: absolute; z-index: 2; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--navy); color: var(--white); font: 600 24px/1 var(--body); cursor: pointer; }
-@media (max-width: 700px) { .cal-pop { padding: 0; } .cal-pop__panel { width: 100%; height: 100svh; border-radius: 0; } }
-.rates__cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
-.rates__cta small { color: var(--muted); }
-.enquire__cal { margin-top: 26px; }
+/* Enquiry form date check */
+.avail-note { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--foam); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--muted); }
+.avail-note:empty { display: none; }
+.avail-note.is-ok { color: #0f8a5f; }
+.avail-note.is-ok::before { content: "\2713  "; }
+.avail-note.is-no { color: #c2335f; }
 .cal-embed { padding-block: 50px 90px; background: var(--white); }
 .cal-embed__frame { width: 100%; height: 1050px; border: 0; border-radius: 22px; background: var(--foam); }
-.cal-embed__note { max-width: 720px; margin: 0 auto 26px; color: var(--muted); text-align: center; }
 @media (max-width: 700px) { .cal-embed { padding-block: 24px 60px; } .cal-embed__frame { height: 1150px; border-radius: 16px; } }
