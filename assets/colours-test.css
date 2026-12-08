@@ -60,11 +60,10 @@
 .charter::before { background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--deep) 90%, transparent) 100%); }
 .charter--right::before { background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--deep) 88%, transparent) 100%), linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%); }
 
-/* ---------- Brushed metal band (Sail · Swim · Paddle ...) ---------- */
+/* ---------- Satin silver band (Sail · Swim · Paddle ...) ---------- */
 html.ct-metal .marquee:not(.marquee--pink) {
   color: var(--navy); border-block: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); padding-block: 14px;
   background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px, rgba(0,0,0,.035) 3px 4px, transparent 4px 7px),
     linear-gradient(180deg, #eef0f2 0%, #c9ced4 38%, #b3b9c0 52%, #d4d8dc 78%, #eceef0 100%);
 }
 html.ct-metal .marquee:not(.marquee--pink) .marquee__track span { font-size: clamp(22px, 3.2vw, 44px); letter-spacing: .04em; }
@@ -136,3 +135,5 @@ html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(-
 /* Luxury palettes: on dark areas the second accent reads as silver */
 html.ct-metal :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq) { color: var(--aqua); }
 html.ct-metal .page-hero .waves { opacity: .07; }
+/* Charters 4 Teens band: gold gradient instead of the steel panel */
+.camps { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
