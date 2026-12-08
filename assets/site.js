@@ -590,7 +590,7 @@
 })();
 
 /* Deck tour: numbered spots on the boat plan swap the card beside it.
-   While the yacht section is pinned, scrolling the runway below it steps through spots 1-8 (7 and 8 on the below-deck plan),
+   While the yacht section is pinned, scrolling the runway below it steps through spots 1-10 (1-2 on the flybridge plan, 9-10 below deck),
    then the water toys section slides over it. */
 (function () {
   var tour = document.querySelector("[data-tour]");
@@ -604,9 +604,9 @@
     spots.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
     cards.forEach(function (c, i) { c.classList.toggle("is-on", i === n); });
     bars.forEach(function (b, i) { b.classList.toggle("on", i <= n); });
-    var below = spots[n] && spots[n].getAttribute("data-plan") === "2";
-    if (map) map.setAttribute("data-plan", below ? "2" : "1");
-    tabs.forEach(function (t) { t.setAttribute("aria-pressed", (spots[+t.getAttribute("data-goto")].getAttribute("data-plan") === "2") === below ? "true" : "false"); });
+    var plan = spots[n] ? spots[n].getAttribute("data-plan") : "1";
+    if (map) map.setAttribute("data-plan", plan);
+    tabs.forEach(function (t) { t.setAttribute("aria-pressed", spots[+t.getAttribute("data-goto")].getAttribute("data-plan") === plan ? "true" : "false"); });
   }
   spots.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
   tabs.forEach(function (t) { t.addEventListener("click", function () { pick(+t.getAttribute("data-goto")); }); });

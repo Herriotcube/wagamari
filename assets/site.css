@@ -405,7 +405,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tour__txt h4 { font-size: 20px; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
 .tour__txt p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 .tour__progress { display: flex; gap: 6px; margin-top: 16px; justify-content: center; }
-.tour__progress i { width: 26px; height: 4px; border-radius: 2px; background: var(--line); transition: background .3s; }
+.tour__progress i { flex: 0 1 26px; min-width: 6px; height: 4px; border-radius: 2px; background: var(--line); transition: background .3s; }
 .tour__progress i.on { background: var(--pink); }
 html:not(.js) .tour__cards { gap: 18px; grid-template-columns: 1fr 1fr; }
 html:not(.js) .tour__card { grid-area: auto; }
@@ -429,7 +429,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 #yacht { position: sticky; top: var(--ystick, 0px); z-index: 0; background: var(--foam); }
 #yacht::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--cover, 0) * .55); pointer-events: none; z-index: 3; }
 .tour-runway { height: 0; }
-.js .tour-runway { height: 320svh; }
+.js .tour-runway { height: 400svh; }
 .toys { overflow: hidden; position: sticky; top: var(--stick, 0px); z-index: 1; border-radius: 32px 32px 0 0; box-shadow: 0 -24px 60px rgba(0,0,0,.35); }
 #yacht { padding-bottom: clamp(40px, 5.5vw, 75px); }
 #toys { padding-top: clamp(40px, 5.5vw, 75px); }
@@ -878,17 +878,17 @@ html:not(.js) .tour__card { grid-area: auto; }
 .footer__legal a { color: inherit; text-decoration: none; transition: color .2s; }
 .footer__legal a:hover { color: var(--turq); }
 
-/* Deck tour: main deck / below deck plans cross-fade; spots only show on their own plan */
-.tour__tabs { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+/* Deck tour: flybridge / main deck / below deck plans cross-fade; spots only show on their own plan */
+.tour__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 10px; }
 .tour__tab { border: 0; border-radius: 999px; padding: 8px 16px; background: var(--foam); color: var(--navy); font: 800 12px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
 .tour__tab[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .tour__tab:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
 .tour__layer { transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); }
-.tour__layer--below { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); filter: blur(4px); }
-.tour__map[data-plan="2"] .tour__layer--deck { opacity: 0; transform: scale(.97); filter: blur(4px); }
-.tour__map[data-plan="2"] .tour__layer--below { opacity: 1; transform: none; filter: none; }
+.tour__layer--below, .tour__layer--fly { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); filter: blur(4px); }
+.tour__map:not([data-plan="1"]) .tour__layer--deck { opacity: 0; transform: scale(.97); filter: blur(4px); }
+.tour__map[data-plan="2"] .tour__layer--below, .tour__map[data-plan="0"] .tour__layer--fly { opacity: 1; transform: none; filter: none; }
 .tour__spot { transition: background .25s, transform .25s, opacity .35s, visibility 0s; }
-.tour__map[data-plan="1"] .tour__spot[data-plan="2"], .tour__map[data-plan="2"] .tour__spot[data-plan="1"] { opacity: 0; visibility: hidden; transform: scale(.4); transition: background .25s, transform .35s, opacity .35s, visibility 0s .35s; }
+.tour__map[data-plan="0"] .tour__spot:not([data-plan="0"]), .tour__map[data-plan="1"] .tour__spot:not([data-plan="1"]), .tour__map[data-plan="2"] .tour__spot:not([data-plan="2"]) { opacity: 0; visibility: hidden; transform: scale(.4); transition: background .25s, transform .35s, opacity .35s, visibility 0s .35s; }
 .tour__credit { position: absolute; left: 10px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(13, 42, 87, .55); color: #fff; font-size: 11px; line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) { .tour__layer { transition: opacity .2s; transform: none !important; filter: none !important; } }
 
