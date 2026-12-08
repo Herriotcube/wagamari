@@ -748,7 +748,7 @@
    Charters are 4 hours, up to two a day: morning starts 9, 10 or 11 am; afternoon starts 3 or 4 pm (Singapore time). */
 (function () {
   var GCAL_KEY = "";   // Google API key, restricted to this site's addresses
-  var GCAL_ID = "";    // Calendar ID of the bookings calendar
+  var GCAL_ID = "c_blcr7jkkvlam2olfhe9p3jm88g@group.calendar.google.com"; // bookings calendar
   var STARTS = [9, 10, 11, 15, 16], HOURS = 4;
   var input = document.getElementById("f-date");
   if (!GCAL_KEY || !GCAL_ID || !input || !window.fetch) return;
