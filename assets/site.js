@@ -743,11 +743,13 @@
   });
 })();
 
-/* Enquiry form: check the chosen date against Calendly through the availability helper (tools/availability-worker) */
+/* Enquiry form: check the chosen date against the bookings Google Calendar (public free/busy only, see tools/google-calendar-setup.md) */
 (function () {
-  var AVAIL_URL = ""; // e.g. https://wagamari-availability.<account>.workers.dev  (empty = check switched off)
+  var GCAL_KEY = "";   // Google API key, restricted to this site's addresses
+  var GCAL_ID = "";    // Calendar ID of the bookings calendar
+  var DAY_START = 8, DAY_END = 22, NEED_HOURS = 4; // available = a free 4-hour window between 8 am and 10 pm (Singapore)
   var input = document.getElementById("f-date");
-  if (!AVAIL_URL || !input || !window.fetch) return;
+  if (!GCAL_KEY || !GCAL_ID || !input || !window.fetch) return;
   var note = document.createElement("p");
   note.className = "avail-note full";
   note.setAttribute("aria-live", "polite");
@@ -756,15 +758,28 @@
   input.min = today.toISOString().slice(0, 10);
   var seq = 0;
   function show(cls, text) { note.className = "avail-note full" + (cls ? " is-" + cls : ""); note.textContent = text; }
+  function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
   input.addEventListener("change", function () {
     var d = input.value, my = ++seq;
     if (!d) { show("", ""); return; }
+    var from = sgt(d, DAY_START), to = sgt(d, DAY_END), now = new Date();
+    if (now > from) from = now;
+    if (to - from < NEED_HOURS * 3600e3) { show("", ""); return; }
     show("wait", "Checking the calendar\u2026");
-    fetch(AVAIL_URL + "/?date=" + encodeURIComponent(d)).then(function (r) { return r.json(); }).then(function (res) {
+    fetch("https://www.googleapis.com/calendar/v3/freeBusy?key=" + encodeURIComponent(GCAL_KEY), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ timeMin: from.toISOString(), timeMax: to.toISOString(), timeZone: "Asia/Singapore", items: [{ id: GCAL_ID }] })
+    }).then(function (r) { return r.json(); }).then(function (res) {
       if (my !== seq) return;
-      if (res.available === true) show("ok", "Good news, this date is available. Send your enquiry to request it.");
-      else if (res.available === false) show("no", "This date looks booked. Send your enquiry anyway and we'll suggest the nearest free dates.");
-      else show("", "");
+      var cal = res.calendars && res.calendars[GCAL_ID];
+      if (!cal || cal.errors) { show("", ""); return; }
+      var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; }).sort(function (a, b) { return a[0] - b[0]; });
+      var cur = from, free = false;
+      busy.forEach(function (b) { if (b[0] - cur >= NEED_HOURS * 3600e3) free = true; if (b[1] > cur) cur = b[1]; });
+      if (to - cur >= NEED_HOURS * 3600e3) free = true;
+      if (free) show("ok", "Good news, this date is available. Send your enquiry to request it.");
+      else show("no", "This date looks booked. Send your enquiry anyway and we'll suggest the nearest free dates.");
     }).catch(function () { if (my === seq) show("", ""); });
   });
 })();

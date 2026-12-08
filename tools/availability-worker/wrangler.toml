@@ -1,7 +1,0 @@
-name = "wagamari-availability"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-
-[vars]
-EVENT_DURATION = "240"
-TZ_OFFSET = "+08:00"
