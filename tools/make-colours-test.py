@@ -31,5 +31,9 @@ sub('<li><a href="getting-here.html">Getting here</a></li>', '<li><a href="getti
 # Full-day island hopping card: looping drone clip instead of the photo (test page trial)
 sub('<div class="ph"><img loading="lazy" src="assets/img/lagoon-hero.jpg" alt="Waga Mari at anchor seen from above"></div>\n          <span class="charter__tag">Island hopping</span>',
     '<div class="ph"><video class="charter__video" poster="assets/img/charter-fullday.jpg" muted loop playsinline autoplay preload="none" aria-label="Drone circling Waga Mari at anchor, guests relaxing on deck"><source src="assets/img/charter-fullday-m.mp4" type="video/mp4" media="(max-width: 640px)"><source src="assets/img/charter-fullday.mp4" type="video/mp4"></video></div>\n          <span class="charter__tag">Island hopping</span>')
+# Share preview: navy & gold card and this page's own URL (so WhatsApp doesn't fall back to the home page card)
+sub('<meta property="og:url" content="https://herriotcube.github.io/wagamari/">', '<meta property="og:url" content="https://herriotcube.github.io/wagamari/colours-test.html">')
+sub(r'assets/img/og-share\.jpg\?v=\d+', 'assets/img/og-share-navy-gold.jpg?v=1', count=0, regex=True)
+sub('content="Waga Mari catamaran at anchor: Two hulls. One horizon."', 'content="Waga Mari sailing off the Singapore skyline: Two hulls. One horizon."')
 (root / 'colours-test.html').write_text(s)
 print('colours-test.html rebuilt from index.html')
