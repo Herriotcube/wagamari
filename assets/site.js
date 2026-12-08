@@ -742,3 +742,29 @@
     if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
   });
 })();
+
+/* Enquiry form: check the chosen date against Calendly through the availability helper (tools/availability-worker) */
+(function () {
+  var AVAIL_URL = ""; // e.g. https://wagamari-availability.<account>.workers.dev  (empty = check switched off)
+  var input = document.getElementById("f-date");
+  if (!AVAIL_URL || !input || !window.fetch) return;
+  var note = document.createElement("p");
+  note.className = "avail-note full";
+  note.setAttribute("aria-live", "polite");
+  input.closest(".field").insertAdjacentElement("afterend", note);
+  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  input.min = today.toISOString().slice(0, 10);
+  var seq = 0;
+  function show(cls, text) { note.className = "avail-note full" + (cls ? " is-" + cls : ""); note.textContent = text; }
+  input.addEventListener("change", function () {
+    var d = input.value, my = ++seq;
+    if (!d) { show("", ""); return; }
+    show("wait", "Checking the calendar\u2026");
+    fetch(AVAIL_URL + "/?date=" + encodeURIComponent(d)).then(function (r) { return r.json(); }).then(function (res) {
+      if (my !== seq) return;
+      if (res.available === true) show("ok", "Good news, this date is available. Send your enquiry to request it.");
+      else if (res.available === false) show("no", "This date looks booked. Send your enquiry anyway and we'll suggest the nearest free dates.");
+      else show("", "");
+    }).catch(function () { if (my === seq) show("", ""); });
+  });
+})();

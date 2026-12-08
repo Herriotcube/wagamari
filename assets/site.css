@@ -923,3 +923,13 @@ html:not(.js) .tour__card { grid-area: auto; }
 .lb__close:hover, .lb__nav:hover { background: rgba(255,255,255,.26); }
 @media (max-width: 560px) { .lb__nav { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: none; } .lb__img { max-height: calc(100svh - 200px); } }
 html.lb-open { overflow: hidden; }
+
+/* Enquiry form date check */
+.avail-note { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--foam); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--muted); }
+.avail-note:empty { display: none; }
+.avail-note.is-ok { color: #0f8a5f; }
+.avail-note.is-ok::before { content: "\2713  "; }
+.avail-note.is-no { color: #c2335f; }
+.cal-embed { padding-block: 50px 90px; background: var(--white); }
+.cal-embed__frame { width: 100%; height: 1050px; border: 0; border-radius: 22px; background: var(--foam); }
+@media (max-width: 700px) { .cal-embed { padding-block: 24px 60px; } .cal-embed__frame { height: 1150px; border-radius: 16px; } }
