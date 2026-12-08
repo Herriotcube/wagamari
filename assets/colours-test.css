@@ -72,6 +72,7 @@ html.ct-metal .marquee:not(.marquee--pink) .marquee__track span { font-size: cla
 html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pink); }
 
 /* ---------- FAQ page ---------- */
+.page-hero--faq h1 { font-size: clamp(42px, 5.5vw, 78px); }
 .faq { padding-block: 60px 100px; background: var(--white); }
 .faq__grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
 .faq__toc { position: sticky; top: 100px; display: grid; gap: 10px; font-size: 14px; }
