@@ -742,3 +742,43 @@
     if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
   });
 })();
+
+/* Check availability: open Calendly in a pop-up over the page; the link still goes to availability.html without JS */
+(function () {
+  var CAL = "https://calendly.com/wagamari?hide_gdpr_banner=1&embed_type=PopupText&embed_domain=" + encodeURIComponent(location.hostname);
+  var box, frame, last;
+  function close() {
+    if (!box) return;
+    box.classList.remove("is-open");
+    document.documentElement.classList.remove("cal-lock");
+    if (last) last.focus();
+  }
+  function open(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    last = e.currentTarget;
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "cal-pop";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "Check availability");
+      box.innerHTML = '<div class="cal-pop__panel"><button type="button" class="cal-pop__x" aria-label="Close">×</button><div class="cal-pop__load">Loading calendar…</div></div>';
+      document.body.appendChild(box);
+      box.addEventListener("click", function (ev) { if (ev.target === box) close(); });
+      box.querySelector(".cal-pop__x").addEventListener("click", close);
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+    }
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.src = CAL;
+      frame.title = "Waga Mari availability calendar";
+      frame.addEventListener("load", function () { box.classList.add("is-loaded"); });
+      box.querySelector(".cal-pop__panel").appendChild(frame);
+    }
+    document.documentElement.classList.add("cal-lock");
+    box.classList.add("is-open");
+    box.querySelector(".cal-pop__x").focus();
+  }
+  document.querySelectorAll("a[data-calendly]").forEach(function (a) { a.addEventListener("click", open); });
+})();
