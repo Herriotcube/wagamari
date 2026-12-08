@@ -25,8 +25,8 @@ sub(r'<title>[^<]*</title>', '<title>Colour test · Waga Mari</title>\n<meta nam
 sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=\d+">)', rf'\1\n<link rel="stylesheet" href="assets/colours-test.css?v={ver("colours-test.css")}">\n<script src="assets/colours-test.js?v={ver("colours-test.js")}"></script>', regex=True)
 sub('      <a class="btn btn--pink" href="#enquire">Contact us</a>\n    </nav>',
     '      <a href="getting-here.html">Getting here</a>\n      <a href="faq.html">FAQ<span class="lc">s</span></a>\n      <a class="btn btn--pink" href="#enquire">Contact us</a>\n    </nav>')
-sub(r'assets/img/hero-sail-m\.mp4\?v=\d+', 'assets/img/hero-sail-m-clean.mp4?v=5', regex=True)
-sub(r'assets/img/hero-sail\.mp4\?v=\d+', 'assets/img/hero-sail-clean.mp4?v=5', regex=True)
+sub(r'assets/img/hero-sail-m\.mp4\?v=\d+', 'assets/img/hero-sail-m-clean.mp4?v=6', regex=True)
+sub(r'assets/img/hero-sail\.mp4\?v=\d+', 'assets/img/hero-sail-clean.mp4?v=6', regex=True)
 sub('<li><a href="getting-here.html">Getting here</a></li>', '<li><a href="getting-here.html">Getting here</a></li><li><a href="faq.html">FAQs</a></li>')
 (root / 'colours-test.html').write_text(s)
 print('colours-test.html rebuilt from index.html')
