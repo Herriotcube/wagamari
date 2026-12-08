@@ -137,3 +137,5 @@ html.ct-metal :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .
 html.ct-metal .page-hero .waves { opacity: .07; }
 /* Charters 4 Teens band: gold gradient instead of the steel panel */
 .camps { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
+/* "Catch the next tide" sign-up band: same gold gradient as the camps band */
+.signup { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
