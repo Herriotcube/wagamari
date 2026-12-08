@@ -87,7 +87,10 @@ html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(-
 .faq details[open] summary::after { transform: rotate(45deg); background: var(--foam); }
 .faq summary:hover { color: var(--ocean); }
 .faq details > div { padding: 0 50px 20px 0; color: var(--muted); }
-.faq details > div p + p { margin-top: 10px; }
+.faq details > div p + p, .faq details > div ul + p { margin-top: 10px; }
+.faq details > div ul { margin: 6px 0 0; padding-left: 20px; }
+.faq details > div li + li { margin-top: 4px; }
+.faq details > div strong { color: var(--navy); }
 .faq details a { color: var(--navy); font-weight: 600; }
 .faq__more { margin-top: 56px; padding: 30px; border-radius: 22px; background: var(--foam); display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between; }
 .faq__more h3 { font-size: 20px; }
