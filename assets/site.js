@@ -590,7 +590,7 @@
 })();
 
 /* Deck tour: numbered spots on the boat plan swap the card beside it.
-   While the yacht section is pinned, scrolling the runway below it steps through spots 1-10 (1-2 on the flybridge plan, 9-10 below deck),
+   While the yacht section is pinned, scrolling the runway below it steps through spots 1-11 (1-2 on the flybridge plan, 10-11 below deck),
    then the water toys section slides over it. */
 (function () {
   var tour = document.querySelector("[data-tour]");
