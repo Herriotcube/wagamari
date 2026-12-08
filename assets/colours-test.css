@@ -136,3 +136,5 @@ html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(-
 /* Luxury palettes: on dark areas the second accent reads as silver */
 html.ct-metal :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq) { color: var(--aqua); }
 html.ct-metal .page-hero .waves { opacity: .07; }
+/* Charters 4 Teens band: gold gradient instead of the steel panel */
+.camps { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
