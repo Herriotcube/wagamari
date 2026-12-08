@@ -29,6 +29,7 @@
    They come back each time the slide returns. */
 .slide--hero.is-active h1, .slide--hero.is-active .hero__sub { animation: ct-hero-text 8s ease forwards; }
 @keyframes ct-hero-text { 0%, 72% { opacity: 1; } 100% { opacity: 0; } }
+.slide--hero:not(.is-active) h1, .slide--hero:not(.is-active) .hero__sub { opacity: 0; } /* stay faded while the slide leaves, no flash */
 @media (prefers-reduced-motion: reduce) { .slide--hero.is-active h1, .slide--hero.is-active .hero__sub { animation: none; } }
 @media (max-width: 700px) {
   .hero__inner { grid-template-columns: 1fr; padding-top: 100px; }
