@@ -134,9 +134,14 @@ html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(-
 .ct-msg { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; color: #0b8a6c; }
 
 /* Luxury palettes: on dark areas the second accent reads as silver */
-html.ct-metal :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq) { color: var(--aqua); }
+html.ct-metal :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq):not(.own__item) { color: var(--aqua); }
 html.ct-metal .page-hero .waves { opacity: .07; }
 /* Charters 4 Teens band: gold gradient instead of the steel panel */
 .camps { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
 /* "Catch the next tide" sign-up band: same gold gradient as the camps band */
 .signup { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
+/* "Your own ..." slide: calmer headline, same scale as slide 1, so the photos lead */
+.slide--own .own { font-size: clamp(28px, min(4.6vw, 7.5svh), 74px); text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+.slide--own .own__item { -webkit-text-stroke-width: 1.5px; }
+.slide--own .own__item.turq { -webkit-text-stroke-color: var(--aqua); }
+.slide--own .own-foot p { font-size: clamp(15px, 1.2vw, 17px); text-shadow: 0 1px 12px rgba(0,0,0,.35); }
