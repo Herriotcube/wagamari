@@ -9,6 +9,12 @@ import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 s = (root / 'index.html').read_text()
 
+# keep the test-asset cache-bust numbers already in the test page
+old = (root / 'colours-test.html').read_text() if (root / 'colours-test.html').exists() else ''
+def ver(name):
+    m = re.search(rf'assets/{name}\?v=(\d+)', old)
+    return m.group(1) if m else '2'
+
 def sub(old, new, count=1, regex=False):
     global s
     n = len(re.findall(old, s)) if regex else s.count(old)
@@ -16,7 +22,7 @@ def sub(old, new, count=1, regex=False):
     s = re.sub(old, new, s, count=count) if regex else s.replace(old, new, count)
 
 sub(r'<title>[^<]*</title>', '<title>Colour test · Waga Mari</title>\n<meta name="robots" content="noindex, nofollow">', regex=True)
-sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="assets/colours-test.css?v=2">\n<script src="assets/colours-test.js?v=2"></script>', regex=True)
+sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=\d+">)', rf'\1\n<link rel="stylesheet" href="assets/colours-test.css?v={ver("colours-test.css")}">\n<script src="assets/colours-test.js?v={ver("colours-test.js")}"></script>', regex=True)
 sub('      <a class="btn btn--pink" href="#enquire">Contact us</a>\n    </nav>',
     '      <a href="getting-here.html">Getting here</a>\n      <a href="faq.html">FAQ</a>\n      <a class="btn btn--pink" href="#enquire">Contact us</a>\n    </nav>')
 sub(r'assets/img/hero-sail-m\.mp4\?v=\d+', 'assets/img/hero-sail-m-clean.mp4?v=2', regex=True)

@@ -51,7 +51,6 @@
 .field .pills label:hover { background: color-mix(in srgb, var(--turq) 85%, black); border-color: color-mix(in srgb, var(--turq) 85%, black); }
 .press:hover, .press:focus-visible { box-shadow: 0 0 0 1px color-mix(in srgb, var(--turq) 45%, transparent); }
 .menu--slushy { background: linear-gradient(140deg, var(--pink), color-mix(in srgb, var(--pink) 55%, white) 60%, var(--turq)); }
-.playlist__eq i { background: linear-gradient(0deg, var(--turq) 0%, var(--aqua) 50%, var(--pink) 100%); }
 .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 32%, transparent); }
 .form-done__icon circle { fill: color-mix(in srgb, var(--turq) 12%, transparent); }
 .site-footer { background: radial-gradient(80% 80% at 50% 112%, color-mix(in srgb, var(--turq) 30%, transparent) 0%, color-mix(in srgb, var(--ocean) 24%, transparent) 40%, transparent 75%), radial-gradient(45% 35% at 12% 0%, color-mix(in srgb, var(--pink) 6%, transparent) 0%, transparent 70%), var(--deep); }
