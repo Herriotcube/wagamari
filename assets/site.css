@@ -671,20 +671,20 @@ html:not(.js) .tour__card { grid-area: auto; }
 .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .pills input { position: absolute; opacity: 0; pointer-events: none; }
 /* Choice chips: solid turquoise so they read as options to tap, not boxes to type in */
-.field .pills label {
+:is(.field, .avail-note) .pills label {
   display: inline-flex; align-items: center; gap: 8px; margin: 0;
   padding: 9px 16px 9px 12px; border-radius: 999px;
   background: var(--turq); border: 2px solid var(--turq); color: var(--navy);
   font: 700 14px/1.2 var(--body); letter-spacing: .01em; text-transform: none;
   cursor: pointer; user-select: none; transition: background .2s, border-color .2s, color .2s, transform .2s var(--ease);
 }
-.field .pills label::before {
+:is(.field, .avail-note) .pills label::before {
   content: "+"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
   background: var(--white); color: var(--turq); font: 800 15px/1 var(--body); transition: background .2s, transform .3s var(--ease);
 }
-.field .pills label:hover { background: #14b3ae; border-color: #14b3ae; transform: translateY(-1px); }
-.field .pills input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--white); }
-.field .pills input:checked + label::before { content: "✓"; background: var(--pink); color: var(--white); font-size: 12px; transform: rotate(360deg); }
+:is(.field, .avail-note) .pills label:hover { background: #14b3ae; border-color: #14b3ae; transform: translateY(-1px); }
+:is(.field, .avail-note) .pills input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--white); }
+:is(.field, .avail-note) .pills input:checked + label::before { content: "✓"; background: var(--pink); color: var(--white); font-size: 12px; transform: rotate(360deg); }
 .field .pills input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; }
 .form__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .form__msg { font-size: 14px; color: var(--muted); }
@@ -928,7 +928,9 @@ html.lb-open { overflow: hidden; }
 .avail-note { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--foam); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--muted); }
 .avail-note:empty { display: none; }
 .avail-note.is-ok { color: #0f8a5f; }
-.avail-note.is-ok::before { content: "\2713  "; }
+.avail-note p { margin: 0; }
+.avail-note.is-ok p::before { content: "\2713  "; }
+.avail-slots { margin-top: 10px; }
 .avail-note.is-no { color: #c2335f; }
 .cal-embed { padding-block: 50px 90px; background: var(--white); }
 .cal-embed__frame { width: 100%; height: 1050px; border: 0; border-radius: 22px; background: var(--foam); }

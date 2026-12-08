@@ -2,8 +2,9 @@
 
 The enquiry form asks Google whether the bookings calendar is busy on the chosen date.
 It only ever sees busy/free times, never event names or details.
-A date counts as **available** when there is a free 4-hour window between 8 am and 10 pm Singapore time
-(change `DAY_START`, `DAY_END`, `NEED_HOURS` in `assets/site.js`).
+Charters are 4 hours, up to two a day. The form checks the start times 9, 10 and 11 am and 3 and 4 pm
+(Singapore time), shows the free ones as buttons to pick, and adds the chosen time to the enquiry.
+Change `STARTS` / `HOURS` in `assets/site.js` to adjust. The calendar should hold charters only.
 
 ## 1. Share the calendar's free/busy publicly (2 minutes)
 
