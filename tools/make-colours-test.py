@@ -28,5 +28,8 @@ sub('      <a class="btn btn--pink" href="#enquire">Contact us</a>\n    </nav>',
 sub(r'assets/img/hero-sail-m\.mp4\?v=\d+', 'assets/img/hero-sail-m-clean.mp4?v=6', regex=True)
 sub(r'assets/img/hero-sail\.mp4\?v=\d+', 'assets/img/hero-sail-clean.mp4?v=6', regex=True)
 sub('<li><a href="getting-here.html">Getting here</a></li>', '<li><a href="getting-here.html">Getting here</a></li><li><a href="faq.html">FAQs</a></li>')
+# Full-day island hopping card: looping drone clip instead of the photo (test page trial)
+sub('<div class="ph"><img loading="lazy" src="assets/img/lagoon-hero.jpg" alt="Waga Mari at anchor seen from above"></div>\n          <span class="charter__tag">Island hopping</span>',
+    '<div class="ph"><video class="charter__video" poster="assets/img/charter-fullday.jpg" muted loop playsinline autoplay preload="none" aria-label="Drone circling Waga Mari at anchor, guests relaxing on deck"><source src="assets/img/charter-fullday-m.mp4" type="video/mp4" media="(max-width: 640px)"><source src="assets/img/charter-fullday.mp4" type="video/mp4"></video></div>\n          <span class="charter__tag">Island hopping</span>')
 (root / 'colours-test.html').write_text(s)
 print('colours-test.html rebuilt from index.html')

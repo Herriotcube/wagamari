@@ -145,3 +145,5 @@ html.ct-metal .page-hero .waves { opacity: .07; }
 .slide--own .own__item { -webkit-text-stroke-width: 1.5px; }
 .slide--own .own__item.turq { -webkit-text-stroke-color: var(--aqua); }
 .slide--own .own-foot p { font-size: clamp(15px, 1.2vw, 17px); text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+/* Full-day island hopping card: drone video fills the card like the photo did */
+.charter .ph video { width: 100%; height: 100%; object-fit: cover; display: block; }
