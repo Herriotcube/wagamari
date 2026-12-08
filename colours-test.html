@@ -318,10 +318,10 @@
       <div class="tour" data-tour>
         <div class="tour__head">
           <h3>Take the <span class="pink">deck tour</span></h3>
-          <p>Scroll or tap a number to look around, from the nets at the front to the cabins below deck.</p>
+          <p>Scroll or tap a number to look around, from the flybridge up top to the cabins below deck.</p>
         </div>
         <div class="tour__body">
-          <div class="tour__plan"><div class="tour__tabs" role="group" aria-label="Deck level"><button type="button" class="tour__tab" data-goto="0" aria-pressed="true">Main deck</button><button type="button" class="tour__tab" data-goto="6" aria-pressed="false">Below deck</button></div><div class="tour__map" data-plan="1">
+          <div class="tour__plan"><div class="tour__tabs" role="group" aria-label="Deck level"><button type="button" class="tour__tab" data-goto="0" aria-pressed="true">Flybridge</button><button type="button" class="tour__tab" data-goto="2" aria-pressed="false">Main deck</button><button type="button" class="tour__tab" data-goto="8" aria-pressed="false">Below deck</button></div><div class="tour__map" data-plan="0">
             <svg class="tour__svg tour__layer tour__layer--deck" viewBox="0 0 860 506" aria-hidden="true" focusable="false">
               <defs>
                 <pattern id="tour-net" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12M0 0H12" stroke="#19c6c1" stroke-width="1.4" opacity=".7"/></pattern>
@@ -335,52 +335,67 @@
               <rect x="633" y="225" width="127" height="10" rx="2" fill="#fff" stroke="#0d2a57" stroke-width="2"/>
               <text x="852" y="232" class="tour__bow">BOW</text>
             </svg>
-            <!-- below-deck plan: same framing, cross-fades in for stops 8 and 9 -->
+            <!-- flybridge plan: same framing, shown first for stops 1 and 2 -->
+            <svg class="tour__svg tour__layer tour__layer--fly" viewBox="0 0 860 506" aria-hidden="true" focusable="false">
+              <image href="assets/img/deck-plan-flybridge.jpg" width="830" height="506"/>
+              <text x="852" y="232" class="tour__bow">BOW</text>
+            </svg>
+            <!-- below-deck plan: same framing, cross-fades in for stops 9 and 10 -->
             <svg class="tour__svg tour__layer tour__layer--below" viewBox="0 0 860 506" aria-hidden="true" focusable="false">
               <image href="assets/img/deck-plan-below.jpg" width="830" height="506"/>
               <text x="852" y="232" class="tour__bow">BOW</text>
             </svg>
-            <button type="button" class="tour__spot" data-plan="1" style="--x:83.7%;--y:45.5%" data-spot="0" aria-label="Bow nets" aria-pressed="true">1</button>
-            <button type="button" class="tour__spot" data-plan="1" style="--x:30.2%;--y:61.7%" data-spot="1" aria-label="Helm lounge" aria-pressed="false">2</button>
-            <button type="button" class="tour__spot" data-plan="1" style="--x:51.7%;--y:53.4%" data-spot="2" aria-label="Air-conditioned saloon" aria-pressed="false">3</button>
-            <button type="button" class="tour__spot" data-plan="1" style="--x:23.3%;--y:33.6%" data-spot="3" aria-label="Cockpit dining" aria-pressed="false">4</button>
-            <button type="button" class="tour__spot" data-plan="1" style="--x:8.1%;--y:78%" data-spot="4" aria-label="Swim platforms" aria-pressed="false">5</button>
-            <button type="button" class="tour__spot" data-plan="1" style="--x:51.3%;--y:90.5%" data-spot="5" aria-label="Giant slide" aria-pressed="false">6</button>
-            <button type="button" class="tour__spot" data-plan="2" style="--x:70.9%;--y:17.8%" data-spot="6" aria-label="Double cabins" aria-pressed="false">7</button>
-            <button type="button" class="tour__spot" data-plan="2" style="--x:50.6%;--y:10.9%" data-spot="7" aria-label="Ensuite bathrooms" aria-pressed="false">8</button>
-          </div><div class="tour__progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <button type="button" class="tour__spot" data-plan="0" style="--x:27.9%;--y:40%" data-spot="0" aria-label="Flybridge helm station" aria-pressed="true">1</button>
+            <button type="button" class="tour__spot" data-plan="0" style="--x:47.7%;--y:50.4%" data-spot="1" aria-label="Coach roof daybed" aria-pressed="false">2</button>
+            <button type="button" class="tour__spot" data-plan="1" style="--x:83.7%;--y:45.5%" data-spot="2" aria-label="Bow nets" aria-pressed="false">3</button>
+            <button type="button" class="tour__spot" data-plan="1" style="--x:30.2%;--y:61.7%" data-spot="3" aria-label="Helm lounge" aria-pressed="false">4</button>
+            <button type="button" class="tour__spot" data-plan="1" style="--x:51.7%;--y:53.4%" data-spot="4" aria-label="Air-conditioned saloon" aria-pressed="false">5</button>
+            <button type="button" class="tour__spot" data-plan="1" style="--x:23.3%;--y:33.6%" data-spot="5" aria-label="Cockpit dining" aria-pressed="false">6</button>
+            <button type="button" class="tour__spot" data-plan="1" style="--x:8.1%;--y:78%" data-spot="6" aria-label="Swim platforms" aria-pressed="false">7</button>
+            <button type="button" class="tour__spot" data-plan="1" style="--x:51.3%;--y:90.5%" data-spot="7" aria-label="Giant slide" aria-pressed="false">8</button>
+            <button type="button" class="tour__spot" data-plan="2" style="--x:70.9%;--y:17.8%" data-spot="8" aria-label="Double cabins" aria-pressed="false">9</button>
+            <button type="button" class="tour__spot" data-plan="2" style="--x:50.6%;--y:10.9%" data-spot="9" aria-label="Ensuite bathrooms" aria-pressed="false">10</button>
+          </div><div class="tour__progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="tour__cards" aria-live="polite">
             <article class="tour__card is-on" data-card="0">
-              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-bownets.jpg" alt="Guests lounging on beanbags on the bow nets at sunset"></div>
-              <div class="tour__txt"><span class="tour__n">1</span><img class="tour__ic" src="assets/img/features/bownets.png" alt="" loading="lazy"><h4>Bow nets</h4><p>Stretch out over the water on our two front bow nets, with the sea rushing past underneath.</p></div>
+              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-flybridge.jpg" alt="The captain and a guest on the shaded flybridge bench by the helm"></div>
+              <div class="tour__txt"><span class="tour__n">1</span><h4>Flybridge (Helm station)</h4><p>Spacious seating area, sheltered from rain and sun. Join the captain and try your hand at steering the boat or just sit back, take in the view and enjoy the ride!</p></div>
             </article>
             <article class="tour__card" data-card="1">
-              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-helm-lounge.jpg" alt="The covered helm lounge with cushioned seating, a table and a cooler"></div>
-              <div class="tour__txt"><span class="tour__n">2</span><img class="tour__ic" src="assets/img/features/lounge.png" alt="" loading="lazy"><h4>Helm lounge</h4><p>A covered seating area by the helm with sun loungers, sheltered from sun and rain. Our skipper navigates with modern Raymarine systems.</p></div>
+              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-coach-roof.jpg" style="object-position: 50% 62%" alt="Friends raising a glass on the coach-roof daybed at sunset"></div>
+              <div class="tour__txt"><span class="tour__n">2</span><img class="tour__ic" src="assets/img/features/lounge.png" alt="" loading="lazy"><h4>Coach roof</h4><p>Spacious double daybed for sunbathing or just hanging out with friends and family while enjoying fantastic sea views!</p></div>
             </article>
             <article class="tour__card" data-card="2">
-              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/L450-i_45R0130_1600x.jpg" alt="The air-conditioned saloon"></div>
-              <div class="tour__txt"><span class="tour__n">3</span><img class="tour__ic" src="assets/img/features/aircon.png" alt="" loading="lazy"><h4>Air-conditioned saloon</h4><p>Bright, cool and open to the cockpit, with big windows onto the sea.</p></div>
+              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-bownets.jpg" alt="Guests lounging on beanbags on the bow nets at sunset"></div>
+              <div class="tour__txt"><span class="tour__n">3</span><img class="tour__ic" src="assets/img/features/bownets.png" alt="" loading="lazy"><h4>Bow nets</h4><p>Stretch out over the water on our two front bow nets, with the sea rushing past underneath.</p></div>
             </article>
             <article class="tour__card" data-card="3">
-              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/20210918_050531000_iOS_1600x.jpg" alt="The cockpit dining table set for guests"></div>
-              <div class="tour__txt"><span class="tour__n">4</span><img class="tour__ic" src="assets/img/features/bbq.png" alt="" loading="lazy"><h4>Cockpit dining</h4><p>A shaded long table for lunch at anchor, right next to the BBQ.</p></div>
+              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-helm-lounge.jpg" alt="The covered helm lounge with cushioned seating, a table and a cooler"></div>
+              <div class="tour__txt"><span class="tour__n">4</span><img class="tour__ic" src="assets/img/features/lounge.png" alt="" loading="lazy"><h4>Helm lounge</h4><p>A covered seating area by the helm with sun loungers, sheltered from sun and rain. Our skipper navigates with modern Raymarine systems.</p></div>
             </article>
             <article class="tour__card" data-card="4">
-              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-swim-platforms.jpg" style="object-position: 62% center" alt="Kids on paddleboards and a floating mat in the water behind Waga Mari's swim steps"></div>
-              <div class="tour__txt"><span class="tour__n">5</span><h4>Swim platforms</h4><p>Wide steps lead straight down into the sea from both hulls, with a ladder to climb back on board.</p></div>
+              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/L450-i_45R0130_1600x.jpg" alt="The air-conditioned saloon"></div>
+              <div class="tour__txt"><span class="tour__n">5</span><img class="tour__ic" src="assets/img/features/aircon.png" alt="" loading="lazy"><h4>Air-conditioned saloon</h4><p>Bright, cool and open to the cockpit, with big windows onto the sea.</p></div>
             </article>
             <article class="tour__card" data-card="5">
-              <div class="tour__ph ph"><video src="assets/img/tour-slide.mp4" poster="assets/img/tour-slide.jpg" muted loop playsinline autoplay preload="none" aria-label="A guest whooshing down the giant water slide into the sea"></video></div>
-              <div class="tour__txt"><span class="tour__n">6</span><img class="tour__ic" src="assets/img/toys/slide.png" alt="" loading="lazy"><h4>Giant slide</h4><p>Our giant slide goes off the side of the boat, for the bravest way into the sea.</p></div>
+              <div class="tour__ph ph"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0520/3250/3979/files/20210918_050531000_iOS_1600x.jpg" alt="The cockpit dining table set for guests"></div>
+              <div class="tour__txt"><span class="tour__n">6</span><img class="tour__ic" src="assets/img/features/bbq.png" alt="" loading="lazy"><h4>Cockpit dining</h4><p>A shaded long table for lunch at anchor, right next to the BBQ.</p></div>
             </article>
             <article class="tour__card" data-card="6">
-              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-cabin.jpg" style="object-position: 50% 70%" alt="A double cabin with a made-up bed, hull window and an opening hatch overhead"><span class="tour__credit">Photo: Nicolas Claris</span></div>
-              <div class="tour__txt"><span class="tour__n">7</span><img class="tour__ic" src="assets/img/features/cabin.png" alt="" loading="lazy"><h4>Double cabins</h4><p>Four air-conditioned doubles with bathrooms. Two open on day charters, all four overnight.</p></div>
+              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-swim-platforms.jpg" style="object-position: 62% center" alt="Kids on paddleboards and a floating mat in the water behind Waga Mari's swim steps"></div>
+              <div class="tour__txt"><span class="tour__n">7</span><h4>Swim platforms</h4><p>Wide steps lead straight down into the sea from both hulls, with a ladder to climb back on board.</p></div>
             </article>
             <article class="tour__card" data-card="7">
+              <div class="tour__ph ph"><video src="assets/img/tour-slide.mp4" poster="assets/img/tour-slide.jpg" muted loop playsinline autoplay preload="none" aria-label="A guest whooshing down the giant water slide into the sea"></video></div>
+              <div class="tour__txt"><span class="tour__n">8</span><img class="tour__ic" src="assets/img/toys/slide.png" alt="" loading="lazy"><h4>Giant slide</h4><p>Our giant slide goes off the side of the boat, for the bravest way into the sea.</p></div>
+            </article>
+            <article class="tour__card" data-card="8">
+              <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-cabin.jpg" style="object-position: 50% 70%" alt="A double cabin with a made-up bed, hull window and an opening hatch overhead"><span class="tour__credit">Photo: Nicolas Claris</span></div>
+              <div class="tour__txt"><span class="tour__n">9</span><img class="tour__ic" src="assets/img/features/cabin.png" alt="" loading="lazy"><h4>Double cabins</h4><p>Four air-conditioned doubles with bathrooms. Two open on day charters, all four overnight.</p></div>
+            </article>
+            <article class="tour__card" data-card="9">
               <div class="tour__ph ph"><img loading="lazy" src="assets/img/tour-bathroom.jpg" alt="An ensuite bathroom with a shower, basin and mirrored cabinets"><span class="tour__credit">Photo: Nicolas Claris</span></div>
-              <div class="tour__txt"><span class="tour__n">8</span><h4>Ensuite bathrooms</h4><p>Every cabin has its own bathroom with a separate shower and basin, so nobody queues.</p></div>
+              <div class="tour__txt"><span class="tour__n">10</span><h4>Ensuite bathrooms</h4><p>Every cabin has its own bathroom with a separate shower and basin, so nobody queues.</p></div>
             </article>
           </div>
         </div>
