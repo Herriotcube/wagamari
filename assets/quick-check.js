@@ -90,16 +90,21 @@
     drop = document.createElement("div"); drop.className = "qc-drop"; drop.hidden = true; drop.innerHTML = '<div class="wrap"></div>';
     drop.firstChild.appendChild(build("qc--drop"));
     var prog = hdr.querySelector(".hdr-progress"); if (prog) hdr.insertBefore(drop, prog); else hdr.appendChild(drop);
-    var mk = function (cls, text) { var b = document.createElement("button"); b.type = "button"; b.className = "qc-btn " + cls; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Check dates"); b.innerHTML = CAL + "<span>" + text + "</span>"; return b; };
-    btns = [mk("qc-btn--nav", "Check dates"), mk("qc-btn--bar", "Dates")];
-    var cta = nav.querySelector(".btn--pink"); nav.insertBefore(btns[0], cta || null);
-    if (tog) tog.parentNode.insertBefore(btns[1], tog);
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var open = drop.hidden; drop.hidden = !open;
-        btns.forEach(function (x) { x.setAttribute("aria-expanded", String(open)); });
-        if (open && tog && document.documentElement.classList.contains("menu-open")) tog.click(); // close the phone menu first
-      });
+    // A "Check dates" tab hangs under the header, below the logo. The tab IS the date picker (an
+    // invisible date input over it), so one tap opens the calendar. Picking a date expands the band
+    // with that date's departure times; the tab then hangs under the band and reads "Close".
+    var dropInput = drop.querySelector("input");
+    var tab = document.createElement("label"); tab.className = "qc-tab"; tab.setAttribute("aria-expanded", "false");
+    tab.innerHTML = CAL + '<span class="qc-tab__t">Check dates</span><span class="qc-tab__x" aria-hidden="true">Close \u00d7</span><input type="date" min="' + min + '" aria-label="Check dates">';
+    hdr.appendChild(tab); btns = [tab];
+    var tabInput = tab.querySelector("input");
+    tab.addEventListener("click", function (e) { if (!drop.hidden) { e.preventDefault(); closeDrop(); } });
+    tabInput.addEventListener("click", function () { if (tog && document.documentElement.classList.contains("menu-open")) tog.click(); });
+    tabInput.addEventListener("change", function () {
+      if (!tabInput.value) return;
+      dropInput.value = tabInput.value; tabInput.value = "";
+      drop.hidden = false; tab.setAttribute("aria-expanded", "true");
+      dropInput.dispatchEvent(new Event("change", { bubbles: true })); // a fully booked day jumps to the form (and closes the band)
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrop(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {

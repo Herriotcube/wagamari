@@ -2,7 +2,7 @@
 .qc { display: flex; align-items: center; gap: 12px 18px; color: var(--white); font-family: var(--body); }
 .qc__date { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border-radius: 999px;
   border: 1.5px solid color-mix(in srgb, var(--pink) 85%, white); background: rgba(255,255,255,.08); color: var(--white); font: 700 15px/1 var(--body); cursor: pointer; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
-.qc__date svg, .qc-btn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qc__date svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .qc__date input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .qc__date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
 .qc__date:focus-within { outline: 3px solid var(--aqua); outline-offset: 2px; }
@@ -28,17 +28,7 @@ html.qc-on .hero__dots { bottom: 10px; }
 .qc--hero.has-out { background: rgba(11,22,38,.55); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
 @media (min-width: 861px) { html.qc-on .slide--hero, html.qc-on .slide--own { padding-bottom: 150px; } }
 
-/* 2. Header button + band (only once the hero has scrolled away) */
-.qc-btn { display: none; align-items: center; gap: 7px; height: 44px; padding: 0 16px 0 13px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--pink) 80%, transparent); background: rgba(255,255,255,.06); color: var(--white); font: 700 12px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
-.qc-btn[aria-expanded="true"] { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
-@media (min-width: 981px) {
-  html.qc-past-hero .qc-btn--nav { display: inline-flex; }
-  html.qc-past-hero .nav { gap: 15px; }
-  html.qc-past-hero .nav a { white-space: nowrap; }
-  html.qc-past-hero .brand span { white-space: nowrap; }
-}
-@media (min-width: 981px) and (max-width: 1320px) { .qc-btn--nav { width: 44px; padding: 0; justify-content: center; } .qc-btn--nav span { display: none; } } /* icon only where the nav is tight */
-@media (max-width: 980px) { html.qc-past-hero .qc-btn--bar { display: inline-flex; margin-left: auto; margin-right: 4px; height: 40px; padding: 0 13px 0 11px; } }
+/* 2. Header: tab under the logo + band (only once the hero has scrolled away) */
 .qc-drop { background: var(--deep); border-top: 1px solid rgba(255,255,255,.1); box-shadow: 0 16px 30px rgba(0,0,0,.25); }
 .qc-drop[hidden] { display: none; }
 .site-header .qc-drop .wrap { display: block; height: auto; }
@@ -63,9 +53,20 @@ html.qc-on .hero__dots { bottom: 10px; }
   .qc--drop { padding: 16px 0 18px; }
   .qc--foot { margin-bottom: 36px; }
 }
-@media (min-width: 981px) and (max-width: 1180px) { html.qc-past-hero .nav { gap: 10px; } html.qc-past-hero .nav .btn { padding: 11px 14px; } }
 /* Long message + up to 5 pills: wrap the pills under the message on desktop when they don't fit */
 @media (min-width: 861px) {
   .qc.has-out { flex-wrap: wrap; justify-content: center; }
   .qc.has-out .qc__out { display: contents; } /* date + message stay on one line; the pills drop below only if they don't fit */
 }
+.qc-tab { position: absolute; top: 100%; left: max(var(--gutter, 20px), calc((100% - var(--wrap)) / 2 + var(--gutter, 20px))); display: none; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 13px;
+  border-radius: 0 0 14px 14px; background: var(--pink); color: var(--on-pink); font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; box-shadow: 0 10px 22px rgba(0,0,0,.22); }
+.qc-tab svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html.qc-past-hero .qc-tab { display: inline-flex; }
+.qc-tab input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.qc-tab input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
+.qc-tab:focus-within { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.qc-tab__x { display: none; }
+.qc-tab[aria-expanded="true"] .qc-tab__t, .qc-tab[aria-expanded="true"] svg { display: none; }
+.qc-tab[aria-expanded="true"] .qc-tab__x { display: inline; }
+.qc-tab[aria-expanded="true"] input { display: none; } /* open: the tab just closes the band */
+.qc-tab { z-index: 3; }
