@@ -25,6 +25,7 @@
     var input = el.querySelector("input"), out = el.querySelector(".qa__out"), dv = el.querySelector(".qa__dv"), seq = 0;
     input.addEventListener("change", function () {
       var d = input.value, my = ++seq;
+      input.parentNode.classList.toggle("is-set", !!d);
       dv.textContent = d ? nice(d, false) : (kind === "glass" || kind === "drop" ? "Check your dates" : "Pick a date");
       if (!d) { out.innerHTML = ""; return; }
       var now = new Date(), cands = STARTS.filter(function (h) { return sgt(d, h) > now; });
@@ -39,8 +40,12 @@
         if (!cal || cal.errors) { out.innerHTML = ""; return; }
         var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; });
         var free = cands.filter(function (h) { var a = sgt(d, h), z = sgt(d, h + HOURS); return !busy.some(function (b) { return b[0] < z && b[1] > a; }); });
-        if (!free.length) { out.innerHTML = '<p class="qa__msg qa__busy">We look busy that day. <a href="#enquire" data-date="' + d + '">Send an enquiry</a> and we’ll try to make it work.</p>'; return; }
-        out.innerHTML = '<p class="qa__msg qa__ok">✓ <b>' + free.length + ' slot' + (free.length > 1 ? "s" : "") + '</b> free. Tap one to enquire:</p><div class="qa__pills">' +
+        if (!free.length) { // busy: go straight to the enquiry form, which shows its own "don't give up" message
+          out.innerHTML = ""; prefill(d, null);
+          var pop0 = document.querySelector(".qa-pop"); if (pop0) pop0.hidden = true; var dr0 = document.querySelector(".qa-drop"); if (dr0) dr0.hidden = true;
+          return;
+        }
+        out.innerHTML = '<p class="qa__msg qa__ok">✓ <b>' + free.length + ' slot' + (free.length > 1 ? "s" : "") + '</b> available. Tap one to enquire:</p><div class="qa__pills">' +
           free.map(function (h) { return '<button type="button" class="qa__pill" data-date="' + d + '" data-h="' + h + '">' + label(h) + ' – ' + label(h + HOURS) + '</button>'; }).join("") + '</div>';
       }).catch(function () { if (my === seq) out.innerHTML = ""; });
     });
