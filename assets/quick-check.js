@@ -46,7 +46,7 @@
         var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; });
         var free = cands.filter(function (h) { var a = sgt(d, h), z = sgt(d, h + HOURS); return !busy.some(function (b) { return b[0] < z && b[1] > a; }); });
         if (!free.length) { el.classList.remove("has-out"); out.innerHTML = ""; prefill(d, null); return; }
-        out.innerHTML = '<p class="qc__msg">✓ <b>' + free.length + ' slot' + (free.length > 1 ? "s" : "") + '</b> available! Tap to enquire:</p><div class="qc__pills">' +
+        out.innerHTML = '<p class="qc__msg">✓ <b>' + free.length + ' of ' + STARTS.length + ' departure times</b> available! Tap to enquire:</p><div class="qc__pills">' +
           free.map(function (h) { return '<button type="button" class="qc__pill" data-date="' + d + '" data-h="' + h + '">' + label(h) + ' – ' + label(h + HOURS) + '</button>'; }).join("") + '</div>';
       }).catch(function () { if (my === seq) { el.classList.remove("has-out"); out.innerHTML = ""; prefill(d, null); } });
     });
@@ -63,7 +63,11 @@
     var ch = document.getElementById("f-charter"), di = document.getElementById("f-date");
     if (ch && ch.selectedIndex !== 0) { ch.selectedIndex = 0; ch.dispatchEvent(new Event("change", { bubbles: true })); }
     di.value = d; di.dispatchEvent(new Event("change", { bubbles: true }));
-    (document.getElementById("f-charter-btn") || di).closest(".field").scrollIntoView({ behavior: "smooth", block: "start" });
+    // Scroll to the top of the form (Name, Email, Phone are required), clear of the sticky header
+    var hdr = document.querySelector(".site-header"), off = (hdr ? hdr.offsetHeight : 76) + 16;
+    window.scrollTo({ top: form.getBoundingClientRect().top + window.pageYOffset - off, behavior: "smooth" });
+    var name = document.getElementById("f-name");
+    if (name && !name.value && window.matchMedia("(pointer: fine)").matches) setTimeout(function () { name.focus({ preventScroll: true }); }, 700); // not on phones: it would pop the keyboard up mid-scroll
     if (!h) return;
     var tries = 0, iv = setInterval(function () {
       var box = document.getElementById("f-start-" + h);

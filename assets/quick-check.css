@@ -64,3 +64,8 @@ html.qc-on .hero__dots { bottom: 10px; }
   .qc--foot { margin-bottom: 36px; }
 }
 @media (min-width: 981px) and (max-width: 1180px) { html.qc-past-hero .nav { gap: 10px; } html.qc-past-hero .nav .btn { padding: 11px 14px; } }
+/* Long message + up to 5 pills: wrap the pills under the message on desktop when they don't fit */
+@media (min-width: 861px) {
+  .qc.has-out { flex-wrap: wrap; justify-content: center; }
+  .qc.has-out .qc__out { display: contents; } /* date + message stay on one line; the pills drop below only if they don't fit */
+}
