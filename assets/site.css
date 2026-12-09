@@ -272,7 +272,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .charter:hover .ph img { transform: scale(1.07); }
 .charter::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,26,56,0) 25%, rgba(7,26,56,.9) 100%); }
 .charter__tag { position: absolute; top: 22px; left: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(7,26,56,.55); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.charter__tag.hot { background: var(--pink); }
+.charter__tag { transition: background .3s, color .3s; }
+.charter__tag.hot, .charter:hover .charter__tag { background: var(--pink); }
 .charter h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; text-transform: uppercase; margin-bottom: 10px; }
 .charter p { color: rgba(255,255,255,.86); font-size: 16px; }
 .charter__time { margin-top: 16px; font: 700 13px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--aqua); }

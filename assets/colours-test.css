@@ -41,7 +41,7 @@
 /* ---------- Accent fills and glows follow the panel ---------- */
 .btn--pink { color: var(--on-pink); box-shadow: 0 10px 30px color-mix(in srgb, var(--pink) 30%, transparent); }
 .btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--pink) 40%, transparent); }
-.marquee--pink, .food__sticker, .charter__tag.hot, .isle__facts span.p, .tour__n, .steps .num,
+.marquee--pink, .food__sticker, .charter__tag.hot, .charter:hover .charter__tag, .isle__facts span.p, .tour__n, .steps .num,
 .dd__list li[aria-selected="true"]::after, .field .pills input:checked + label::before { color: var(--on-pink); }
 .marquee--pink .marquee__track span i { color: var(--on-pink); opacity: .6; }
 .tour__roof { fill: color-mix(in srgb, var(--turq) 12%, transparent); }
