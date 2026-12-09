@@ -112,6 +112,20 @@
       document.documentElement.classList.toggle("qc-past-hero", past);
       if (!past) closeDrop();
     }, { rootMargin: "-80px 0px 0px 0px" }).observe(hw);
+    // Hide the tab from the enquiry form down (form has its own date check; footer has its own quick check)
+    var stop = document.getElementById("enquire") || document.getElementById("signup"), qcT = 0;
+    if (stop) {
+      var offChk = function () {
+        qcT = 0;
+        var off = stop.getBoundingClientRect().top < window.innerHeight * 0.5;
+        if (off !== document.documentElement.classList.contains("qc-tab-off")) {
+          document.documentElement.classList.toggle("qc-tab-off", off);
+          if (off) closeDrop();
+        }
+      };
+      window.addEventListener("scroll", function () { if (!qcT) qcT = requestAnimationFrame(offChk); }, { passive: true });
+      window.addEventListener("resize", offChk); offChk();
+    }
   }
 
   // 3. Footer: same bar at the top of the footer
