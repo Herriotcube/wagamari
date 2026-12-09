@@ -49,7 +49,7 @@
 .toys__big { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 50%, transparent); }
 .toy:hover, .dd__list li.is-active { background: color-mix(in srgb, var(--turq) 14%, transparent); }
 .dd__btn:hover { border-color: color-mix(in srgb, var(--turq) 50%, transparent); }
-.field .pills label:hover { background: color-mix(in srgb, var(--turq) 85%, black); border-color: color-mix(in srgb, var(--turq) 85%, black); }
+:is(.field, .avail-note) .pills label { background: color-mix(in srgb, var(--turq) 85%, black); border-color: color-mix(in srgb, var(--turq) 85%, black); }
 .press:hover, .press:focus-visible { box-shadow: 0 0 0 1px color-mix(in srgb, var(--turq) 45%, transparent); }
 .menu--slushy { background: linear-gradient(140deg, var(--pink), color-mix(in srgb, var(--pink) 55%, white) 60%, var(--turq)); }
 .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 32%, transparent); }
