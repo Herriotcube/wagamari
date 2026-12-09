@@ -780,7 +780,7 @@
     note.className = "avail-note full" + (cls ? " is-" + cls : "");
     note.innerHTML = "";
     if (!text) return;
-    var p = document.createElement("p"); p.textContent = text; note.appendChild(p);
+    var p = document.createElement("p"); p.style.whiteSpace = "pre-line"; p.textContent = text; note.appendChild(p);
     if (!free || !free.length) return;
     var row = document.createElement("div"); row.className = "pills avail-slots";
     free.forEach(function (h) {
@@ -814,7 +814,7 @@
         return !busy.some(function (b) { return b[0] < z && b[1] > a; });
       });
       if (free.length) show("ok", "Good news! We have availability on " + nice(d), pl.noButtons ? null : free, pl.hours);
-      else show("no", "Don't give up on your preferred date just yet! Send us your enquiry and we'll do our best to find an available time that works for you.");
+      else show("no", "Looks like we're busy but don't give up on your preferred date just yet!\nSend us your enquiry and we'll do our best to find an available time that works for you!");
     }).catch(function () { if (my === seq) show("", ""); });
   }
   input.addEventListener("change", check);
