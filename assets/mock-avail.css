@@ -168,3 +168,4 @@ html.qa-on-hero .slide--hero .hero__ctas { display: none; }
 @media (max-width: 860px) { .qa--glass:not(.qa--foot):not(:has(.qa__msg)) { overflow: visible; } }
 /* Date chosen: the date pill fills gold so it reads as selected */
 .qa .qa__date.is-set, .qa--glass .qa__date.is-set, .qa--drop .qa__date.is-set { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
+.qa--glass .qa__out:empty, .qa--drop .qa__out:empty { display: none; }

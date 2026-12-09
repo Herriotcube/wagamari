@@ -45,7 +45,7 @@
           var pop0 = document.querySelector(".qa-pop"); if (pop0) pop0.hidden = true; var dr0 = document.querySelector(".qa-drop"); if (dr0) dr0.hidden = true;
           return;
         }
-        out.innerHTML = '<p class="qa__msg qa__ok">✓ <b>' + free.length + ' slot' + (free.length > 1 ? "s" : "") + '</b> available. Tap one to enquire:</p><div class="qa__pills">' +
+        out.innerHTML = '<p class="qa__msg qa__ok">✓ <b>' + free.length + ' slot' + (free.length > 1 ? "s" : "") + '</b> available! Tap to enquire:</p><div class="qa__pills">' +
           free.map(function (h) { return '<button type="button" class="qa__pill" data-date="' + d + '" data-h="' + h + '">' + label(h) + ' – ' + label(h + HOURS) + '</button>'; }).join("") + '</div>';
       }).catch(function () { if (my === seq) out.innerHTML = ""; });
     });
