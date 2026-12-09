@@ -89,7 +89,7 @@
       var drop = document.createElement("div"); drop.className = "qa-drop"; drop.hidden = true; drop.innerHTML = '<div class="wrap"></div>';
       drop.firstChild.appendChild(build("drop"));
       hdr.querySelector(".hdr-progress").insertAdjacentElement("beforebegin", drop);
-      var mk = function (cls) { var b = document.createElement("button"); b.type = "button"; b.className = "qa-hdr-btn " + cls; b.setAttribute("aria-expanded", "false"); b.innerHTML = CAL + "<span>Dates</span>"; b.setAttribute("aria-label", "Check dates"); return b; };
+      var mk = function (cls) { var b = document.createElement("button"); b.type = "button"; b.className = "qa-hdr-btn " + cls; b.setAttribute("aria-expanded", "false"); b.innerHTML = CAL + "<span>" + (cls ? "Dates" : "Check dates") + "</span>"; b.setAttribute("aria-label", "Check dates"); return b; };
       var b1 = mk(""), b2 = mk("qa-hdr-ic");
       nav.insertBefore(b1, nav.querySelector(".btn--pink")); tog.insertAdjacentElement("beforebegin", b2);
       [b1, b2].forEach(function (b) { b.addEventListener("click", function () { drop.hidden = !drop.hidden; b1.setAttribute("aria-expanded", String(!drop.hidden)); b2.setAttribute("aria-expanded", String(!drop.hidden)); }); });
