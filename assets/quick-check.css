@@ -5,6 +5,13 @@
 .qc__date svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .qc__date:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 .qc__date.is-set { background: var(--pink); border-color: var(--pink); color: var(--on-pink); } /* a picked date reads as selected */
+.qc__dwrap { position: relative; display: inline-flex; flex: none; }
+.qc__clear { position: absolute; top: -7px; right: -7px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--pink); background: var(--deep, #071a38); color: #fff; font: 700 15px/1 var(--body); cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.qc__clear::before { content: ""; position: absolute; inset: -10px; } /* bigger tap area */
+.qc__clear:hover { background: var(--pink); color: var(--on-pink); }
+.qc__clear:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
+.qc__clear[hidden] { display: none; }
 .qc__out { display: flex; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 600; }
 .qc__out:empty { display: none; }
 .qc__msg { margin: 0; white-space: nowrap; }
@@ -47,14 +54,14 @@ html.qc-on .hero__dots { bottom: 10px; }
   html.qc-on .hero__dots { bottom: 14px; }
   .qc { flex-wrap: wrap; justify-content: center; text-align: center; }
   .qc--hero, .qc-hero .wrap > * { width: 100%; }
-  .qc__date { flex: 1 1 100%; }
+  .qc__dwrap { flex: 1 1 100%; } .qc__dwrap .qc__date { flex: 1 1 auto; }
   .qc__out { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; }
   .qc__msg { flex: 1 1 100%; white-space: normal; }
   .qc__pills { flex-wrap: wrap; justify-content: center; }
   .qc--hero.has-out, .qc--drop { padding: 14px; }
   .qc--drop { padding: 16px 0 18px; }
   .qc-foot { margin-bottom: 40px; }
-  .qc--foot .qc__date { flex: 0 0 auto; }
+  .qc--foot .qc__dwrap { flex: 0 0 auto; }
 }
 /* Long message + up to 5 pills: wrap the pills under the message on desktop when they don't fit */
 @media (min-width: 861px) {
