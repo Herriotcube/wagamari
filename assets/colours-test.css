@@ -152,3 +152,7 @@ html.ct-metal .page-hero .waves { opacity: .07; }
 .charter .ph video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* "Somewhere else in mind?" island card: same gold gradient */
 .isle--end { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
+
+/* Metal themes: the footer glow uses the steel blue and gold so it shows as clearly as the main site's turquoise glow */
+html.ct-metal .site-footer { background: radial-gradient(80% 80% at 50% 112%, color-mix(in srgb, color-mix(in srgb, var(--ocean) 65%, var(--aqua)) 75%, transparent) 0%, color-mix(in srgb, var(--ocean) 50%, transparent) 40%, transparent 75%), radial-gradient(40% 30% at 50% 108%, color-mix(in srgb, var(--pink) 30%, transparent) 0%, transparent 100%), radial-gradient(45% 35% at 12% 0%, color-mix(in srgb, var(--pink) 6%, transparent) 0%, transparent 70%), var(--deep); }
+html.ct-metal .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 42%, transparent); }
