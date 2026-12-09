@@ -49,8 +49,7 @@
     if (!cands.length) return "";
     var free = cands.filter(function (h) { var a = at(d, h), z = at(d, h + plan.hours); return !busy.some(function (b) { return b[0] < z && b[1] > a; }); });
     if (!free.length) return "full";
-    var dayA = at(d, 0), dayZ = at(d, 24);
-    return free.length < cands.length || busy.some(function (b) { return b[0] < dayZ && b[1] > dayA; }) ? "some" : "";
+    return free.length < cands.length ? "some" : ""; // only the departure times count (a late-evening booking alone doesn't)
   }
 
   function render() {
