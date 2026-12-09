@@ -46,7 +46,7 @@
         var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; });
         var free = cands.filter(function (h) { var a = sgt(d, h), z = sgt(d, h + HOURS); return !busy.some(function (b) { return b[0] < z && b[1] > a; }); });
         if (!free.length) { el.classList.remove("has-out"); out.innerHTML = ""; prefill(d, null); return; }
-        out.innerHTML = '<p class="qc__msg">✓ <b>' + free.length + ' slot' + (free.length > 1 ? "s" : "") + '</b> available! Tap to enquire:</p><div class="qc__pills">' +
+        out.innerHTML = '<p class="qc__msg">✓ <b>' + free.length + ' of ' + STARTS.length + ' departure times</b> available! Tap to enquire:</p><div class="qc__pills">' +
           free.map(function (h) { return '<button type="button" class="qc__pill" data-date="' + d + '" data-h="' + h + '">' + label(h) + ' – ' + label(h + HOURS) + '</button>'; }).join("") + '</div>';
       }).catch(function () { if (my === seq) { el.classList.remove("has-out"); out.innerHTML = ""; prefill(d, null); } });
     });
@@ -63,7 +63,11 @@
     var ch = document.getElementById("f-charter"), di = document.getElementById("f-date");
     if (ch && ch.selectedIndex !== 0) { ch.selectedIndex = 0; ch.dispatchEvent(new Event("change", { bubbles: true })); }
     di.value = d; di.dispatchEvent(new Event("change", { bubbles: true }));
-    (document.getElementById("f-charter-btn") || di).closest(".field").scrollIntoView({ behavior: "smooth", block: "start" });
+    // Scroll to the top of the form (Name, Email, Phone are required), clear of the sticky header
+    var hdr = document.querySelector(".site-header"), off = (hdr ? hdr.offsetHeight : 76) + 16;
+    window.scrollTo({ top: form.getBoundingClientRect().top + window.pageYOffset - off, behavior: "smooth" });
+    var name = document.getElementById("f-name");
+    if (name && !name.value && window.matchMedia("(pointer: fine)").matches) setTimeout(function () { name.focus({ preventScroll: true }); }, 700); // not on phones: it would pop the keyboard up mid-scroll
     if (!h) return;
     var tries = 0, iv = setInterval(function () {
       var box = document.getElementById("f-start-" + h);
@@ -86,16 +90,21 @@
     drop = document.createElement("div"); drop.className = "qc-drop"; drop.hidden = true; drop.innerHTML = '<div class="wrap"></div>';
     drop.firstChild.appendChild(build("qc--drop"));
     var prog = hdr.querySelector(".hdr-progress"); if (prog) hdr.insertBefore(drop, prog); else hdr.appendChild(drop);
-    var mk = function (cls, text) { var b = document.createElement("button"); b.type = "button"; b.className = "qc-btn " + cls; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Check dates"); b.innerHTML = CAL + "<span>" + text + "</span>"; return b; };
-    btns = [mk("qc-btn--nav", "Check dates"), mk("qc-btn--bar", "Dates")];
-    var cta = nav.querySelector(".btn--pink"); nav.insertBefore(btns[0], cta || null);
-    if (tog) tog.parentNode.insertBefore(btns[1], tog);
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var open = drop.hidden; drop.hidden = !open;
-        btns.forEach(function (x) { x.setAttribute("aria-expanded", String(open)); });
-        if (open && tog && document.documentElement.classList.contains("menu-open")) tog.click(); // close the phone menu first
-      });
+    // A "Check dates" tab hangs under the header, below the logo. The tab IS the date picker (an
+    // invisible date input over it), so one tap opens the calendar. Picking a date expands the band
+    // with that date's departure times; the tab then hangs under the band and reads "Close".
+    var dropInput = drop.querySelector("input");
+    var tab = document.createElement("label"); tab.className = "qc-tab"; tab.setAttribute("aria-expanded", "false");
+    tab.innerHTML = CAL + '<span class="qc-tab__t">Check dates</span><span class="qc-tab__x" aria-hidden="true">Close \u00d7</span><input type="date" min="' + min + '" aria-label="Check dates">';
+    hdr.appendChild(tab); btns = [tab];
+    var tabInput = tab.querySelector("input");
+    tab.addEventListener("click", function (e) { if (!drop.hidden) { e.preventDefault(); closeDrop(); } });
+    tabInput.addEventListener("click", function () { if (tog && document.documentElement.classList.contains("menu-open")) tog.click(); });
+    tabInput.addEventListener("change", function () {
+      if (!tabInput.value) return;
+      dropInput.value = tabInput.value; tabInput.value = "";
+      drop.hidden = false; tab.setAttribute("aria-expanded", "true");
+      dropInput.dispatchEvent(new Event("change", { bubbles: true })); // a fully booked day jumps to the form (and closes the band)
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrop(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
