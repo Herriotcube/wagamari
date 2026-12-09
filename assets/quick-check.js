@@ -23,12 +23,15 @@
   function build(cls) {
     var el = document.createElement("div");
     el.className = "qc " + cls;
-    el.innerHTML = '<button type="button" class="qc__date" aria-haspopup="dialog" aria-expanded="false">' + CAL + '<span class="qc__dv">' + LABEL + '</span></button><div class="qc__out" aria-live="polite"></div>';
+    el.innerHTML = '<span class="qc__dwrap"><button type="button" class="qc__date" aria-haspopup="dialog" aria-expanded="false">' + CAL + '<span class="qc__dv">' + LABEL + '</span></button>' +
+      '<button type="button" class="qc__clear" aria-label="Clear date" hidden>\u00d7</button></span><div class="qc__out" aria-live="polite"></div>';
     var btn = el.querySelector(".qc__date"), out = el.querySelector(".qc__out"), dv = el.querySelector(".qc__dv"), seq = 0, value = "";
+    var clr = el.querySelector(".qc__clear");
     btn.addEventListener("click", function () { window.WMCal.open(btn, { value: value, onPick: el.setDate }); });
+    clr.addEventListener("click", function () { el.setDate(""); if (el.closest(".qc-drop")) closeDrop(); else btn.focus(); }); // back to the plain pill
     el.setDate = function (d) {
       value = d; var my = ++seq;
-      btn.classList.toggle("is-set", !!d);
+      btn.classList.toggle("is-set", !!d); clr.hidden = !d;
       dv.textContent = d ? short(d) : LABEL;
       el.classList.remove("has-out"); out.innerHTML = "";
       if (!d) return;
