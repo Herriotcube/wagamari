@@ -72,12 +72,10 @@ html.qc-on .hero__dots { bottom: 10px; }
   border-radius: 0 0 14px 14px; background: var(--pink); color: var(--on-pink); font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; box-shadow: 0 10px 22px rgba(0,0,0,.22); }
 .qc-tab svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 html.qc-past-hero .qc-tab { display: inline-flex; }
+html.qc-past-hero .qc-tab.is-open { display: none; } /* band open: its × closes it */
 .qc-tab { transition: opacity .25s, transform .25s; }
 html.qc-tab-off .qc-tab { opacity: 0; transform: translateY(-8px); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
 .qc-tab { border: 0; } .qc-tab:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
-.qc-tab__x { display: none; }
-.qc-tab.is-open .qc-tab__t, .qc-tab.is-open svg { display: none; }
-.qc-tab.is-open .qc-tab__x { display: inline; }
 .qc-tab { z-index: 3; }
 /* Footer: date on top, then the message and slots, all centred (no box) */
 @media (min-width: 861px) { .qc--foot.has-out .qc__out { display: flex; flex-direction: column; } .qc--foot .qc__pills { flex-wrap: wrap; justify-content: center; } }

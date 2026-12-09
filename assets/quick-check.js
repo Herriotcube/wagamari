@@ -93,10 +93,11 @@
     drop.firstChild.appendChild(build("qc--drop"));
     var prog = hdr.querySelector(".hdr-progress"); if (prog) hdr.insertBefore(drop, prog); else hdr.appendChild(drop);
     // A "Check dates" tab hangs under the header, below the logo. Tapping it opens the calendar (date-picker.js);
-    // picking a date expands the band with that date's departure times and the tab then reads "Close".
+    // picking a date expands the band with that date's departure times; the tab hides while the band is open
+    // (the × on the gold date pill closes it).
     var dropQc = drop.querySelector(".qc");
     var tab = document.createElement("button"); tab.type = "button"; tab.className = "qc-tab"; tab.setAttribute("aria-haspopup", "dialog"); tab.setAttribute("aria-expanded", "false");
-    tab.innerHTML = CAL + '<span class="qc-tab__t">Check dates</span><span class="qc-tab__x" aria-hidden="true">Close \u00d7</span>';
+    tab.innerHTML = CAL + '<span class="qc-tab__t">Check dates</span>';
     hdr.appendChild(tab); btns = [tab];
     tab.addEventListener("click", function () {
       if (!drop.hidden) { closeDrop(); return; }
