@@ -388,6 +388,7 @@
         o.email ? "Email: " + o.email : "",
         o.phone ? "Phone: " + o.phone : "",
         o.date ? "Preferred date: " + o.date : "",
+        o.start ? "Start time: " + o.start : "",
         o.guests ? "Guests: " + o.guests : "",
         o.charter ? "Charter: " + o.charter : "",
         o.food ? "Food & drinks: " + o.food : "",
@@ -422,7 +423,7 @@
           replyto: o.email || "",
           botcheck: hp && hp.checked ? "on" : "",
           "Name": o.name || "", "Email": o.email || "", "Phone / WhatsApp": o.phone || "",
-          "Preferred date": o.date || "", "Guests": o.guests || "", "Charter": o.charter || "",
+          "Preferred date": o.date || "", "Start time": o.start || "", "Guests": o.guests || "", "Charter": o.charter || "",
           "Food & drinks": o.food || "", "Message": o.message || ""
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
@@ -743,28 +744,58 @@
   });
 })();
 
-/* Enquiry form: check the chosen date against Calendly through the availability helper (tools/availability-worker) */
+/* Enquiry form: check the chosen date against the bookings Google Calendar (public free/busy only, see tools/google-calendar-setup.md).
+   Charters are 4 hours, up to two a day: morning starts 9, 10 or 11 am; afternoon starts 3 or 4 pm (Singapore time). */
 (function () {
-  var AVAIL_URL = ""; // e.g. https://wagamari-availability.<account>.workers.dev  (empty = check switched off)
+  var GCAL_KEY = "AIzaSyBFr9I7Sb2sWLpUfaDmbtRoZH-VS3OMwSA"; // Google API key, locked to herriotcube.github.io + Calendar API
+  var GCAL_ID = "c_blcr7jkkvlam2olfhe9p3jm88g@group.calendar.google.com"; // bookings calendar
+  var STARTS = [9, 10, 11, 15, 16], HOURS = 4;
   var input = document.getElementById("f-date");
-  if (!AVAIL_URL || !input || !window.fetch) return;
-  var note = document.createElement("p");
+  if (!GCAL_KEY || !GCAL_ID || !input || !window.fetch) return;
+  var note = document.createElement("div");
   note.className = "avail-note full";
   note.setAttribute("aria-live", "polite");
   input.closest(".field").insertAdjacentElement("afterend", note);
   var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   input.min = today.toISOString().slice(0, 10);
   var seq = 0;
-  function show(cls, text) { note.className = "avail-note full" + (cls ? " is-" + cls : ""); note.textContent = text; }
+  function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
+  function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
+  function show(cls, text, free) {
+    note.className = "avail-note full" + (cls ? " is-" + cls : "");
+    note.innerHTML = "";
+    if (!text) return;
+    var p = document.createElement("p"); p.textContent = text; note.appendChild(p);
+    if (!free || !free.length) return;
+    var row = document.createElement("div"); row.className = "pills avail-slots";
+    free.forEach(function (h) {
+      var id = "f-start-" + h;
+      row.insertAdjacentHTML("beforeend", '<input type="radio" name="start" id="' + id + '" value="' + label(h) + ' to ' + label(h + HOURS) + '"><label for="' + id + '">' + label(h) + ' \u2013 ' + label(h + HOURS) + '</label>');
+    });
+    note.appendChild(row);
+  }
   input.addEventListener("change", function () {
     var d = input.value, my = ++seq;
     if (!d) { show("", ""); return; }
+    var now = new Date();
+    var cands = STARTS.filter(function (h) { return sgt(d, h) > now; });
+    if (!cands.length) { show("", ""); return; }
     show("wait", "Checking the calendar\u2026");
-    fetch(AVAIL_URL + "/?date=" + encodeURIComponent(d)).then(function (r) { return r.json(); }).then(function (res) {
+    fetch("https://www.googleapis.com/calendar/v3/freeBusy?key=" + encodeURIComponent(GCAL_KEY), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ timeMin: sgt(d, cands[0]).toISOString(), timeMax: sgt(d, STARTS[STARTS.length - 1] + HOURS).toISOString(), timeZone: "Asia/Singapore", items: [{ id: GCAL_ID }] })
+    }).then(function (r) { return r.json(); }).then(function (res) {
       if (my !== seq) return;
-      if (res.available === true) show("ok", "Good news, this date is available. Send your enquiry to request it.");
-      else if (res.available === false) show("no", "This date looks booked. Send your enquiry anyway and we'll suggest the nearest free dates.");
-      else show("", "");
+      var cal = res.calendars && res.calendars[GCAL_ID];
+      if (!cal || cal.errors) { show("", ""); return; }
+      var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; });
+      var free = cands.filter(function (h) {
+        var a = sgt(d, h), z = sgt(d, h + HOURS);
+        return !busy.some(function (b) { return b[0] < z && b[1] > a; });
+      });
+      if (free.length) show("ok", "Good news, this date is available. Pick a start time:", free);
+      else show("no", "This date looks booked. Send your enquiry anyway and we'll suggest the nearest free dates.");
     }).catch(function () { if (my === seq) show("", ""); });
   });
 })();
