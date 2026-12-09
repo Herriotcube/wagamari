@@ -19,6 +19,7 @@
 
 /* 1. Over the hero: replaces the info line and the slide-1 buttons; centred; same on every slide */
 html.qc-on .hero__meta, html.qc-on .slide--hero .hero__ctas { display: none; }
+html.qc-on .slide--hero .hero__inner { width: 100%; } /* with the buttons and info line hidden the text column shrank and got centred; keep it full width so the text stays left */
 .qc-hero { position: absolute; left: 0; right: 0; bottom: 44px; z-index: 4; pointer-events: none; }
 .qc-hero .wrap { display: flex; justify-content: center; }
 html.qc-on .hero__dots { bottom: 10px; }
