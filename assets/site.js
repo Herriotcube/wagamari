@@ -392,7 +392,7 @@
         o.guests ? "Guests: " + o.guests : "",
         o.charter ? "Charter: " + o.charter : "",
         o.food ? "Food & drinks: " + o.food : "",
-        o.message ? "\n" + o.message : ""
+        o.message ? "\n" + (via === "email" ? "ANYTHING ELSE:" : "*Anything else:*") + "\n" + o.message : ""
       ].filter(Boolean).join("\n");
     };
     form.addEventListener("submit", function (e) {
