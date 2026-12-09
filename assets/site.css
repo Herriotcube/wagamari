@@ -674,7 +674,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 :is(.field, .avail-note) .pills label {
   display: inline-flex; align-items: center; gap: 8px; margin: 0;
   padding: 9px 16px 9px 12px; border-radius: 999px;
-  background: var(--turq); border: 2px solid var(--turq); color: var(--navy);
+  background: #14b3ae; border: 2px solid #14b3ae; color: var(--navy);
   font: 700 14px/1.2 var(--body); letter-spacing: .01em; text-transform: none;
   cursor: pointer; user-select: none; transition: background .2s, border-color .2s, color .2s, transform .2s var(--ease);
 }
@@ -682,7 +682,7 @@ html:not(.js) .tour__card { grid-area: auto; }
   content: "+"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
   background: var(--white); color: var(--turq); font: 800 15px/1 var(--body); transition: background .2s, transform .3s var(--ease);
 }
-:is(.field, .avail-note) .pills label:hover { background: #14b3ae; border-color: #14b3ae; transform: translateY(-1px); }
+
 :is(.field, .avail-note) .pills input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--white); }
 :is(.field, .avail-note) .pills input:checked + label::before { content: "✓"; background: var(--pink); color: var(--white); font-size: 12px; transform: rotate(360deg); }
 .field .pills input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; }

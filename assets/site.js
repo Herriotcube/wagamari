@@ -404,7 +404,7 @@
       if (endpoint) {
         msg.textContent = "Sending…";
         post(endpoint, o).then(function () {
-          msg.textContent = "Thank you. Captain Martijn will be in touch shortly."; msg.className = "form__msg ok"; form.reset();
+          msg.textContent = "Thank you. Captain Martijn will be in touch shortly."; msg.className = "form__msg full ok"; form.reset();
         }).catch(function () {
           msg.textContent = "That didn't send. Please WhatsApp us on +65 9640 6311 instead.";
         });
@@ -414,7 +414,7 @@
       if (via === "email" && W3F_KEY) {
         var btns = form.querySelectorAll("button[type=submit]");
         btns.forEach(function (b) { b.disabled = true; });
-        msg.className = "form__msg"; msg.textContent = "Sending…";
+        msg.className = "form__msg full"; msg.textContent = "Sending…";
         var hp = form.querySelector("[name=botcheck]");
         var data = {
           access_key: W3F_KEY,
@@ -428,9 +428,9 @@
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.success) throw new Error(j.message || "failed");
-          msg.textContent = ""; msg.className = "form__msg"; showDone(o); form.reset();
+          msg.textContent = ""; msg.className = "form__msg full"; showDone(o); form.reset();
         }).catch(function () {
-          msg.textContent = "Sorry, that didn't send. Please try WhatsApp, or email us at " + EMAIL + "."; msg.className = "form__msg";
+          msg.textContent = "Sorry, that didn't send. Please try WhatsApp, or email us at " + EMAIL + "."; msg.className = "form__msg full";
         }).then(function () { btns.forEach(function (b) { b.disabled = false; }); });
         return;
       }
@@ -438,8 +438,8 @@
       else openLink("https://wa.me/" + WA + "?text=" + encodeURIComponent(text));
       msg.textContent = via === "email"
         ? "We've opened your email app with the enquiry written out. If nothing opened, email us at " + EMAIL + "."
-        : "We've opened WhatsApp with your enquiry written out. Press send there and we'll reply soon.";
-      msg.className = "form__msg ok";
+        : "We have opened WhatsApp with your enquiry details written out. Just press send there and we will reply as soon as possible.";
+      msg.className = "form__msg full ok";
     });
     var done = form.querySelector(".form-done");
     var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
@@ -770,10 +770,14 @@
     var row = document.createElement("div"); row.className = "pills avail-slots";
     free.forEach(function (h) {
       var id = "f-start-" + h;
-      row.insertAdjacentHTML("beforeend", '<input type="radio" name="start" id="' + id + '" value="' + label(h) + ' to ' + label(h + HOURS) + '"><label for="' + id + '">' + label(h) + ' \u2013 ' + label(h + HOURS) + '</label>');
+      row.insertAdjacentHTML("beforeend", '<input type="checkbox" name="start" id="' + id + '" value="' + label(h) + ' to ' + label(h + HOURS) + '"><label for="' + id + '">' + label(h) + ' \u2013 ' + label(h + HOURS) + '</label>');
     });
     note.appendChild(row);
+    row.addEventListener("change", function (e) { // one start time at most; tap again to clear it
+      if (e.target.checked) row.querySelectorAll("input").forEach(function (x) { if (x !== e.target) x.checked = false; });
+    });
   }
+  function nice(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); }
   input.addEventListener("change", function () {
     var d = input.value, my = ++seq;
     if (!d) { show("", ""); return; }
@@ -794,8 +798,8 @@
         var a = sgt(d, h), z = sgt(d, h + HOURS);
         return !busy.some(function (b) { return b[0] < z && b[1] > a; });
       });
-      if (free.length) show("ok", "Good news, this date is available. Pick a start time:", free);
-      else show("no", "This date looks booked. Send your enquiry anyway and we'll suggest the nearest free dates.");
+      if (free.length) show("ok", "Good news! We have availability on " + nice(d), free);
+      else show("no", "Don't give up on your preferred date just yet! Send us your enquiry and we'll do our best to find an available time that works for you.");
     }).catch(function () { if (my === seq) show("", ""); });
   });
 })();
