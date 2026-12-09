@@ -1,35 +1,34 @@
 /* Quick availability check (colour test page trial).
    One "Check your dates" pill sits over the hero on every slide; once the hero has scrolled away a
-   "Check dates" button in the header opens the same check in a band; the footer has one too.
+   "Check dates" tab under the header opens the same check in a band; the footer has one too.
    Picking a date reads the bookings Google Calendar (same free/busy lookup and half-day slots as the
    enquiry form in site.js) and shows the available 4-hour slots. Tapping a slot fills in the enquiry
    form (Half-day, the date, that start time). A fully booked day goes straight to the form, which shows
-   its own "don't give up" message. */
+   its own "don't give up" message. Dates are picked with the themed calendar in date-picker.js. */
 (function () {
   var GCAL_KEY = "AIzaSyBFr9I7Sb2sWLpUfaDmbtRoZH-VS3OMwSA"; // same key and calendar as site.js
   var GCAL_ID = "c_blcr7jkkvlam2olfhe9p3jm88g@group.calendar.google.com";
   var STARTS = [9, 10, 11, 15, 16], HOURS = 4; // half-day plan, as in site.js
   var LABEL = "Check your dates";
   var hero = document.querySelector(".hero"), form = document.getElementById("enquiry-form");
-  if (!hero || !form || !window.fetch) return;
+  if (!hero || !form || !window.fetch || !window.WMCal) return;
   var CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
   function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
   function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
   function short(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); }
-  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  var min = today.toISOString().slice(0, 10);
   var drop, btns = [];
 
-  function closeDrop() { if (drop) drop.hidden = true; btns.forEach(function (b) { b.setAttribute("aria-expanded", "false"); }); }
+  function closeDrop() { if (drop) drop.hidden = true; btns.forEach(function (b) { b.classList.remove("is-open"); }); }
 
   function build(cls) {
     var el = document.createElement("div");
     el.className = "qc " + cls;
-    el.innerHTML = '<label class="qc__date">' + CAL + '<span class="qc__dv">' + LABEL + '</span><input type="date" min="' + min + '" aria-label="' + LABEL + '"></label><div class="qc__out" aria-live="polite"></div>';
-    var input = el.querySelector("input"), out = el.querySelector(".qc__out"), dv = el.querySelector(".qc__dv"), seq = 0;
-    input.addEventListener("change", function () {
-      var d = input.value, my = ++seq;
-      input.parentNode.classList.toggle("is-set", !!d);
+    el.innerHTML = '<button type="button" class="qc__date" aria-haspopup="dialog" aria-expanded="false">' + CAL + '<span class="qc__dv">' + LABEL + '</span></button><div class="qc__out" aria-live="polite"></div>';
+    var btn = el.querySelector(".qc__date"), out = el.querySelector(".qc__out"), dv = el.querySelector(".qc__dv"), seq = 0, value = "";
+    btn.addEventListener("click", function () { window.WMCal.open(btn, { value: value, onPick: el.setDate }); });
+    el.setDate = function (d) {
+      value = d; var my = ++seq;
+      btn.classList.toggle("is-set", !!d);
       dv.textContent = d ? short(d) : LABEL;
       el.classList.remove("has-out"); out.innerHTML = "";
       if (!d) return;
@@ -49,7 +48,7 @@
         out.innerHTML = '<p class="qc__msg">✓ <b>' + free.length + ' of ' + STARTS.length + ' departure times</b> available! Tap to enquire:</p><div class="qc__pills">' +
           free.map(function (h) { return '<button type="button" class="qc__pill" data-date="' + d + '" data-h="' + h + '">' + label(h) + ' – ' + label(h + HOURS) + '</button>'; }).join("") + '</div>';
       }).catch(function () { if (my === seq) { el.classList.remove("has-out"); out.innerHTML = ""; prefill(d, null); } });
-    });
+    };
     out.addEventListener("click", function (e) {
       var t = e.target.closest(".qc__pill"); if (t) prefill(t.getAttribute("data-date"), t.getAttribute("data-h"));
     });
@@ -90,21 +89,19 @@
     drop = document.createElement("div"); drop.className = "qc-drop"; drop.hidden = true; drop.innerHTML = '<div class="wrap"></div>';
     drop.firstChild.appendChild(build("qc--drop"));
     var prog = hdr.querySelector(".hdr-progress"); if (prog) hdr.insertBefore(drop, prog); else hdr.appendChild(drop);
-    // A "Check dates" tab hangs under the header, below the logo. The tab IS the date picker (an
-    // invisible date input over it), so one tap opens the calendar. Picking a date expands the band
-    // with that date's departure times; the tab then hangs under the band and reads "Close".
-    var dropInput = drop.querySelector("input");
-    var tab = document.createElement("label"); tab.className = "qc-tab"; tab.setAttribute("aria-expanded", "false");
-    tab.innerHTML = CAL + '<span class="qc-tab__t">Check dates</span><span class="qc-tab__x" aria-hidden="true">Close \u00d7</span><input type="date" min="' + min + '" aria-label="Check dates">';
+    // A "Check dates" tab hangs under the header, below the logo. Tapping it opens the calendar (date-picker.js);
+    // picking a date expands the band with that date's departure times and the tab then reads "Close".
+    var dropQc = drop.querySelector(".qc");
+    var tab = document.createElement("button"); tab.type = "button"; tab.className = "qc-tab"; tab.setAttribute("aria-haspopup", "dialog"); tab.setAttribute("aria-expanded", "false");
+    tab.innerHTML = CAL + '<span class="qc-tab__t">Check dates</span><span class="qc-tab__x" aria-hidden="true">Close \u00d7</span>';
     hdr.appendChild(tab); btns = [tab];
-    var tabInput = tab.querySelector("input");
-    tab.addEventListener("click", function (e) { if (!drop.hidden) { e.preventDefault(); closeDrop(); } });
-    tabInput.addEventListener("click", function () { if (tog && document.documentElement.classList.contains("menu-open")) tog.click(); });
-    tabInput.addEventListener("change", function () {
-      if (!tabInput.value) return;
-      dropInput.value = tabInput.value; tabInput.value = "";
-      drop.hidden = false; tab.setAttribute("aria-expanded", "true");
-      dropInput.dispatchEvent(new Event("change", { bubbles: true })); // a fully booked day jumps to the form (and closes the band)
+    tab.addEventListener("click", function () {
+      if (!drop.hidden) { closeDrop(); return; }
+      if (tog && document.documentElement.classList.contains("menu-open")) tog.click();
+      window.WMCal.open(tab, { onPick: function (d) {
+        drop.hidden = false; tab.classList.add("is-open");
+        dropQc.setDate(d); // a fully booked day jumps to the form (and closes the band)
+      } });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrop(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
@@ -120,7 +117,7 @@
         var off = stop.getBoundingClientRect().top < window.innerHeight * 0.5;
         if (off !== document.documentElement.classList.contains("qc-tab-off")) {
           document.documentElement.classList.toggle("qc-tab-off", off);
-          if (off) closeDrop();
+          if (off) { closeDrop(); if (window.WMCal.isOpen()) window.WMCal.close(); }
         }
       };
       window.addEventListener("scroll", function () { if (!qcT) qcT = requestAnimationFrame(offChk); }, { passive: true });

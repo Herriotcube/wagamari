@@ -22,9 +22,9 @@ def sub(old, new, count=1, regex=False):
     s = re.sub(old, new, s, count=count) if regex else s.replace(old, new, count)
 
 sub(r'<title>[^<]*</title>', '<title>Colour test · Waga Mari</title>\n<meta name="robots" content="noindex, nofollow">', regex=True)
-sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=\d+">)', rf'\1\n<link rel="stylesheet" href="assets/colours-test.css?v={ver("colours-test.css")}">\n<script src="assets/colours-test.js?v={ver("colours-test.js")}"></script>\n<link rel="stylesheet" href="assets/quick-check.css?v={ver("quick-check.css")}">', regex=True)
+sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=\d+">)', rf'\1\n<link rel="stylesheet" href="assets/colours-test.css?v={ver("colours-test.css")}">\n<script src="assets/colours-test.js?v={ver("colours-test.js")}"></script>\n<link rel="stylesheet" href="assets/quick-check.css?v={ver("quick-check.css")}">\n<link rel="stylesheet" href="assets/date-picker.css?v={ver("date-picker.css")}">', regex=True)
 # Quick availability check (trial): hero pill on every slide, header "Check dates" band, footer bar
-sub(r'(<script src="assets/site\.js\?v=\d+"></script>)', rf'\1\n<script src="assets/quick-check.js?v={ver("quick-check.js")}"></script>', regex=True)
+sub(r'(<script src="assets/site\.js\?v=\d+"></script>)', rf'\1\n<script src="assets/date-picker.js?v={ver("date-picker.js")}"></script>\n<script src="assets/quick-check.js?v={ver("quick-check.js")}"></script>', regex=True)
 sub('      <a class="btn btn--pink" href="#enquire">Contact us</a>\n    </nav>',
     '      <a href="getting-here.html">Getting here</a>\n      <a href="faq.html">FAQ<span class="lc">s</span></a>\n      <a class="btn btn--pink" href="#enquire">Contact us</a>\n    </nav>')
 sub(r'assets/img/hero-sail-m\.mp4\?v=\d+', 'assets/img/hero-sail-m-clean.mp4?v=6', regex=True)
