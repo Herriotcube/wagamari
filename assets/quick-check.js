@@ -116,5 +116,9 @@
 
   // 3. Footer: same bar at the top of the footer
   var fw = document.querySelector(".site-footer .wrap");
-  if (fw) fw.insertBefore(build("qc--foot"), fw.firstChild);
+  if (fw) {
+    var fb = document.createElement("div"); fb.className = "qc-foot";
+    fb.innerHTML = '<h3 class="qc-foot__h">Still deciding?</h3>'; fb.appendChild(build("qc--foot"));
+    fw.insertBefore(fb, fw.firstChild);
+  }
 })();
