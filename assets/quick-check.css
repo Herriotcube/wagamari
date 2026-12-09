@@ -1,0 +1,81 @@
+/* Quick availability check (colour test page trial). See assets/quick-check.js. */
+.qc { display: flex; align-items: center; gap: 12px 18px; color: var(--white); font-family: var(--body); }
+.qc__date { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--pink) 85%, white); background: rgba(255,255,255,.08); color: var(--white); font: 700 15px/1 var(--body); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background .2s, border-color .2s, color .2s; }
+.qc__date svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qc__date:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.qc__date.is-set { background: var(--pink); border-color: var(--pink); color: var(--on-pink); } /* a picked date reads as selected */
+.qc__dwrap { position: relative; display: inline-flex; flex: none; }
+.qc__clear { position: absolute; top: -7px; right: -7px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--pink); background: var(--deep, #071a38); color: #fff; font: 700 15px/1 var(--body); cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.qc__clear::before { content: ""; position: absolute; inset: -10px; } /* bigger tap area */
+.qc__clear:hover { background: var(--pink); color: var(--on-pink); }
+.qc__clear:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
+.qc__clear[hidden] { display: none; }
+.qc__out { display: flex; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 600; }
+.qc__out:empty { display: none; }
+.qc__msg { margin: 0; white-space: nowrap; }
+.qc__msg b { font-weight: 800; }
+.qc__wait { opacity: .7; }
+.qc__pills { display: flex; gap: 8px; }
+.qc__pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; border-radius: 999px; border: 0; background: #14b3ae; color: var(--navy); font: 700 13.5px/1.2 var(--body); cursor: pointer; white-space: nowrap; }
+.qc__pill::before { content: "\2192"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--white); color: #14b3ae; font: 800 13px/1 var(--body); }
+.qc__pill:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+
+/* 1. Over the hero: replaces the info line and the slide-1 buttons; centred; same on every slide */
+html.qc-on .hero__meta, html.qc-on .slide--hero .hero__ctas { display: none; }
+html.qc-on .slide--hero .hero__inner { width: 100%; } /* with the buttons and info line hidden the text column shrank and got centred; keep it full width so the text stays left */
+.qc-hero { position: absolute; left: 0; right: 0; bottom: 44px; z-index: 4; pointer-events: none; }
+.qc-hero .wrap { display: flex; justify-content: center; }
+html.qc-on .hero__dots { bottom: 10px; }
+.qc--hero { pointer-events: auto; max-width: 100%; }
+.qc--hero:not(.has-out) .qc__date { height: 54px; padding: 0 26px 0 22px; font-size: 16px; background: rgba(11,22,38,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.qc--hero.has-out { padding: 12px 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,.18); }
+.qc--hero.has-out { background: rgba(11,22,38,.55); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+@media (min-width: 861px) { html.qc-on .slide--hero, html.qc-on .slide--own { padding-bottom: 150px; } }
+
+/* 2. Header: tab under the logo + band (only once the hero has scrolled away) */
+.qc-drop { background: var(--deep); border-top: 1px solid rgba(255,255,255,.1); box-shadow: 0 16px 30px rgba(0,0,0,.25); }
+.qc-drop[hidden] { display: none; }
+.site-header .qc-drop .wrap { display: block; height: auto; }
+.qc--drop { padding: 14px 0; }
+
+/* 3. Footer */
+.qc-foot { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 0 0 56px; text-align: center; }
+.qc-foot__h { margin: 0; font: 700 clamp(22px, 2.4vw, 30px)/1.15 var(--display); letter-spacing: .01em; color: var(--white); }
+.qc--foot { flex-direction: column; justify-content: center; max-width: 100%; }
+.qc--foot .qc__date { height: 54px; padding: 0 26px 0 22px; font-size: 16px; }
+
+/* Phones: stack, centre, wrap the slot pills */
+@media (max-width: 860px) {
+  html.qc-on .slide--hero { padding-bottom: 300px; }
+  html.qc-on .slide--own { padding-bottom: 250px; }
+  .qc-hero { bottom: 50px; }
+  html.qc-on .hero__dots { bottom: 14px; }
+  .qc { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .qc--hero, .qc-hero .wrap > * { width: 100%; }
+  .qc__dwrap { flex: 1 1 100%; } .qc__dwrap .qc__date { flex: 1 1 auto; }
+  .qc__out { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; }
+  .qc__msg { flex: 1 1 100%; white-space: normal; }
+  .qc__pills { flex-wrap: wrap; justify-content: center; }
+  .qc--hero.has-out, .qc--drop { padding: 14px; }
+  .qc--drop { padding: 16px 0 18px; }
+  .qc-foot { margin-bottom: 40px; }
+  .qc--foot .qc__dwrap { flex: 0 0 auto; }
+}
+/* Long message + up to 5 pills: wrap the pills under the message on desktop when they don't fit */
+@media (min-width: 861px) {
+  .qc.has-out { flex-wrap: wrap; justify-content: center; }
+  .qc.has-out .qc__out { display: contents; } /* date + message stay on one line; the pills drop below only if they don't fit */
+}
+.qc-tab { position: absolute; top: 100%; left: max(var(--gutter, 20px), calc((100% - var(--wrap)) / 2 + var(--gutter, 20px))); display: none; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 13px;
+  border-radius: 0 0 14px 14px; background: var(--pink); color: var(--on-pink); font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; box-shadow: 0 10px 22px rgba(0,0,0,.22); }
+.qc-tab svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html.qc-past-hero .qc-tab { display: inline-flex; }
+html.qc-past-hero .qc-tab.is-open { display: none; } /* band open: its × closes it */
+.qc-tab { transition: opacity .25s, transform .25s; }
+html.qc-tab-off .qc-tab { opacity: 0; transform: translateY(-8px); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
+.qc-tab { border: 0; } .qc-tab:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.qc-tab { z-index: 3; }
+/* Footer: date on top, then the message and slots, all centred (no box) */
+@media (min-width: 861px) { .qc--foot.has-out .qc__out { display: flex; flex-direction: column; } .qc--foot .qc__pills { flex-wrap: wrap; justify-content: center; } }

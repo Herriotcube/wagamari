@@ -41,7 +41,7 @@
 /* ---------- Accent fills and glows follow the panel ---------- */
 .btn--pink { color: var(--on-pink); box-shadow: 0 10px 30px color-mix(in srgb, var(--pink) 30%, transparent); }
 .btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--pink) 40%, transparent); }
-.marquee--pink, .food__sticker, .charter__tag.hot, .isle__facts span.p, .tour__n, .steps .num,
+.marquee--pink, .food__sticker, .charter__tag.hot, .charter:hover .charter__tag, .isle__facts span.p, .tour__n, .steps .num,
 .dd__list li[aria-selected="true"]::after, .field .pills input:checked + label::before { color: var(--on-pink); }
 .marquee--pink .marquee__track span i { color: var(--on-pink); opacity: .6; }
 .tour__roof { fill: color-mix(in srgb, var(--turq) 12%, transparent); }
@@ -49,7 +49,10 @@
 .toys__big { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 50%, transparent); }
 .toy:hover, .dd__list li.is-active { background: color-mix(in srgb, var(--turq) 14%, transparent); }
 .dd__btn:hover { border-color: color-mix(in srgb, var(--turq) 50%, transparent); }
-.field .pills label:hover { background: color-mix(in srgb, var(--turq) 85%, black); border-color: color-mix(in srgb, var(--turq) 85%, black); }
+.field .pills label { background: transparent; border-color: #14b3ae; color: #0d2a57; }
+.field .pills label::before { background: #14b3ae; color: #fff; }
+.avail-note .pills label { background: #14b3ae; border-color: #14b3ae; color: #0d2a57; }
+.avail-note .pills label::before { background: #fff; color: #14b3ae; }
 .press:hover, .press:focus-visible { box-shadow: 0 0 0 1px color-mix(in srgb, var(--turq) 45%, transparent); }
 .menu--slushy { background: linear-gradient(140deg, var(--pink), color-mix(in srgb, var(--pink) 55%, white) 60%, var(--turq)); }
 .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 32%, transparent); }
@@ -149,3 +152,7 @@ html.ct-metal .page-hero .waves { opacity: .07; }
 .charter .ph video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* "Somewhere else in mind?" island card: same gold gradient */
 .isle--end { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
+
+/* Metal themes: the footer glow uses the steel blue and gold so it shows as clearly as the main site's turquoise glow */
+html.ct-metal .site-footer { background: radial-gradient(80% 80% at 50% 112%, color-mix(in srgb, color-mix(in srgb, var(--ocean) 65%, var(--aqua)) 75%, transparent) 0%, color-mix(in srgb, var(--ocean) 50%, transparent) 40%, transparent 75%), radial-gradient(40% 30% at 50% 108%, color-mix(in srgb, var(--pink) 30%, transparent) 0%, transparent 100%), radial-gradient(45% 35% at 12% 0%, color-mix(in srgb, var(--pink) 6%, transparent) 0%, transparent 70%), var(--deep); }
+html.ct-metal .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 42%, transparent); }

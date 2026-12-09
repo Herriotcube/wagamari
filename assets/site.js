@@ -388,10 +388,11 @@
         o.email ? "Email: " + o.email : "",
         o.phone ? "Phone: " + o.phone : "",
         o.date ? "Preferred date: " + o.date : "",
+        o.start ? "Start time: " + o.start : "",
         o.guests ? "Guests: " + o.guests : "",
         o.charter ? "Charter: " + o.charter : "",
         o.food ? "Food & drinks: " + o.food : "",
-        o.message ? "\n" + o.message : ""
+        o.message ? "\n" + (via === "email" ? "MESSAGE:" : "*Message:*") + "\n" + o.message : ""
       ].filter(Boolean).join("\n");
     };
     form.addEventListener("submit", function (e) {
@@ -403,7 +404,7 @@
       if (endpoint) {
         msg.textContent = "Sending…";
         post(endpoint, o).then(function () {
-          msg.textContent = "Thank you. Captain Martijn will be in touch shortly."; msg.className = "form__msg ok"; form.reset();
+          msg.textContent = "Thank you. Captain Martijn will be in touch shortly."; msg.className = "form__msg full ok"; form.reset();
         }).catch(function () {
           msg.textContent = "That didn't send. Please WhatsApp us on +65 9640 6311 instead.";
         });
@@ -413,7 +414,7 @@
       if (via === "email" && W3F_KEY) {
         var btns = form.querySelectorAll("button[type=submit]");
         btns.forEach(function (b) { b.disabled = true; });
-        msg.className = "form__msg"; msg.textContent = "Sending…";
+        msg.className = "form__msg full"; msg.textContent = "Sending…";
         var hp = form.querySelector("[name=botcheck]");
         var data = {
           access_key: W3F_KEY,
@@ -422,14 +423,14 @@
           replyto: o.email || "",
           botcheck: hp && hp.checked ? "on" : "",
           "Name": o.name || "", "Email": o.email || "", "Phone / WhatsApp": o.phone || "",
-          "Preferred date": o.date || "", "Guests": o.guests || "", "Charter": o.charter || "",
+          "Preferred date": o.date || "", "Start time": o.start || "", "Guests": o.guests || "", "Charter": o.charter || "",
           "Food & drinks": o.food || "", "Message": o.message || ""
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.success) throw new Error(j.message || "failed");
-          msg.textContent = ""; msg.className = "form__msg"; showDone(o); form.reset();
+          msg.textContent = ""; msg.className = "form__msg full"; showDone(o); form.reset();
         }).catch(function () {
-          msg.textContent = "Sorry, that didn't send. Please try WhatsApp, or email us at " + EMAIL + "."; msg.className = "form__msg";
+          msg.textContent = "Sorry, that didn't send. Please try WhatsApp, or email us at " + EMAIL + "."; msg.className = "form__msg full";
         }).then(function () { btns.forEach(function (b) { b.disabled = false; }); });
         return;
       }
@@ -437,8 +438,8 @@
       else openLink("https://wa.me/" + WA + "?text=" + encodeURIComponent(text));
       msg.textContent = via === "email"
         ? "We've opened your email app with the enquiry written out. If nothing opened, email us at " + EMAIL + "."
-        : "We've opened WhatsApp with your enquiry written out. Press send there and we'll reply soon.";
-      msg.className = "form__msg ok";
+        : "We have opened WhatsApp with your enquiry details written out. Just press send there and we will reply as soon as possible.";
+      msg.className = "form__msg full ok";
     });
     var done = form.querySelector(".form-done");
     var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
@@ -743,28 +744,79 @@
   });
 })();
 
-/* Enquiry form: check the chosen date against Calendly through the availability helper (tools/availability-worker) */
+/* Enquiry form: check the chosen date against the bookings Google Calendar (public free/busy only, see tools/google-calendar-setup.md).
+   Half-day = 4 h starting 9, 10 or 11 am or 3 or 4 pm; Full day = 8 h starting 9, 10 or 11 am (shown as start-time buttons).
+   Any other charter type: just says whether the date has free time (any half-day slot free), no buttons. */
 (function () {
-  var AVAIL_URL = ""; // e.g. https://wagamari-availability.<account>.workers.dev  (empty = check switched off)
+  var GCAL_KEY = "AIzaSyBFr9I7Sb2sWLpUfaDmbtRoZH-VS3OMwSA"; // Google API key, locked to herriotcube.github.io + Calendar API
+  var GCAL_ID = "c_blcr7jkkvlam2olfhe9p3jm88g@group.calendar.google.com"; // bookings calendar
+  var PLANS = {
+    half: { starts: [9, 10, 11, 15, 16], hours: 4 },
+    full: { starts: [9, 10, 11], hours: 8 },
+    other: { starts: [9, 10, 11, 15, 16], hours: 4, noButtons: true }
+  };
   var input = document.getElementById("f-date");
-  if (!AVAIL_URL || !input || !window.fetch) return;
-  var note = document.createElement("p");
+  var charter = document.getElementById("f-charter");
+  if (!GCAL_KEY || !GCAL_ID || !input || !window.fetch) return;
+  var note = document.createElement("div");
   note.className = "avail-note full";
   note.setAttribute("aria-live", "polite");
-  input.closest(".field").insertAdjacentElement("afterend", note);
+  var dateField = input.closest(".field"), guests = document.getElementById("f-guests");
+  var after = guests && dateField.nextElementSibling === guests.closest(".field") ? guests.closest(".field") : dateField;
+  after.insertAdjacentElement("afterend", note); // below the date + guests row
   var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   input.min = today.toISOString().slice(0, 10);
   var seq = 0;
-  function show(cls, text) { note.className = "avail-note full" + (cls ? " is-" + cls : ""); note.textContent = text; }
-  input.addEventListener("change", function () {
-    var d = input.value, my = ++seq;
+  function plan() {
+    var v = charter ? charter.value.toLowerCase() : "";
+    if (/half/.test(v)) return PLANS.half;
+    if (/full/.test(v)) return PLANS.full;
+    return PLANS.other;
+  }
+  function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
+  function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
+  function nice(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); }
+  function show(cls, text, free, hours) {
+    note.className = "avail-note full" + (cls ? " is-" + cls : "");
+    note.innerHTML = "";
+    if (!text) return;
+    var p = document.createElement("p"); p.style.whiteSpace = "pre-line"; p.textContent = text; note.appendChild(p);
+    if (!free || !free.length) return;
+    var row = document.createElement("div"); row.className = "pills avail-slots";
+    free.forEach(function (h) {
+      var id = "f-start-" + h;
+      row.insertAdjacentHTML("beforeend", '<input type="checkbox" name="start" id="' + id + '" value="' + label(h) + ' to ' + label(h + hours) + '"><label for="' + id + '">' + label(h) + ' \u2013 ' + label(h + hours) + '</label>');
+    });
+    note.appendChild(row);
+    row.addEventListener("change", function (e) { // one start time at most; tap again to clear it
+      if (e.target.checked) row.querySelectorAll("input").forEach(function (x) { if (x !== e.target) x.checked = false; });
+    });
+  }
+  function check() {
+    var d = input.value, my = ++seq, pl = plan();
     if (!d) { show("", ""); return; }
+    var now = new Date();
+    var cands = pl.starts.filter(function (h) { return sgt(d, h) > now; });
+    if (!cands.length) { show("", ""); return; }
+    var last = Math.max.apply(null, cands) + pl.hours;
     show("wait", "Checking the calendar\u2026");
-    fetch(AVAIL_URL + "/?date=" + encodeURIComponent(d)).then(function (r) { return r.json(); }).then(function (res) {
+    fetch("https://www.googleapis.com/calendar/v3/freeBusy?key=" + encodeURIComponent(GCAL_KEY), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ timeMin: sgt(d, cands[0]).toISOString(), timeMax: sgt(d, last).toISOString(), timeZone: "Asia/Singapore", items: [{ id: GCAL_ID }] })
+    }).then(function (r) { return r.json(); }).then(function (res) {
       if (my !== seq) return;
-      if (res.available === true) show("ok", "Good news, this date is available. Send your enquiry to request it.");
-      else if (res.available === false) show("no", "This date looks booked. Send your enquiry anyway and we'll suggest the nearest free dates.");
-      else show("", "");
+      var cal = res.calendars && res.calendars[GCAL_ID];
+      if (!cal || cal.errors) { show("", ""); return; }
+      var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; });
+      var free = cands.filter(function (h) {
+        var a = sgt(d, h), z = sgt(d, h + pl.hours);
+        return !busy.some(function (b) { return b[0] < z && b[1] > a; });
+      });
+      if (free.length) show("ok", "Good news! We have availability on " + nice(d), pl.noButtons ? null : free, pl.hours);
+      else show("no", "Looks like we're busy but don't give up on your preferred date just yet!\nSend us your enquiry and we'll do our best to find an available time that works for you!");
     }).catch(function () { if (my === seq) show("", ""); });
-  });
+  }
+  input.addEventListener("change", check);
+  if (charter) charter.addEventListener("change", check);
 })();
