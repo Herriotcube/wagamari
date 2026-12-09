@@ -1,11 +1,9 @@
 /* Quick availability check (colour test page trial). See assets/quick-check.js. */
 .qc { display: flex; align-items: center; gap: 12px 18px; color: var(--white); font-family: var(--body); }
 .qc__date { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border-radius: 999px;
-  border: 1.5px solid color-mix(in srgb, var(--pink) 85%, white); background: rgba(255,255,255,.08); color: var(--white); font: 700 15px/1 var(--body); cursor: pointer; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+  border: 1.5px solid color-mix(in srgb, var(--pink) 85%, white); background: rgba(255,255,255,.08); color: var(--white); font: 700 15px/1 var(--body); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background .2s, border-color .2s, color .2s; }
 .qc__date svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.qc__date input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-.qc__date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
-.qc__date:focus-within { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.qc__date:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 .qc__date.is-set { background: var(--pink); border-color: var(--pink); color: var(--on-pink); } /* a picked date reads as selected */
 .qc__out { display: flex; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 600; }
 .qc__out:empty { display: none; }
@@ -69,13 +67,10 @@ html.qc-on .hero__dots { bottom: 10px; }
 html.qc-past-hero .qc-tab { display: inline-flex; }
 .qc-tab { transition: opacity .25s, transform .25s; }
 html.qc-tab-off .qc-tab { opacity: 0; transform: translateY(-8px); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
-.qc-tab input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-.qc-tab input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
-.qc-tab:focus-within { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.qc-tab { border: 0; } .qc-tab:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 .qc-tab__x { display: none; }
-.qc-tab[aria-expanded="true"] .qc-tab__t, .qc-tab[aria-expanded="true"] svg { display: none; }
-.qc-tab[aria-expanded="true"] .qc-tab__x { display: inline; }
-.qc-tab[aria-expanded="true"] input { display: none; } /* open: the tab just closes the band */
+.qc-tab.is-open .qc-tab__t, .qc-tab.is-open svg { display: none; }
+.qc-tab.is-open .qc-tab__x { display: inline; }
 .qc-tab { z-index: 3; }
 /* Footer: date on top, then the message and slots, all centred (no box) */
 @media (min-width: 861px) { .qc--foot.has-out .qc__out { display: flex; flex-direction: column; } .qc--foot .qc__pills { flex-wrap: wrap; justify-content: center; } }
