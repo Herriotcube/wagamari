@@ -623,6 +623,13 @@ html:not(.js) .tour__card { grid-area: auto; }
 .enquire__grid { position: relative; z-index: 1;  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 6vw, 90px); }
 .enquire h2 { font-size: clamp(44px, 7vw, 104px); font-weight: 900; text-transform: uppercase; line-height: .9; letter-spacing: -.03em; }
 .enquire h2 span { color: var(--turq); }
+/* Captain Martijn portrait beside the contact intro; text wraps under it when it runs long (big text sizes) */
+.captain { display: flow-root; margin-top: 22px; max-width: 470px; }
+.captain__img { float: left; width: 88px; height: 88px; margin: 3px 18px 4px 3px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 3px var(--turq), 0 10px 26px rgba(0,0,0,.28); }
+.captain p { margin: 0; color: rgba(255,255,255,.8); }
+@media (max-width: 600px) {
+  .captain__img { width: 68px; height: 68px; margin: 4px 14px 2px 3px; box-shadow: 0 0 0 2.5px var(--turq), 0 8px 20px rgba(0,0,0,.28); }
+}
 .contact-list { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 14px; }
 .contact-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; }
 .contact-list .ic { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; }
