@@ -291,7 +291,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rates th { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
 .rates td strong { font: 800 22px/1 var(--display); color: var(--navy); }
 .rates td small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
-.rates__note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+.rates__note { margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; }
+.rates__note li { position: relative; padding-left: 16px; }
+.rates__note li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--turq); }
+@media (max-width: 600px) { .rates__note { grid-template-columns: 1fr; } }
 .rates__incl h3 { font-size: 22px; text-transform: uppercase; margin-bottom: 16px; }
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .ticks li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
