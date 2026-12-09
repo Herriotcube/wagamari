@@ -1,0 +1,111 @@
+/* Quick availability check (colour test page trial).
+   One "Check your dates" pill sits over the hero on every slide; once the hero has scrolled away a
+   "Check dates" button in the header opens the same check in a band; the footer has one too.
+   Picking a date reads the bookings Google Calendar (same free/busy lookup and half-day slots as the
+   enquiry form in site.js) and shows the available 4-hour slots. Tapping a slot fills in the enquiry
+   form (Half-day, the date, that start time). A fully booked day goes straight to the form, which shows
+   its own "don't give up" message. */
+(function () {
+  var GCAL_KEY = "AIzaSyBFr9I7Sb2sWLpUfaDmbtRoZH-VS3OMwSA"; // same key and calendar as site.js
+  var GCAL_ID = "c_blcr7jkkvlam2olfhe9p3jm88g@group.calendar.google.com";
+  var STARTS = [9, 10, 11, 15, 16], HOURS = 4; // half-day plan, as in site.js
+  var LABEL = "Check your dates";
+  var hero = document.querySelector(".hero"), form = document.getElementById("enquiry-form");
+  if (!hero || !form || !window.fetch) return;
+  var CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
+  function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
+  function short(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); }
+  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  var min = today.toISOString().slice(0, 10);
+  var drop, btns = [];
+
+  function closeDrop() { if (drop) drop.hidden = true; btns.forEach(function (b) { b.setAttribute("aria-expanded", "false"); }); }
+
+  function build(cls) {
+    var el = document.createElement("div");
+    el.className = "qc " + cls;
+    el.innerHTML = '<label class="qc__date">' + CAL + '<span class="qc__dv">' + LABEL + '</span><input type="date" min="' + min + '" aria-label="' + LABEL + '"></label><div class="qc__out" aria-live="polite"></div>';
+    var input = el.querySelector("input"), out = el.querySelector(".qc__out"), dv = el.querySelector(".qc__dv"), seq = 0;
+    input.addEventListener("change", function () {
+      var d = input.value, my = ++seq;
+      input.parentNode.classList.toggle("is-set", !!d);
+      dv.textContent = d ? short(d) : LABEL;
+      el.classList.remove("has-out"); out.innerHTML = "";
+      if (!d) return;
+      var now = new Date(), cands = STARTS.filter(function (h) { return sgt(d, h) > now; });
+      if (!cands.length) { prefill(d, null); return; }
+      el.classList.add("has-out"); out.innerHTML = '<p class="qc__msg qc__wait">Checking the calendar…</p>';
+      fetch("https://www.googleapis.com/calendar/v3/freeBusy?key=" + encodeURIComponent(GCAL_KEY), {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ timeMin: sgt(d, cands[0]).toISOString(), timeMax: sgt(d, Math.max.apply(null, cands) + HOURS).toISOString(), timeZone: "Asia/Singapore", items: [{ id: GCAL_ID }] })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (my !== seq) return;
+        var cal = res.calendars && res.calendars[GCAL_ID];
+        if (!cal || cal.errors) { prefill(d, null); return; } // can't tell: let the form handle it
+        var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; });
+        var free = cands.filter(function (h) { var a = sgt(d, h), z = sgt(d, h + HOURS); return !busy.some(function (b) { return b[0] < z && b[1] > a; }); });
+        if (!free.length) { el.classList.remove("has-out"); out.innerHTML = ""; prefill(d, null); return; }
+        out.innerHTML = '<p class="qc__msg">✓ <b>' + free.length + ' slot' + (free.length > 1 ? "s" : "") + '</b> available! Tap to enquire:</p><div class="qc__pills">' +
+          free.map(function (h) { return '<button type="button" class="qc__pill" data-date="' + d + '" data-h="' + h + '">' + label(h) + ' – ' + label(h + HOURS) + '</button>'; }).join("") + '</div>';
+      }).catch(function () { if (my === seq) { el.classList.remove("has-out"); out.innerHTML = ""; prefill(d, null); } });
+    });
+    out.addEventListener("click", function (e) {
+      var t = e.target.closest(".qc__pill"); if (t) prefill(t.getAttribute("data-date"), t.getAttribute("data-h"));
+    });
+    return el;
+  }
+
+  /* Fill in the enquiry form and jump to it. The form's own date check (site.js) then draws its
+     start-time pills; we tick the one that was tapped. */
+  function prefill(d, h) {
+    closeDrop();
+    var ch = document.getElementById("f-charter"), di = document.getElementById("f-date");
+    if (ch && ch.selectedIndex !== 0) { ch.selectedIndex = 0; ch.dispatchEvent(new Event("change", { bubbles: true })); }
+    di.value = d; di.dispatchEvent(new Event("change", { bubbles: true }));
+    (document.getElementById("f-charter-btn") || di).closest(".field").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!h) return;
+    var tries = 0, iv = setInterval(function () {
+      var box = document.getElementById("f-start-" + h);
+      if (box || ++tries > 40) {
+        clearInterval(iv);
+        if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+    }, 150);
+  }
+
+  document.documentElement.classList.add("qc-on");
+
+  // 1. Over the hero, on every slide (it sits on the hero itself, outside the slides)
+  var hw = document.createElement("div"); hw.className = "qc-hero"; hw.innerHTML = '<div class="wrap"></div>';
+  hw.firstChild.appendChild(build("qc--hero")); hero.appendChild(hw);
+
+  // 2. Header: "Check dates" button (in the nav on desktop, beside the menu button on phones) + a band
+  var hdr = document.querySelector(".site-header"), nav = document.getElementById("site-nav"), tog = hdr && hdr.querySelector(".nav-toggle");
+  if (hdr && nav) {
+    drop = document.createElement("div"); drop.className = "qc-drop"; drop.hidden = true; drop.innerHTML = '<div class="wrap"></div>';
+    drop.firstChild.appendChild(build("qc--drop"));
+    var prog = hdr.querySelector(".hdr-progress"); if (prog) hdr.insertBefore(drop, prog); else hdr.appendChild(drop);
+    var mk = function (cls, text) { var b = document.createElement("button"); b.type = "button"; b.className = "qc-btn " + cls; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Check dates"); b.innerHTML = CAL + "<span>" + text + "</span>"; return b; };
+    btns = [mk("qc-btn--nav", "Check dates"), mk("qc-btn--bar", "Dates")];
+    var cta = nav.querySelector(".btn--pink"); nav.insertBefore(btns[0], cta || null);
+    if (tog) tog.parentNode.insertBefore(btns[1], tog);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var open = drop.hidden; drop.hidden = !open;
+        btns.forEach(function (x) { x.setAttribute("aria-expanded", String(open)); });
+        if (open && tog && document.documentElement.classList.contains("menu-open")) tog.click(); // close the phone menu first
+      });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrop(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      var past = !es[0].isIntersecting;
+      document.documentElement.classList.toggle("qc-past-hero", past);
+      if (!past) closeDrop();
+    }, { rootMargin: "-80px 0px 0px 0px" }).observe(hw);
+  }
+
+  // 3. Footer: same bar at the top of the footer
+  var fw = document.querySelector(".site-footer .wrap");
+  if (fw) fw.insertBefore(build("qc--foot"), fw.firstChild);
+})();
