@@ -745,23 +745,38 @@
 })();
 
 /* Enquiry form: check the chosen date against the bookings Google Calendar (public free/busy only, see tools/google-calendar-setup.md).
-   Charters are 4 hours, up to two a day: morning starts 9, 10 or 11 am; afternoon starts 3 or 4 pm (Singapore time). */
+   Half-day = 4 h starting 9, 10 or 11 am or 3 or 4 pm; Full day = 8 h starting 9, 10 or 11 am (shown as start-time buttons).
+   Any other charter type: just says whether the date has free time (any half-day slot free), no buttons. */
 (function () {
   var GCAL_KEY = "AIzaSyBFr9I7Sb2sWLpUfaDmbtRoZH-VS3OMwSA"; // Google API key, locked to herriotcube.github.io + Calendar API
   var GCAL_ID = "c_blcr7jkkvlam2olfhe9p3jm88g@group.calendar.google.com"; // bookings calendar
-  var STARTS = [9, 10, 11, 15, 16], HOURS = 4;
+  var PLANS = {
+    half: { starts: [9, 10, 11, 15, 16], hours: 4 },
+    full: { starts: [9, 10, 11], hours: 8 },
+    other: { starts: [9, 10, 11, 15, 16], hours: 4, noButtons: true }
+  };
   var input = document.getElementById("f-date");
+  var charter = document.getElementById("f-charter");
   if (!GCAL_KEY || !GCAL_ID || !input || !window.fetch) return;
   var note = document.createElement("div");
   note.className = "avail-note full";
   note.setAttribute("aria-live", "polite");
-  input.closest(".field").insertAdjacentElement("afterend", note);
+  var dateField = input.closest(".field"), guests = document.getElementById("f-guests");
+  var after = guests && dateField.nextElementSibling === guests.closest(".field") ? guests.closest(".field") : dateField;
+  after.insertAdjacentElement("afterend", note); // below the date + guests row
   var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   input.min = today.toISOString().slice(0, 10);
   var seq = 0;
+  function plan() {
+    var v = charter ? charter.value.toLowerCase() : "";
+    if (/half/.test(v)) return PLANS.half;
+    if (/full/.test(v)) return PLANS.full;
+    return PLANS.other;
+  }
   function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
   function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
-  function show(cls, text, free) {
+  function nice(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); }
+  function show(cls, text, free, hours) {
     note.className = "avail-note full" + (cls ? " is-" + cls : "");
     note.innerHTML = "";
     if (!text) return;
@@ -770,36 +785,38 @@
     var row = document.createElement("div"); row.className = "pills avail-slots";
     free.forEach(function (h) {
       var id = "f-start-" + h;
-      row.insertAdjacentHTML("beforeend", '<input type="checkbox" name="start" id="' + id + '" value="' + label(h) + ' to ' + label(h + HOURS) + '"><label for="' + id + '">' + label(h) + ' \u2013 ' + label(h + HOURS) + '</label>');
+      row.insertAdjacentHTML("beforeend", '<input type="checkbox" name="start" id="' + id + '" value="' + label(h) + ' to ' + label(h + hours) + '"><label for="' + id + '">' + label(h) + ' \u2013 ' + label(h + hours) + '</label>');
     });
     note.appendChild(row);
     row.addEventListener("change", function (e) { // one start time at most; tap again to clear it
       if (e.target.checked) row.querySelectorAll("input").forEach(function (x) { if (x !== e.target) x.checked = false; });
     });
   }
-  function nice(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); }
-  input.addEventListener("change", function () {
-    var d = input.value, my = ++seq;
+  function check() {
+    var d = input.value, my = ++seq, pl = plan();
     if (!d) { show("", ""); return; }
     var now = new Date();
-    var cands = STARTS.filter(function (h) { return sgt(d, h) > now; });
+    var cands = pl.starts.filter(function (h) { return sgt(d, h) > now; });
     if (!cands.length) { show("", ""); return; }
+    var last = Math.max.apply(null, cands) + pl.hours;
     show("wait", "Checking the calendar\u2026");
     fetch("https://www.googleapis.com/calendar/v3/freeBusy?key=" + encodeURIComponent(GCAL_KEY), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ timeMin: sgt(d, cands[0]).toISOString(), timeMax: sgt(d, STARTS[STARTS.length - 1] + HOURS).toISOString(), timeZone: "Asia/Singapore", items: [{ id: GCAL_ID }] })
+      body: JSON.stringify({ timeMin: sgt(d, cands[0]).toISOString(), timeMax: sgt(d, last).toISOString(), timeZone: "Asia/Singapore", items: [{ id: GCAL_ID }] })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (my !== seq) return;
       var cal = res.calendars && res.calendars[GCAL_ID];
       if (!cal || cal.errors) { show("", ""); return; }
       var busy = cal.busy.map(function (b) { return [new Date(b.start), new Date(b.end)]; });
       var free = cands.filter(function (h) {
-        var a = sgt(d, h), z = sgt(d, h + HOURS);
+        var a = sgt(d, h), z = sgt(d, h + pl.hours);
         return !busy.some(function (b) { return b[0] < z && b[1] > a; });
       });
-      if (free.length) show("ok", "Good news! We have availability on " + nice(d), free);
+      if (free.length) show("ok", "Good news! We have availability on " + nice(d), pl.noButtons ? null : free, pl.hours);
       else show("no", "Don't give up on your preferred date just yet! Send us your enquiry and we'll do our best to find an available time that works for you.");
     }).catch(function () { if (my === seq) show("", ""); });
-  });
+  }
+  input.addEventListener("change", check);
+  if (charter) charter.addEventListener("change", check);
 })();

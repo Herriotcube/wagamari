@@ -683,6 +683,9 @@ html:not(.js) .tour__card { grid-area: auto; }
   background: var(--white); color: var(--turq); font: 800 15px/1 var(--body); transition: background .2s, transform .3s var(--ease);
 }
 
+/* Food & drinks pills: outline only; start-time pills stay filled */
+.field .pills label { background: transparent; border-color: #14b3ae; }
+.field .pills label::before { background: #14b3ae; color: var(--white); }
 :is(.field, .avail-note) .pills input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--white); }
 :is(.field, .avail-note) .pills input:checked + label::before { content: "✓"; background: var(--pink); color: var(--white); font-size: 12px; transform: rotate(360deg); }
 .field .pills input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; }

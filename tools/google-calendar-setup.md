@@ -2,9 +2,11 @@
 
 The enquiry form asks Google whether the bookings calendar is busy on the chosen date.
 It only ever sees busy/free times, never event names or details.
-Charters are 4 hours, up to two a day. The form checks the start times 9, 10 and 11 am and 3 and 4 pm
-(Singapore time), shows the free ones as buttons to pick, and adds the chosen time to the enquiry.
-Change `STARTS` / `HOURS` in `assets/site.js` to adjust. The calendar should hold charters only.
+What the form offers depends on the Charter choice (the calendar should hold charters only):
+- **Half-day**: 4-hour start times 9, 10, 11 am, 3, 4 pm, shown as buttons.
+- **Full day**: 8-hour start times 9, 10, 11 am, shown as buttons.
+- **Anything else** (Overnight, Not sure yet, ...): no buttons, just "Good news!" if any half-day slot is free, otherwise the "Don't give up" message.
+Adjust `PLANS` in `assets/site.js`. The chosen time is added to the enquiry as "Start time".
 
 ## 1. Share the calendar's free/busy publicly (2 minutes)
 
