@@ -16,10 +16,12 @@
     el.className = "qa qa--" + kind;
     var hd = {
       strip: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong></div>',
+      drop: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong></div>',
+      glass: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong></div>',
       card: '<div class="qa__t"><span class="qa__ic">' + CAL + '</span><span><strong>Is your date free?</strong><small>See open 4-hour slots in seconds</small></span></div>',
       pop: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong><p>Pick a day to see the open 4-hour slots.</p></div>'
     }[kind];
-    el.innerHTML = hd + '<label class="qa__date">' + CAL + '<span class="qa__dv">Pick a date</span><input type="date" min="' + min + '" aria-label="Pick a date"></label><div class="qa__out" aria-live="polite">' + (kind === "strip" ? '<p class="qa__msg qa__hint">See the open 4-hour slots before you enquire.</p>' : "") + '</div>';
+    el.innerHTML = hd + '<label class="qa__date">' + CAL + '<span class="qa__dv">Pick a date</span><input type="date" min="' + min + '" aria-label="Pick a date"></label><div class="qa__out" aria-live="polite">' + (kind === "strip" || kind === "glass" || kind === "drop" ? '<p class="qa__msg qa__hint">See the open 4-hour slots before you enquire.</p>' : "") + '</div>';
     var input = el.querySelector("input"), out = el.querySelector(".qa__out"), dv = el.querySelector(".qa__dv"), seq = 0;
     input.addEventListener("change", function () {
       var d = input.value, my = ++seq;
@@ -45,7 +47,7 @@
     out.addEventListener("click", function (e) {
       var t = e.target.closest("[data-date]"); if (!t) return;
       e.preventDefault(); prefill(t.getAttribute("data-date"), t.getAttribute("data-h"));
-      var pop = document.querySelector(".qa-pop"); if (pop) pop.hidden = true;
+      var pop = document.querySelector(".qa-pop"); if (pop) pop.hidden = true; var dr = document.querySelector(".qa-drop"); if (dr) dr.hidden = true;
     });
     return el;
   }
@@ -73,6 +75,29 @@
       var s = build("strip"), w = document.createElement("div"); w.className = "wrap";
       while (s.firstChild) w.appendChild(s.firstChild); s.appendChild(w);
       document.querySelector(".hero").insertAdjacentElement("afterend", s);
+    } else if (place === "hero") {
+      document.documentElement.classList.add("qa-on-hero");
+      var hero = document.querySelector(".hero");
+      var hw = document.createElement("div"); hw.className = "qa-hero-wrap"; hw.innerHTML = '<div class="wrap"></div>';
+      hw.firstChild.appendChild(build("glass")); hero.appendChild(hw);
+      // footer version
+      var ft = build("glass"); ft.classList.add("qa--foot");
+      ft.querySelector(".qa__hd").innerHTML = "<small>Still deciding?</small><strong>Check a date</strong>";
+      var fw = document.querySelector(".site-footer .wrap"); fw.insertBefore(ft, fw.firstChild);
+      // header version
+      var hdr = document.querySelector(".site-header"), nav = document.getElementById("site-nav"), tog = hdr.querySelector(".nav-toggle");
+      var drop = document.createElement("div"); drop.className = "qa-drop"; drop.hidden = true; drop.innerHTML = '<div class="wrap"></div>';
+      drop.firstChild.appendChild(build("drop"));
+      hdr.querySelector(".hdr-progress").insertAdjacentElement("beforebegin", drop);
+      var mk = function (cls) { var b = document.createElement("button"); b.type = "button"; b.className = "qa-hdr-btn " + cls; b.setAttribute("aria-expanded", "false"); b.innerHTML = CAL + "<span>Dates</span>"; b.setAttribute("aria-label", "Check dates"); return b; };
+      var b1 = mk(""), b2 = mk("qa-hdr-ic");
+      nav.insertBefore(b1, nav.querySelector(".btn--pink")); tog.insertAdjacentElement("beforebegin", b2);
+      [b1, b2].forEach(function (b) { b.addEventListener("click", function () { drop.hidden = !drop.hidden; b1.setAttribute("aria-expanded", String(!drop.hidden)); b2.setAttribute("aria-expanded", String(!drop.hidden)); }); });
+      new IntersectionObserver(function (es) {
+        var past = !es[0].isIntersecting;
+        document.documentElement.classList.toggle("qa-past-hero", past);
+        if (!past) { drop.hidden = true; b1.setAttribute("aria-expanded", "false"); b2.setAttribute("aria-expanded", "false"); }
+      }, { rootMargin: "-80px 0px 0px 0px" }).observe(hw);
     } else if (place === "card") {
       document.querySelector("#charters .head").insertAdjacentElement("afterend", build("card"));
     } else {
