@@ -16,12 +16,12 @@
     el.className = "qa qa--" + kind;
     var hd = {
       strip: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong></div>',
-      drop: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong></div>',
-      glass: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong></div>',
+      drop: '<div class="qa__hd"><strong>Check your dates</strong></div>',
+      glass: '<div class="qa__hd"><strong>Check your dates</strong></div>',
       card: '<div class="qa__t"><span class="qa__ic">' + CAL + '</span><span><strong>Is your date free?</strong><small>See open 4-hour slots in seconds</small></span></div>',
       pop: '<div class="qa__hd"><small>Quick check</small><strong>Is your date free?</strong><p>Pick a day to see the open 4-hour slots.</p></div>'
     }[kind];
-    el.innerHTML = hd + '<label class="qa__date">' + CAL + '<span class="qa__dv">Pick a date</span><input type="date" min="' + min + '" aria-label="Pick a date"></label><div class="qa__out" aria-live="polite">' + (kind === "strip" || kind === "glass" || kind === "drop" ? '<p class="qa__msg qa__hint">See the open 4-hour slots before you enquire.</p>' : "") + '</div>';
+    el.innerHTML = hd + '<label class="qa__date">' + CAL + '<span class="qa__dv">Pick a date</span><input type="date" min="' + min + '" aria-label="Pick a date"></label><div class="qa__out" aria-live="polite">' + (kind === "strip" ? '<p class="qa__msg qa__hint">See the open 4-hour slots before you enquire.</p>' : "") + '</div>';
     var input = el.querySelector("input"), out = el.querySelector(".qa__out"), dv = el.querySelector(".qa__dv"), seq = 0;
     input.addEventListener("change", function () {
       var d = input.value, my = ++seq;
@@ -82,7 +82,7 @@
       hw.firstChild.appendChild(build("glass")); hero.appendChild(hw);
       // footer version
       var ft = build("glass"); ft.classList.add("qa--foot");
-      ft.querySelector(".qa__hd").innerHTML = "<small>Still deciding?</small><strong>Check a date</strong>";
+      ft.querySelector(".qa__hd").innerHTML = "<strong>Check your dates</strong>";
       var fw = document.querySelector(".site-footer .wrap"); fw.insertBefore(ft, fw.firstChild);
       // header version
       var hdr = document.querySelector(".site-header"), nav = document.getElementById("site-nav"), tog = hdr.querySelector(".nav-toggle");
