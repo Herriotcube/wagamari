@@ -451,7 +451,7 @@
       var rows = [["Charter", o.charter], ["Date", o.date ? new Date(o.date + "T00:00").toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : ""], ["Guests", o.guests], ["Food & drinks", o.food]];
       done.querySelector(".form-done__sum").innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return "<li><span>" + r[0] + "</span><b>" + esc(r[1]) + "</b></li>"; }).join("");
       done.hidden = false; form.classList.add("is-done");
-      var card = done.querySelector(".form-done__card"); if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      var card = done.querySelector(".form-done__card"); if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: card.offsetHeight > window.innerHeight - 110 ? "start" : "center" });
       requestAnimationFrame(function () { done.classList.add("is-on"); done.focus(); });
     };
     var hideDone = function () { done.classList.remove("is-on"); form.classList.remove("is-done"); setTimeout(function () { done.hidden = true; }, 300); };

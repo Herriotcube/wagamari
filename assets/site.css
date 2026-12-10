@@ -856,12 +856,17 @@ html:not(.js) .tour__card { grid-area: auto; }
 .form-done:focus { outline: none; }
 .form-done__card { width: min(440px, 100%); max-height: 100%; overflow: auto; background: var(--white); border-radius: 24px; padding: clamp(22px, 3vw, 34px); text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,.35); transform: translateY(14px) scale(.97); transition: transform .4s cubic-bezier(.2,.9,.3,1.2); }
 .form-done.is-on .form-done__card { transform: none; }
-.form-done__icon { width: 64px; height: 64px; margin: 0 auto 12px; }
-.form-done__icon svg { width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.form-done__icon circle { stroke: var(--turq); stroke-width: 3; fill: rgba(25,198,193,.12); stroke-dasharray: 151; stroke-dashoffset: 151; }
-.form-done__icon path { stroke: var(--navy); stroke-width: 4; stroke-dasharray: 40; stroke-dashoffset: 40; }
-.form-done.is-on .form-done__icon circle { animation: fd-draw .6s .1s ease-out forwards; }
-.form-done.is-on .form-done__icon path { animation: fd-draw .4s .6s ease-out forwards; }
+.form-done__card { scroll-margin-top: 96px; }
+.form-done__icon { position: relative; width: 96px; height: 96px; margin: 0 auto 14px; }
+@media (max-width: 560px) { .form-done__icon { width: 80px; height: 80px; margin-bottom: 12px; } .form-done__badge { width: 30px; height: 30px; } }
+.form-done__icon img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--turq), 0 10px 24px rgba(7,26,56,.22); transform: scale(.85); opacity: 0; }
+.form-done__badge { position: absolute; right: -6px; bottom: -4px; width: 34px; height: 34px; fill: none; stroke-linecap: round; stroke-linejoin: round; transform: scale(0); }
+.form-done__icon .form-done__badge circle { fill: var(--turq); stroke: var(--white); stroke-width: 4; }
+.form-done__icon .form-done__badge path { stroke: var(--white); stroke-width: 5; stroke-dasharray: 40; stroke-dashoffset: 40; }
+.form-done.is-on .form-done__icon img { animation: fd-pop .5s .1s cubic-bezier(.2,.9,.3,1.2) forwards; }
+.form-done.is-on .form-done__badge { animation: fd-pop .35s .55s cubic-bezier(.2,.9,.3,1.4) forwards; }
+.form-done.is-on .form-done__badge path { animation: fd-draw .35s .8s ease-out forwards; }
+@keyframes fd-pop { to { transform: none; opacity: 1; } }
 @keyframes fd-draw { to { stroke-dashoffset: 0; } }
 .form-done__eyebrow { margin: 0; font: 800 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
 .form-done h3 { margin: 8px 0 8px; font: 900 clamp(24px, 3vw, 30px)/1.05 var(--display); text-transform: uppercase; color: var(--navy); }
@@ -874,7 +879,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 .form-done__sum b { color: var(--navy); text-align: right; }
 .form-done__small { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
 .form-done__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-@media (prefers-reduced-motion: reduce) { .form-done, .form-done__card { transition: none; } .form-done__icon circle, .form-done__icon path { animation: none !important; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .form-done, .form-done__card { transition: none; } .form-done__icon img, .form-done__badge, .form-done__badge path { animation: none !important; transform: none; opacity: 1; stroke-dashoffset: 0; } }
 .footer__legal { display: inline-flex; gap: 22px; }
 .footer__legal a { color: inherit; text-decoration: none; transition: color .2s; }
 .footer__legal a:hover { color: var(--turq); }
