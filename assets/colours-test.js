@@ -114,3 +114,22 @@
     if (fromLink) say('Showing colours from a shared link.');
   });
 })();
+
+/* Phones: fade the floating WhatsApp and Colours buttons while the hero's bottom controls
+   ("Check your dates" and the slide dots) are under them, so nothing sits on top */
+(function floatsAside() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', floatsAside); return; }
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var mq = window.matchMedia('(max-width: 860px)'), root = document.documentElement, raf = 0;
+  function check() {
+    raf = 0;
+    var b = hero.getBoundingClientRect().bottom, vh = window.innerHeight;
+    var off = mq.matches && b - 150 < vh && b > vh - 90;
+    root.classList.toggle('floats-off', off);
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(check); }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  check();
+})();
