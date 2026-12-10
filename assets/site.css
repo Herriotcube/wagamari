@@ -340,7 +340,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .no-pin .isle { scroll-snap-align: start; }
 
 /* ---------- The yacht ---------- */
-.lg-hero { position: relative; overflow: hidden; border-radius: 24px; min-height: clamp(520px, 74vh, 760px); display: grid; grid-template-rows: 1fr auto; background: var(--navy); color: #fff; isolation: isolate; }
+.lg-hero { position: relative; overflow: hidden; border-radius: 24px; min-height: clamp(520px, 74vh, 760px); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; background: var(--navy); color: #fff; isolation: isolate; }
 .lg-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.04); transition: transform 8s ease-out; }
 .lg-hero.in .lg-hero__img { transform: none; }
 .lg-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(8, 26, 56, .82) 0%, rgba(8, 26, 56, .45) 45%, rgba(8, 26, 56, 0) 75%), linear-gradient(0deg, rgba(8, 26, 56, .7) 0%, rgba(8, 26, 56, 0) 40%); }

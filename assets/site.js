@@ -683,20 +683,39 @@
   place(); window.addEventListener("resize", place); window.addEventListener("load", place);
 })();
 
-/* Instagram handle: shrink to fit when a phone's text-size setting makes it wider than the screen */
+/* Big headings: shrink to fit when a word is wider than its box (narrow phones, enlarged text size) */
 (function () {
-  var h = document.querySelector(".ig-handle");
-  if (!h) return;
-  var box = h.parentElement;
-  function fit() {
+  var hs = [].slice.call(document.querySelectorAll("main h1, main h2, main h3, .ig-handle"));
+  if (!hs.length) return;
+  var lastW = 0;
+  function fitOne(h) {
     h.style.fontSize = "";
-    var need = Math.max(h.scrollWidth, h.getBoundingClientRect().width), room = box.clientWidth;
-    if (need > room) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / need * 0.98).toFixed(2) + "px";
+    // Grid/flex parents can stretch to fit a long word, so take the tightest ancestor's content box
+    var r0 = h.getBoundingClientRect(), L = -Infinity, R = Infinity;
+    for (var a = h.parentElement; a && a !== document.body; a = a.parentElement) {
+      var cs = getComputedStyle(a), r = a.getBoundingClientRect();
+      if (r.width) {
+        L = Math.max(L, r.left + a.clientLeft + parseFloat(cs.paddingLeft));
+        R = Math.min(R, r.left + a.clientLeft + a.clientWidth - parseFloat(cs.paddingRight));
+      }
+      if (cs.overflowX !== "visible") break;
+    }
+    var room = Math.min(h.clientWidth, R - L), need = Math.max(h.scrollWidth, r0.width);
+    if (!room || need <= room + 1) return;
+    h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / need * 0.97).toFixed(2) + "px";
   }
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  window.addEventListener("load", fit);
-  window.addEventListener("resize", fit);
+  function fit(force) {
+    var w = document.documentElement.clientWidth;
+    if (!force && w === lastW) return;
+    lastW = w;
+    // Phones and small tablets only: on desktop the big headings are meant to run wide
+    if (w > 860) { hs.forEach(function (h) { h.style.fontSize = ""; }); return; }
+    hs.forEach(fitOne);
+  }
+  fit(true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(true); });
+  window.addEventListener("load", function () { fit(true); });
+  window.addEventListener("resize", function () { fit(false); });
 })();
 
 /* Tap a photo to see it full size (Getting here photos) */
