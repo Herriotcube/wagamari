@@ -155,3 +155,11 @@ html.ct-metal .page-hero .waves { opacity: .07; }
 /* Metal themes: the footer glow uses the steel blue and gold so it shows as clearly as the main site's turquoise glow */
 html.ct-metal .site-footer { background: radial-gradient(80% 80% at 50% 112%, color-mix(in srgb, color-mix(in srgb, var(--ocean) 65%, var(--aqua)) 75%, transparent) 0%, color-mix(in srgb, var(--ocean) 50%, transparent) 40%, transparent 75%), radial-gradient(40% 30% at 50% 108%, color-mix(in srgb, var(--pink) 30%, transparent) 0%, transparent 100%), radial-gradient(45% 35% at 12% 0%, color-mix(in srgb, var(--pink) 6%, transparent) 0%, transparent 70%), var(--deep); }
 html.ct-metal .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 42%, transparent); }
+
+/* ---------- Phones: hero fixes (2026-12-10) ---------- */
+/* Floating buttons step aside while the hero's date check and slide dots are under them (colours-test.js) */
+.wa-float, .ct-toggle { transition: opacity .25s, transform .25s, visibility 0s; }
+html.floats-off .wa-float, html.floats-off .ct-toggle[aria-expanded="false"] { opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
+/* Outlined headline words: a soft shadow so they read on busy photos; BBQ is solid gold */
+.hero h1 .outline, .slide--own .own__item { filter: drop-shadow(0 2px 10px rgba(4, 14, 30, .55)); }
+.slide--own .own__item .pink { color: var(--pink); -webkit-text-stroke: 0; font-family: var(--display); }
