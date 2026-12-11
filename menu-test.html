@@ -29,7 +29,7 @@
 <script src="assets/colours-test.js?v=4"></script>
 <link rel="stylesheet" href="assets/quick-check.css?v=10">
 <link rel="stylesheet" href="assets/date-picker.css?v=2">
-<link rel="stylesheet" href="assets/menu.css?v=25">
+<link rel="stylesheet" href="assets/menu.css?v=27">
 </head>
 <body data-qc-enquire="colours-test.html">
 <header class="site-header is-solid">
@@ -155,6 +155,7 @@
   </div>
 </section>
 
+<div class="mwin" aria-hidden="true"><img src="assets/img/ft-slushy.jpg" alt="" loading="lazy" decoding="async"><p>Slushies</p></div>
 <section class="msec mslush" id="slushies">
   <div class="wrap">
     <div class="mslush__top">
@@ -183,6 +184,7 @@
   </div>
 </section>
 
+<div class="mwin" aria-hidden="true"><img src="assets/img/food-charcuterie.jpg" alt="" loading="lazy" decoding="async"><p>Drinks</p></div>
 <section class="msec mdrinks" id="drinks">
   <div class="wrap">
     <div class="mhead rv">
@@ -398,6 +400,66 @@
   var ticking = false;
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); frame();
+})();
+</script>
+<script>
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var secs = [].slice.call(document.querySelectorAll(".msec, .mwin"));
+  if (secs.length < 2) return;
+  var wins = [].slice.call(document.querySelectorAll(".mwin"));
+  var lite = matchMedia("(max-width: 860px)").matches;
+  var pins = secs.slice(0, -1), dims = [];
+  secs.forEach(function (s, i) { s.style.setProperty("--z", i + 1); });
+  pins.forEach(function (s) {
+    s.classList.add("stk");
+    var d = document.createElement("div"); d.className = "msec__dim"; d.setAttribute("aria-hidden", "true");
+    s.appendChild(d); dims.push(d);
+  });
+  secs[secs.length - 1].style.setProperty("--z", secs.length);
+  /* pin each section when its bottom edge reaches the bottom of the screen */
+  function tops() { var vh = innerHeight; pins.forEach(function (s) { var t = Math.min(0, vh - s.offsetHeight); s.style.top = t + "px"; s.style.transformOrigin = "50% " + Math.round(vh / 2 - t) + "px"; }); }
+  function paint() {
+    ticking = false;
+    var vh = innerHeight;
+    pins.forEach(function (s, i) {
+      var t = secs[i + 1].getBoundingClientRect().top;
+      var p = Math.max(0, Math.min(1, 1 - t / vh));
+      s.style.transform = p > 0 ? "scale(" + (1 - (lite ? .03 : .055) * p).toFixed(4) + ")" : "";
+      dims[i].style.opacity = (.5 * p).toFixed(3);
+    });
+    /* photo windows: the photo drifts slower than the page, the big word slides sideways */
+    wins.forEach(function (w) {
+      var r = w.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var c = (r.top + r.height / 2 - vh / 2) / vh;
+      w.querySelector("img").style.transform = "translateY(" + (c * -18).toFixed(2) + "%) scale(" + (1.06 + Math.abs(c) * .06).toFixed(4) + ")";
+      w.querySelector("p").style.transform = "translate(calc(-50% + " + (c * -26).toFixed(2) + "vw), -50%)";
+    });
+  }
+  var ticking = false;
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  tops(); paint();
+  /* pinned sections report their stuck position, so jump links work out where each section really starts */
+  var hero = document.querySelector(".page-hero"), mnav = document.querySelector(".mnav");
+  function startOf(el) {
+    var y = hero.offsetTop + hero.offsetHeight + mnav.offsetHeight;
+    for (var i = 0; i < secs.length && secs[i] !== el; i++) y += secs[i].offsetHeight;
+    return y - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+  }
+  function jump(id, smooth) {
+    var el = id && document.getElementById(id);
+    if (!el || secs.indexOf(el) < 0 || !hero || !mnav) return false;
+    scrollTo({ top: startOf(el), behavior: smooth ? "smooth" : "auto" });
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && jump(a.getAttribute("href").slice(1), true)) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); }
+  });
+  if (location.hash) addEventListener("load", function () { var h = location.hash.slice(1); [60, 500, 1200].forEach(function (t) { setTimeout(function () { if (scrollY > 0 || t === 60) jump(h, false); }, t); }); });
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", function () { tops(); req(); });
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { tops(); req(); }); pins.forEach(function (s) { ro.observe(s); }); }
 })();
 </script>
 </body>
