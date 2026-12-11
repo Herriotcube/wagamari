@@ -290,7 +290,7 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
   .bpick.is-on .bpick__pdf, .bpick.is-on .madd { flex: 1 1 0; justify-content: center; padding: 11px 10px; font-size: 11px; text-align: center; }
   .bpick.is-on .madd::before { display: none; }
 }
-html.bpick-in .wa-float, html.bpick-in .ct-toggle[aria-expanded="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
+html.bpick-in:has(.mbuf.is-picking) .wa-float, html.bpick-in:has(.mbuf.is-picking) .ct-toggle[aria-expanded="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
 /* Stacked sheets: each section pins when its end reaches the bottom of the screen, the next slides up over it
    on a rounded edge and the pinned one sinks back (script at the end of menu.html) */
 .msec.stk, .mwin.stk { position: sticky; z-index: var(--z); overflow: clip; transform-origin: 50% 0; }
@@ -304,3 +304,19 @@ html.bpick-in .wa-float, html.bpick-in .ct-toggle[aria-expanded="false"] { opaci
 .mwin::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7, 26, 56, .4), rgba(7, 26, 56, .12) 40%, rgba(7, 26, 56, .55)); }
 .mwin p { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); color: #fff; font: 900 clamp(56px, 11vw, 170px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.035em; white-space: nowrap; text-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
 @media (max-width: 860px) { .mwin { height: 46vh; min-height: 280px; } }
+/* Desktop: heading lines up with the top of the photo, legend + 3-day note end level with its bottom */
+@media (min-width: 861px) {
+  .bpanel__top { align-items: stretch; }
+  .bpanel__top .bpanel__head { grid-template-rows: auto auto 1fr; align-content: stretch; }
+  .bpanel__top .bkey { align-self: end; }
+  .bpanel__top .bkey .mnote { margin-bottom: 0; }
+}
+/* Picking starts with "Start my selection"; until then no ticks and no sticky bar */
+.mbuf:not(.is-picking) input.pick { display: none; }
+.mbuf:not(.is-picking) .bcat li.is-pickable { cursor: default; }
+.bstart { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 22px; border: 0; border-radius: 999px; background: var(--pink); color: var(--on-pink, #fff); font: 800 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; transition: transform .2s; }
+.bstart::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; box-shadow: inset 0 0 0 2.5px var(--pink), inset 0 0 0 8px currentColor; }
+.bstart:hover, .bstart:focus-visible { transform: translateY(-2px); }
+.is-picking .bstart { display: none; }
+.bpick__x { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 10px; padding: 0; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 50%; background: none; color: var(--white); font: 400 18px/1 var(--body); vertical-align: middle; cursor: pointer; }
+.bpick__x:hover, .bpick__x:focus-visible { background: rgba(255, 255, 255, .14); border-color: var(--white); }
