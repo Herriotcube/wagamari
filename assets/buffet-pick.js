@@ -3,7 +3,6 @@
 (function () {
   var panels = [].slice.call(document.querySelectorAll(".mbuf .bpanel"));
   var bar = document.querySelector(".bpick");
-  if (bar) bar.classList.add("is-on");
   if (!panels.length || !bar) return;
   var KEY = "wm-buffet";
   var saved = {};
@@ -37,7 +36,7 @@
         li.classList.add("is-pickable");
         /* tap anywhere on the row; tapping the picked dish again clears it */
         li.addEventListener("click", function (e) {
-          if (e.target === r) return;
+          if (!picking || e.target === r) return;
           if (r.checked) { r.checked = false; } else { r.checked = true; }
           r.dispatchEvent(new Event("change", { bubbles: true }));
         });
@@ -56,6 +55,38 @@
     });
   });
 
+  /* nothing is pickable until the guest presses "Start my selection"; the bar's × clears every pick and closes it */
+  var sec = document.querySelector(".mbuf"), picking = false;
+  var xBtn = document.createElement("button");
+  xBtn.type = "button"; xBtn.className = "bpick__x"; xBtn.setAttribute("aria-label", "Clear all picks and close"); xBtn.innerHTML = "&times;";
+  bar.querySelector(".bpick__info").insertBefore(xBtn, bar.querySelector(".bpick__bar"));
+  var starts = panels.map(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "bstart"; b.textContent = "Start my selection";
+    (p.querySelector(".bkey") || p.querySelector(".bpanel__head")).appendChild(b);
+    b.addEventListener("click", function () {
+      setPicking(true);
+      var first = p.querySelector(".bcat");
+      if (first) first.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      var r = p.querySelector("input.pick"); if (r) setTimeout(function () { r.focus({ preventScroll: true }); }, 400);
+    });
+    return b;
+  });
+  function setPicking(on) {
+    picking = on;
+    sec.classList.toggle("is-picking", on);
+    bar.classList.toggle("is-on", on);
+    panels.forEach(function (p) { [].forEach.call(p.querySelectorAll("input.pick"), function (r) { r.disabled = !on; }); });
+    update();
+  }
+  xBtn.addEventListener("click", function () {
+    [].forEach.call(sec.querySelectorAll("input.pick"), function (r) { r.checked = false; });
+    [].forEach.call(sec.querySelectorAll("li.is-picked"), function (li) { li.classList.remove("is-picked"); });
+    saved = {};
+    try { localStorage.removeItem(KEY + "-all"); } catch (e) {}
+    setPicking(false);
+  });
+
   var countEl = bar.querySelector(".bpick__count"), menuEl = bar.querySelector(".bpick__menu");
   var fill = bar.querySelector(".bpick__fill"), addBtn = bar.querySelector(".bpick__add"), pdfBtn = bar.querySelector(".bpick__pdf");
   var addLabel = addBtn.querySelector("span");
@@ -66,12 +97,13 @@
     countEl.textContent = got + " of " + all + " dishes chosen";
     fill.style.width = (100 * got / all) + "%";
     bar.classList.toggle("is-done", got === all);
-    addLabel.textContent = "Add Menu " + m.menu + " to my enquiry";
+    addLabel.textContent = picking ? "Add Menu " + m.menu + " to my enquiry" : "Add a buffet to my enquiry";
     pdfBtn.disabled = got === 0;
   }
   document.querySelector(".btabs").addEventListener("click", function () { setTimeout(update, 0); });
   document.querySelector(".btabs").addEventListener("keydown", function () { setTimeout(update, 0); });
   addBtn.addEventListener("click", function () {
+    if (!picking) return;
     var m = menuOf(active());
     try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {}
   });
@@ -83,7 +115,7 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   });
-  update();
+  setPicking(Object.keys(saved).some(function (k) { return saved[k] && Object.keys(saved[k]).length; }));
   /* hide floating buttons (WhatsApp, colour panel) while the sticky picks bar is on screen */
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
     document.documentElement.classList.toggle("bpick-in", e[0].isIntersecting);
