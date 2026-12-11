@@ -234,7 +234,7 @@ html.ct-metal .mend .turq { color: var(--pink); }
 .gcar__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 22px; aspect-ratio: 5 / 4; box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--navy) 65%, transparent); }
 .gcar__track::-webkit-scrollbar { display: none; }
 .gcar__track:focus-visible { outline: 3px solid var(--turq); outline-offset: 3px; }
-.gcar__slide { flex: 0 0 100%; margin: 0; position: relative; scroll-snap-align: start; }
+.gcar__slide { flex: 0 0 100%; margin: 0; position: relative; overflow: hidden; scroll-snap-align: start; }
 .gcar__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gcar__nav { position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--white) 88%, transparent); color: var(--navy); font: 400 30px/1 var(--body); padding-bottom: 4px; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5); transition: background .2s; }
 .gcar__nav:hover { background: var(--white); }
