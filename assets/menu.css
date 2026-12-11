@@ -318,5 +318,5 @@ html.bpick-in:has(.mbuf.is-picking) .wa-float, html.bpick-in:has(.mbuf.is-pickin
 .mbbq__txt { position: relative; z-index: 3; }
 @media (min-width: 861px) {
   .mbbq h2, .mbbq h2 em { white-space: nowrap; }
-  .mbbq h2 em { -webkit-text-stroke: 12px var(--foam); paint-order: stroke fill; }
+  .mbbq h2, .mbbq h2 em { -webkit-text-stroke: 12px var(--foam); paint-order: stroke fill; }
 }
