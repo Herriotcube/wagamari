@@ -144,8 +144,8 @@ html.ct-metal .ck { background: color-mix(in srgb, var(--white) 45%, transparent
 
 /* "Check dates" tab (quick-check.js, colour test copy) hangs under the logo: keep the section pills clear of it */
 html.qc-past-hero .mnav__in { padding-left: 180px; }
+.mnav__in { transition: padding-left .25s var(--ease); }
 @media (max-width: 860px) {
   html.qc-past-hero .mnav__in { padding-left: 0; }
   html.qc-past-hero .mnav { top: calc(var(--hdr, 72px) + 44px); }
-  html.qc-past-hero .page-hero--slim { padding-top: calc(env(safe-area-inset-top, 0px) + 150px); }
 }

@@ -87,11 +87,13 @@
 
   document.documentElement.classList.add("qc-on");
 
-  // 1. Over the hero, on every slide (it sits on the hero itself, outside the slides). No hero: the tab shows from the start.
+  // 1. Over the hero, on every slide (it sits on the hero itself, outside the slides).
+  // Pages with no carousel hero (menu page): the tab appears once their page heading has scrolled away.
   var hw = null;
   if (hero) { hw = document.createElement("div"); hw.className = "qc-hero"; hw.innerHTML = '<div class="wrap"></div>';
     hw.firstChild.appendChild(build("qc--hero")); hero.appendChild(hw); }
-  else document.documentElement.classList.add("qc-past-hero");
+  var watch = hw || document.querySelector(".page-hero");
+  if (!watch) document.documentElement.classList.add("qc-past-hero");
 
   // 2. Header: "Check dates" button (in the nav on desktop, beside the menu button on phones) + a band
   var hdr = document.querySelector(".site-header"), nav = document.getElementById("site-nav"), tog = hdr && hdr.querySelector(".nav-toggle");
@@ -115,11 +117,11 @@
       } });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrop(); });
-    if (hw && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    if (watch && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
       var past = !es[0].isIntersecting;
       document.documentElement.classList.toggle("qc-past-hero", past);
       if (!past) closeDrop();
-    }, { rootMargin: "-80px 0px 0px 0px" }).observe(hw);
+    }, { rootMargin: "-80px 0px 0px 0px" }).observe(watch);
     // Hide the tab from the enquiry form down (form has its own date check; footer has its own quick check)
     var stop = document.getElementById("enquire") || document.getElementById("signup") || document.querySelector(".site-footer"), qcT = 0;
     if (stop) {
