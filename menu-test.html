@@ -29,7 +29,7 @@
 <script src="assets/colours-test.js?v=4"></script>
 <link rel="stylesheet" href="assets/quick-check.css?v=10">
 <link rel="stylesheet" href="assets/date-picker.css?v=2">
-<link rel="stylesheet" href="assets/menu.css?v=19">
+<link rel="stylesheet" href="assets/menu.css?v=20">
 </head>
 <body data-qc-enquire="colours-test.html">
 <header class="site-header is-solid">
@@ -67,7 +67,7 @@
 </section>
 
 <nav class="mnav" aria-label="Menu sections">
-  <div class="wrap mnav__in"><a href="#bbq">BBQ</a><a href="#buffet">Buffets</a><a href="#drinks">Drinks</a><a href="#slushies">Slushies</a><a href="#grill">Grill</a></div>
+  <div class="wrap mnav__in"><a href="#bbq">BBQ</a><a href="#buffet">Buffets</a><a href="#grill">Grill</a><a href="#drinks">Drinks</a><a href="#slushies">Slushies</a></div>
 </nav>
 
 <section class="msec mbbq" id="bbq">
@@ -123,6 +123,33 @@
     <p class="blegend"><span><i class="tg tg--c" title="Chef's recommendation" aria-label="Chef's recommendation">★</i> Chef's recommendation</span><span><i class="tg tg--v" title="Can be made vegetarian or vegan" aria-label="Can be made vegetarian or vegan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></svg></i> Can be made vegetarian or vegan, just ask</span><span><i class="tg tg--p" title="Contains prawn or squid" aria-label="Contains prawn or squid">P</i> Contains prawn or squid</span></p>
     <p class="mnote">Please order the buffet at least 3 days before your charter.</p>
       <a class="madd" href="colours-test.html?food=halal#enquire">Add a buffet to my enquiry</a>
+  </div>
+</section>
+
+<section class="msec mgrill" id="grill">
+  <div class="wrap mgrill__in">
+    <div class="mgrill__copy rv">
+      <h2><span class="mgrill__vh">You bring it, </span><em>we grill it!</em></h2>
+      <p class="mlead">Your food, our grill! Bring along your favourite ingredients and let our crew take care of the cooking while you sit back and enjoy the experience.</p>
+      <p class="mgrill__price">S$150<small>grill service fee</small></p>
+      <ul class="mgrill__list">
+        <li>You bring the food, we do the cooking</li>
+        <li>Cooked at anchor, while you swim and relax</li>
+        <li>No corkage on anything you bring</li>
+      </ul>
+      <a class="madd" href="colours-test.html?food=grill#enquire">Add the grill service to my enquiry</a>
+    </div>
+    <div class="gcar rv" aria-roledescription="carousel" aria-label="Food cooked on our grill">
+      <p class="gcar__over" aria-hidden="true">You bring it</p>
+      <div class="gcar__track" tabindex="0">
+        <figure class="gcar__slide"><img src="assets/img/grill-seafood.jpg" alt="Scallops, clams and lobster tails on the grill by the sea" width="1200" height="989" loading="lazy" decoding="async"></figure>
+        <figure class="gcar__slide"><img src="assets/img/grill-tomahawk.jpg" alt="Tomahawk steak on the grill" width="1200" height="1026" loading="lazy" decoding="async"></figure>
+        <figure class="gcar__slide"><img src="assets/img/grill-pizza.jpg?v=2" alt="Two pizzas on the grill at sunset, at anchor off the beach" width="1458" height="1079" loading="lazy" decoding="async"></figure>
+      </div>
+      <button class="gcar__nav gcar__prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="gcar__nav gcar__next" type="button" aria-label="Next photo">&#8250;</button>
+      <div class="gcar__dots"></div>
+    </div>
   </div>
 </section>
 
@@ -209,33 +236,6 @@
     </div>
     <p class="mslush__ask">Like something else? Just ask. We can make pretty much anything in this machine.</p>
     <div class="madd-wrap"><a class="madd" href="colours-test.html?food=slushy#enquire">Add cocktails to my enquiry</a></div>
-  </div>
-</section>
-
-<section class="msec mgrill" id="grill">
-  <div class="wrap mgrill__in">
-    <div class="mgrill__copy rv">
-      <h2><span class="mgrill__vh">You bring it, </span><em>we grill it!</em></h2>
-      <p class="mlead">Your food, our grill! Bring along your favourite ingredients and let our crew take care of the cooking while you sit back and enjoy the experience.</p>
-      <p class="mgrill__price">S$150<small>grill service fee</small></p>
-      <ul class="mgrill__list">
-        <li>You bring the food, we do the cooking</li>
-        <li>Cooked at anchor, while you swim and relax</li>
-        <li>No corkage on anything you bring</li>
-      </ul>
-      <a class="madd" href="colours-test.html?food=grill#enquire">Add the grill service to my enquiry</a>
-    </div>
-    <div class="gcar rv" aria-roledescription="carousel" aria-label="Food cooked on our grill">
-      <p class="gcar__over" aria-hidden="true">You bring it</p>
-      <div class="gcar__track" tabindex="0">
-        <figure class="gcar__slide"><img src="assets/img/grill-seafood.jpg" alt="Scallops, clams and lobster tails on the grill by the sea" width="1200" height="989" loading="lazy" decoding="async"></figure>
-        <figure class="gcar__slide"><img src="assets/img/grill-tomahawk.jpg" alt="Tomahawk steak on the grill" width="1200" height="1026" loading="lazy" decoding="async"></figure>
-        <figure class="gcar__slide"><img src="assets/img/grill-pizza.jpg?v=2" alt="Two pizzas on the grill at sunset, at anchor off the beach" width="1458" height="1079" loading="lazy" decoding="async"></figure>
-      </div>
-      <button class="gcar__nav gcar__prev" type="button" aria-label="Previous photo">&#8249;</button>
-      <button class="gcar__nav gcar__next" type="button" aria-label="Next photo">&#8250;</button>
-      <div class="gcar__dots"></div>
-    </div>
   </div>
 </section>
 
