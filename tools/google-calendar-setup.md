@@ -24,7 +24,7 @@ Adjust `PLANS` in `assets/site.js`. The chosen time is added to the enquiry as "
 3. **APIs & Services → Library**, search **Google Calendar API**, click **Enable**.
 4. **APIs & Services → Credentials → Create credentials → API key**. Copy the key.
 5. Click the new key to edit it:
-   - **Application restrictions**: *Websites*. Add `https://herriotcube.github.io/*`,
+   - **Application restrictions**: *Websites*. Add `https://wagamari.com/*`, `https://www.wagamari.com/*`, `https://herriotcube.github.io/*`,
      `https://wagamari.com/*` and `https://www.wagamari.com/*`.
    - **API restrictions**: *Restrict key* → tick only **Google Calendar API**.
    - Save.

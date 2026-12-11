@@ -857,7 +857,7 @@
    Half-day = 4 h starting 9, 10 or 11 am or 3 or 4 pm; Full day = 8 h starting 9, 10 or 11 am (shown as start-time buttons).
    Any other charter type: just says whether the date has free time (any half-day slot free), no buttons. */
 (function () {
-  var GCAL_KEY = "AIzaSyBFr9I7Sb2sWLpUfaDmbtRoZH-VS3OMwSA"; // Google API key, locked to herriotcube.github.io + Calendar API
+  var GCAL_KEY = "AIzaSyBFr9I7Sb2sWLpUfaDmbtRoZH-VS3OMwSA"; // Google API key, locked to wagamari.com, www.wagamari.com and herriotcube.github.io + Calendar API
   var GCAL_ID = "c_blcr7jkkvlam2olfhe9p3jm88g@group.calendar.google.com"; // bookings calendar
   var PLANS = {
     half: { starts: [9, 10, 11, 15, 16], hours: 4 },
