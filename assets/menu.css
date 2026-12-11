@@ -207,3 +207,23 @@ html.qc-past-hero .mnav__in { padding-left: 180px; }
 }
 .btabs button b i { font-style: normal; }
 html.ct-metal .mend .turq { color: var(--pink); }
+
+/* Grill service: bring your own food, the crew cooks it (S$150) */
+.mgrill { background: var(--foam); }
+.mgrill__in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
+.mgrill__price { margin-top: 26px; font: 900 clamp(40px, 4.4vw, 60px)/1 var(--display); color: var(--pink); }
+.mgrill__price small { display: block; margin-top: 8px; font: 700 12px/1.3 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mgrill__list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+.mgrill__list li { position: relative; padding-left: 30px; font-weight: 600; }
+.mgrill__list li::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%; background: var(--pink); -webkit-mask: radial-gradient(circle, #000 0 3px, transparent 3.5px), linear-gradient(#000 0 0); mask: none; box-shadow: inset 0 0 0 5px var(--pink), inset 0 0 0 9px var(--white); }
+.mgrill .madd { margin-top: 28px; }
+.mgrill__pics { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 5 / 4; }
+.mgrill__pics img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 50px -30px color-mix(in srgb, var(--navy) 60%, transparent); }
+.mgrill__pics .g1 { grid-row: span 2; object-position: 62% 50%; }
+.mgrill__pics .g2 { object-position: 40% 60%; }
+.mgrill__pics .g3 { object-position: 30% 60%; }
+@media (max-width: 860px) {
+  .mgrill__in { grid-template-columns: 1fr; }
+  .mgrill__pics { order: -1; aspect-ratio: 4 / 3; gap: 10px; }
+  .mgrill__pics img { border-radius: 16px; }
+}
