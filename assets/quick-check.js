@@ -11,7 +11,11 @@
   var STARTS = [9, 10, 11, 15, 16], HOURS = 4; // half-day plan, as in site.js
   var LABEL = "Check your dates";
   var hero = document.querySelector(".hero"), form = document.getElementById("enquiry-form");
-  if (!hero || !form || !window.fetch || !window.WMCal) return;
+  if (!window.fetch || !window.WMCal) return;
+  // Pages without the enquiry form (e.g. the menu page) send the picked date and time to the home page's
+  // form, named in <body data-qc-enquire="...">; the home page fills it in from ?qd=&qh= on arrival.
+  var away = form ? "" : document.body.getAttribute("data-qc-enquire");
+  if (!form && !away) return;
   var CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
   function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
   function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
@@ -62,6 +66,7 @@
      start-time pills; we tick the one that was tapped. */
   function prefill(d, h) {
     closeDrop();
+    if (!form) { location.href = away + "?qd=" + encodeURIComponent(d) + (h ? "&qh=" + encodeURIComponent(h) : "") + "#enquire"; return; }
     var ch = document.getElementById("f-charter"), di = document.getElementById("f-date");
     if (ch && ch.selectedIndex !== 0) { ch.selectedIndex = 0; ch.dispatchEvent(new Event("change", { bubbles: true })); }
     di.value = d; di.dispatchEvent(new Event("change", { bubbles: true }));
@@ -82,9 +87,11 @@
 
   document.documentElement.classList.add("qc-on");
 
-  // 1. Over the hero, on every slide (it sits on the hero itself, outside the slides)
-  var hw = document.createElement("div"); hw.className = "qc-hero"; hw.innerHTML = '<div class="wrap"></div>';
-  hw.firstChild.appendChild(build("qc--hero")); hero.appendChild(hw);
+  // 1. Over the hero, on every slide (it sits on the hero itself, outside the slides). No hero: the tab shows from the start.
+  var hw = null;
+  if (hero) { hw = document.createElement("div"); hw.className = "qc-hero"; hw.innerHTML = '<div class="wrap"></div>';
+    hw.firstChild.appendChild(build("qc--hero")); hero.appendChild(hw); }
+  else document.documentElement.classList.add("qc-past-hero");
 
   // 2. Header: "Check dates" button (in the nav on desktop, beside the menu button on phones) + a band
   var hdr = document.querySelector(".site-header"), nav = document.getElementById("site-nav"), tog = hdr && hdr.querySelector(".nav-toggle");
@@ -108,13 +115,13 @@
       } });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrop(); });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    if (hw && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
       var past = !es[0].isIntersecting;
       document.documentElement.classList.toggle("qc-past-hero", past);
       if (!past) closeDrop();
     }, { rootMargin: "-80px 0px 0px 0px" }).observe(hw);
     // Hide the tab from the enquiry form down (form has its own date check; footer has its own quick check)
-    var stop = document.getElementById("enquire") || document.getElementById("signup"), qcT = 0;
+    var stop = document.getElementById("enquire") || document.getElementById("signup") || document.querySelector(".site-footer"), qcT = 0;
     if (stop) {
       var offChk = function () {
         qcT = 0;
@@ -135,5 +142,14 @@
     var fb = document.createElement("div"); fb.className = "qc-foot";
     fb.innerHTML = '<h3 class="qc-foot__h">Still deciding?</h3>'; fb.appendChild(build("qc--foot"));
     fw.insertBefore(fb, fw.firstChild);
+  }
+
+  // 4. Arriving from another page's quick check (?qd=date&qh=hour): fill in the form
+  if (form) {
+    var qs = new URLSearchParams(location.search), qd = qs.get("qd"), qh = qs.get("qh");
+    if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) {
+      history.replaceState(null, "", location.pathname + location.hash);
+      setTimeout(function () { prefill(qd, /^\d{1,2}$/.test(qh || "") ? qh : null); }, 300);
+    }
   }
 })();

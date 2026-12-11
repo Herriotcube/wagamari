@@ -141,3 +141,11 @@ html.ct-metal .mslush { background: linear-gradient(140deg, var(--pink) 0%, colo
 html.ct-metal .mslush h2 { color: var(--white); }
 html.ct-metal .mslush h2 em, html.ct-metal .mslush .mlead, html.ct-metal .mslush__ask { color: var(--navy); }
 html.ct-metal .ck { background: color-mix(in srgb, var(--white) 45%, transparent); border-color: color-mix(in srgb, var(--white) 60%, transparent); }
+
+/* "Check dates" tab (quick-check.js, colour test copy) hangs under the logo: keep the section pills clear of it */
+html.qc-past-hero .mnav__in { padding-left: 180px; }
+@media (max-width: 860px) {
+  html.qc-past-hero .mnav__in { padding-left: 0; }
+  html.qc-past-hero .mnav { top: calc(var(--hdr, 72px) + 44px); }
+  html.qc-past-hero .page-hero--slim { padding-top: calc(env(safe-area-inset-top, 0px) + 150px); }
+}
