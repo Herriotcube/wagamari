@@ -396,6 +396,26 @@
         o.message ? "\n" + (via === "email" ? "MESSAGE:" : "*Message:*") + "\n" + o.message : ""
       ].filter(Boolean).join("\n");
     };
+    /* Guests: Waga Mari takes at most 28 guests. Anything higher is brought back to 28 as you type, with a note. */
+    var guestsIn = form.querySelector("#f-guests");
+    if (guestsIn) {
+      var MAXG = 28, gNote = document.createElement("small");
+      gNote.className = "field__note"; gNote.setAttribute("aria-live", "polite");
+      guestsIn.insertAdjacentElement("afterend", gNote);
+      var gTimer;
+      guestsIn.addEventListener("input", function () {
+        var n = parseInt(guestsIn.value, 10);
+        if (n > MAXG) {
+          guestsIn.value = MAXG;
+          gNote.textContent = "Waga Mari takes up to 28 guests.";
+          clearTimeout(gTimer); gTimer = setTimeout(function () { gNote.textContent = ""; }, 4000);
+        } else if (n < 1) guestsIn.value = 1;
+        guestsIn.setCustomValidity("");
+      });
+      guestsIn.addEventListener("invalid", function () {
+        guestsIn.setCustomValidity(parseInt(guestsIn.value, 10) > MAXG ? "Waga Mari takes up to 28 guests." : "");
+      });
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
@@ -705,7 +725,7 @@
   var text = "Menu " + sel.menu + " (" + sel.price + " nett, 10 guests)\n" + sel.cats.map(function (c) {
     return c.n + " " + c.cat + ": " + (c.dish || "not chosen yet");
   }).join("\n");
-  var menuPage = /colours-test/.test(location.pathname) ? "menu-test.html" : "menu.html";
+  var menuPage = "menu.html";
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
   var wrap = document.createElement("div");
   wrap.className = "fbuf";
@@ -908,4 +928,23 @@
   }
   input.addEventListener("change", check);
   if (charter) charter.addEventListener("change", check);
+})();
+
+/* Phones: fade the floating WhatsApp button while the hero's bottom controls
+   ("Check your dates" and the slide dots) are under them, so nothing sits on top */
+(function floatsAside() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', floatsAside); return; }
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var mq = window.matchMedia('(max-width: 860px)'), root = document.documentElement, raf = 0;
+  function check() {
+    raf = 0;
+    var b = hero.getBoundingClientRect().bottom, vh = window.innerHeight;
+    var off = mq.matches && b - 150 < vh && b > vh - 90;
+    root.classList.toggle('floats-off', off);
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(check); }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  check();
 })();

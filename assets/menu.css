@@ -165,16 +165,16 @@
   .ck__price { text-align: left; }
 }
 
-/* Navy & gold colour test (html.ct-metal from colours-test.js): silver labels on navy, gold bands */
-html.ct-metal .mdrinks .wcat h3 { color: var(--aqua); }
-html.ct-metal .ff__card--main { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 60%, white) 100%); color: var(--navy); }
-html.ct-metal .ff__card--main .ff__price { color: var(--navy); }
-html.ct-metal .mslush { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); color: var(--navy); }
-html.ct-metal .mslush h2 { color: var(--white); }
-html.ct-metal .mslush h2 em, html.ct-metal .mslush .mlead, html.ct-metal .mslush__ask { color: var(--navy); }
-html.ct-metal .ck { background: color-mix(in srgb, var(--white) 45%, transparent); border-color: color-mix(in srgb, var(--white) 60%, transparent); }
+/* Site theme: light labels on navy, accent gradient bands */
+html:root .mdrinks .wcat h3 { color: var(--aqua); }
+html:root .ff__card--main { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 60%, white) 100%); color: var(--navy); }
+html:root .ff__card--main .ff__price { color: var(--navy); }
+html:root .mslush { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); color: var(--navy); }
+html:root .mslush h2 { color: var(--white); }
+html:root .mslush h2 em, html:root .mslush .mlead, html:root .mslush__ask { color: var(--navy); }
+html:root .ck { background: color-mix(in srgb, var(--white) 45%, transparent); border-color: color-mix(in srgb, var(--white) 60%, transparent); }
 
-/* "Check dates" tab (quick-check.js, colour test copy) hangs under the logo: keep the section pills clear of it */
+/* "Check dates" tab (quick-check.js) hangs under the logo: keep the section pills clear of it */
 html.qc-past-hero .mnav__in { padding-left: 180px; }
 .mnav__in { transition: padding-left .25s var(--ease); }
 @media (max-width: 860px) {
@@ -216,7 +216,7 @@ html.qc-past-hero .mnav__in { padding-left: 180px; }
   .btabs button small { display: none; }
 }
 .btabs button b i { font-style: normal; }
-html.ct-metal .mend .turq { color: var(--pink); }
+html:root .mend .turq { color: var(--pink); }
 
 /* Grill service: bring your own food, the crew cooks it (S$150) */
 .mgrill { background: var(--white); }
@@ -274,7 +274,7 @@ input.pick:checked { border-color: var(--pink); background: var(--pink); box-sha
 input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
 .bcat li.is-picked > span { font-weight: 700; color: var(--navy); }
 .bpick__info, .bpick__pdf { display: none; }
-.bpick.is-on { position: sticky; bottom: 14px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 12px; padding: 14px 14px 14px 24px; border-radius: 24px; background: var(--navy); color: var(--white); box-shadow: 0 18px 40px -18px rgba(7, 26, 56, .55); }
+.bpick.is-on { position: sticky; bottom: 14px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 12px; padding: 14px 14px 14px 24px; border-radius: 24px; background: var(--navy); color: var(--white); box-shadow: 0 18px 40px -18px rgba(11, 22, 38, .55); }
 .bpick.is-on .bpick__info { display: block; flex: 1 1 220px; min-width: 0; }
 .bpick__menu { font: 800 15px/1.2 var(--display); text-transform: uppercase; margin-right: 10px; }
 .bpick__count { font-size: 14px; color: rgba(255, 255, 255, .78); }
@@ -290,17 +290,17 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
   .bpick.is-on .bpick__pdf, .bpick.is-on .madd { flex: 1 1 0; justify-content: center; padding: 11px 10px; font-size: 11px; text-align: center; }
   .bpick.is-on .madd::before { display: none; }
 }
-html.bpick-in .wa-float, html.bpick-in .ct-toggle[aria-expanded="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
+html.bpick-in .wa-float { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
 /* Stacked sheets: each section pins when its end reaches the bottom of the screen, the next slides up over it
    on a rounded edge and the pinned one sinks back (script at the end of menu.html) */
 .msec.stk, .mwin.stk { position: sticky; z-index: var(--z); overflow: clip; transform-origin: 50% 0; }
-:is(.msec, .mwin).stk + :is(.msec, .mwin) { border-radius: 40px 40px 0 0; box-shadow: 0 -26px 50px -22px rgba(7, 26, 56, .38); }
+:is(.msec, .mwin).stk + :is(.msec, .mwin) { border-radius: 40px 40px 0 0; box-shadow: 0 -26px 50px -22px rgba(11, 22, 38, .38); }
 .msec.stk + .msec.mend { position: relative; z-index: var(--z); }
 .msec__dim { position: absolute; inset: 0; z-index: 40; background: var(--deep); opacity: 0; pointer-events: none; }
 @media (max-width: 860px) { :is(.msec, .mwin).stk + :is(.msec, .mwin) { border-radius: 28px 28px 0 0; } }
 /* Photo windows before Slushies and Drinks: full-width photo band with a big drifting word */
 .mwin { position: relative; height: 62vh; min-height: 360px; overflow: clip; background: var(--deep); isolation: isolate; }
 .mwin img { position: absolute; left: 0; top: -20%; z-index: -2; width: 100%; height: 140%; object-fit: cover; }
-.mwin::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7, 26, 56, .4), rgba(7, 26, 56, .12) 40%, rgba(7, 26, 56, .55)); }
+.mwin::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 22, 38, .4), rgba(11, 22, 38, .12) 40%, rgba(11, 22, 38, .55)); }
 .mwin p { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); color: #fff; font: 900 clamp(56px, 11vw, 170px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.035em; white-space: nowrap; text-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
 @media (max-width: 860px) { .mwin { height: 46vh; min-height: 280px; } }

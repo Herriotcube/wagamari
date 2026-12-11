@@ -1,4 +1,4 @@
-/* Quick availability check (colour test page trial).
+/* Quick availability check.
    One "Check your dates" pill sits over the hero on every slide; once the hero has scrolled away a
    "Check dates" tab under the header opens the same check in a band; the footer has one too.
    Picking a date reads the bookings Google Calendar (same free/busy lookup and half-day slots as the

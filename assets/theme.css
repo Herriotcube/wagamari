@@ -1,8 +1,7 @@
-/* Colour test page only (colours-test.html, faq.html draft). Not loaded by the live site.
-   Holds the owner's experiments: palette, calmer hero, header tweaks. */
-
-/* Text colour on accent (pink/gold) fills. White on the original pink, navy on gold. */
-:root { --on-pink: #ffffff; }
+/* Waga Mari site theme: navy & light blue palette with satin metal touches (launched 2026-12).
+   Loaded on every page after site.css. Palette values live in site.css :root. */
+/* Text colour on accent fills (navy on the light blue accent) and the call-to-action button colours */
+:root { --on-pink: #14233a; --cta: #84acd9; --on-cta: #14233a; }
 
 /* ---------- Logo: plain white, no colours ---------- */
 .lg-top, .lg-line, .lg-bot { stroke: var(--white); }
@@ -42,13 +41,12 @@
 .btn--pink { color: var(--on-pink); box-shadow: 0 10px 30px color-mix(in srgb, var(--pink) 30%, transparent); }
 .btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--pink) 40%, transparent); }
 
-/* ---------- Call-to-action buttons: own colour from the panel ("Button colour", --cta) ----------
-   Navy & silver uses sea glass turquoise #4fa39e with navy text (5.3:1, WCAG AA); other palettes keep the accent */
+/* ---------- Call-to-action buttons: --cta / --on-cta (same as the accent in this palette) ----------
+   Navy text on #84acd9 */
 html .btn--pink, html .madd:not(.mslush .madd), html .qc-tab, html .qc__date.is-set { background: var(--cta, var(--pink)); color: var(--on-cta, var(--on-pink)); border-color: var(--cta, var(--pink)); box-shadow: 0 10px 28px color-mix(in srgb, var(--cta, var(--pink)) 32%, transparent); }
 html .btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--cta, var(--pink)) 42%, transparent); }
 html .qc__clear { border-color: var(--cta, var(--pink)); }
 html .qc__clear:hover { background: var(--cta, var(--pink)); color: var(--on-cta, var(--on-pink)); }
-html.ct-cta-own .qc__date, html.ct-cta-own .qc--hero:not(.has-out) .qc__date { background: var(--cta); color: var(--on-cta); border-color: var(--cta); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .marquee--pink, .food__sticker, .charter__tag.hot, .charter:hover .charter__tag, .isle__facts span.p, .tour__n, .steps .num,
 .dd__list li[aria-selected="true"]::after, .field .pills input:checked + label::before { color: var(--on-pink); }
 .marquee--pink .marquee__track span i { color: var(--on-pink); opacity: .6; }
@@ -57,9 +55,9 @@ html.ct-cta-own .qc__date, html.ct-cta-own .qc--hero:not(.has-out) .qc__date { b
 .toys__big { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 50%, transparent); }
 .toy:hover, .dd__list li.is-active { background: color-mix(in srgb, var(--turq) 14%, transparent); }
 .dd__btn:hover { border-color: color-mix(in srgb, var(--turq) 50%, transparent); }
-.field .pills label { background: transparent; border-color: #14b3ae; color: #0d2a57; }
+.field .pills label { background: transparent; border-color: #14b3ae; color: #14233a; }
 .field .pills label::before { background: #14b3ae; color: #fff; }
-.avail-note .pills label { background: #14b3ae; border-color: #14b3ae; color: #0d2a57; }
+.avail-note .pills label { background: #14b3ae; border-color: #14b3ae; color: #14233a; }
 .avail-note .pills label::before { background: #fff; color: #14b3ae; }
 .press:hover, .press:focus-visible { box-shadow: 0 0 0 1px color-mix(in srgb, var(--turq) 45%, transparent); }
 .menu--slushy { background: linear-gradient(140deg, var(--pink), color-mix(in srgb, var(--pink) 55%, white) 60%, var(--turq)); }
@@ -72,13 +70,13 @@ html.ct-cta-own .qc__date, html.ct-cta-own .qc--hero:not(.has-out) .qc__date { b
 .charter--right::before { background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--deep) 88%, transparent) 100%), linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%); }
 
 /* ---------- Satin silver band (Sail · Swim · Paddle ...) ---------- */
-html.ct-metal .marquee:not(.marquee--pink) {
+html:root .marquee:not(.marquee--pink) {
   color: var(--navy); border-block: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); padding-block: 14px;
   background:
     linear-gradient(180deg, #eef0f2 0%, #c9ced4 38%, #b3b9c0 52%, #d4d8dc 78%, #eceef0 100%);
 }
-html.ct-metal .marquee:not(.marquee--pink) .marquee__track span { font-size: clamp(22px, 3.2vw, 44px); letter-spacing: .04em; }
-html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pink); }
+html:root .marquee:not(.marquee--pink) .marquee__track span { font-size: clamp(22px, 3.2vw, 44px); letter-spacing: .04em; }
+html:root .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pink); }
 
 /* ---------- FAQ page ---------- */
 .page-hero--faq h1 { font-size: clamp(42px, 5.5vw, 78px); }
@@ -111,41 +109,9 @@ html.ct-metal .marquee:not(.marquee--pink) .marquee__track span i { color: var(-
 .faq__more p { color: var(--muted); margin-top: 6px; }
 @media (max-width: 860px) { .faq__grid { grid-template-columns: 1fr; gap: 24px; } .faq__toc { position: static; display: flex; flex-wrap: wrap; gap: 8px 16px; } .faq details > div { padding-right: 0; } }
 
-/* ---------- Colour panel ---------- */
-.ct-toggle { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 2000;
-  display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-radius: 999px; cursor: pointer;
-  background: #fff; color: #0d2a57; font: 800 13px/1 Figtree, sans-serif; letter-spacing: .08em; text-transform: uppercase;
-  box-shadow: 0 8px 30px rgba(0,0,0,.28), 0 0 0 1px rgba(13,42,87,.1); }
-.ct-toggle i { display: flex; padding-left: 4px; }
-.ct-toggle i b { width: 12px; height: 12px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 2px #fff; }
-.ct-panel { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 2000;
-  width: min(350px, calc(100vw - 32px)); max-height: calc(100vh - 110px); overflow: auto; display: none;
-  background: #fff; color: #0d2a57; border-radius: 18px; padding: 18px; font: 500 14px/1.4 Figtree, sans-serif;
-  box-shadow: 0 20px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(13,42,87,.1); }
-.ct-panel.is-open { display: block; }
-.ct-panel h3 { font: 800 15px/1.2 Unbounded, sans-serif; margin: 0 0 4px; }
-.ct-panel > p { margin: 0 0 12px; font-size: 12.5px; color: #4b6283; }
-.ct-presets { display: grid; gap: 6px; margin-bottom: 12px; }
-.ct-presets button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid #d3dde9; background: #fff; color: #0d2a57; font: 700 13px/1.2 Figtree, sans-serif; cursor: pointer; text-align: left; }
-.ct-presets button.is-on { border-color: #0d2a57; box-shadow: inset 0 0 0 1px #0d2a57; }
-.ct-presets button span { display: flex; flex: none; }
-.ct-presets button span b { width: 16px; height: 16px; border-radius: 50%; margin-right: -4px; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(13,42,87,.12); }
-.ct-check { display: flex; align-items: center; gap: 8px; padding: 8px 0 10px; font-size: 13px; font-weight: 600; border-top: 1px solid #e6edf3; cursor: pointer; }
-.ct-row { display: grid; grid-template-columns: 40px 1fr 86px; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #e6edf3; }
-.ct-row input[type=color] { width: 40px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
-.ct-row input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
-.ct-row input[type=color]::-webkit-color-swatch { border: 1px solid rgba(13,42,87,.2); border-radius: 8px; }
-.ct-row label { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
-.ct-row label small { display: block; font-weight: 500; font-size: 11.5px; color: #4b6283; }
-.ct-row input[type=text] { width: 100%; font: 600 13px/1 ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; padding: 8px; border: 1px solid #d3dde9; border-radius: 8px; color: #0d2a57; }
-.ct-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-.ct-btns button { padding: 10px; border-radius: 10px; border: 1px solid #d3dde9; background: #f4f8fb; color: #0d2a57; font: 700 13px/1.1 Figtree, sans-serif; cursor: pointer; }
-.ct-btns button.ct-main { grid-column: 1 / -1; background: #0d2a57; border-color: #0d2a57; color: #fff; }
-.ct-msg { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; color: #0b8a6c; }
-
 /* Luxury palettes: on dark areas the second accent reads as silver */
-html.ct-metal :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq):not(.own__item) { color: var(--aqua); }
-html.ct-metal .page-hero .waves { opacity: .07; }
+html:root :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq):not(.own__item) { color: var(--aqua); }
+html:root .page-hero .waves { opacity: .07; }
 /* Charters 4 Teens band: gold gradient instead of the steel panel */
 .camps { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
 /* "Catch the next tide" sign-up band: same gold gradient as the camps band */
@@ -161,14 +127,25 @@ html.ct-metal .page-hero .waves { opacity: .07; }
 .isle--end { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); }
 
 /* Metal themes: the footer glow uses the steel blue and gold so it shows as clearly as the main site's turquoise glow */
-html.ct-metal .site-footer { background: radial-gradient(80% 80% at 50% 112%, color-mix(in srgb, color-mix(in srgb, var(--ocean) 65%, var(--aqua)) 75%, transparent) 0%, color-mix(in srgb, var(--ocean) 50%, transparent) 40%, transparent 75%), radial-gradient(40% 30% at 50% 108%, color-mix(in srgb, var(--pink) 30%, transparent) 0%, transparent 100%), radial-gradient(45% 35% at 12% 0%, color-mix(in srgb, var(--pink) 6%, transparent) 0%, transparent 70%), var(--deep); }
-html.ct-metal .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 42%, transparent); }
+html:root .site-footer { background: radial-gradient(80% 80% at 50% 112%, color-mix(in srgb, color-mix(in srgb, var(--ocean) 65%, var(--aqua)) 75%, transparent) 0%, color-mix(in srgb, var(--ocean) 50%, transparent) 40%, transparent 75%), radial-gradient(40% 30% at 50% 108%, color-mix(in srgb, var(--pink) 30%, transparent) 0%, transparent 100%), radial-gradient(45% 35% at 12% 0%, color-mix(in srgb, var(--pink) 6%, transparent) 0%, transparent 70%), var(--deep); }
+html:root .footer__big-track span { -webkit-text-stroke-color: color-mix(in srgb, var(--aqua) 42%, transparent); }
 
 /* ---------- Phones: hero fixes (2026-12-10) ---------- */
-/* Floating buttons step aside while the hero's date check and slide dots are under them (colours-test.js) */
-.wa-float, .ct-toggle { transition: opacity .25s, transform .25s, visibility 0s; }
-html.floats-off .wa-float, html.floats-off .ct-toggle[aria-expanded="false"] { opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
+/* Floating buttons step aside while the hero's date check and slide dots are under them (site.js) */
+.wa-float { transition: opacity .25s, transform .25s, visibility 0s; }
+html.floats-off .wa-float { opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
 /* Outlined headline words: a soft shadow so they read on busy photos; BBQ is solid gold */
 .hero h1 .outline, .slide--own .own__item { filter: drop-shadow(0 2px 10px rgba(4, 14, 30, .55)); }
 .slide--own .own__item .pink { color: var(--pink); -webkit-text-stroke: 0; font-family: var(--display); }
 /* Feast at anchor frozen cocktails tile: gold gradient like the camps band, navy text */
+
+/* Dark areas: highlight words, kickers and icons in silver (aqua) so they read on navy.
+   The second accent (--turq, slate blue) is kept for light areas. */
+.lg-hero__kicker, .lg-hero .turq, .captain blockquote span, .section--navy h2 span, .tri-t, .reviews__sign span, .enquire h2 span, .press-arrow, .site-footer a:hover, .footer__brand p a:hover, .footer__legal a:hover { color: var(--aqua); }
+.contact-list svg { stroke: var(--aqua); }
+.dd__list li[aria-selected="true"] { color: var(--white); }
+/* Small accent text and fills on light backgrounds: the light blue accent is too pale for small words,
+   so links use the steel blue and accent fills get navy text */
+.gh-wa, .form-done__eyebrow { color: var(--ocean); }
+.share-btn--pdf, .tour__spot[aria-pressed="true"] { color: var(--on-pink); }
+.copy-btn { color: var(--white); }

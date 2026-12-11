@@ -1,6 +1,6 @@
 /* "Jump in" band (water toys): the top edge is a living sea surface. When the band rises into view,
    three children jump in (middle, left, right), each with a splash; they pop back up, bob, wave and
-   throw a beach ball to each other. Colour test page only for now. Needs #toys and .toys__big. */
+   throw a beach ball to each other. Needs #toys and .toys__big. */
 (function () {
   var toys = document.getElementById('toys'); if (!toys || !window.matchMedia || !toys.animate) return;
   toys.classList.add('ji');
