@@ -567,6 +567,11 @@ html:not(.js) .tour__card { grid-area: auto; }
   .ftile__d { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .ftile, .ftile__img, .ftile * { transition: none !important; } }
+/* Desktop: the panels pin while you scroll and open one by one, left to right */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .js .ftiles-run { --fh: clamp(460px, 42vw, 560px); height: calc(var(--fh) + 220svh); }
+  .js .ftiles-run .ftiles { position: sticky; top: max(96px, calc((100svh - var(--fh)) / 2 + 30px)); }
+}
 .food__note { margin-top: 26px; color: var(--muted); font-size: 14px; text-align: center; }
 .playlist { margin-top: 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 60px); align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 28px; background: var(--navy); color: var(--white); box-shadow: 0 30px 60px -30px rgba(13, 42, 87, .5); }
 .playlist__ic { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #1ed760; color: #000; margin-bottom: 18px; }
