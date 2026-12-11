@@ -266,3 +266,28 @@ html.ct-metal .mend .turq { color: var(--pink); }
 @media (max-width: 860px) { .bkey { margin-top: 18px; } }
 .bkey .blegend { margin-top: 0; }
 .bkey .mnote { margin-top: 10px; }
+/* Buffet picks: tap one dish per category (buffet-pick.js) */
+.bcat li.is-pickable { cursor: pointer; }
+input.pick { appearance: none; -webkit-appearance: none; flex: none; width: 19px; height: 19px; margin: 1px 6px 0 0; border: 1.5px solid color-mix(in srgb, var(--navy) 35%, transparent); border-radius: 50%; background: var(--white); cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.bcat li.is-pickable:hover input.pick { border-color: var(--pink); }
+input.pick:checked { border-color: var(--pink); background: var(--pink); box-shadow: inset 0 0 0 3.5px var(--white); }
+input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+.bcat li.is-picked > span { font-weight: 700; color: var(--navy); }
+.bpick__info, .bpick__pdf { display: none; }
+.bpick.is-on { position: sticky; bottom: 14px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 12px; padding: 14px 14px 14px 24px; border-radius: 24px; background: var(--navy); color: var(--white); box-shadow: 0 18px 40px -18px rgba(7, 26, 56, .55); }
+.bpick.is-on .bpick__info { display: block; flex: 1 1 220px; min-width: 0; }
+.bpick__menu { font: 800 15px/1.2 var(--display); text-transform: uppercase; margin-right: 10px; }
+.bpick__count { font-size: 14px; color: rgba(255, 255, 255, .78); }
+.bpick__bar { display: block; height: 4px; margin-top: 9px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.bpick__fill { display: block; height: 100%; width: 0; background: var(--pink); border-radius: inherit; transition: width .3s ease; }
+.bpick.is-on .bpick__pdf { display: inline-flex; align-items: center; padding: 12px 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .45); background: none; color: var(--white); font: 800 12px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.bpick__pdf:hover:not(:disabled) { border-color: var(--white); }
+.bpick__pdf:disabled { opacity: .4; cursor: default; }
+.bpick.is-on .madd { margin-top: 0; box-shadow: none; }
+@media (max-width: 640px) {
+  .bpick.is-on { bottom: 10px; padding: 12px 12px 12px 18px; gap: 10px; border-radius: 20px; }
+  .bpick.is-on .bpick__info { flex-basis: 100%; }
+  .bpick.is-on .bpick__pdf, .bpick.is-on .madd { flex: 1 1 0; justify-content: center; padding: 11px 10px; font-size: 11px; text-align: center; }
+  .bpick.is-on .madd::before { display: none; }
+}
+html.bpick-in .wa-float, html.bpick-in .ct-toggle[aria-expanded="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }

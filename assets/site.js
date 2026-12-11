@@ -392,6 +392,7 @@
         o.guests ? "Guests: " + o.guests : "",
         o.charter ? "Charter: " + o.charter : "",
         o.food ? "Food & drinks: " + o.food : "",
+        o.buffet ? "\n" + (via === "email" ? "BUFFET MENU:" : "*Buffet menu:*") + "\n" + o.buffet : "",
         o.message ? "\n" + (via === "email" ? "MESSAGE:" : "*Message:*") + "\n" + o.message : ""
       ].filter(Boolean).join("\n");
     };
@@ -424,7 +425,7 @@
           botcheck: hp && hp.checked ? "on" : "",
           "Name": o.name || "", "Email": o.email || "", "Phone / WhatsApp": o.phone || "",
           "Preferred date": o.date || "", "Start time": o.start || "", "Guests": o.guests || "", "Charter": o.charter || "",
-          "Food & drinks": o.food || "", "Message": o.message || ""
+          "Food & drinks": o.food || "", "Buffet menu": o.buffet || "", "Message": o.message || ""
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.success) throw new Error(j.message || "failed");
@@ -690,6 +691,38 @@
   var box = document.getElementById("fd-" + f);
   if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
   history.replaceState(null, "", location.pathname + location.hash);
+})();
+
+/* Buffet picks made on the menu page (localStorage "wm-buffet", written by buffet-pick.js) travel with the enquiry */
+(function () {
+  var form = document.getElementById("enquiry-form"), sel;
+  if (!form) return;
+  try { sel = JSON.parse(localStorage.getItem("wm-buffet") || "null"); } catch (e) {}
+  if (!sel || !sel.cats || !sel.cats.length) return;
+  var box = document.getElementById("fd-halal"), pills = form.querySelector(".pills");
+  if (!box || !pills) return;
+  var got = sel.cats.filter(function (c) { return c.dish; }).length;
+  var text = "Menu " + sel.menu + " (" + sel.price + " nett, 10 guests)\n" + sel.cats.map(function (c) {
+    return c.n + " " + c.cat + ": " + (c.dish || "not chosen yet");
+  }).join("\n");
+  var menuPage = /colours-test/.test(location.pathname) ? "menu-test.html" : "menu.html";
+  var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+  var wrap = document.createElement("div");
+  wrap.className = "fbuf";
+  wrap.innerHTML = '<input type="hidden" name="buffet">' +
+    '<div class="fbuf__head"><b>Your buffet: Menu ' + esc(sel.menu) + '</b><span>' + esc(sel.price) + ' · ' + got + ' of ' + sel.cats.length + ' dishes chosen</span></div>' +
+    '<ul>' + sel.cats.map(function (c) { return '<li><em>' + esc(c.cat) + '</em><span' + (c.dish ? '' : ' class="no"') + '>' + esc(c.dish || "Not chosen yet") + '</span></li>'; }).join("") + '</ul>' +
+    '<div class="fbuf__act"><a href="' + menuPage + '#buffet">Change my picks</a><button type="button">Remove</button></div>';
+  var hidden = wrap.querySelector("input");
+  hidden.value = text;
+  pills.parentNode.insertBefore(wrap, pills.nextSibling);
+  function sync() { wrap.hidden = !box.checked; hidden.disabled = !box.checked; }
+  function clear() { try { localStorage.removeItem("wm-buffet"); } catch (e) {} wrap.remove(); }
+  if (!box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
+  box.addEventListener("change", sync); sync();
+  wrap.querySelector("button").addEventListener("click", clear);
+  /* the form resets only after a successful email send */
+  form.addEventListener("reset", function () { setTimeout(clear, 0); });
 })();
 
 /* Feast at anchor panels: hover or focus opens one panel; on touch, the first tap on a closed panel opens it instead of following the link */
