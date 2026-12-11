@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=101">
-<link rel="stylesheet" href="assets/menu.css?v=19">
+<link rel="stylesheet" href="assets/menu.css?v=20">
 </head>
 <body>
 <header class="site-header is-solid">
@@ -60,7 +60,7 @@
 </section>
 
 <nav class="mnav" aria-label="Menu sections">
-  <div class="wrap mnav__in"><a href="#bbq">BBQ</a><a href="#buffet">Buffets</a><a href="#drinks">Drinks</a><a href="#slushies">Slushies</a><a href="#grill">Grill</a></div>
+  <div class="wrap mnav__in"><a href="#bbq">BBQ</a><a href="#buffet">Buffets</a><a href="#grill">Grill</a><a href="#slushies">Slushies</a><a href="#drinks">Drinks</a></div>
 </nav>
 
 <section class="msec mbbq" id="bbq">
@@ -119,6 +119,61 @@
   </div>
 </section>
 
+<section class="msec mgrill" id="grill">
+  <div class="wrap mgrill__in">
+    <div class="mgrill__copy rv">
+      <h2><span class="mgrill__vh">You bring it, </span><em>we grill it!</em></h2>
+      <p class="mlead">Your food, our grill! Bring along your favourite ingredients and let our crew take care of the cooking while you sit back and enjoy the experience.</p>
+      <p class="mgrill__price">S$150<small>grill service fee</small></p>
+      <ul class="mgrill__list">
+        <li>You bring the food, we do the cooking</li>
+        <li>Cooked at anchor, while you swim and relax</li>
+        <li>No corkage on anything you bring</li>
+      </ul>
+      <a class="madd" href="index.html?food=grill#enquire">Add the grill service to my enquiry</a>
+    </div>
+    <div class="gcar rv" aria-roledescription="carousel" aria-label="Food cooked on our grill">
+      <p class="gcar__over" aria-hidden="true">You bring it</p>
+      <div class="gcar__track" tabindex="0">
+        <figure class="gcar__slide"><img src="assets/img/grill-seafood.jpg" alt="Scallops, clams and lobster tails on the grill by the sea" width="1200" height="989" loading="lazy" decoding="async"></figure>
+        <figure class="gcar__slide"><img src="assets/img/grill-tomahawk.jpg" alt="Tomahawk steak on the grill" width="1200" height="1026" loading="lazy" decoding="async"></figure>
+        <figure class="gcar__slide"><img src="assets/img/grill-pizza.jpg?v=2" alt="Two pizzas on the grill at sunset, at anchor off the beach" width="1458" height="1079" loading="lazy" decoding="async"></figure>
+      </div>
+      <button class="gcar__nav gcar__prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="gcar__nav gcar__next" type="button" aria-label="Next photo">&#8250;</button>
+      <div class="gcar__dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="msec mslush" id="slushies">
+  <div class="wrap">
+    <div class="mslush__top">
+      <div class="mhead rv">
+        <h2>Slushy <em>frozen cocktails</em></h2>
+        <p class="mlead">Waga Mari Sea Spirits, brought to you by Distilled. Each batch is 5 litres, made in our on-board slushy machine.</p>
+      </div>
+      <div class="mslush__side">
+      <p class="mslush__bubble">Brain freeze<br>guaranteed!</p>
+      <div class="slushy__crew" aria-hidden="true">
+        <img class="c1" src="assets/img/slushy/cocktail-1.png" alt="" width="105" height="199">
+        <img class="c2" src="assets/img/slushy/cocktail-2.png" alt="" width="121" height="166">
+        <img class="c3" src="assets/img/slushy/cocktail-3.png" alt="" width="119" height="217">
+        <img class="c4" src="assets/img/slushy/cocktail-4.png" alt="" width="101" height="158">
+      </div>
+      </div>
+    </div>
+    <div class="cocktails">
+      <article class="ck rv"><div class="ck__top"><h3>Select Spritz</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Select Aperitivo is the key ingredient in the original Venetian spritz. Made with Select and prosecco, topped off with sparkling water.</p><p class="ck__mix">Select · prosecco · Perrier · pink grapefruit</p></article>
+      <article class="ck rv"><div class="ck__top"><h3>Margarita</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Codigo 1530 Blanco Tequila is the base for this all-time summer favourite, mixed with lime juice and Codigo 1530's own organic agave nectar.</p><p class="ck__mix">Codigo 1530 Blanco · lime · agave</p></article>
+      <article class="ck rv"><div class="ck__top"><h3>Ron Punch</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Ron Colón Salvadoreño, a rich and fragrant dark aged rum from El Salvador, with Perrier, pineapple &amp; mango and lemon &amp; guava juices and a splash of ginger syrup.</p><p class="ck__mix">Dark aged rum · tropical juices · ginger</p></article>
+      <article class="ck rv"><div class="ck__top"><h3>Montegroni</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Amaro Montenegro, the iconic Italian digestif, with Rosso Antico sweet vermouth from Torino and Old Young's 1829 gin from the Swan Valley, Western Australia. Spirit-forward, old world meets new.</p><p class="ck__mix">Amaro Montenegro · Rosso Antico · Old Young's gin</p></article>
+    </div>
+    <p class="mslush__ask">Like something else? Just ask. We can make pretty much anything in this machine.</p>
+    <div class="madd-wrap"><a class="madd" href="index.html?food=slushy#enquire">Add cocktails to my enquiry</a></div>
+  </div>
+</section>
+
 <section class="msec mdrinks" id="drinks">
   <div class="wrap">
     <div class="mhead rv">
@@ -174,61 +229,6 @@
     </div>
     <p class="mnote mnote--lt">Please pre-order drinks 3 days before your charter. Stock on board is limited and on-board prices carry a premium.</p>
       <a class="madd" href="index.html?food=drinks#enquire">Add drinks to my enquiry</a>
-  </div>
-</section>
-
-<section class="msec mslush" id="slushies">
-  <div class="wrap">
-    <div class="mslush__top">
-      <div class="mhead rv">
-        <h2>Slushy <em>frozen cocktails</em></h2>
-        <p class="mlead">Waga Mari Sea Spirits, brought to you by Distilled. Each batch is 5 litres, made in our on-board slushy machine.</p>
-      </div>
-      <div class="mslush__side">
-      <p class="mslush__bubble">Brain freeze<br>guaranteed!</p>
-      <div class="slushy__crew" aria-hidden="true">
-        <img class="c1" src="assets/img/slushy/cocktail-1.png" alt="" width="105" height="199">
-        <img class="c2" src="assets/img/slushy/cocktail-2.png" alt="" width="121" height="166">
-        <img class="c3" src="assets/img/slushy/cocktail-3.png" alt="" width="119" height="217">
-        <img class="c4" src="assets/img/slushy/cocktail-4.png" alt="" width="101" height="158">
-      </div>
-      </div>
-    </div>
-    <div class="cocktails">
-      <article class="ck rv"><div class="ck__top"><h3>Select Spritz</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Select Aperitivo is the key ingredient in the original Venetian spritz. Made with Select and prosecco, topped off with sparkling water.</p><p class="ck__mix">Select · prosecco · Perrier · pink grapefruit</p></article>
-      <article class="ck rv"><div class="ck__top"><h3>Margarita</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Codigo 1530 Blanco Tequila is the base for this all-time summer favourite, mixed with lime juice and Codigo 1530's own organic agave nectar.</p><p class="ck__mix">Codigo 1530 Blanco · lime · agave</p></article>
-      <article class="ck rv"><div class="ck__top"><h3>Ron Punch</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Ron Colón Salvadoreño, a rich and fragrant dark aged rum from El Salvador, with Perrier, pineapple &amp; mango and lemon &amp; guava juices and a splash of ginger syrup.</p><p class="ck__mix">Dark aged rum · tropical juices · ginger</p></article>
-      <article class="ck rv"><div class="ck__top"><h3>Montegroni</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Amaro Montenegro, the iconic Italian digestif, with Rosso Antico sweet vermouth from Torino and Old Young's 1829 gin from the Swan Valley, Western Australia. Spirit-forward, old world meets new.</p><p class="ck__mix">Amaro Montenegro · Rosso Antico · Old Young's gin</p></article>
-    </div>
-    <p class="mslush__ask">Like something else? Just ask. We can make pretty much anything in this machine.</p>
-    <div class="madd-wrap"><a class="madd" href="index.html?food=slushy#enquire">Add cocktails to my enquiry</a></div>
-  </div>
-</section>
-
-<section class="msec mgrill" id="grill">
-  <div class="wrap mgrill__in">
-    <div class="mgrill__copy rv">
-      <h2><span class="mgrill__vh">You bring it, </span><em>we grill it!</em></h2>
-      <p class="mlead">Your food, our grill! Bring along your favourite ingredients and let our crew take care of the cooking while you sit back and enjoy the experience.</p>
-      <p class="mgrill__price">S$150<small>grill service fee</small></p>
-      <ul class="mgrill__list">
-        <li>You bring the food, we do the cooking</li>
-        <li>Cooked at anchor, while you swim and relax</li>
-        <li>No corkage on anything you bring</li>
-      </ul>
-      <a class="madd" href="index.html?food=grill#enquire">Add the grill service to my enquiry</a>
-    </div>
-    <div class="gcar rv" aria-roledescription="carousel" aria-label="Food cooked on our grill">
-      <p class="gcar__over" aria-hidden="true">You bring it</p>
-      <div class="gcar__track" tabindex="0">
-        <figure class="gcar__slide"><img src="assets/img/grill-seafood.jpg" alt="Scallops, clams and lobster tails on the grill by the sea" width="1200" height="989" loading="lazy" decoding="async"></figure>
-        <figure class="gcar__slide"><img src="assets/img/grill-tomahawk.jpg" alt="Tomahawk steak on the grill" width="1200" height="1026" loading="lazy" decoding="async"></figure>
-        <figure class="gcar__slide"><img src="assets/img/grill-pizza.jpg?v=2" alt="Two pizzas on the grill at sunset, at anchor off the beach" width="1458" height="1079" loading="lazy" decoding="async"></figure>
-      </div>
-      <button class="gcar__nav gcar__prev" type="button" aria-label="Previous photo">&#8249;</button>
-      <button class="gcar__nav gcar__next" type="button" aria-label="Next photo">&#8250;</button>
-      <div class="gcar__dots"></div>
-    </div>
   </div>
 </section>
 
