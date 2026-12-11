@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="assets/theme.css?v=2">
 <link rel="stylesheet" href="assets/quick-check.css?v=10">
 <link rel="stylesheet" href="assets/date-picker.css?v=2">
-<link rel="stylesheet" href="assets/menu.css?v=35">
+<link rel="stylesheet" href="assets/menu.css?v=36">
 </head>
 <body data-qc-enquire="index.html">
 <header class="site-header is-solid">
@@ -405,7 +405,9 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var secs = [].slice.call(document.querySelectorAll(".msec"));
   if (secs.length < 2) return;
-  var lite = matchMedia("(max-width: 860px)").matches;
+  /* phones and touch screens: plain scrolling. The address bar changes the screen height while scrolling, which made pinned sheets jump and flash */
+  if (matchMedia("(max-width: 860px), (pointer: coarse)").matches) return;
+  var lite = false;
   var pins = secs.slice(0, -1), dims = [];
   secs.forEach(function (s, i) { s.style.setProperty("--z", i + 1); });
   pins.forEach(function (s) {
