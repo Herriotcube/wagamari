@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://herriotcube.github.io/wagamari/sitemap.xml
+Sitemap: https://wagamari.com/sitemap.xml

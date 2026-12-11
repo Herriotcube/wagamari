@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found · Waga Mari</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1626">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Old Shopify addresses (wagamari.com/pages/..., /collections/..., /products/...) forward to the new pages */
+(function () {
+  var p = location.pathname.toLowerCase().replace(/\/+$/, "");
+  var map = [
+    [/food|menu|drink|bbq|buffet|slush/, "/menu.html"],
+    [/availab|calendar|book/, "/#enquire"],
+    [/contact|enquir/, "/#enquire"],
+    [/faq|question/, "/faq.html"],
+    [/getting|direction|find-us|location|marina/, "/getting-here.html"],
+    [/paynow|payment|pay/, "/paynow.html"],
+    [/terms|condition/, "/terms.html"],
+    [/privacy/, "/privacy.html"],
+    [/camp|teen|kid/, "/#camps"],
+    [/island/, "/#islands"],
+    [/yacht|boat|lagoon|tour/, "/#yacht"],
+    [/rate|price|charter|product|collection/, "/#charters"]
+  ];
+  for (var i = 0; i < map.length; i++) if (map[i][0].test(p)) { location.replace(map[i][1]); return; }
+  if (/^\/(pages|collections|products|blogs|cart|account)/.test(p)) location.replace("/");
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1626;color:#fafbfc;font:500 17px/1.6 Figtree,"Segoe UI",Arial,sans-serif;text-align:center;padding:24px}
+h1{font:900 clamp(28px,5vw,48px)/1.1 Unbounded,"Arial Black",Arial,sans-serif;text-transform:uppercase;margin:18px 0 10px}
+a{display:inline-block;margin-top:18px;padding:13px 24px;border-radius:999px;background:#84acd9;color:#14233a;font-weight:800;text-decoration:none}
+svg{width:110px}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 200 140" fill="none" stroke="#fafbfc" stroke-linecap="round" aria-hidden="true"><path stroke-width="13" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/><path stroke-width="8" d="M6 70H194"/><path stroke-width="13" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></svg>
+<h1>Lost at sea?</h1>
+<p>We couldn't find that page. It may have moved when we launched our new website.</p>
+<a href="/">Back to Waga Mari</a>
+</main>
+</body>
+</html>
