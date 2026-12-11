@@ -274,7 +274,7 @@ input.pick:checked { border-color: var(--pink); background: var(--pink); box-sha
 input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
 .bcat li.is-picked > span { font-weight: 700; color: var(--navy); }
 .bpick__info, .bpick__pdf { display: none; }
-.bpick.is-on { position: sticky; bottom: 14px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 12px; padding: 14px 14px 14px 24px; border-radius: 24px; background: var(--navy); color: var(--white); box-shadow: 0 18px 40px -18px rgba(7, 26, 56, .55); }
+.bpick.is-on { position: sticky; top: calc(var(--hdr, 72px) + var(--mnav-h, 58px) - 1px); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: -12px 0 22px; padding: 12px 12px 12px 24px; border-radius: 0 0 22px 22px; background: var(--navy); color: var(--white); box-shadow: 0 18px 40px -18px rgba(7, 26, 56, .55); }
 .bpick.is-on .bpick__info { display: block; flex: 1 1 220px; min-width: 0; }
 .bpick__menu { font: 800 15px/1.2 var(--display); text-transform: uppercase; margin-right: 10px; }
 .bpick__count { font-size: 14px; color: rgba(255, 255, 255, .78); }
@@ -285,12 +285,11 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
 .bpick__pdf:disabled { opacity: .4; cursor: default; }
 .bpick.is-on .madd { margin-top: 0; box-shadow: none; }
 @media (max-width: 640px) {
-  .bpick.is-on { bottom: 10px; padding: 12px 12px 12px 18px; gap: 10px; border-radius: 20px; }
+  .bpick.is-on { margin-left: calc(-1 * var(--gutter, 20px)); margin-right: calc(-1 * var(--gutter-r, 20px)); padding: 10px 14px 12px; gap: 8px 10px; border-radius: 0 0 18px 18px; }
   .bpick.is-on .bpick__info { flex-basis: 100%; }
   .bpick.is-on .bpick__pdf, .bpick.is-on .madd { flex: 1 1 0; justify-content: center; padding: 11px 10px; font-size: 11px; text-align: center; }
   .bpick.is-on .madd::before { display: none; }
 }
-html.bpick-in:has(.mbuf.is-picking) .wa-float, html.bpick-in:has(.mbuf.is-picking) .ct-toggle[aria-expanded="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
 /* Stacked sheets: each section pins when its end reaches the bottom of the screen, the next slides up over it
    on a rounded edge and the pinned one sinks back (script at the end of menu.html) */
 .msec.stk { position: sticky; z-index: var(--z); overflow: clip; transform-origin: 50% 0; }
@@ -320,3 +319,4 @@ html.bpick-in:has(.mbuf.is-picking) .wa-float, html.bpick-in:has(.mbuf.is-pickin
   .mbbq h2, .mbbq h2 em { white-space: nowrap; }
   .mbbq h2, .mbbq h2 em { -webkit-text-stroke: 12px var(--foam); paint-order: stroke fill; }
 }
+@media (max-width: 640px) { .bpick.is-on .bpk-lg { display: none; } }

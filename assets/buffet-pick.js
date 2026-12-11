@@ -72,8 +72,15 @@
     });
     return b;
   });
+  /* while picking, the bar moves up under the buffet tabs and sticks under the section tabs bar at the top */
+  var home = document.createComment("bpick"), tabsEl = sec.querySelector(".btabs"), mnavEl = document.querySelector(".mnav");
+  bar.parentNode.insertBefore(home, bar);
+  function navH() { if (mnavEl) document.documentElement.style.setProperty("--mnav-h", mnavEl.offsetHeight + "px"); }
+  navH(); addEventListener("resize", navH);
   function setPicking(on) {
     picking = on;
+    if (on && tabsEl) tabsEl.parentNode.insertBefore(bar, tabsEl.nextSibling);
+    else home.parentNode.insertBefore(bar, home.nextSibling);
     sec.classList.toggle("is-picking", on);
     bar.classList.toggle("is-on", on);
     panels.forEach(function (p) { [].forEach.call(p.querySelectorAll("input.pick"), function (r) { r.disabled = !on; }); });
@@ -97,7 +104,7 @@
     countEl.textContent = got + " of " + all + " dishes chosen";
     fill.style.width = (100 * got / all) + "%";
     bar.classList.toggle("is-done", got === all);
-    addLabel.textContent = picking ? "Add Menu " + m.menu + " to my enquiry" : "Add a buffet to my enquiry";
+    if (picking) addLabel.innerHTML = 'Add <span class="bpk-lg">Menu ' + m.menu + ' </span>to<span class="bpk-lg"> my</span> enquiry'; else addLabel.textContent = "Add a buffet to my enquiry";
     pdfBtn.disabled = got === 0;
   }
   document.querySelector(".btabs").addEventListener("click", function () { setTimeout(update, 0); });
@@ -116,10 +123,6 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   });
   setPicking(Object.keys(saved).some(function (k) { return saved[k] && Object.keys(saved[k]).length; }));
-  /* hide floating buttons (WhatsApp, colour panel) while the sticky picks bar is on screen */
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
-    document.documentElement.classList.toggle("bpick-in", e[0].isIntersecting);
-  }).observe(document.querySelector(".mbuf"));
 
   /* ---- Tiny one-page PDF writer (built-in Helvetica, WinAnsi text) ---- */
   var WIN = { "’": 146, "‘": 145, "“": 147, "”": 148, "–": 150, "—": 151, "•": 149, "€": 128 };
