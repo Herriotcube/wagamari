@@ -165,16 +165,16 @@
   .ck__price { text-align: left; }
 }
 
-/* Navy & gold colour test (html.ct-metal from colours-test.js): silver labels on navy, gold bands */
-html.ct-metal .mdrinks .wcat h3 { color: var(--aqua); }
-html.ct-metal .ff__card--main { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 60%, white) 100%); color: var(--navy); }
-html.ct-metal .ff__card--main .ff__price { color: var(--navy); }
-html.ct-metal .mslush { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); color: var(--navy); }
-html.ct-metal .mslush h2 { color: var(--white); }
-html.ct-metal .mslush h2 em, html.ct-metal .mslush .mlead, html.ct-metal .mslush__ask { color: var(--navy); }
-html.ct-metal .ck { background: color-mix(in srgb, var(--white) 45%, transparent); border-color: color-mix(in srgb, var(--white) 60%, transparent); }
+/* Site theme: light labels on navy, accent gradient bands */
+html:root .mdrinks .wcat h3 { color: var(--aqua); }
+html:root .ff__card--main { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 60%, white) 100%); color: var(--navy); }
+html:root .ff__card--main .ff__price { color: var(--navy); }
+html:root .mslush { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); color: var(--navy); }
+html:root .mslush h2 { color: var(--white); }
+html:root .mslush h2 em, html:root .mslush .mlead, html:root .mslush__ask { color: var(--navy); }
+html:root .ck { background: color-mix(in srgb, var(--white) 45%, transparent); border-color: color-mix(in srgb, var(--white) 60%, transparent); }
 
-/* "Check dates" tab (quick-check.js, colour test copy) hangs under the logo: keep the section pills clear of it */
+/* "Check dates" tab (quick-check.js) hangs under the logo: keep the section pills clear of it */
 html.qc-past-hero .mnav__in { padding-left: 180px; }
 .mnav__in { transition: padding-left .25s var(--ease); }
 @media (max-width: 860px) {
@@ -216,7 +216,7 @@ html.qc-past-hero .mnav__in { padding-left: 180px; }
   .btabs button small { display: none; }
 }
 .btabs button b i { font-style: normal; }
-html.ct-metal .mend .turq { color: var(--pink); }
+html:root .mend .turq { color: var(--pink); }
 
 /* Grill service: bring your own food, the crew cooks it (S$150) */
 .mgrill { background: #0a0706; color: #fff; isolation: isolate; }
@@ -274,7 +274,7 @@ input.pick:checked { border-color: var(--pink); background: var(--pink); box-sha
 input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
 .bcat li.is-picked > span { font-weight: 700; color: var(--navy); }
 .bpick__info, .bpick__pdf { display: none; }
-.bpick.is-on { position: sticky; top: calc(var(--hdr, 72px) + var(--mnav-h, 58px) - 1px); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: -12px 0 22px; padding: 12px 12px 12px 24px; border-radius: 0 0 22px 22px; background: var(--navy); color: var(--white); box-shadow: 0 18px 40px -18px rgba(7, 26, 56, .55); }
+.bpick.is-on { position: sticky; top: calc(var(--hdr, 72px) + var(--mnav-h, 58px) - 1px); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: -12px 0 22px; padding: 12px 12px 12px 24px; border-radius: 0 0 22px 22px; background: var(--navy); color: var(--white); box-shadow: 0 18px 40px -18px rgba(11, 22, 38, .55); }
 .bpick.is-on .bpick__info { display: block; flex: 1 1 220px; min-width: 0; }
 .bpick__menu { font: 800 15px/1.2 var(--display); text-transform: uppercase; margin-right: 10px; }
 .bpick__count { font-size: 14px; color: rgba(255, 255, 255, .78); }
@@ -293,7 +293,7 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
 /* Stacked sheets: each section pins when its end reaches the bottom of the screen, the next slides up over it
    on a rounded edge and the pinned one sinks back (script at the end of menu.html) */
 .msec.stk { position: sticky; z-index: var(--z); overflow: clip; transform-origin: 50% 0; }
-.msec.stk + .msec { border-radius: 40px 40px 0 0; box-shadow: 0 -26px 50px -22px rgba(7, 26, 56, .38); }
+.msec.stk + .msec { border-radius: 40px 40px 0 0; box-shadow: 0 -26px 50px -22px rgba(11, 22, 38, .38); }
 .msec.stk + .msec.mend { position: relative; z-index: var(--z); }
 .msec__dim { position: absolute; inset: 0; z-index: 40; background: var(--deep); opacity: 0; pointer-events: none; }
 @media (max-width: 860px) { .msec.stk + .msec { border-radius: 28px 28px 0 0; } }

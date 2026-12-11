@@ -1,4 +1,4 @@
-/* Waga Mari date picker (colour test page trial). Replaces the browser's own calendar with a themed one.
+/* Waga Mari date picker. Replaces the browser's own calendar with a themed one.
    WMCal.open(anchor, { value: "YYYY-MM-DD", plan: { starts: [...], hours: N }, onPick: fn(d) })
    - Desktop: a card under (or above) the anchor. Phone (<= 860px): a sheet from the bottom.
    - Past days greyed out, today ringed, picked day filled. Reads the bookings calendar's free/busy for the

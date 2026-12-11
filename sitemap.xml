@@ -2,26 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://herriotcube.github.io/wagamari/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://herriotcube.github.io/wagamari/menu.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://herriotcube.github.io/wagamari/faq.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
     <loc>https://herriotcube.github.io/wagamari/getting-here.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://herriotcube.github.io/wagamari/paynow.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://herriotcube.github.io/wagamari/terms.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://herriotcube.github.io/wagamari/privacy.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>

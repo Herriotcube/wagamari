@@ -151,10 +151,10 @@
     function text(x, y, t, size, bold, col, spacing) {
       ops.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + rgb(col) + " rg " + (spacing ? spacing + " Tc " : "0 Tc ") + x + " " + y + " Td (" + enc(t) + ") Tj ET");
     }
-    var navy = "#0d2a57", gold = "#a3804a", muted = "#4b6283", line = "#d9dee6";
+    var navy = "#14233a", gold = "#2e4f6b", muted = "#5e6877", line = "#d9dee6";
     rect(0, H - 150, W, 150, navy);
     text(L, H - 62, "WAGA MARI", 22, true, "#ffffff", 3);
-    text(L, H - 82, "Catamaran charters, Singapore", 10, false, "#c5cbd2");
+    text(L, H - 82, "Catamaran charters, Singapore", 10, false, "#d3d8dd");
     text(L, H - 122, "My buffet menu", 26, true, "#ffffff");
     var y = H - 190;
     text(L, y, "Menu " + m.menu, 20, true, navy);
@@ -167,7 +167,7 @@
       text(L, y, c.n, 9, true, gold);
       text(L + 26, y, c.cat.toUpperCase(), 9, true, navy, 0.6);
       var lines = c.dish ? wrap(c.dish, 12, W - L * 2 - 190) : ["Not chosen yet"];
-      lines.forEach(function (ln, i) { text(L + 190, y - i * 15, ln, 12, false, c.dish ? "#1b2a40" : "#9aa6b6"); });
+      lines.forEach(function (ln, i) { text(L + 190, y - i * 15, ln, 12, false, c.dish ? "#14233a" : "#9aa6b6"); });
       y -= Math.max(1, lines.length) * 15 + 21;
     });
     y -= 6;
@@ -175,7 +175,7 @@
     rect(0, 0, W, 70, "#f2f4f7");
     text(L, 40, "Send us your picks: WhatsApp +65 9640 6311  ·  contact@yachtcharters.sg", 10, true, navy);
     var d = new Date();
-    text(L, 24, "Saved from herriotcube.github.io/wagamari on " + d.toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" }), 8, false, muted);
+    text(L, 24, "Saved from " + (location.host + location.pathname.replace(/\/[^\/]*$/, "")) + " on " + d.toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" }), 8, false, muted);
     var stream = ops.join("\n");
     var objs = [
       "<< /Type /Catalog /Pages 2 0 R >>",

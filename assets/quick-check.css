@@ -1,4 +1,4 @@
-/* Quick availability check (colour test page trial). See assets/quick-check.js. */
+/* Quick availability check. See assets/quick-check.js. */
 .qc { display: flex; align-items: center; gap: 12px 18px; color: var(--white); font-family: var(--body); }
 .qc__date { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border-radius: 999px;
   border: 1.5px solid color-mix(in srgb, var(--pink) 85%, white); background: rgba(255,255,255,.08); color: var(--white); font: 700 15px/1 var(--body); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background .2s, border-color .2s, color .2s; }
@@ -7,7 +7,7 @@
 .qc__date.is-set { background: var(--pink); border-color: var(--pink); color: var(--on-pink); } /* a picked date reads as selected */
 .qc__dwrap { position: relative; display: inline-flex; flex: none; }
 .qc__clear { position: absolute; top: -7px; right: -7px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%;
-  border: 1.5px solid var(--pink); background: var(--deep, #071a38); color: #fff; font: 700 15px/1 var(--body); cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+  border: 1.5px solid var(--pink); background: var(--deep, #0b1626); color: #fff; font: 700 15px/1 var(--body); cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
 .qc__clear::before { content: ""; position: absolute; inset: -10px; } /* bigger tap area */
 .qc__clear:hover { background: var(--pink); color: var(--on-pink); }
 .qc__clear:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
