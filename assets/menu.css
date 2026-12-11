@@ -35,6 +35,9 @@
 
 /* Halal buffet */
 .mbuf { background: var(--foam); }
+/* BBQ and Buffets share a background: tighten the gap between the BBQ button and the Buffets heading */
+.mbbq { padding-bottom: clamp(24px, 3vw, 36px); }
+.mbuf { padding-top: clamp(36px, 5vw, 64px); }
 .btabs { display: none; }
 .btabs-on .btabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; }
 .btabs button { appearance: none; font: inherit; color: var(--navy); background: var(--white); border: 2px solid transparent; border-radius: 18px; padding: 14px 10px; cursor: pointer; display: grid; gap: 2px; justify-items: center; text-align: center; box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--navy) 50%, transparent); transition: border-color .2s, background .2s, color .2s; }
@@ -144,13 +147,13 @@
 .mend::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 80% at 50% 50%, color-mix(in srgb, var(--deep) 88%, transparent) 0%, color-mix(in srgb, var(--deep) 72%, transparent) 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%); }
 .mend__in { display: grid; gap: 18px; justify-items: center; }
 .mend h2 { font-size: clamp(44px, 7.5vw, 104px); font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; line-height: .92; color: var(--white); }
-.mend__in > p:not(.mend__alc) { font-size: 18px; color: color-mix(in srgb, var(--white) 86%, transparent); max-width: 600px; }
+.mend__in > p { font-size: 18px; color: color-mix(in srgb, var(--white) 86%, transparent); max-width: 600px; }
 .mend .btn { margin-top: 8px; }
 .mend__sticker { width: 118px; height: 118px; border-radius: 50%; background: var(--pink); color: var(--on-pink, #fff); display: grid; place-items: center; font: 800 12px/1.2 var(--display); text-transform: uppercase; transform: rotate(-10deg); box-shadow: 0 16px 34px color-mix(in srgb, var(--pink) 40%, transparent); margin-bottom: -4px; animation: mend-bob 4s ease-in-out infinite; }
 .mend__sticker b { display: block; font-size: 30px; line-height: 1; }
 @keyframes mend-bob { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(-6deg) translateY(-6px); } }
-.mend__alc { margin-top: 6px; color: color-mix(in srgb, var(--white) 70%, transparent); }
-.mend__alc .age-badge { color: var(--white); border-color: color-mix(in srgb, var(--white) 70%, transparent); }
+.mdrinks__alc { margin-top: 26px; justify-content: flex-start; flex-wrap: nowrap; align-items: flex-start; text-align: left; color: color-mix(in srgb, var(--white) 70%, transparent); }
+.mdrinks__alc .age-badge { flex-shrink: 0; color: var(--white); border-color: color-mix(in srgb, var(--white) 70%, transparent); }
 @media (max-width: 560px) { .mend__sticker { width: 96px; height: 96px; font-size: 10.5px; } .mend__sticker b { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { .mend__sticker { animation: none; } }
 .wcat li b.multi { display: grid; gap: 4px; max-width: none; }
