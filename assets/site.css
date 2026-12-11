@@ -483,6 +483,9 @@ html:not(.js) .tour__card { grid-area: auto; }
 .food__sticker { position: absolute; top: calc(46% - 56px); right: 2%; width: 130px; height: 130px; border-radius: 50%; background: var(--pink); color: var(--white); display: grid; place-items: center; text-align: center; font: 800 14px/1.15 var(--display); text-transform: uppercase; transform: rotate(10deg); z-index: 3; box-shadow: 0 16px 30px rgba(255,79,139,.4); }
 .food__sticker b { display: block; font-size: 30px; }
 .food__sticker--byo span { font-size: 12.5px; line-height: 1.2; }
+/* BYO is about drinks: sits on the Aperol corner of the charcuterie photo, not on the BBQ grill */
+.food__sticker--byo { top: 3%; right: auto; left: -3%; transform: rotate(-10deg); }
+@media (max-width: 860px) { .food__sticker--byo { left: 2%; top: 2%; width: 112px; height: 112px; } }
 @media (max-width: 860px) { .food__hero { grid-template-columns: 1fr; } .food__photo { max-width: 520px; } }
 
 .menus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
