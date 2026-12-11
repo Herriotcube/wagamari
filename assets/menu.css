@@ -320,3 +320,7 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
   .mbbq h2, .mbbq h2 em { -webkit-text-stroke: 12px var(--foam); paint-order: stroke fill; }
 }
 @media (max-width: 640px) { .bpick.is-on .bpk-lg { display: none; } }
+/* Champagne note sits inside the main free-flow card, anchored at its bottom */
+.ff__card--main { grid-template-rows: auto auto auto auto 1fr; align-content: stretch; }
+.ff__card .ff__extra { grid-column: auto; align-self: end; margin-top: 8px; font-size: 14px; font-weight: 600; color: inherit; opacity: .85; }
+.ff__card .ff__extra::before { border-top-color: currentColor; }
