@@ -7,6 +7,8 @@
     ['ocean',  'Steel blue',         'Button hover, photo placeholder'],
     ['pink',   'Main accent',        'Buttons, stars, prices, highlights'],
     ['onpink', 'Text on accent',     'Words on accent buttons and badges'],
+    ['cta',    'Button colour',      'Contact us, Check dates, Add to enquiry'],
+    ['oncta',  'Text on buttons',    'Words on those buttons'],
     ['turq',   'Second accent',      'Labels, links, ticks, form choices'],
     ['aqua',   'Light accent',       'Small labels on dark areas'],
     ['foam',   'Page background',    'The tinted background bands'],
@@ -14,10 +16,10 @@
     ['muted',  'Soft text',          'Intro paragraphs, captions']
   ];
   var PRESETS = [
-    { id: 'gold',   name: 'Navy & gold',            metal: true,  c: { navy: '#14233a', deep: '#0b1626', ocean: '#3f5873', pink: '#a3804a', onpink: '#ffffff', turq: '#6e7c8b', aqua: '#c5cbd2', foam: '#efe9df', white: '#fbf9f5', muted: '#5e6877' } },
-    { id: 'silver', name: 'Navy & silver',          metal: true,  c: { navy: '#14233a', deep: '#0b1626', ocean: '#3f5873', pink: '#b9c0c8', onpink: '#14233a', turq: '#6e7c8b', aqua: '#d3d8dd', foam: '#eef0f2', white: '#fafbfc', muted: '#5e6877' } },
-    { id: 'sand',   name: 'Sand, navy & champagne', metal: true,  c: { navy: '#1a2b45', deep: '#101c30', ocean: '#4a6380', pink: '#b8975e', onpink: '#101c30', turq: '#7a8794', aqua: '#d9c7a5', foam: '#e8dfcf', white: '#f8f5ef', muted: '#665f55' } },
-    { id: 'orig',   name: 'Original Waga Mari',     metal: false, c: { navy: '#0d2a57', deep: '#071a38', ocean: '#1462b0', pink: '#ff4f8b', onpink: '#ffffff', turq: '#19c6c1', aqua: '#a6f2ec', foam: '#f2fbfc', white: '#ffffff', muted: '#4b6283' } }
+    { id: 'gold',   name: 'Navy & gold',            metal: true,  c: { navy: '#14233a', deep: '#0b1626', ocean: '#3f5873', pink: '#a3804a', onpink: '#ffffff', cta: '#a3804a', oncta: '#ffffff', turq: '#6e7c8b', aqua: '#c5cbd2', foam: '#efe9df', white: '#fbf9f5', muted: '#5e6877' } },
+    { id: 'silver', name: 'Navy & silver',          metal: true,  c: { navy: '#14233a', deep: '#0b1626', ocean: '#3f5873', pink: '#b9c0c8', onpink: '#14233a', cta: '#4fa39e', oncta: '#14233a', turq: '#6e7c8b', aqua: '#d3d8dd', foam: '#eef0f2', white: '#fafbfc', muted: '#5e6877' } },
+    { id: 'sand',   name: 'Sand, navy & champagne', metal: true,  c: { navy: '#1a2b45', deep: '#101c30', ocean: '#4a6380', pink: '#b8975e', onpink: '#101c30', cta: '#b8975e', oncta: '#101c30', turq: '#7a8794', aqua: '#d9c7a5', foam: '#e8dfcf', white: '#f8f5ef', muted: '#665f55' } },
+    { id: 'orig',   name: 'Original Waga Mari',     metal: false, c: { navy: '#0d2a57', deep: '#071a38', ocean: '#1462b0', pink: '#ff4f8b', onpink: '#ffffff', cta: '#ff4f8b', oncta: '#ffffff', turq: '#19c6c1', aqua: '#a6f2ec', foam: '#f2fbfc', white: '#ffffff', muted: '#4b6283' } }
   ];
   var DEF = PRESETS[0], ORIG = PRESETS[3];
   var KEY = 'wm-colour-test-2';
@@ -33,11 +35,16 @@
   if (qs.get('preset') && byId(qs.get('preset'))) { var pp = byId(qs.get('preset')); st = { c: Object.assign({}, pp.c), metal: pp.metal }; fromLink = true; }
   COLOURS.forEach(function (c) { var v = norm(qs.get(c[0])); if (v) { st.c[c[0]] = v; fromLink = true; } });
   if (qs.has('metal')) { st.metal = qs.get('metal') !== '0'; fromLink = true; }
+  if (!st.c.cta) {
+    var old = PRESETS.filter(function (p) { return COLOURS.every(function (c) { return c[0] === 'cta' || c[0] === 'oncta' || p.c[c[0]] === st.c[c[0]]; }); })[0];
+    st.c.cta = old ? old.c.cta : st.c.pink; st.c.oncta = old ? old.c.oncta : st.c.onpink;
+  }
   COLOURS.forEach(function (c) { if (!st.c[c[0]]) st.c[c[0]] = DEF.c[c[0]]; });
 
   function matchPreset() { return PRESETS.filter(function (p) { return p.metal === !!st.metal && COLOURS.every(function (c) { return p.c[c[0]] === st.c[c[0]]; }); })[0]; }
   function apply() {
-    COLOURS.forEach(function (c) { root.style.setProperty('--' + (c[0] === 'onpink' ? 'on-pink' : c[0]), st.c[c[0]]); });
+    COLOURS.forEach(function (c) { root.style.setProperty('--' + ({ onpink: 'on-pink', oncta: 'on-cta' }[c[0]] || c[0]), st.c[c[0]]); });
+    root.classList.toggle('ct-cta-own', st.c.cta !== st.c.pink); /* buttons have their own colour: fill the hero date button too */
     root.style.setProperty('--ink', st.c.navy);
     root.style.setProperty('--line', 'color-mix(in srgb, ' + st.c.navy + ' 14%, transparent)');
     root.classList.toggle('ct-metal', !!st.metal);
