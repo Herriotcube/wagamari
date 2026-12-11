@@ -1015,3 +1015,10 @@ html.lb-open { overflow: hidden; }
 /* Enquiry form: short note under a field (e.g. guests capped at 28) */
 .field__note { display: block; min-height: 0; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--ocean); }
 .field__note:empty { display: none; }
+
+/* Lagoon photo credit on a charter card: top right, clear of the tag and text */
+.charter .tour__credit { left: auto; right: 12px; top: 12px; bottom: auto; z-index: 2; }
+
+/* In the press: links stacked */
+.press-list { margin-top: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.press-list .press { margin-top: 0; }
