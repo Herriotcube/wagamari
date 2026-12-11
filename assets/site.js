@@ -692,6 +692,19 @@
   history.replaceState(null, "", location.pathname + location.hash);
 })();
 
+/* Feast at anchor panels: hover or focus opens one panel; on touch, the first tap on a closed panel opens it instead of following the link */
+(function () {
+  var wrap = document.querySelector('.ftiles'); if (!wrap) return;
+  var tiles = [].slice.call(wrap.querySelectorAll('.ftile'));
+  var wide = window.matchMedia('(min-width: 861px)');
+  function open(t) { tiles.forEach(function (x) { x.classList.toggle('is-open', x === t); }); }
+  tiles.forEach(function (t) {
+    t.addEventListener('mouseenter', function () { if (wide.matches) open(t); });
+    t.addEventListener('focus', function () { open(t); });
+    t.addEventListener('click', function (e) { if (wide.matches && !t.classList.contains('is-open')) { e.preventDefault(); open(t); } });
+  });
+})();
+
 /* Big headings: shrink to fit when a word is wider than its box (narrow phones, enlarged text size) */
 (function () {
   var hs = [].slice.call(document.querySelectorAll("main h1, main h2, main h3, .ig-handle"));
