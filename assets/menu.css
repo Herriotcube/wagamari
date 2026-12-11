@@ -259,3 +259,7 @@ html.ct-metal .mend .turq { color: var(--pink); }
 .mnav::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--mp, 0)); background: var(--pink); }
 .mnav a.is-on { background: var(--navy); border-color: var(--navy); color: var(--white); }
 @media (prefers-reduced-motion: reduce) { .js .stg > * { opacity: 1; transform: none; transition: none; } }
+.bkey { grid-column: 1 / -1; margin-top: 16px; }
+@media (max-width: 860px) { .bkey { margin-top: 18px; } }
+.bkey .blegend { margin-top: 0; }
+.bkey .mnote { margin-top: 10px; }
