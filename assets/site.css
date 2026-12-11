@@ -533,7 +533,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 /* Feast at anchor: four teaser tiles, each opening its section of the menu page */
 /* Feast at anchor: expanding photo panels (one open at a time; hover, focus or tap opens). Phones: swipe cards. */
 .ftiles { display: flex; gap: 14px; height: clamp(460px, 42vw, 560px); }
-.ftile { position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: 1fr auto auto auto auto; align-content: end; gap: 10px; padding: clamp(22px, 2.4vw, 34px); border-radius: 28px; background: var(--deep); color: var(--white); text-decoration: none; transition: flex .75s var(--ease), box-shadow .4s var(--ease); isolation: isolate; }
+.ftile { position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; display: grid; align-content: end; gap: 10px; padding: clamp(22px, 2.4vw, 34px); border-radius: 28px; background: var(--deep); color: var(--white); text-decoration: none; transition: flex .75s var(--ease), box-shadow .4s var(--ease); isolation: isolate; }
 .ftile.is-open { flex: 3.2 1 0; box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--navy) 70%, transparent); }
 .ftile:focus-visible { outline: 3px solid var(--turq); outline-offset: 3px; }
 .ftile__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.4s var(--ease); }
@@ -552,7 +552,7 @@ html:not(.js) .tour__card { grid-area: auto; }
   .ftile :is(.ftile__k, .ftile__d, .ftile__go, .ftile__p small) { transition: opacity .45s .25s; }
   .ftile:not(.is-open) :is(.ftile__k, .ftile__d, .ftile__go, .ftile__p small) { opacity: 0; transition-delay: 0s; }
   .ftile:not(.is-open) h3 { position: absolute; left: clamp(18px, 1.8vw, 26px); bottom: 76px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(22px, 2.1vw, 30px); white-space: nowrap; }
-  .ftile:not(.is-open) .ftile__p { position: absolute; bottom: 28px; left: clamp(16px, 1.6vw, 22px); white-space: nowrap; font-size: clamp(16px, 1.5vw, 22px); text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
+  .ftile:not(.is-open) .ftile__p { position: absolute; bottom: 28px; left: clamp(16px, 1.6vw, 22px); white-space: nowrap; font-size: clamp(13px, 1.3vw, 20px); text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
   .ftile:not(.is-open) .ftile__d { position: absolute; }
 }
 @media (max-width: 860px) {
