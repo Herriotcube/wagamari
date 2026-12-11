@@ -501,6 +501,8 @@ html:not(.js) .tour__card { grid-area: auto; }
 .menu--bbq .dishes span { color: rgba(255,255,255,.72); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips span { padding: 7px 13px; border-radius: 999px; background: var(--white); font-size: 13.5px; font-weight: 600; border: 1px solid var(--line); }
+.chips .chip-extra { background: transparent; border: 1px dashed var(--muted); }
+.chips .chip-extra small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .65; margin-left: 4px; }
 .menu--slushy { background: linear-gradient(140deg, var(--pink), #ff8db3 60%, var(--turq)); color: var(--white); }
 .menu--slushy p.desc, .menu--slushy .menu__price { color: var(--white); }
 .menu--slushy .chips span { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.35); color: var(--white); }
