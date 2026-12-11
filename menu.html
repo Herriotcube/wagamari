@@ -332,9 +332,13 @@
   function restart() { clearInterval(timer); if (!still) timer = setInterval(function () { if (!document.hidden && inView) go(cur + 1); }, 4500); }
   var inView = false;
   new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: .4 }).observe(car);
-  car.addEventListener("mouseenter", function () { clearInterval(timer); });
-  car.addEventListener("mouseleave", restart);
-  car.addEventListener("focusin", function () { clearInterval(timer); });
+  /* pause only when the mouse really moves over the photos: after a jump from the homepage the page can land
+     under a resting cursor, and browsers report that as a hover, which used to stop the slideshow for good */
+  var hover = false;
+  car.addEventListener("mousemove", function () { if (!hover) { hover = true; clearInterval(timer); } });
+  car.addEventListener("mouseleave", function () { if (hover) { hover = false; restart(); } });
+  car.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) clearInterval(timer); });
+  car.addEventListener("focusout", function () { if (!hover) restart(); });
   mark(); restart();
 })();
 </script>
