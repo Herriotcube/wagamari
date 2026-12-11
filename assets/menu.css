@@ -304,3 +304,10 @@ html.bpick-in .wa-float, html.bpick-in .ct-toggle[aria-expanded="false"] { opaci
 .mwin::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7, 26, 56, .4), rgba(7, 26, 56, .12) 40%, rgba(7, 26, 56, .55)); }
 .mwin p { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); color: #fff; font: 900 clamp(56px, 11vw, 170px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.035em; white-space: nowrap; text-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
 @media (max-width: 860px) { .mwin { height: 46vh; min-height: 280px; } }
+/* Desktop: heading lines up with the top of the photo, legend + 3-day note end level with its bottom */
+@media (min-width: 861px) {
+  .bpanel__top { align-items: stretch; }
+  .bpanel__top .bpanel__head { grid-template-rows: auto auto 1fr; align-content: stretch; }
+  .bpanel__top .bkey { align-self: end; }
+  .bpanel__top .bkey .mnote { margin-bottom: 0; }
+}
