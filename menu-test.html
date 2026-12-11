@@ -29,7 +29,7 @@
 <script src="assets/colours-test.js?v=4"></script>
 <link rel="stylesheet" href="assets/quick-check.css?v=10">
 <link rel="stylesheet" href="assets/date-picker.css?v=2">
-<link rel="stylesheet" href="assets/menu.css?v=15">
+<link rel="stylesheet" href="assets/menu.css?v=16">
 </head>
 <body data-qc-enquire="colours-test.html">
 <header class="site-header is-solid">
@@ -223,11 +223,11 @@
       <a class="madd" href="colours-test.html?food=grill#enquire">Add the grill service to my enquiry</a>
     </div>
     <div class="gcar rv" aria-roledescription="carousel" aria-label="Food cooked on our grill">
-      <p class="gcar__over" aria-hidden="true">You bring it,</p>
+      <p class="gcar__over" aria-hidden="true">You bring it</p>
       <div class="gcar__track" tabindex="0">
-        <figure class="gcar__slide"><img src="assets/img/grill-seafood.jpg" alt="Scallops, clams and lobster tails on the grill by the sea" width="1200" height="989" loading="lazy" decoding="async"><figcaption>Seafood</figcaption></figure>
-        <figure class="gcar__slide"><img src="assets/img/grill-tomahawk.jpg" alt="Tomahawk steak on the grill" width="1200" height="1026" loading="lazy" decoding="async"><figcaption>Tomahawk steak</figcaption></figure>
-        <figure class="gcar__slide"><img src="assets/img/grill-pizza.jpg?v=2" alt="Two pizzas on the grill at sunset, at anchor off the beach" width="1458" height="1079" loading="lazy" decoding="async"><figcaption>Pizzas at sunset</figcaption></figure>
+        <figure class="gcar__slide"><img src="assets/img/grill-seafood.jpg" alt="Scallops, clams and lobster tails on the grill by the sea" width="1200" height="989" loading="lazy" decoding="async"></figure>
+        <figure class="gcar__slide"><img src="assets/img/grill-tomahawk.jpg" alt="Tomahawk steak on the grill" width="1200" height="1026" loading="lazy" decoding="async"></figure>
+        <figure class="gcar__slide"><img src="assets/img/grill-pizza.jpg?v=2" alt="Two pizzas on the grill at sunset, at anchor off the beach" width="1458" height="1079" loading="lazy" decoding="async"></figure>
       </div>
       <button class="gcar__nav gcar__prev" type="button" aria-label="Previous photo">&#8249;</button>
       <button class="gcar__nav gcar__next" type="button" aria-label="Next photo">&#8250;</button>
@@ -315,7 +315,7 @@
   var track = car.querySelector(".gcar__track"), slides = [].slice.call(track.children), dots = car.querySelector(".gcar__dots");
   var cur = 0, timer = null, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   slides.forEach(function (s, i) {
-    var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Show photo " + (i + 1) + ": " + s.querySelector("figcaption").textContent);
+    var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Show photo " + (i + 1) + ": " + s.querySelector("img").alt);
     d.addEventListener("click", function () { go(i); restart(); }); dots.appendChild(d);
   });
   function mark() { [].forEach.call(dots.children, function (d, i) { d.setAttribute("aria-current", i === cur ? "true" : "false"); }); }

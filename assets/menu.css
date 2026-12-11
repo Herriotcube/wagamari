@@ -224,13 +224,11 @@ html.ct-metal .mend .turq { color: var(--pink); }
 .gcar__over { position: absolute; z-index: 2; left: clamp(18px, 2.4vw, 32px); top: clamp(16px, 2.2vw, 28px); right: 18px; margin: 0; pointer-events: none; font: 900 clamp(36px, 4.6vw, 68px)/.9 var(--display); letter-spacing: -.035em; text-transform: uppercase; color: var(--white); text-shadow: 0 2px 18px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .35); }
 .gcar__track { position: relative; }
 .gcar__slide::before { content: ""; position: absolute; inset: 0 0 auto; height: 45%; z-index: 1; background: linear-gradient(rgba(0, 0, 0, .42), transparent); pointer-events: none; }
-.gcar__slide figcaption { z-index: 1; }
 .gcar__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 22px; aspect-ratio: 5 / 4; box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--navy) 65%, transparent); }
 .gcar__track::-webkit-scrollbar { display: none; }
 .gcar__track:focus-visible { outline: 3px solid var(--turq); outline-offset: 3px; }
 .gcar__slide { flex: 0 0 100%; margin: 0; position: relative; scroll-snap-align: start; }
 .gcar__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gcar__slide figcaption { position: absolute; left: 18px; bottom: 18px; padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--navy) 78%, transparent); color: var(--white); font: 800 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
 .gcar__nav { position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--white) 88%, transparent); color: var(--navy); font: 400 30px/1 var(--body); padding-bottom: 4px; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5); transition: background .2s; }
 .gcar__nav:hover { background: var(--white); }
 .gcar__nav:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
