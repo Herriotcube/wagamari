@@ -683,6 +683,15 @@
   place(); window.addEventListener("resize", place); window.addEventListener("load", place);
 })();
 
+/* Arriving from the menu page's "Add to my enquiry" (?food=bbq): tick that food on the enquiry form */
+(function () {
+  var f = new URLSearchParams(location.search).get("food");
+  if (!f || !/^[a-z]+$/.test(f)) return;
+  var box = document.getElementById("fd-" + f);
+  if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
+  history.replaceState(null, "", location.pathname + location.hash);
+})();
+
 /* Big headings: shrink to fit when a word is wider than its box (narrow phones, enlarged text size) */
 (function () {
   var hs = [].slice.call(document.querySelectorAll("main h1, main h2, main h3, .ig-handle"));

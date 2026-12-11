@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=91">
-<link rel="stylesheet" href="assets/menu.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=92">
+<link rel="stylesheet" href="assets/menu.css?v=6">
 </head>
 <body>
 <header class="site-header is-solid">
@@ -50,7 +50,7 @@
   </div>
 </header>
 <main>
-<section class="page-hero page-hero--slim">
+<section class="page-hero page-hero--slim page-hero--menu">
   <div class="wrap">
     <h1>Come <span class="turq">hungry!</span></h1>
     <p>Our signature BBQ, halal buffets for the whole group, a proper wine list and frozen cocktails from the slushy machine. Order ahead and it's all waiting for you on board.</p>
@@ -78,10 +78,11 @@
         <li><b>Fruit</b><span>Watermelon and grapes.</span></li>
       </ul>
       <p class="mnote">Please book the BBQ at least one day before your charter.</p>
+      <a class="madd" href="index.html?food=bbq#enquire">Add the BBQ to my enquiry</a>
     </div>
     <div class="mbbq__photos" aria-hidden="true">
-      <div class="ph p1"><img loading="lazy" src="assets/img/food-bbq.jpg" alt=""></div>
-      <div class="ph p2"><img loading="lazy" src="assets/img/food-charcuterie.jpg" alt=""></div>
+      <div class="ph p1"><img loading="lazy" src="assets/img/food-charcuterie.jpg" alt=""></div>
+      <div class="ph p2"><img loading="lazy" src="assets/img/food-bbq.jpg" alt=""></div>
     </div>
   </div>
 </section>
@@ -93,7 +94,7 @@
       <p class="mlead">From our premier halal-certified caterer, served hot in self-heating boxes. Each menu feeds 10 guests: pick a menu, then choose one dish from every category.</p>
     </div>
     <div class="btabs" role="tablist" aria-label="Buffet menus">
-      <button type="button" role="tab" id="bt-A" aria-controls="bp-A" aria-selected="true"><b>Menu A</b><span>S$469</span><small>7 dishes</small></button><button type="button" role="tab" id="bt-B" aria-controls="bp-B" aria-selected="false" tabindex="-1"><b>Menu B</b><span>S$519</span><small>8 dishes</small></button><button type="button" role="tab" id="bt-C" aria-controls="bp-C" aria-selected="false" tabindex="-1"><b>Menu C</b><span>S$569</span><small>9 dishes</small></button><button type="button" role="tab" id="bt-D" aria-controls="bp-D" aria-selected="false" tabindex="-1"><b>Menu D</b><span>S$669</span><small>10 dishes</small></button><button type="button" role="tab" id="bt-E" aria-controls="bp-E" aria-selected="false" tabindex="-1"><b>Menu E</b><span>S$769</span><small>10 dishes</small></button>
+      <button type="button" role="tab" id="bt-A" aria-controls="bp-A" aria-selected="true"><b><i>Menu </i>A</b><span>S$469</span><small>7 dishes</small></button><button type="button" role="tab" id="bt-B" aria-controls="bp-B" aria-selected="false" tabindex="-1"><b><i>Menu </i>B</b><span>S$519</span><small>8 dishes</small></button><button type="button" role="tab" id="bt-C" aria-controls="bp-C" aria-selected="false" tabindex="-1"><b><i>Menu </i>C</b><span>S$569</span><small>9 dishes</small></button><button type="button" role="tab" id="bt-D" aria-controls="bp-D" aria-selected="false" tabindex="-1"><b><i>Menu </i>D</b><span>S$669</span><small>10 dishes</small></button><button type="button" role="tab" id="bt-E" aria-controls="bp-E" aria-selected="false" tabindex="-1"><b><i>Menu </i>E</b><span>S$769</span><small>10 dishes</small></button>
     </div>
     <div class="bpanel" role="tabpanel" id="bp-A" aria-labelledby="bt-A" tabindex="0">
           <div class="bpanel__head"><h3>Menu A</h3><p class="bpanel__price">S$469 <small>nett · 10 guests · 7 dishes</small></p><p class="bpanel__blurb">The classic. Seven local favourites, from coffee chicken to chilled cheng tng. Choose one dish from each category.</p></div>
@@ -113,6 +114,7 @@
         </div>
     <p class="blegend"><span><i class="tg tg--c" title="Chef's recommendation" aria-label="Chef's recommendation">★</i> Chef's recommendation</span><span><i class="tg tg--v" title="Can be made vegetarian or vegan" aria-label="Can be made vegetarian or vegan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></svg></i> Can be made vegetarian or vegan, just ask</span><span><i class="tg tg--p" title="Contains prawn or squid" aria-label="Contains prawn or squid">P</i> Contains prawn or squid</span></p>
     <p class="mnote">Please order the buffet at least 3 days before your charter.</p>
+      <a class="madd" href="index.html?food=halal#enquire">Add a buffet to my enquiry</a>
   </div>
 </section>
 
@@ -167,6 +169,7 @@
       </ul></div>
     </div>
     <p class="mnote mnote--lt">Please pre-order drinks 3 days before your charter. Stock on board is limited and on-board prices carry a premium.</p>
+      <a class="madd" href="index.html?food=drinks#enquire">Add drinks to my enquiry</a>
   </div>
 </section>
 
@@ -191,6 +194,7 @@
       <article class="ck rv"><div class="ck__top"><h3>Montegroni</h3><p class="ck__price">S$350<small>5 litres</small></p></div><p>Amaro Montenegro, the iconic Italian digestif, with Rosso Antico sweet vermouth from Torino and Old Young's 1829 gin from the Swan Valley, Western Australia. Spirit-forward, old world meets new.</p><p class="ck__mix">Amaro Montenegro · Rosso Antico · Old Young's gin</p></article>
     </div>
     <p class="mslush__ask">Like something else? Just ask. We can make pretty much anything in this machine.</p>
+    <div class="madd-wrap"><a class="madd" href="index.html?food=slushy#enquire">Add cocktails to my enquiry</a></div>
   </div>
 </section>
 
@@ -238,7 +242,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=84"></script>
+<script src="assets/site.js?v=85"></script>
 <script>
 (function () {
   var tabs = [].slice.call(document.querySelectorAll(".btabs [role=tab]"));

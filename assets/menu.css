@@ -14,21 +14,23 @@
 .mnav a:hover, .mnav a:focus-visible { background: var(--navy); border-color: var(--navy); color: var(--white); }
 
 /* BBQ */
-.mbbq__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
+.mbbq__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(30px, 5vw, 80px); align-items: stretch; }
 .mprice { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 26px; padding: 12px 22px; border-radius: 999px; background: var(--pink); color: var(--on-pink, #fff); }
 .mprice b { font: 900 30px/1 var(--display); }
 .mprice span { font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
 .mbbq__list { margin-top: 26px; }
 .mbbq__list span { font-size: 16px; }
-.mbbq__photos { position: sticky; top: 150px; aspect-ratio: 4/5; }
+.mbbq__photos { position: relative; min-height: 560px; }
 .mbbq__photos .ph { position: absolute; border-radius: 26px; overflow: hidden; }
 .mbbq__photos .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.mbbq__photos .p1 { inset: 0 16% 18% 0; }
-.mbbq__photos .p1 img { object-position: 60% 70%; }
-.mbbq__photos .p2 { inset: 50% 0 0 38%; border: 8px solid var(--white); box-shadow: 0 30px 60px color-mix(in srgb, var(--navy) 20%, transparent); }
+.mbbq__photos .p1 { inset: 0 18% 30% 0; }
+.mbbq__photos .p1 img { object-position: 50% 40%; }
+.mbbq__photos .p2 { inset: 52% 0 4% 30%; border: 8px solid var(--white); box-shadow: 0 30px 60px color-mix(in srgb, var(--navy) 20%, transparent); }
 @media (max-width: 860px) {
   .mbbq__grid { grid-template-columns: 1fr; }
-  .mbbq__photos { position: relative; top: auto; order: -1; max-width: 520px; width: 100%; aspect-ratio: 5/4; }
+  .mbbq__photos { order: -1; max-width: 520px; width: 100%; min-height: 0; aspect-ratio: 5/4; }
+  .mbbq__photos .p1 { inset: 0 22% 14% 0; }
+  .mbbq__photos .p2 { inset: 34% 0 0 44%; }
 }
 
 /* Halal buffet */
@@ -149,3 +151,32 @@ html.qc-past-hero .mnav__in { padding-left: 180px; }
   html.qc-past-hero .mnav__in { padding-left: 0; }
   html.qc-past-hero .mnav { top: calc(var(--hdr, 72px) + 44px); }
 }
+
+.mbbq__photos .p2 img { object-position: 60% 70%; }
+
+/* Hero: food photo behind "Come hungry!", shaded so the words stay readable */
+.page-hero--menu { background:
+  linear-gradient(90deg, var(--deep) 0%, color-mix(in srgb, var(--deep) 88%, transparent) 38%, color-mix(in srgb, var(--deep) 35%, transparent) 75%, color-mix(in srgb, var(--deep) 15%, transparent) 100%),
+  url("img/food-charcuterie.jpg") 70% 45% / cover no-repeat, var(--navy); }
+.page-hero--menu .waves { display: none; }
+@media (max-width: 860px) { .page-hero--menu { background:
+  linear-gradient(180deg, color-mix(in srgb, var(--deep) 70%, transparent) 0%, color-mix(in srgb, var(--deep) 88%, transparent) 100%),
+  url("img/food-charcuterie.jpg") 50% 40% / cover no-repeat, var(--navy); } }
+
+/* "Add to my enquiry": opens the home page form with this food ticked */
+.madd { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 13px 22px; border-radius: 999px; background: var(--pink); color: var(--on-pink, #fff); font: 800 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .03em; text-decoration: none; box-shadow: 0 10px 26px color-mix(in srgb, var(--pink) 30%, transparent); transition: transform .2s var(--ease); }
+.madd::before { content: "+"; font-size: 18px; line-height: 0; }
+.madd:hover, .madd:focus-visible { transform: translateY(-2px); }
+.madd-wrap { text-align: center; }
+.mslush .madd { background: var(--navy); color: var(--white); box-shadow: none; }
+
+/* Buffet tabs: all five fit on a phone */
+@media (max-width: 860px) {
+  .btabs-on .btabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; overflow: visible; padding: 0; margin-inline: 0; }
+  .btabs button { padding: 10px 2px; border-radius: 14px; }
+  .btabs button b i { display: none; }
+  .btabs button b { font-size: 15px; }
+  .btabs button span { font-size: clamp(9px, 2.9vw, 16px); letter-spacing: -.02em; }
+  .btabs button small { display: none; }
+}
+.btabs button b i { font-style: normal; }
