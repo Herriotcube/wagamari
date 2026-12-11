@@ -29,7 +29,7 @@
 <script src="assets/colours-test.js?v=4"></script>
 <link rel="stylesheet" href="assets/quick-check.css?v=10">
 <link rel="stylesheet" href="assets/date-picker.css?v=2">
-<link rel="stylesheet" href="assets/menu.css?v=18">
+<link rel="stylesheet" href="assets/menu.css?v=19">
 </head>
 <body data-qc-enquire="colours-test.html">
 <header class="site-header is-solid">
@@ -333,6 +333,68 @@
   car.addEventListener("mouseleave", restart);
   car.addEventListener("focusin", function () { clearInterval(timer); });
   mark(); restart();
+})();
+</script>
+<script>
+(function () {
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lite = matchMedia("(pointer: coarse), (max-width: 860px)").matches;
+  var root = document.documentElement;
+
+  /* 1. Parallax photos (desktop only): [selector, speed, inner] - inner images are scaled up inside their clipped frame */
+  var px = [];
+  if (!still && !lite) {
+    [[".mbbq__photos .p1", 0.05], [".mbbq__photos .p2", -0.07], [".mbbq__photos .ph img", 0.06, 1], [".bpanel__img", 0.04], [".gcar__slide img", 0.07, 1], [".mend__bg", 0.12, 1]].forEach(function (d) {
+      [].forEach.call(document.querySelectorAll(d[0]), function (el) { px.push({ el: el, s: d[1], inner: d[2] }); if (d[2]) el.classList.add("mpx-in"); });
+    });
+  }
+
+  /* 2. Staggered reveals: list items and cards slide in one after another */
+  if (!still && "IntersectionObserver" in window) {
+    var groups = document.querySelectorAll(".mbbq__list, .wcat ul, .cocktails, .bcat ul, .mgrill__list, .ff");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    [].forEach.call(groups, function (g) {
+      g.classList.add("stg");
+      [].forEach.call(g.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 10)); });
+      io.observe(g);
+    });
+  }
+
+  /* 3. Live section tabs: highlight the section in view, gold progress line under the bar */
+  var nav = document.querySelector(".mnav"), bar = nav && nav.querySelector(".mnav__in");
+  var links = nav ? [].slice.call(nav.querySelectorAll("a[href^='#']")) : [];
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var cur = -1;
+
+  function frame() {
+    var vh = innerHeight;
+    px.forEach(function (p) {
+      var r = (p.inner ? p.el.parentElement : p.el).getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var off = (r.top + r.height / 2 - vh / 2) * p.s;
+      if (p.inner) { var lim = r.height * 0.065; off = Math.max(-lim, Math.min(lim, off)); }
+      p.el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)" + (p.inner ? " scale(1.14)" : "");
+    });
+    if (nav && secs[0]) {
+      var line = nav.getBoundingClientRect().bottom + 40, i = -1;
+      secs.forEach(function (s, k) { if (s && s.getBoundingClientRect().top <= line) i = k; });
+      var first = secs[0].getBoundingClientRect().top, last = secs[secs.length - 1].getBoundingClientRect().bottom;
+      var p = Math.min(1, Math.max(0, (line - first) / (last - first)));
+      nav.style.setProperty("--mp", p.toFixed(4));
+      if (i !== cur) {
+        cur = i;
+        links.forEach(function (a, k) { a.classList.toggle("is-on", k === i); if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        if (i >= 0 && bar && bar.scrollWidth > bar.clientWidth) {
+          var a = links[i]; bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+        }
+      }
+    }
+  }
+  var ticking = false;
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); frame();
 })();
 </script>
 </body>
