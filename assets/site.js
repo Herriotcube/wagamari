@@ -703,6 +703,21 @@
     t.addEventListener('focus', function () { open(t); });
     t.addEventListener('click', function (e) { if (wide.matches && !t.classList.contains('is-open')) { e.preventDefault(); open(t); } });
   });
+  /* Scroll-driven: while the panels are pinned, scrolling opens them in order */
+  var run = wrap.parentElement, last = -1, still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (run && run.classList.contains('ftiles-run')) {
+    var tick = function () {
+      if (!wide.matches || still.matches) return;
+      var travel = run.offsetHeight - wrap.offsetHeight; if (travel < 50) return;
+      var top = parseFloat(getComputedStyle(wrap).top) || 0;
+      var p = Math.min(1, Math.max(0, (top - run.getBoundingClientRect().top) / travel));
+      var i = Math.min(tiles.length - 1, Math.floor(p * tiles.length));
+      if (i !== last) { last = i; open(tiles[i]); }
+    };
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', tick);
+    tick();
+  }
 })();
 
 /* Big headings: shrink to fit when a word is wider than its box (narrow phones, enlarged text size) */
