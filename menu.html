@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=102">
-<link rel="stylesheet" href="assets/menu.css?v=33">
+<link rel="stylesheet" href="assets/menu.css?v=34">
 </head>
 <body>
 <header class="site-header is-solid">
@@ -122,6 +122,7 @@
 </section>
 
 <section class="msec mgrill" id="grill">
+  <video class="mgrill__fire" src="assets/img/grill-flames.mp4" poster="assets/img/grill-flames.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="wrap mgrill__in">
     <div class="mgrill__copy rv">
       <h2><span class="mgrill__vh">You bring it, </span><em>we grill it!</em></h2>
@@ -441,6 +442,13 @@
   addEventListener("scroll", req, { passive: true });
   addEventListener("resize", function () { tops(); req(); });
   if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { tops(); req(); }); pins.forEach(function (s) { ro.observe(s); }); }
+})();
+</script>
+<script>
+(function () {
+  var v = document.querySelector(".mgrill__fire"); if (!v) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; /* poster only */
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { rootMargin: "100px" }).observe(v.parentNode);
 })();
 </script>
 </body>
