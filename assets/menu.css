@@ -293,17 +293,11 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
 html.bpick-in:has(.mbuf.is-picking) .wa-float, html.bpick-in:has(.mbuf.is-picking) .ct-toggle[aria-expanded="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
 /* Stacked sheets: each section pins when its end reaches the bottom of the screen, the next slides up over it
    on a rounded edge and the pinned one sinks back (script at the end of menu.html) */
-.msec.stk, .mwin.stk { position: sticky; z-index: var(--z); overflow: clip; transform-origin: 50% 0; }
-:is(.msec, .mwin).stk + :is(.msec, .mwin) { border-radius: 40px 40px 0 0; box-shadow: 0 -26px 50px -22px rgba(7, 26, 56, .38); }
+.msec.stk { position: sticky; z-index: var(--z); overflow: clip; transform-origin: 50% 0; }
+.msec.stk + .msec { border-radius: 40px 40px 0 0; box-shadow: 0 -26px 50px -22px rgba(7, 26, 56, .38); }
 .msec.stk + .msec.mend { position: relative; z-index: var(--z); }
 .msec__dim { position: absolute; inset: 0; z-index: 40; background: var(--deep); opacity: 0; pointer-events: none; }
-@media (max-width: 860px) { :is(.msec, .mwin).stk + :is(.msec, .mwin) { border-radius: 28px 28px 0 0; } }
-/* Photo windows before Slushies and Drinks: full-width photo band with a big drifting word */
-.mwin { position: relative; height: 62vh; min-height: 360px; overflow: clip; background: var(--deep); isolation: isolate; }
-.mwin img { position: absolute; left: 0; top: -20%; z-index: -2; width: 100%; height: 140%; object-fit: cover; }
-.mwin::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7, 26, 56, .4), rgba(7, 26, 56, .12) 40%, rgba(7, 26, 56, .55)); }
-.mwin p { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); color: #fff; font: 900 clamp(56px, 11vw, 170px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.035em; white-space: nowrap; text-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
-@media (max-width: 860px) { .mwin { height: 46vh; min-height: 280px; } }
+@media (max-width: 860px) { .msec.stk + .msec { border-radius: 28px 28px 0 0; } }
 /* Desktop: heading lines up with the top of the photo, legend + 3-day note end level with its bottom */
 @media (min-width: 861px) {
   .bpanel__top { align-items: stretch; }
