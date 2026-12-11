@@ -41,6 +41,14 @@
 /* ---------- Accent fills and glows follow the panel ---------- */
 .btn--pink { color: var(--on-pink); box-shadow: 0 10px 30px color-mix(in srgb, var(--pink) 30%, transparent); }
 .btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--pink) 40%, transparent); }
+
+/* ---------- Call-to-action buttons: own colour from the panel ("Button colour", --cta) ----------
+   Navy & silver uses sea glass turquoise #4fa39e with navy text (5.3:1, WCAG AA); other palettes keep the accent */
+html .btn--pink, html .madd:not(.mslush .madd), html .qc-tab, html .qc__date.is-set { background: var(--cta, var(--pink)); color: var(--on-cta, var(--on-pink)); border-color: var(--cta, var(--pink)); box-shadow: 0 10px 28px color-mix(in srgb, var(--cta, var(--pink)) 32%, transparent); }
+html .btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--cta, var(--pink)) 42%, transparent); }
+html .qc__clear { border-color: var(--cta, var(--pink)); }
+html .qc__clear:hover { background: var(--cta, var(--pink)); color: var(--on-cta, var(--on-pink)); }
+html.ct-cta-own .qc__date, html.ct-cta-own .qc--hero:not(.has-out) .qc__date { background: var(--cta); color: var(--on-cta); border-color: var(--cta); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .marquee--pink, .food__sticker, .charter__tag.hot, .charter:hover .charter__tag, .isle__facts span.p, .tour__n, .steps .num,
 .dd__list li[aria-selected="true"]::after, .field .pills input:checked + label::before { color: var(--on-pink); }
 .marquee--pink .marquee__track span i { color: var(--on-pink); opacity: .6; }
