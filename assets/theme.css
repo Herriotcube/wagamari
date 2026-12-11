@@ -149,3 +149,4 @@ html.floats-off .wa-float { opacity: 0; transform: translateY(14px); pointer-eve
 .gh-wa, .form-done__eyebrow { color: var(--ocean); }
 .share-btn--pdf, .tour__spot[aria-pressed="true"] { color: var(--on-pink); }
 .copy-btn { color: var(--white); }
+.islands__progress i { background: var(--pink); }
