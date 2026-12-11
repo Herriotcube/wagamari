@@ -29,7 +29,7 @@
 <script src="assets/colours-test.js?v=4"></script>
 <link rel="stylesheet" href="assets/quick-check.css?v=10">
 <link rel="stylesheet" href="assets/date-picker.css?v=2">
-<link rel="stylesheet" href="assets/menu.css?v=28">
+<link rel="stylesheet" href="assets/menu.css?v=29">
 </head>
 <body data-qc-enquire="colours-test.html">
 <header class="site-header is-solid">
@@ -155,7 +155,6 @@
   </div>
 </section>
 
-<div class="mwin" aria-hidden="true"><img src="assets/img/ft-slushy.jpg" alt="" loading="lazy" decoding="async"><p>Slushies</p></div>
 <section class="msec mslush" id="slushies">
   <div class="wrap">
     <div class="mslush__top">
@@ -184,7 +183,6 @@
   </div>
 </section>
 
-<div class="mwin" aria-hidden="true"><img src="assets/img/food-charcuterie.jpg" alt="" loading="lazy" decoding="async"><p>Drinks</p></div>
 <section class="msec mdrinks" id="drinks">
   <div class="wrap">
     <div class="mhead rv">
@@ -405,9 +403,8 @@
 <script>
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var secs = [].slice.call(document.querySelectorAll(".msec, .mwin"));
+  var secs = [].slice.call(document.querySelectorAll(".msec"));
   if (secs.length < 2) return;
-  var wins = [].slice.call(document.querySelectorAll(".mwin"));
   var lite = matchMedia("(max-width: 860px)").matches;
   var pins = secs.slice(0, -1), dims = [];
   secs.forEach(function (s, i) { s.style.setProperty("--z", i + 1); });
@@ -427,13 +424,6 @@
       var p = Math.max(0, Math.min(1, 1 - t / vh));
       s.style.transform = p > 0 ? "scale(" + (1 - (lite ? .03 : .055) * p).toFixed(4) + ")" : "";
       dims[i].style.opacity = (.5 * p).toFixed(3);
-    });
-    /* photo windows: the photo drifts slower than the page, the big word slides sideways */
-    wins.forEach(function (w) {
-      var r = w.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
-      var c = (r.top + r.height / 2 - vh / 2) / vh;
-      w.querySelector("img").style.transform = "translateY(" + (c * -18).toFixed(2) + "%) scale(" + (1.06 + Math.abs(c) * .06).toFixed(4) + ")";
-      w.querySelector("p").style.transform = "translate(calc(-50% + " + (c * -26).toFixed(2) + "vw), -50%)";
     });
   }
   var ticking = false;
