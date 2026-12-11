@@ -440,8 +440,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 .toy__ic { height: 92px; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; justify-self: start; }
 .toy h4 { font-size: 20px; text-transform: uppercase; }
 .toy p { color: rgba(255,255,255,.75); font-size: 15.5px; }
-.toy__price { font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--aqua); }
-.toy__price.inc { color: var(--pink); }
+.toy__price { font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
 @media (max-width: 860px) { .toys__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .toys__grid { grid-template-columns: 1fr; } }
 
