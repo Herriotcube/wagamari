@@ -37,5 +37,7 @@ sub('<div class="ph"><img loading="lazy" src="assets/img/lagoon-hero.jpg" alt="W
 sub('<meta property="og:url" content="https://herriotcube.github.io/wagamari/">', '<meta property="og:url" content="https://herriotcube.github.io/wagamari/colours-test.html">')
 sub(r'assets/img/og-share\.jpg\?v=\d+', 'assets/img/og-share-navy-gold.jpg?v=1', count=0, regex=True)
 sub('content="Waga Mari catamaran at anchor: Two hulls. One horizon."', 'content="Waga Mari sailing off the Singapore skyline: Two hulls. One horizon."')
+# Food menu links go to the navy & gold copy of the menu page
+sub('href="menu.html', 'href="menu-test.html', count=-1)
 (root / 'colours-test.html').write_text(s)
 print('colours-test.html rebuilt from index.html')
