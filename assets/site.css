@@ -552,7 +552,7 @@ html:not(.js) .tour__card { grid-area: auto; }
   .ftile :is(.ftile__k, .ftile__d, .ftile__go, .ftile__p small) { transition: opacity .45s .25s; }
   .ftile:not(.is-open) :is(.ftile__k, .ftile__d, .ftile__go, .ftile__p small) { opacity: 0; transition-delay: 0s; }
   .ftile:not(.is-open) h3 { position: absolute; left: clamp(18px, 1.8vw, 26px); bottom: 76px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(22px, 2.1vw, 30px); white-space: nowrap; }
-  .ftile:not(.is-open) .ftile__p { position: absolute; bottom: 28px; left: clamp(16px, 1.6vw, 22px); white-space: nowrap; font-size: clamp(16px, 1.5vw, 22px); text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
+  .ftile:not(.is-open) .ftile__p { position: absolute; bottom: 28px; left: clamp(16px, 1.6vw, 22px); white-space: nowrap; font-size: clamp(13px, 1.3vw, 20px); text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
   .ftile:not(.is-open) .ftile__d { position: absolute; }
 }
 @media (max-width: 860px) {
