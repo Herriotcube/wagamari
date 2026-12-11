@@ -446,7 +446,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 @media (max-width: 560px) { .toys__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Food ---------- */
-.food { --wh: clamp(56px, 8vw, 120px); background: linear-gradient(to bottom, transparent var(--wh), var(--white) var(--wh)); overflow: hidden; overflow: clip; z-index: 2; margin-top: calc(var(--wh) * -1); padding-top: calc(clamp(80px, 11vw, 150px) + var(--wh)); }
+.food { --wh: clamp(56px, 8vw, 120px); background: linear-gradient(to bottom, transparent var(--wh), var(--white) var(--wh)); overflow: hidden; overflow: clip; z-index: 2; margin-top: calc(var(--wh) * -1); padding-top: calc(clamp(36px, 4.5vw, 64px) + var(--wh)); }
 /* Layered wave top edge: translucent pink and turquoise swells drift behind the white crest, over the navy toys section */
 .food__wave { position: absolute; top: 0; left: 0; width: 100%; height: calc(var(--wh) + 2px); display: block; pointer-events: none; overflow: visible; }
 .food__wave path { transform-box: view-box; }
