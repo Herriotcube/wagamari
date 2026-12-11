@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=90">
-<link rel="stylesheet" href="assets/colours-test.css?v=18">
+<link rel="stylesheet" href="assets/site.css?v=91">
+<link rel="stylesheet" href="assets/colours-test.css?v=19">
 <script src="assets/colours-test.js?v=3"></script>
 <link rel="stylesheet" href="assets/quick-check.css?v=10">
 <link rel="stylesheet" href="assets/date-picker.css?v=2">
@@ -486,60 +486,36 @@
         </div>
       </div>
 
-      <div class="menus">
-        <article class="menu menu--bbq rv">
-          <div class="menu__top">
-            <h3>Signature<br>BBQ</h3>
-            <div class="menu__price">S$50<small>per guest</small></div>
-          </div>
-          <p class="desc">All meats from Huber's Butchery, grilled on deck.</p>
-          <ul class="dishes">
-            <li><b>Charcuterie &amp; cheese platter</b><span>Cold cuts, cheese, nuts, pickles, grapes, crackers</span></li>
-            <li><b>Argentinian ribeye</b><span>1.5-inch thick Black Angus, grass-fed and free-range, grilled to your liking and sliced</span></li>
-            <li><b>Baby back ribs</b><span>Marinated, falling off the bone. Perfect alone or in a bun, pulled-pork style</span></li>
-            <li><b>Burgers</b><span>Beef burger, brioche bun, lettuce, tomato, pickle, cheese, bacon</span></li>
-            <li><b>Grilled sausages</b><span>Beer sausages, chicken cheese, South African boerewors, bratwurst or smoked beef</span></li>
-            <li><b>Grilled vegetables</b><span>Corn on the cob and grilled capsicum</span></li>
-            <li><b>Fruit</b><span>Watermelon and grapes</span></li>
-          </ul>
-          <a class="menu__more" href="menu-test.html#bbq">Full BBQ menu</a>
-        </article>
-
-        <article class="menu rv">
-          <div class="menu__top">
-            <h3>Halal mini buffet</h3>
-            <div class="menu__price">S$469<small>10 guests · 7 dishes</small></div>
-          </div>
-          <p class="desc">From our premier halal caterer, served in self-heating boxes. Build your own from five menus: chicken, fish, seafood, vegetables, rice or noodles, sides and dessert.</p>
-          <div class="chips"><span>Coffee chicken</span><span>Nyonya asam fish</span><span>Cereal prawns</span><span>Luo han vegetables</span><span>Kampung sambal fried rice</span><span>Chilled cheng tng</span></div>
-          <a class="menu__more" href="menu-test.html#buffet">All five buffet menus</a>
-        </article>
-
-        <article class="menu rv">
-          <div class="menu__top">
-            <h3>Drinks on board</h3>
-            <div class="menu__price" style="font-size:20px">4-hour<small>free flow</small></div>
-          </div>
-          <p class="desc">Order ahead and we'll have it chilled: prosecco, rosé, crisp whites, ice-cold beer and soft drinks, or go free flow for the whole charter. Champagne is extra and not part of the free flow.</p>
-          <div class="chips"><span>Prosecco</span><span>Rosé</span><span>Whites</span><span>Beer</span><span>Soft drinks</span><span class="chip-extra">Champagne <small>extra</small></span></div>
-          <a class="menu__more" href="menu-test.html#drinks">Drinks list &amp; prices</a>
-        </article>
-
-        <article class="menu menu--slushy rv">
-          <div class="menu__top">
-            <h3>Slushy frozen cocktails</h3>
-            <div class="menu__price">S$358<small>per 5 litres</small></div>
-          </div>
-          <p class="desc">Made in our on-board slushy machine. Brain freeze guaranteed.</p>
-          <div class="chips"><span>Select Spritz</span><span>Margarita</span><span>Rum punch</span><span>Montenegro</span></div>
-          <a class="menu__more" href="menu-test.html#slushies">Cocktail menu</a>
-          <div class="slushy__crew" aria-hidden="true">
-            <img class="c1" src="assets/img/slushy/cocktail-1.png" alt="" loading="lazy" width="105" height="199">
-            <img class="c2" src="assets/img/slushy/cocktail-2.png" alt="" loading="lazy" width="121" height="166">
-            <img class="c3" src="assets/img/slushy/cocktail-3.png" alt="" loading="lazy" width="119" height="217">
-            <img class="c4" src="assets/img/slushy/cocktail-4.png" alt="" loading="lazy" width="101" height="158">
-          </div>
-        </article>
+      <div class="ftiles">
+        <a class="ftile ftile--bbq rv" href="menu-test.html#bbq">
+          <span class="ftile__k">Grilled on deck</span>
+          <h3>Signature BBQ</h3>
+          <p class="ftile__p">S$50<small>per guest</small></p>
+          <p class="ftile__d">Argentinian ribeye, baby back ribs, burgers and sausages from Huber's Butchery.</p>
+          <span class="ftile__go">See the BBQ</span>
+        </a>
+        <a class="ftile rv" href="menu-test.html#buffet">
+          <span class="ftile__k">Halal certified</span>
+          <h3>Mini buffet</h3>
+          <p class="ftile__p">From S$469<small>for 10 guests</small></p>
+          <p class="ftile__d">Five menus to build your own, served hot in self-heating boxes.</p>
+          <span class="ftile__go">See the buffets</span>
+        </a>
+        <a class="ftile rv" href="menu-test.html#drinks">
+          <span class="ftile__k">Chilled &amp; waiting</span>
+          <h3>Drinks &amp; free flow</h3>
+          <p class="ftile__p">From S$15<small>per guest, 4 hours</small></p>
+          <p class="ftile__d">Prosecco, wine, beer and soft drinks. Champagne is extra.</p>
+          <span class="ftile__go">See the drinks</span>
+        </a>
+        <a class="ftile ftile--slushy rv" href="menu-test.html#slushies">
+          <span class="ftile__k">From the machine</span>
+          <h3>Frozen cocktails</h3>
+          <p class="ftile__p">From S$350<small>per 5 litres</small></p>
+          <p class="ftile__d">Select Spritz, margarita, rum punch and Montegroni.</p>
+          <span class="ftile__go">See the cocktails</span>
+          <img class="ftile__fig" src="assets/img/slushy/cocktail-3.png" alt="" aria-hidden="true" loading="lazy" width="119" height="217">
+        </a>
       </div>
       <div class="food__cta"><a class="btn btn--pink" href="menu-test.html">See the full food &amp; drinks menu</a></div>
       <p class="food__note">Please book catering at least 3 days before your charter, or BBQ at least one day before. You're welcome to bring your own food and drinks, with no corkage fees.</p>

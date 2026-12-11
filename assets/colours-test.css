@@ -163,3 +163,9 @@ html.floats-off .wa-float, html.floats-off .ct-toggle[aria-expanded="false"] { o
 /* Outlined headline words: a soft shadow so they read on busy photos; BBQ is solid gold */
 .hero h1 .outline, .slide--own .own__item { filter: drop-shadow(0 2px 10px rgba(4, 14, 30, .55)); }
 .slide--own .own__item .pink { color: var(--pink); -webkit-text-stroke: 0; font-family: var(--display); }
+/* Feast at anchor frozen cocktails tile: gold gradient like the camps band, navy text */
+html.ct-metal .ftile--slushy { background: linear-gradient(140deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 55%, white) 60%, color-mix(in srgb, var(--pink) 85%, white) 100%); color: var(--navy); }
+html.ct-metal .ftile--slushy .ftile__k, html.ct-metal .ftile--slushy .ftile__p small, html.ct-metal .ftile--slushy .ftile__d { color: color-mix(in srgb, var(--navy) 80%, transparent); }
+html.ct-metal .ftile--slushy h3, html.ct-metal .ftile--slushy .ftile__p { color: var(--navy); }
+html.ct-metal .ftile--slushy h3 { color: var(--white); }
+html.ct-metal .ftile--slushy .ftile__go { border-color: var(--navy); }
