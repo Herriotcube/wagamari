@@ -282,14 +282,16 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
 .bpick__count { font-size: 14px; color: rgba(255, 255, 255, .78); }
 .bpick__bar { display: block; height: 4px; margin-top: 9px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
 .bpick__fill { display: block; height: 100%; width: 0; background: var(--pink); border-radius: inherit; transition: width .3s ease; }
-.bpick.is-on .bpick__pdf { display: inline-flex; align-items: center; padding: 12px 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .45); background: none; color: var(--white); font: 800 12px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
-.bpick__pdf:hover:not(:disabled) { border-color: var(--white); }
+.bpick.is-on .bpick__pdf { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 44px; padding: 0 18px 0 13px; border-radius: 999px; border: 0; background: var(--pdf-red); color: #fff; font: 800 13px/1 var(--display); letter-spacing: .06em; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.bpick__pdf svg { width: 21px; height: 21px; }
+.bpick__pdf:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(250, 15, 0, .7); }
 .bpick__pdf:disabled { opacity: .4; cursor: default; }
 .bpick.is-on .madd { margin-top: 0; box-shadow: none; }
 @media (max-width: 640px) {
   .bpick.is-on { margin-left: calc(-1 * var(--gutter, 20px)); margin-right: calc(-1 * var(--gutter-r, 20px)); padding: 10px 14px 12px; gap: 8px 10px; border-radius: 0 0 18px 18px; }
   .bpick.is-on .bpick__info { flex-basis: 100%; }
-  .bpick.is-on .bpick__pdf, .bpick.is-on .madd { flex: 1 1 0; justify-content: center; padding: 11px 10px; font-size: 11px; text-align: center; }
+  .bpick.is-on .bpick__pdf { flex: none; height: auto; padding: 10px 14px 10px 11px; font-size: 12px; }
+  .bpick.is-on .madd { flex: 1 1 0; justify-content: center; padding: 11px 10px; font-size: 11px; text-align: center; }
   .bpick.is-on .madd::before { display: none; }
 }
 /* Stacked sheets: each section pins when its end reaches the bottom of the screen, the next slides up over it
