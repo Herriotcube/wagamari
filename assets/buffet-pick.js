@@ -5,6 +5,8 @@
   var bar = document.querySelector(".bpick");
   if (!panels.length || !bar) return;
   var KEY = "wm-buffet";
+  /* choices offered under a picked dish that has the leaf icon */
+  var VEG_OPTS = ["vegetarian", "vegan"];
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY + "-all") || "{}") || {}; } catch (e) {}
 
@@ -15,7 +17,8 @@
       var h = c.querySelector("h4"), em = h.querySelector("em");
       var name = h.textContent.replace(em ? em.textContent : "", "").trim();
       var r = c.querySelector("input.pick:checked");
-      return { n: em ? em.textContent : "", cat: name, dish: r ? r.value : "" };
+      var v = r && r.closest("li").getAttribute("data-veg");
+      return { n: em ? em.textContent : "", cat: name, dish: r ? r.value + (v ? " (" + v + ")" : "") : "" };
     });
     return { menu: id, price: price, cats: cats };
   }
@@ -34,9 +37,31 @@
         if (mine[ci] === dish) { r.checked = true; li.classList.add("is-picked"); }
         li.insertBefore(r, li.firstChild);
         li.classList.add("is-pickable");
+        /* dishes with the leaf icon: once picked, the guest can ask for it vegetarian or vegan */
+        if (li.querySelector(".tg--v")) {
+          var vb = document.createElement("div");
+          vb.className = "bveg"; vb.setAttribute("role", "group"); vb.setAttribute("aria-label", "Make " + dish + " vegetarian or vegan");
+          vb.innerHTML = '<span>Make it</span>' + VEG_OPTS.map(function (v) { return '<button type="button" data-v="' + v + '" aria-pressed="false">' + v.charAt(0).toUpperCase() + v.slice(1) + '</button>'; }).join("");
+          li.appendChild(vb);
+          var setVeg = function (v) {
+            if (v) li.setAttribute("data-veg", v); else li.removeAttribute("data-veg");
+            [].forEach.call(vb.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
+          };
+          li._setVeg = setVeg;
+          if (r.checked && mine["v" + ci]) setVeg(mine["v" + ci]);
+          vb.addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b || !picking) return;
+            var v = b.getAttribute("data-v");
+            setVeg(li.getAttribute("data-veg") === v ? "" : v);
+            saved[id] = saved[id] || {};
+            if (li.getAttribute("data-veg")) saved[id]["v" + ci] = li.getAttribute("data-veg"); else delete saved[id]["v" + ci];
+            try { localStorage.setItem(KEY + "-all", JSON.stringify(saved)); } catch (e2) {}
+            update();
+          });
+        }
         /* tap anywhere on the row; tapping the picked dish again clears it */
         li.addEventListener("click", function (e) {
-          if (!picking || e.target === r) return;
+          if (!picking || e.target === r || e.target.closest(".bveg")) return;
           if (r.checked) { r.checked = false; } else { r.checked = true; }
           r.dispatchEvent(new Event("change", { bubbles: true }));
         });
@@ -45,9 +70,14 @@
         r.addEventListener("keydown", function () { r.dataset.was = "0"; });
       });
       ul.addEventListener("change", function () {
-        [].forEach.call(ul.children, function (li) { li.classList.toggle("is-picked", li.querySelector("input.pick").checked); });
+        [].forEach.call(ul.children, function (li) {
+          var on = li.querySelector("input.pick").checked;
+          li.classList.toggle("is-picked", on);
+          if (!on && li._setVeg) li._setVeg("");
+        });
         var r = ul.querySelector("input.pick:checked");
         saved[id] = saved[id] || {};
+        if (!r || !r.closest("li").getAttribute("data-veg")) delete saved[id]["v" + ci];
         if (r) saved[id][ci] = r.value; else delete saved[id][ci];
         try { localStorage.setItem(KEY + "-all", JSON.stringify(saved)); } catch (e) {}
         update();
@@ -75,8 +105,15 @@
   /* while picking, the bar moves up under the buffet tabs and sticks under the section tabs bar at the top */
   var home = document.createComment("bpick"), tabsEl = sec.querySelector(".btabs"), mnavEl = document.querySelector(".mnav");
   bar.parentNode.insertBefore(home, bar);
-  function navH() { if (mnavEl) document.documentElement.style.setProperty("--mnav-h", mnavEl.offsetHeight + "px"); }
+  function navH() {
+    if (!mnavEl) return;
+    var ds = document.documentElement.style, top = parseFloat(getComputedStyle(mnavEl).top);
+    ds.setProperty("--mnav-h", mnavEl.offsetHeight + "px");
+    /* the picks bar sticks right under the section tabs, wherever those stick (lower on phones) */
+    if (!isNaN(top)) ds.setProperty("--bpick-top", (top + mnavEl.offsetHeight - 1) + "px");
+  }
   navH(); addEventListener("resize", navH);
+  if (window.MutationObserver) new MutationObserver(function () { navH(); setTimeout(navH, 450); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   function setPicking(on) {
     picking = on;
     if (on && tabsEl) tabsEl.parentNode.insertBefore(bar, tabsEl.nextSibling);
@@ -88,7 +125,7 @@
   }
   xBtn.addEventListener("click", function () {
     [].forEach.call(sec.querySelectorAll("input.pick"), function (r) { r.checked = false; });
-    [].forEach.call(sec.querySelectorAll("li.is-picked"), function (li) { li.classList.remove("is-picked"); });
+    [].forEach.call(sec.querySelectorAll("li.is-picked"), function (li) { li.classList.remove("is-picked"); if (li._setVeg) li._setVeg(""); });
     saved = {};
     try { localStorage.removeItem(KEY + "-all"); } catch (e) {}
     setPicking(false);
@@ -101,7 +138,7 @@
   function update() {
     var m = menuOf(active()), got = m.cats.filter(function (c) { return c.dish; }).length, all = m.cats.length;
     menuEl.textContent = "Menu " + m.menu;
-    countEl.textContent = got + " of " + all + " dishes chosen";
+    countEl.textContent = got === all ? "All " + all + " dishes chosen" : got + " of " + all + " dishes chosen";
     fill.style.width = (100 * got / all) + "%";
     bar.classList.toggle("is-done", got === all);
     if (picking) addLabel.innerHTML = 'Add <span class="bpk-lg">Menu ' + m.menu + ' </span>to<span class="bpk-lg"> my</span> enquiry'; else addLabel.textContent = "Add a buffet to my enquiry";
