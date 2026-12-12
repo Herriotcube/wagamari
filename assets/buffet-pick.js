@@ -125,13 +125,13 @@
       '<button type="button" class="bdl__x" aria-label="Close">&times;</button>' +
       '<div class="bdl__ask">' +
         '<p class="bdl__eye"></p>' +
-        '<h2 id="bdl-t">Your menu, ready to <em>download</em></h2>' +
+        '<h2 id="bdl-t">Your menu is ready to <em>download</em></h2>' +
         '<p class="bdl__lead">Add your details and we will put them on your menu, so Captain Martijn can match it to your charter.</p>' +
         '<form class="bdl__form" novalidate>' +
           '<div class="field full"><label for="bdl-name">Name<span class="req" aria-hidden="true">*</span></label><input id="bdl-name" name="name" required autocomplete="name" maxlength="80"></div>' +
           '<div class="field full"><label for="bdl-email">Email<span class="req" aria-hidden="true">*</span></label><input id="bdl-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>' +
           '<div class="field full"><label for="bdl-phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label><input id="bdl-phone" name="phone" type="tel" required autocomplete="tel" maxlength="30" pattern="[+()0-9 .\\-]*[0-9]{3}[+()0-9 .\\-]*[0-9]{3}[+()0-9 .\\-]*" placeholder="+65"></div>' +
-          '<div class="field"><label for="bdl-date">Charter date</label><input id="bdl-date" name="date" type="date"></div>' +
+          '<div class="field"><label for="bdl-date">Charter date <span class="bdl__opt">(if confirmed)</span></label><input id="bdl-date" name="date" type="date"></div>' +
           '<div class="field"><label for="bdl-guests">Guests</label><input id="bdl-guests" name="guests" type="number" min="1" max="28" inputmode="numeric" placeholder="Up to 28"></div>' +
           '<label class="bdl__hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label>' +
           '<p class="bdl__err full" aria-live="polite"></p>' +

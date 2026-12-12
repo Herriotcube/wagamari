@@ -370,3 +370,5 @@ html.bdl-open { overflow: hidden; }
   .bdl__form { grid-template-columns: 1fr; }
   .bdl__acts > * { flex: 1 1 100%; justify-content: center; }
 }
+.bdl__form .field { align-content: end; }
+.bdl__opt { font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--muted); white-space: nowrap; }
