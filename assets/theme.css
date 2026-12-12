@@ -150,3 +150,10 @@ html.floats-off .wa-float { opacity: 0; transform: translateY(14px); pointer-eve
 .share-btn--pdf, .tour__spot[aria-pressed="true"] { color: var(--on-pink); }
 .copy-btn { color: var(--white); }
 .islands__progress i { background: var(--pink); }
+
+/* ---------- PDF download buttons: Adobe red, white text (Herriot) ---------- */
+:root { --pdf-red: #fa0f00; }
+html .share-btn--pdf { background: var(--pdf-red); color: #fff; }
+html .share-btn--pdf:hover { box-shadow: 0 8px 18px -8px rgba(250, 15, 0, .7); }
+html .bdl__go { background: var(--pdf-red); border-color: var(--pdf-red); color: #fff; box-shadow: 0 10px 28px rgba(250, 15, 0, .28); }
+html .bdl__go:hover { box-shadow: 0 14px 34px rgba(250, 15, 0, .38); }

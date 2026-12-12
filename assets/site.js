@@ -713,6 +713,18 @@
   history.replaceState(null, "", location.pathname + location.hash);
 })();
 
+/* Details given for the buffet PDF on the menu page (localStorage "wm-contact", buffet-pick.js) fill the enquiry form's empty fields */
+(function () {
+  var form = document.getElementById("enquiry-form"), c;
+  if (!form) return;
+  try { c = JSON.parse(localStorage.getItem("wm-contact") || "null"); } catch (e) {}
+  if (!c) return;
+  [["name", "f-name"], ["email", "f-email"], ["phone", "f-phone"], ["date", "f-date"], ["guests", "f-guests"]].forEach(function (k) {
+    var el = document.getElementById(k[1]);
+    if (el && !el.value && c[k[0]] && !(k[0] === "date" && c.date < new Date().toISOString().slice(0, 10))) el.value = c[k[0]];
+  });
+})();
+
 /* Buffet picks made on the menu page (localStorage "wm-buffet", written by buffet-pick.js) travel with the enquiry */
 (function () {
   var form = document.getElementById("enquiry-form"), sel;
