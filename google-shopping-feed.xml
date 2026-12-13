@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Waga Mari Yacht Charters</title>
+    <link>https://wagamari.com/</link>
+    <description>Private catamaran charters in Singapore</description>
+    <item>
+      <g:id>WM-HALF-DAY</g:id>
+      <g:title>Half-day Private Catamaran Charter, Singapore</g:title>
+      <g:description>Private 4-hour charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Sail to the Southern Islands, anchor, swim, paddleboard, kayak and BBQ. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.</g:description>
+      <g:link>https://wagamari.com/charter-half-day.html</g:link>
+      <g:image_link>https://wagamari.com/assets/img/half-day-jump.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1059.00 SGD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Waga Mari</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Experiences &gt; Yacht charters &gt; Singapore</g:product_type>
+      <g:shipping>
+        <g:country>SG</g:country>
+        <g:service>No shipping, board at Sentosa Cove</g:service>
+        <g:price>0.00 SGD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>WM-SUNSET</g:id>
+      <g:title>Sunset &amp; Skyline Private Yacht Charter, Singapore</g:title>
+      <g:description>Private 4-hour evening charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Sunset at anchor off the Southern Islands, then the Marina Bay skyline at night. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.</g:description>
+      <g:link>https://wagamari.com/charter-sunset.html</g:link>
+      <g:image_link>https://wagamari.com/assets/img/charter-sunset.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1059.00 SGD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Waga Mari</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Experiences &gt; Yacht charters &gt; Singapore</g:product_type>
+      <g:shipping>
+        <g:country>SG</g:country>
+        <g:service>No shipping, board at Sentosa Cove</g:service>
+        <g:price>0.00 SGD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>WM-FULL-DAY</g:id>
+      <g:title>Full-day Island Hopping Private Catamaran Charter, Singapore</g:title>
+      <g:description>Private 8-hour charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Island hopping around Lazarus, St John&#x27;s and Kusu with swimming, paddleboards, kayak and lunch at anchor. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.</g:description>
+      <g:link>https://wagamari.com/charter-full-day.html</g:link>
+      <g:image_link>https://wagamari.com/assets/img/charter-fullday.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1900.00 SGD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Waga Mari</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Experiences &gt; Yacht charters &gt; Singapore</g:product_type>
+      <g:shipping>
+        <g:country>SG</g:country>
+        <g:service>No shipping, board at Sentosa Cove</g:service>
+        <g:price>0.00 SGD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>WM-OVERNIGHT</g:id>
+      <g:title>Overnight Private Catamaran Charter, Singapore</g:title>
+      <g:description>Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John&#x27;s Bay and a big breakfast. Four ensuite double cabins, up to 8 guests.</g:description>
+      <g:link>https://wagamari.com/charter-overnight.html</g:link>
+      <g:image_link>https://wagamari.com/assets/img/charter-overnight.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3600.00 SGD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Waga Mari</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Experiences &gt; Yacht charters &gt; Singapore</g:product_type>
+      <g:shipping>
+        <g:country>SG</g:country>
+        <g:service>No shipping, board at Sentosa Cove</g:service>
+        <g:price>0.00 SGD</g:price>
+      </g:shipping>
+    </item>
+  </channel>
+</rss>
