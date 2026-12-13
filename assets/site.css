@@ -601,6 +601,10 @@ html:not(.js) .tour__card { grid-area: auto; }
   .ftile__d { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .ftile, .ftile__img, .ftile * { transition: none !important; } }
+/* Phones: the row pins under the header and the panels slide by as you scroll (driven by site.js) */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .ft-pin .ftiles-run .ftiles { position: sticky; top: max(calc(76px + 38px + 14px + env(safe-area-inset-top, 0px)), calc((100svh - 470px) / 2)); overflow-x: hidden; scroll-snap-type: none; }
+}
 /* Desktop: the panels pin while you scroll and open one by one, left to right */
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
   .js .ftiles-run { --fh: clamp(460px, 42vw, 560px); height: calc(var(--fh) + 220svh); }

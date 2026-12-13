@@ -802,6 +802,23 @@
     window.addEventListener('scroll', tick, { passive: true });
     window.addEventListener('resize', tick);
     tick();
+
+    /* Phones and small tablets: pin the row and slide the panels sideways as you scroll down, like the islands */
+    var swipe = function () {
+      var on = !wide.matches && !still.matches;
+      document.documentElement.classList.toggle('ft-pin', on);
+      if (!on) { run.style.height = ''; return; }
+      var travel = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+      run.style.height = (wrap.offsetHeight + travel) + 'px';
+      var top = parseFloat(getComputedStyle(wrap).top) || 0;
+      var p = travel ? Math.min(1, Math.max(0, (top - run.getBoundingClientRect().top) / travel)) : 0;
+      wrap.scrollLeft = p * travel;
+    };
+    var swW = 0;
+    window.addEventListener('scroll', function () { if (!wide.matches) requestAnimationFrame(swipe); }, { passive: true });
+    window.addEventListener('resize', function () { if (window.innerWidth !== swW) { swW = window.innerWidth; swipe(); } });
+    window.addEventListener('load', swipe);
+    swipe();
   }
 })();
 
