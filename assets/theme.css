@@ -66,6 +66,8 @@ html .qc__clear:hover { background: var(--cta, var(--pink)); color: var(--on-cta
 
 /* See-through Deep navy shades follow the Deep navy setting */
 .site-header.on-light, .site-header.is-solid { background: color-mix(in srgb, var(--deep) 88%, transparent); }
+/* Phones and foldables: a solid bar so text scrolling underneath doesn't show through as ghost lines */
+@media (max-width: 860px) { .site-header.on-light, .site-header.is-solid { background: var(--deep); } } /* no backdrop-filter: it would trap the fixed mobile menu inside the bar */
 .charter::before { background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--deep) 90%, transparent) 100%); }
 .charter--right::before { background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--deep) 88%, transparent) 100%), linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%); }
 

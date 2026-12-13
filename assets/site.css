@@ -674,6 +674,8 @@ html:not(.js) .tour__card { grid-area: auto; }
 .camps p { margin-top: 10px; max-width: 640px; }
 .camps .btn { margin-top: 24px; line-height: 1.25; text-align: center; justify-content: center; }
 @media (max-width: 599px) { .camps { grid-template-columns: 1fr; } .camps__ph { min-height: 0; aspect-ratio: 5 / 4; } }
+/* Unfolded foldables and small tablets: mirror the camps card (text left, photo right) so it doesn't repeat the captain block above */
+@media (min-width: 600px) and (max-width: 860px) { .camps { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } .camps__ph { order: 2; } }
 
 /* ---------- Social proof ---------- */
 /* Reserve room for the widgets so the page below doesn't jump as they load */
