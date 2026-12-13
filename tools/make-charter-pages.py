@@ -27,7 +27,7 @@ INCLUDED = [
 ]
 
 # price: the fixed price Google shows (SGD). None = no page yet.
-# Full day S$1,900 and overnight S$3,500 set by Herriot 2026-12-13.
+# Full day S$1,900 and overnight S$3,600 set by Herriot 2026-12-13.
 PACKAGES = [
     {
         "id": "WM-HALF-DAY",
@@ -85,7 +85,7 @@ PACKAGES = [
         "image": "assets/img/charter-overnight.jpg",
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
-        "price": 3500,
+        "price": 3600,
         "label": "Private charter · overnight",
         "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 8"), ("Cabins", "4 ensuite doubles"), ("Crew", "Two on board overnight")],
         "weekend": "",
