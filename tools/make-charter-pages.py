@@ -27,7 +27,7 @@ INCLUDED = [
 ]
 
 # price: the fixed price Google shows (SGD). None = no page yet.
-# Full day = 4-hour weekday rate + 4 extra hours at 20%; overnight set by Herriot 2026-12-13.
+# Full day S$1,900 and overnight S$3,500 set by Herriot 2026-12-13.
 PACKAGES = [
     {
         "id": "WM-HALF-DAY",
@@ -70,9 +70,9 @@ PACKAGES = [
         "image": "assets/img/charter-fullday.jpg",
         "alt": "Drone view of Waga Mari at anchor, guests relaxing on deck",
         "pos": "50% 50%",
-        "price": 1906,
+        "price": 1900,
         "facts": [("Length", "8 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28")],
-        "weekend": "Weekends and public holidays: S$3,274 for 8 hours, including 10 guests.",
+        "weekend": "",
     },
     {
         "id": "WM-OVERNIGHT",
