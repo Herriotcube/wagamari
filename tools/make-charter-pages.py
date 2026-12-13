@@ -26,7 +26,8 @@ INCLUDED = [
     "Two JBL PartyBox speakers, free wifi and free corkage",
 ]
 
-# price: the fixed price Google shows (SGD, weekday rate). None = no page yet.
+# price: the fixed price Google shows (SGD). None = no page yet.
+# Full day = 4-hour weekday rate + 4 extra hours at 20%; overnight set by Herriot 2026-12-13.
 PACKAGES = [
     {
         "id": "WM-HALF-DAY",
@@ -69,9 +70,9 @@ PACKAGES = [
         "image": "assets/img/charter-fullday.jpg",
         "alt": "Drone view of Waga Mari at anchor, guests relaxing on deck",
         "pos": "50% 50%",
-        "price": None,  # waiting for Herriot
+        "price": 1906,
         "facts": [("Length", "8 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28")],
-        "weekend": "",
+        "weekend": "Weekends and public holidays: S$3,274 for 8 hours, including 10 guests.",
     },
     {
         "id": "WM-OVERNIGHT",
@@ -84,7 +85,8 @@ PACKAGES = [
         "image": "assets/img/charter-overnight.jpg",
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
-        "price": None,  # waiting for Herriot
+        "price": 3500,
+        "label": "Private charter · overnight",
         "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 8"), ("Cabins", "4 ensuite doubles"), ("Crew", "Two on board overnight")],
         "weekend": "",
     },
@@ -155,7 +157,7 @@ def page(pkg, head, foot):
   <div class="wrap pkg__grid">
     <div class="pkg__ph"><img src="{pkg['image']}" alt="{html.escape(pkg['alt'])}" style="object-position:{pkg['pos']}"></div>
     <div class="pkg__card">
-      <p class="pkg__label">Private charter · Mon to Fri</p>
+      <p class="pkg__label">{pkg.get("label", "Private charter · Mon to Fri")}</p>
       <p class="pkg__price">{price}</p>
       <ul class="pkg__facts">{facts}</ul>
       {weekend}
