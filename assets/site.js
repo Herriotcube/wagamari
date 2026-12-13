@@ -980,3 +980,18 @@
   window.addEventListener('resize', queue);
   check();
 })();
+
+/* Package pages link to index.html?charter=<option text>#enquire:
+   preselect that charter in the enquiry form */
+(function () {
+  var want = new URLSearchParams(location.search).get("charter");
+  var sel = document.getElementById("f-charter");
+  if (!want || !sel) return;
+  for (var i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].text === want) {
+      sel.selectedIndex = i;
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      break;
+    }
+  }
+})();
