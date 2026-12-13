@@ -305,13 +305,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Islands: pinned horizontal scroll ---------- */
 .islands { position: relative; background: var(--deep); color: var(--white); }
-.islands__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-.islands__intro { position: relative; z-index: 3; padding-top: 64px; margin-bottom: clamp(18px, 3vh, 34px); }
+.islands__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center;
+  /* keep the heading clear of the fixed header (76px) and the "Check dates" tab hanging under it (38px) */
+  padding-top: calc(76px + 38px + 14px + env(safe-area-inset-top, 0px)); padding-bottom: 16px; }
+.islands__intro { position: relative; z-index: 3; margin-bottom: clamp(18px, 3vh, 34px); }
 .islands__intro .wrap { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
 .islands__intro h2 { font-size: clamp(34px, 5vw, 72px); font-weight: 900; text-transform: uppercase; }
 .islands__progress { width: 180px; height: 3px; background: rgba(255,255,255,.2); border-radius: 3px; overflow: hidden; }
 .islands__progress i { display: block; height: 100%; width: 100%; background: var(--turq); transform-origin: left; transform: scaleX(0); }
-.islands__track { display: flex; gap: 3vw; padding-left: var(--gutter); padding-right: 10vw; }
+.islands__track { display: flex; gap: 3vw; padding-left: var(--gutter); min-height: 0; }
+/* end spacer (padding-right isn't counted in scrollWidth, so the last card ended flush with the screen edge) */
+.islands__track::after { content: ""; flex: 0 0 7vw; }
+/* on short screens (enlarged text, foldables, landscape) the cards shrink to fit under the heading */
+.islands__track > .isle { max-height: 100%; }
 .isle {
   flex: 0 0 min(78vw, 980px); height: min(58svh, 580px); border-radius: 30px; overflow: hidden; position: relative;
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: var(--navy);
@@ -328,6 +334,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .isle--end { background: var(--turq); color: var(--navy); grid-template-columns: 1fr; place-items: center; text-align: center; padding: 40px; flex-basis: min(60vw, 640px); }
 .isle--end h3 { color: var(--navy); }
 .isle--end p { color: var(--navy); max-width: 420px; margin: 16px auto 26px; }
+.isle--end > div { max-width: 100%; min-width: 0; }
+.isle--end h3 { font-size: clamp(24px, 4.6vw, 52px); overflow-wrap: anywhere; }
 /* Frame each (portrait) island photo on its subject when it is cropped */
 .isle .ph img[src*="island-kusu"] { object-position: 50% 60%; }
 .isle .ph img[src*="island-stjohns"] { object-position: 50% 62%; }
@@ -342,7 +350,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .isle p { font-size: 15px; }
   .isle--end { grid-template-rows: 1fr; }
 }
-@media (max-width: 760px) and (max-height: 700px) and (max-aspect-ratio: 4/5) {
+@media (max-width: 760px) and (max-height: 820px) and (max-aspect-ratio: 4/5) {
   /* Short phones: keep at least ~40% for the photo; drop the coordinates and chips to make room */
   .isle { grid-template-rows: minmax(40%, 1fr) auto; }
   .isle__coords, .isle__facts { display: none; }
@@ -355,10 +363,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .isle__body { justify-content: space-between; overflow: hidden; }
   .isle h3 { font-size: clamp(22px, 4.2vw, 32px); }
   .isle p { font-size: 14px; }
+  .isle.isle--end { grid-template-columns: 1fr; } /* the end card is text only: keep it one centred column */
 }
 /* No-JS / reduced motion fallback: a native horizontal scroller */
 .no-pin .islands { height: auto !important; }
 .no-pin .islands__pin { position: relative; height: auto; padding-block: 140px 80px; }
+.no-pin .islands__track > .isle { max-height: none; }
 .no-pin .islands__intro { padding-top: 0; margin-bottom: 30px; }
 .no-pin .islands__track { margin-top: 0; overflow-x: auto; scroll-snap-type: x mandatory; transform: none !important; padding-bottom: 20px; }
 .no-pin .isle { scroll-snap-align: start; }
@@ -591,6 +601,10 @@ html:not(.js) .tour__card { grid-area: auto; }
   .ftile__d { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .ftile, .ftile__img, .ftile * { transition: none !important; } }
+/* Phones: the row pins under the header and the panels slide by as you scroll (driven by site.js) */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .ft-pin .ftiles-run .ftiles { position: sticky; top: max(calc(76px + 38px + 14px + env(safe-area-inset-top, 0px)), calc((100svh - 470px) / 2)); overflow-x: hidden; scroll-snap-type: none; }
+}
 /* Desktop: the panels pin while you scroll and open one by one, left to right */
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
   .js .ftiles-run { --fh: clamp(460px, 42vw, 560px); height: calc(var(--fh) + 220svh); }
