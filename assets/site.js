@@ -805,21 +805,31 @@
     tick();
 
     /* Phones and small tablets: pin the row and slide the panels sideways as you scroll down, like the islands */
-    var swipe = function () {
-      var on = !wide.matches && !still.matches;
-      document.documentElement.classList.toggle('ft-pin', on);
-      if (!on) { run.style.height = ''; return; }
-      var travel = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+    /* Sizes are measured only on load and resize; each scroll frame just reads the row's position and moves the
+       panels with a GPU transform, so scrolling stays smooth (writing height or scrollLeft per frame made it judder) */
+    var travel = 0, stickTop = 0, swOn = false, swQueued = false;
+    var measure = function () {
+      swOn = !wide.matches && !still.matches;
+      document.documentElement.classList.toggle('ft-pin', swOn);
+      tiles.forEach(function (t) { t.style.transform = ''; });
+      if (!swOn) { run.style.height = ''; return; }
+      travel = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
       run.style.height = (wrap.offsetHeight + travel) + 'px';
-      var top = parseFloat(getComputedStyle(wrap).top) || 0;
-      var p = travel ? Math.min(1, Math.max(0, (top - run.getBoundingClientRect().top) / travel)) : 0;
-      wrap.scrollLeft = p * travel;
+      stickTop = parseFloat(getComputedStyle(wrap).top) || 0;
+      slide();
+    };
+    var slide = function () {
+      swQueued = false;
+      if (!swOn || !travel) return;
+      var p = Math.min(1, Math.max(0, (stickTop - run.getBoundingClientRect().top) / travel));
+      var x = 'translate3d(' + (-p * travel).toFixed(1) + 'px,0,0)';
+      for (var k = 0; k < tiles.length; k++) tiles[k].style.transform = x;
     };
     var swW = 0;
-    window.addEventListener('scroll', function () { if (!wide.matches) requestAnimationFrame(swipe); }, { passive: true });
-    window.addEventListener('resize', function () { if (window.innerWidth !== swW) { swW = window.innerWidth; swipe(); } });
-    window.addEventListener('load', swipe);
-    swipe();
+    window.addEventListener('scroll', function () { if (swOn && !swQueued) { swQueued = true; requestAnimationFrame(slide); } }, { passive: true });
+    window.addEventListener('resize', function () { if (window.innerWidth !== swW) { swW = window.innerWidth; measure(); } });
+    window.addEventListener('load', measure);
+    measure();
   }
 })();
 
