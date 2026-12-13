@@ -361,7 +361,7 @@
   /* Contacts sheet: every enquiry, buffet menu download and news sign-up is also added as a row to the
      "Waga Mari website contacts" Google Sheet, through the Apps Script web app in tools/contacts-sheet.gs.
      Fields are matched to the sheet's column headers by name. Left empty, nothing is logged. */
-  var SHEET_URL = "";
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycby1ZTQlUh2sKu-evs3pgZnb-0MSBcUg2_gWYGv_9IKm5HkVgPQu3mbUAuIGODlv-jOP/exec";
   window.WMLog = function (source, fields) {
     if (!SHEET_URL) return;
     var d = new URLSearchParams();
