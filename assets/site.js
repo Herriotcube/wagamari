@@ -717,8 +717,9 @@
   var band = document.querySelector(".playlist-band"); if (!band) return;
   function place() {
     var hd = document.querySelector(".site-header"), hh = hd ? hd.offsetHeight : 0;
+    var tab = document.querySelector(".qc-tab"); if (tab) hh += 38; /* the Check dates tab hangs under the header */
     var vh = window.innerHeight, h = band.offsetHeight, room = vh - hh;
-    var top = h <= room - 32 ? hh + (room - h) / 2 : hh + 12;
+    var top = h <= room - 32 ? hh + (room - h) / 2 : Math.min(hh + 12, vh - h - 16); /* taller than the screen: hold it with its bottom (the player) in view */
     band.style.setProperty("--hold-top", Math.round(top) + "px");
   }
   place(); window.addEventListener("resize", place); window.addEventListener("load", place);
@@ -841,7 +842,13 @@
     }
     var room = Math.min(h.clientWidth, R - L), need = Math.max(h.scrollWidth, r0.width);
     if (!room || need <= room + 1) return;
-    h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / need * 0.97).toFixed(2) + "px";
+    /* Enlarged phone text can scale the size we set too, so measure again and shrink until it fits */
+    var fs = parseFloat(getComputedStyle(h).fontSize), set = fs;
+    for (var k = 0; k < 4 && need > room + 1; k++) {
+      set = set * room / need * 0.97;
+      h.style.fontSize = set.toFixed(2) + "px";
+      need = Math.max(h.scrollWidth, h.getBoundingClientRect().width);
+    }
   }
   function fit(force) {
     var w = document.documentElement.clientWidth;
