@@ -264,6 +264,9 @@
     done.querySelector("h2").focus({ preventScroll: true });
     var bot = dForm.elements.botcheck.checked;
     var picks = "Menu " + m.menu + " (" + m.price + " nett, 10 guests)\n" + m.cats.map(function (x) { return x.n + " " + x.cat + ": " + (x.dish || "not chosen yet"); }).join("\n");
+    if (!bot && window.WMLog) WMLog("Buffet menu PDF", {
+      "Name": c.name, "Email": c.email, "Phone / WhatsApp": c.phone, "Charter date": c.date, "Guests": c.guests, "Buffet menu": picks
+    });
     fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" },
       body: JSON.stringify({

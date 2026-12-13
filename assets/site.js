@@ -358,6 +358,20 @@
      Left empty, it falls back to opening the visitor email app. */
   var W3F_KEY = "bd2d9ee9-fc77-4b9f-a568-3cc030022b07";
 
+  /* Contacts sheet: every enquiry, buffet menu download and news sign-up is also added as a row to the
+     "Waga Mari website contacts" Google Sheet, through the Apps Script web app in tools/contacts-sheet.gs.
+     Fields are matched to the sheet's column headers by name. Left empty, nothing is logged. */
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycby1ZTQlUh2sKu-evs3pgZnb-0MSBcUg2_gWYGv_9IKm5HkVgPQu3mbUAuIGODlv-jOP/exec";
+  window.WMLog = function (source, fields) {
+    if (!SHEET_URL) return;
+    var d = new URLSearchParams();
+    d.append("Source", source);
+    Object.keys(fields || {}).forEach(function (k) { if (fields[k] != null && fields[k] !== "") d.append(k, String(fields[k])); });
+    d.append("Page", location.pathname);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(SHEET_URL, d)) return; } catch (e) {}
+    try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, body: d }); } catch (e) {}
+  };
+
   /* ---------- Helpers ---------- */
   function openLink(href) {
     var a = document.createElement("a");
@@ -432,6 +446,11 @@
         return;
       }
       var text = compose(o, via);
+      var hp0 = form.querySelector("[name=botcheck]");
+      if (!(hp0 && hp0.checked)) WMLog(via === "email" ? (W3F_KEY ? "Enquiry (email)" : "Enquiry (email app)") : "Enquiry (WhatsApp)", {
+        "Name": o.name, "Email": o.email, "Phone / WhatsApp": o.phone, "Charter date": o.date, "Start time": o.start,
+        "Guests": o.guests, "Charter": o.charter, "Food & drinks": o.food, "Buffet menu": o.buffet, "Message": o.message
+      });
       if (via === "email" && W3F_KEY) {
         var btns = form.querySelectorAll("button[type=submit]");
         btns.forEach(function (b) { b.disabled = true; });
@@ -508,6 +527,7 @@
           .catch(function () { note.textContent = "That didn't go through. Please try again, or WhatsApp us."; });
         return;
       }
+      WMLog("News sign-up (" + (v === "whatsapp" ? "WhatsApp" : "email") + ")", v === "whatsapp" ? { "Phone / WhatsApp": val } : { "Email": val });
       if (v === "whatsapp") openLink("https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Waga Mari! Please add me to your news list for new charters, sunset sails and camp dates. My number: " + val));
       else openLink("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Add me to the Waga Mari news list") + "&body=" + encodeURIComponent("Please add " + val + " to the Waga Mari news list."));
       note.textContent = "Nearly there: press send in " + (v === "whatsapp" ? "WhatsApp" : "your email app") + " and you're on the list.";
