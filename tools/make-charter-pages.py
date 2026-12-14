@@ -124,6 +124,30 @@ PACKAGES = [
         "cabins": True,
         "rates": [("Every day", "S$3,600", "up to 6 guests")],
     },
+    {
+        "id": "WM-ROMANTIC",
+        "slug": "charter-romantic",
+        "og": "assets/img/og-romantic.jpg?v=1",
+        "enquiry": "Romantic voyage",
+        "feed": False,  # tailored, no fixed price: not in Google Shopping
+        "name": "Romantic Voyage: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
+        "h1": 'Romantic <span class="turq">voyage</span>',
+        "lead": "Proposals, weddings, anniversaries or simply a day that belongs to the two of you. Tell us the idea and we'll help make it happen.",
+        "desc": "Private catamaran charter on Waga Mari for proposals, weddings, anniversaries and romantic days out, from One Degree 15 Marina, Sentosa Cove. Tailored to you, from S$1,059 for four hours on weekdays.",
+        "image": "assets/img/romantic-proposal.jpg",
+        "alt": "A marriage proposal on deck under a Will You Marry Me sail",
+        "pos": "40% 50%",
+        "price": 1059,
+        "facts": [("Length", "4 hours or longer"), ("Guests", "Just the two of you, or up to 28"), ("Extras", "Arranged on request")],
+        "plan_title": "How we can help",
+        "plan": [
+            ("Your idea", "Tell us what you have in mind", "A proposal, a wedding, an anniversary or a surprise for someone special. Share the plan and we'll work out the details with you."),
+            ("The setting", "Set the scene", "A Will You Marry Me sail, flowers, a cake, your own music on the JBL speakers or a photographer on board: ask, and we'll help arrange it."),
+            ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your closest people."),
+            ("The moment", "Sunset and skyline", "Time it for the sun sinking over the water, or for the city skyline lighting up behind you."),
+        ],
+        "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
+    },
 ]
 
 
@@ -188,14 +212,15 @@ def page(pkg, head, foot, waves):
         '<meta property="og:image:width" content="1200">\n'
         '<meta property="og:image:height" content="630">\n'
         f'<meta property="og:image:alt" content="{html.escape(pkg["alt"])}">\n'
-        f'<meta property="product:price:amount" content="{pkg["price"]:.2f}">\n'
-        '<meta property="product:price:currency" content="SGD">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n'
+        + (f'<meta property="product:price:amount" content="{pkg["price"]:.2f}">\n'
+           '<meta property="product:price:currency" content="SGD">\n' if pkg.get("feed", True) else "")
+        +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
     h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=8">\n</head>')
-    h = h.replace("</head>", '<script type="application/ld+json">\n'
-                  + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
+    if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
+        h = h.replace("</head>", '<script type="application/ld+json">\n'
+                      + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
     cab = ("Air-conditioned saloon and three ensuite cabins" if pkg.get("cabins")
            else "Air-conditioned saloon and two ensuite cabins for changing and showers")
@@ -206,7 +231,7 @@ def page(pkg, head, foot, waves):
         steps = "".join(
             f'<li><span class="pkg__when">{w}</span><div><strong>{t}</strong>' + (f"<p>{d}</p>" if d else "") + "</div></li>"
             for w, t, d in pkg["plan"])
-        plan = f'<div class="wrap pkg__sec"><h2>How the {"night" if pkg.get("cabins") else "day"} goes</h2><ol class="pkg__plan">{steps}</ol></div>'
+        plan = f'<div class="wrap pkg__sec"><h2>{pkg.get("plan_title") or ("How the night goes" if pkg.get("cabins") else "How the day goes")}</h2><ol class="pkg__plan">{steps}</ol></div>'
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
@@ -311,8 +336,8 @@ def main():
     for p in live:
         (ROOT / f"{p['slug']}.html").write_text(page(p, head, foot, waves))
         print("wrote", p["slug"] + ".html")
-    (ROOT / "google-shopping-feed.xml").write_text(feed(live))
-    print("wrote google-shopping-feed.xml with", len(live), "items")
+    (ROOT / "google-shopping-feed.xml").write_text(feed([p for p in live if p.get("feed", True)]))
+    print("wrote google-shopping-feed.xml with", len([p for p in live if p.get("feed", True)]), "items")
 
 
 if __name__ == "__main__":
