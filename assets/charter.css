@@ -89,16 +89,23 @@
   .pkg__hearts { background-size: 34px, 0, 22px, 90px, 0; background-position: 97% 1.5%, 0 0, 62% 99%, 104% 101%, 0 0; }
 }
 
-/* Our boat (the homepage Feast boat) riding the wave crest where the photo fades (Herriot's marked spot) */
-.pkg__boat { position: absolute; left: calc(43% - clamp(48px, 5vw, 68px)); bottom: 2%; width: clamp(96px, 10vw, 136px); height: auto; overflow: visible; pointer-events: none; opacity: .95; rotate: -8deg; animation: pkg-bob 4.5s ease-in-out infinite; transform-origin: 50% 80%; filter: drop-shadow(0 4px 8px rgba(11, 22, 38, .10)); }
+/* Our boat (the homepage Feast boat) riding the band's back wave, just right of where the photo fades (Herriot) */
+.pkg__boat { position: absolute; left: calc(52% - clamp(40px, 4vw, 55px)); bottom: 4%; width: clamp(80px, 8vw, 110px); height: auto; overflow: visible; pointer-events: none; opacity: .95; rotate: -4deg; animation: pkg-bob 4.5s ease-in-out infinite; transform-origin: 50% 80%; filter: drop-shadow(0 4px 8px rgba(11, 22, 38, .10)); }
 .pkg__boat path { fill: none; stroke: var(--cta); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .pkg__boat .b-sail { fill: color-mix(in srgb, var(--cta) 22%, #fff); }
 .pkg__boat .b-flag { fill: var(--cta); stroke: var(--cta); }
 .pkg__boat .b-hull { stroke-width: 5.2; vector-effect: none; }
 .pkg__boat .b-deck { stroke-width: 4; vector-effect: none; }
-.pkg__boat .b-crest { fill: url(#bCrest); stroke: none; }
-.pkg__boat .b-foam { stroke: #fff; stroke-width: 3.4; vector-effect: none; }
-.pkg__boat .b-foam2 { stroke-width: 2.2; opacity: .7; }
 @keyframes pkg-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .pkg__boat { animation: none; } }
 @media (max-width: 760px) { .pkg__boat { display: none; } }
+
+/* Whole Just ask band is clickable (Herriot): invisible link over the band; the visible button stays for keyboard/screen readers */
+.pkg__ask { transition: transform .35s var(--ease), box-shadow .35s; }
+.pkg__asklink { position: absolute; inset: 0; z-index: 5; border-radius: inherit; }
+.pkg__askph img { transition: transform .8s var(--ease); }
+.pkg__ask:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(11, 22, 38, .12); }
+.pkg__ask:hover .pkg__askph img { transform: scale(1.03); }
+.pkg__ask:hover .btn--pink { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(132, 172, 217, .45); }
+.pkg__ask:hover .btn svg { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .pkg__ask:hover, .pkg__ask:hover .pkg__askph img { transform: none; } }
