@@ -127,7 +127,7 @@ PACKAGES = [
     {
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
-        "og": "assets/img/og-romantic.jpg?v=1",
+        "og": "assets/img/og-romantic.jpg?v=2",
         "enquiry": "Romantic voyage",
         "feed": False,  # tailored, no fixed price: not in Google Shopping
         "name": "Romantic Voyage: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
