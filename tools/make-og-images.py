@@ -13,11 +13,11 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# file, photo, object-position (optionally "|width" for a narrower photo), line 1, outlined line 2, subline, footer
+# file, photo, object-position (optionally "|width" for a narrower photo or "|flip" to mirror it), line 1, outlined line 2, subline, footer
 CARDS = [
     ("og-faq.jpg", "lagoon-hero.jpg", "70% 50%", "Questions", "&amp; answers.",
      "Prices, what's included, boarding,<br>food, weather and payment", "Waga Mari · FAQs"),
-    ("og-availability.jpg", "island-stjohns.jpg", "50% 66%|600", "Check", "your date.",
+    ("og-availability.jpg", "island-stjohns.jpg", "50% 66%|flip", "Check", "your date.",
      "See which charter times are still free,<br>then send us an enquiry", "Waga Mari · Availability"),
     ("og-half-day.jpg", "half-day-jump.jpg", "50% 38%", "Half-day", "escape.",
      "Four hours on your own catamaran:<br>sail, anchor, swim and BBQ", "Waga Mari · Private charters"),
@@ -41,6 +41,7 @@ TPL = """<!doctype html><html><head><meta charset="utf-8">
 *{{margin:0;box-sizing:border-box}}
 body{{width:1200px;height:630px;position:relative;overflow:hidden;background:#0b1626;font-family:Figtree,sans-serif;color:#fff}}
 .ph{{position:absolute;top:0;right:0;width:{pw}px;height:630px;object-fit:cover;object-position:{pos}}}
+.ph.flip{{transform:scaleX(-1)}}
 .ph.narrow{{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 260px)}}
 .fade{{position:absolute;inset:0;background:linear-gradient(90deg,#0b1626 0,#0b1626 420px,rgba(11,22,38,.93) 480px,rgba(11,22,38,.72) 560px,rgba(11,22,38,.4) 660px,rgba(11,22,38,.14) 780px,rgba(11,22,38,0) 880px)}}
 .l{{position:absolute;left:72px;top:64px;bottom:56px;display:flex;flex-direction:column;width:640px}}
@@ -66,7 +67,7 @@ with sync_playwright() as p:
         if only and fn not in only:
             continue
         pos, _, pw = pos.partition("|")
-        html = TPL.format(root=ROOT.as_uri(), photo=photo, pos=pos, pw=pw or 780, narrow=" narrow" if pw else "", a=a, b=bb, sub=sub, foot=foot, logo=LOGO, fs=62)
+        html = TPL.format(root=ROOT.as_uri(), photo=photo, pos=pos, pw=780 if pw in ("", "flip") else pw, narrow=" flip" if pw == "flip" else (" narrow" if pw else ""), a=a, b=bb, sub=sub, foot=foot, logo=LOGO, fs=62)
         tmp = ROOT / "tools" / ".og-tmp.html"
         tmp.write_text(html)
         pg.goto(tmp.as_uri())
