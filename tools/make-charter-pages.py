@@ -128,11 +128,12 @@ PACKAGES = [
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
         "og": "assets/img/og-romantic.jpg?v=2",
-        "enquiry": "Romantic voyage",
+        "enquiry": "Romantic voyages",
         "feed_image": "assets/img/romantic-proposal-product.jpg",  # crop without the sail lettering
         "arch_image": "assets/img/romantic-sunset-proposal.jpg",  # "Just ask." band photo (Herriot)
-        "name": "Romantic Voyage: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
-        "h1": 'Romantic <span class="turq">voyage</span>',
+        "name": "Romantic Voyages: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
+        "h1": 'Romantic <span class="turq">voyages</span>',
+        "long_title": True,
         "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
         "desc": "Private catamaran charter on Waga Mari for proposals, weddings on board, anniversaries and romantic days out, from One Degree 15 Marina, Sentosa Cove. Tailored to you, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/romantic-proposal.jpg",
