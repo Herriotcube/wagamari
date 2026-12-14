@@ -130,6 +130,7 @@ PACKAGES = [
         "og": "assets/img/og-romantic.jpg?v=2",
         "enquiry": "Romantic voyage",
         "feed_image": "assets/img/romantic-proposal-product.jpg",  # crop without the sail lettering
+        "arch_image": "assets/img/romantic-sunset-proposal.jpg",  # "Just ask." band photo (Herriot)
         "name": "Romantic Voyage: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
         "h1": 'Romantic <span class="turq">voyage</span>',
         "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
@@ -246,7 +247,7 @@ def page(pkg, head, foot, waves):
         tags = "".join(f"<li>{t}</li>" for t in a["tags"])
         ask = f"""<div class="wrap pkg__sec"><div class="pkg__ask">
     <i class="pkg__hearts" aria-hidden="true"></i>
-    <div class="pkg__arch"><img loading="lazy" src="{pkg.get('feed_image', pkg['image'])}" alt=""></div>
+    <div class="pkg__arch"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
     <div><h2>Just <em>ask.</em></h2>{paras}<ul class="pkg__tags">{tags}</ul>
     <a class="btn btn--pink" href="{book}">Just ask us <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
