@@ -377,8 +377,8 @@
     d.append("Source", source);
     Object.keys(fields || {}).forEach(function (k) { if (fields[k] != null && fields[k] !== "") d.append(k, String(fields[k])); });
     d.append("Page", location.pathname);
-    try { if (navigator.sendBeacon && navigator.sendBeacon(SHEET_URL, d)) return; } catch (e) {}
-    try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, body: d }); } catch (e) {}
+    /* no cookies: a visitor signed in to Google (often with several accounts) can otherwise be refused by Apps Script */
+    try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: d }); } catch (e) {}
   };
 
   /* ---------- Helpers ---------- */
