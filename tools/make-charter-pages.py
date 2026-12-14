@@ -57,7 +57,7 @@ PACKAGES = [
         "og": "assets/img/og-sunset.jpg?v=2",
         "enquiry": "Sunset & skyline",
         "name": "Sunset & Skyline Private Yacht Charter, Singapore",
-        "h1": 'Sun<span class="turq">set</span>',
+        "h1": 'Sunset &amp; <span class="turq">skyline</span>',
         "lead": "Cocktails as the sun drops behind the islands, then the city skyline lighting up across the water. Four hours on a boat that's all yours.",
         "desc": "Private 4-hour evening charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Sunset at anchor off the Southern Islands, then the Marina Bay skyline at night. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.",
         "image": "assets/img/charter-sunset.jpg",
@@ -102,7 +102,8 @@ PACKAGES = [
         "og": "assets/img/og-overnight.jpg?v=2",
         "enquiry": "Overnight",
         "name": "Overnight Private Catamaran Charter, Singapore",
-        "h1": 'Over<span class="turq">night</span>',
+        "h1": 'Overnight <span class="turq">at anchor</span>',
+        "long_title": True,
         "lead": "Sail the islands, BBQ at sunset with the city skyline, then sleep at anchor in St John's Bay. Four ensuite cabins and a big breakfast.",
         "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Four ensuite double cabins with bed linen and towels, up to 8 guests. BBQ dinner and breakfast included.",
         "image": "assets/img/charter-overnight.jpg",
@@ -193,7 +194,7 @@ def page(pkg, head, foot, waves):
         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=6">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=7">\n</head>')
     h = h.replace("</head>", '<script type="application/ld+json">\n'
                   + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
@@ -224,7 +225,7 @@ def page(pkg, head, foot, waves):
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
-    <h1><span>{pkg['h1']}</span></h1>
+    <h1{' class="h1--long"' if pkg.get('long_title') else ''}><span>{pkg['h1']}</span></h1>
     <p>{pkg['lead']}</p>
   </div>
   {waves}
