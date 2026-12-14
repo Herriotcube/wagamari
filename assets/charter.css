@@ -109,3 +109,14 @@
 .pkg__ask:hover .btn--pink { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(132, 172, 217, .45); }
 .pkg__ask:hover .btn svg { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .pkg__ask:hover, .pkg__ask:hover .pkg__askph img { transform: none; } }
+
+/* Desktop: mirror the Just ask band so the photo sits on the right (Herriot: the price block above already has its photo on the left) */
+@media (min-width: 761px) {
+  .pkg__ask { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); background: linear-gradient(270deg, #f6efeb 0%, #faf5f2 55%, #f3f5f9 100%); }
+  .pkg__askph { inset: 0 0 0 52%; }
+  .pkg__askph img { -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent 98%); mask-image: linear-gradient(270deg, #000 55%, transparent 98%); }
+  .pkg__asktx { grid-column: 1; padding: clamp(28px, 4vw, 56px) 0 clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px); }
+  .pkg__wave { transform: scaleX(-1); }
+  .pkg__hearts { background-position: 48% 94%, 12% 12%, 30% 96%, 200% 200%, 4% 7%; }
+  .pkg__boat { left: auto; right: calc(52% - clamp(40px, 4vw, 55px)); bottom: 2.5%; rotate: 4deg; }
+}
