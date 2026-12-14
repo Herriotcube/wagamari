@@ -154,6 +154,71 @@ PACKAGES = [
                      "And we love a challenge. Bring us your craziest ideas."],
         },
     },
+    {
+        "id": "WM-CELEBRATIONS",
+        "slug": "celebrations-charters",
+        "og": "assets/img/og-celebrations.jpg?v=1",
+        "enquiry": "Celebration or corporate",
+        "feed": False,  # not on Google Shopping until Herriot says so
+        "name": "Celebrations & Corporate Private Yacht Charters, Singapore",
+        "h1": 'Celebrations &amp; <span class="turq">corporate</span>',
+        "long_title": True,
+        "lead": "Birthdays, team days, client hosting and family reunions. Room for 28 on deck, a shaded cockpit for the long table, and catering sized to your crowd.",
+        "desc": "Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
+        "image": "assets/img/celebrations-night.jpg",
+        "alt": "A big group raising drinks on deck at night under string lights, with the city skyline behind",
+        "pos": "50% 50%",
+        "price": 1059,
+        "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
+        "plan_title": "Made for your crowd",
+        "plan": [
+            ("Birthdays", "A party on the water", "Sail out to the Southern Islands, swim and paddle at anchor, then cake and drinks on deck as the sun goes down."),
+            ("Team days", "Out of the office", "Get the whole team on board for swimming, paddleboarding and a long lunch at the cockpit table."),
+            ("Client hosting", "Impress your guests", "Sundowners at anchor, then the Singapore skyline lighting up across the water."),
+            ("Family reunions", "Everyone together", "Room for 28 on deck, from grandparents to kids, with life jackets in every size."),
+            ("The details", "We'll help you make it happen", "We don't organise your event, but we know people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch and make sure it all works on board."),
+        ],
+        "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests"), ("Full day, Mon to Fri", "S$1,900", "8 hours, includes 5 guests"), ("Full day, Sat, Sun &amp; public holidays", "S$3,274", "8 hours, includes 10 guests")],
+    },
+    {
+        "id": "WM-TEENS-CAMPS",
+        "slug": "teens-camps",
+        "og": "assets/img/og-teens-camps.jpg?v=1",
+        "enquiry": "Charters 4 Teens camp",
+        "feed": False,  # no fixed price yet
+        "price": None,
+        "price_text": "Price on request",
+        "label": "School holiday camps",
+        "cta": "Ask about upcoming camp dates",
+        "small": 'Prices and upcoming camp dates on request. Any questions? See our <a href="faq.html">FAQs</a> or message us.',
+        "name": "Charters 4 Teens Holiday Camps on a Sailing Catamaran, Singapore",
+        "h1": 'Charters 4 Teens <span class="turq">camps</span>',
+        "long_title": True,
+        "lead": "Week-long school holiday camps of sailing, kayaking, paddleboarding and island adventures, for confident swimmers aged 9 to 15.",
+        "desc": "Charters 4 Teens: week-long school holiday camps on Waga Mari, a sailing catamaran from One Degree 15 Marina, Sentosa Cove. Sailing, island adventures, kayaking, paddleboarding, swimming, BBQ and beach games for confident swimmers aged 9 to 15, weekdays 9 am to 3 pm.",
+        "image": "assets/img/camps-helm.jpg",
+        "alt": "A smiling girl at the wheel of the catamaran, with the sea behind her",
+        "pos": "50% 40%",
+        "facts": [("Ages", "9 to 15"), ("When", "School holidays"), ("Days", "Weekdays, 9 am – 3 pm"), ("Length", "One week"), ("Swimming", "Confident swimmers"), ("Led by", "CPR/AED-trained camp leader")],
+        "plan_title": "What they get up to",
+        "plan": [
+            ("On board", "Sailing", "Out to the Southern Islands on Waga Mari with the captain and crew."),
+            ("At anchor", "Kayaking, paddleboarding and swimming", "Life jackets on, and the tender in the water whenever we're at anchor."),
+            ("Ashore", "Island adventures", "Exploring the islands, a BBQ and beach games."),
+        ],
+        "included": [
+            "Captain, crew and a CPR/AED-trained camp leader",
+            "Life jackets for everyone, and the tender in the water at anchor",
+            "Two stand-up paddleboards, one kayak and a giant floating mat",
+        ],
+        "food": False,
+        "know": [
+            ("Drop-off", 'Quayside Isle, dock entrance Door 4, Sentosa Cove. Camp days run 9 am – 3 pm. <a href="getting-here.html">Directions and map</a>.'),
+            ("Swimming", "Camps are for confident swimmers, and life jackets are worn on the water."),
+            ("Dates", "Camps run in the school holidays. Ask us for upcoming camp dates and prices."),
+        ],
+        "rates": [],
+    },
 ]
 
 
@@ -179,7 +244,7 @@ def money(p):
 def page(pkg, head, foot, waves):
     url = f"{SITE}/{pkg['slug']}.html"
     img = f"{SITE}/{pkg.get('feed_image', pkg['image'])}"
-    price = money(pkg["price"])
+    price = pkg.get("price_text") or money(pkg["price"])
     title = f"{pkg['name']} · Waga Mari"
     ld = {
         "@context": "https://schema.org",
@@ -194,7 +259,7 @@ def page(pkg, head, foot, waves):
         "offers": {
             "@type": "Offer",
             "url": url,
-            "price": f"{pkg['price']:.2f}",
+            "price": f"{pkg['price'] or 0:.2f}",
             "priceCurrency": "SGD",
             "availability": "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
@@ -232,7 +297,7 @@ def page(pkg, head, foot, waves):
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
     cab = ("Air-conditioned saloon and three ensuite cabins" if pkg.get("cabins")
            else "Air-conditioned saloon and two ensuite cabins for changing and showers")
-    incl = "".join(f"<li>{html.escape(cab if i.startswith('Air-conditioned saloon') else i)}</li>" for i in INCLUDED)
+    incl = "".join(f"<li>{html.escape(cab if i.startswith('Air-conditioned saloon') else i)}</li>" for i in pkg.get("included", INCLUDED))
     book = "index.html?charter=" + pkg["enquiry"].replace(" ", "%20").replace("&", "%26").replace("(", "%28").replace(")", "%29") + "#enquire"
     plan = ""
     if pkg.get("plan"):
@@ -278,11 +343,18 @@ def page(pkg, head, foot, waves):
     food = "".join(f'<div class="pkg__tile"><h3>{t}</h3><p class="pkg__tp">{p}</p><p>{d}</p></div>' for t, p, d in food_items)
     food_note = ("Your BBQ dinner, breakfast, soft drinks, coffee and tea are included. Add a buffet, alcohol or cocktails at least 3 days ahead."
                  if pkg.get("bbq_included") else "Book catering at least 3 days ahead, or the BBQ at least one day ahead.")
-    know = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in GOOD_TO_KNOW)
+    know = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in pkg.get("know", GOOD_TO_KNOW))
     rates = ""
     if len(pkg["rates"]) > 1:
         rates = '<ul class="pkg__rates">' + "".join(f"<li><span>{d}</span><strong>{p}</strong><small>{n}</small></li>" for d, p, n in pkg["rates"]) + "</ul>"
-    label = "Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}"
+    label = pkg.get("label") or ("Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}")
+    cta = pkg.get("cta", "Check dates and enquire")
+    small = pkg.get("small", 'Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.')
+    food_sec = "" if pkg.get("food") is False else f"""<div class="wrap pkg__sec">
+    <h2>Food &amp; drinks</h2>
+    <div class="pkg__food">{food}</div>
+    <p class="pkg__small">{food_note} <a href="menu.html">See the full menu</a>.</p>
+  </div>"""
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
@@ -299,21 +371,17 @@ def page(pkg, head, foot, waves):
       <p class="pkg__price">{price}</p>
       {rates}
       <ul class="pkg__facts">{facts}</ul>
-      <a class="btn btn--pink" href="{book}">Check dates and enquire <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <p class="pkg__small">Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.</p>
+      <a class="btn btn--pink" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p class="pkg__small">{small}</p>
     </div>
   </div>
   {top}
   {cabins}
-  <div class="wrap pkg__sec">
-    <h2>Food &amp; drinks</h2>
-    <div class="pkg__food">{food}</div>
-    <p class="pkg__small">{food_note} <a href="menu.html">See the full menu</a>.</p>
-  </div>
+  {food_sec}
   <div class="wrap pkg__sec">
     <h2>Good to know</h2>
     <dl class="pkg__know">{know}</dl>
-    <a class="btn btn--pink" href="{book}">Check dates and enquire <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--pink" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 </main>
@@ -358,7 +426,7 @@ def main():
     # faint animated logo in the hero banner, same as paynow/faq/getting-here
     waves = re.search(r'<svg class="waves waves--anim".*?</svg>', src, re.S).group(0)
     foot = src[src.index("</main>") + len("</main>\n"):]
-    live = [p for p in PACKAGES if p["price"]]
+    live = [p for p in PACKAGES if p["price"] or p.get("price_text")]
     for p in live:
         (ROOT / f"{p['slug']}.html").write_text(page(p, head, foot, waves))
         print("wrote", p["slug"] + ".html")
