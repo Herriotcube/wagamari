@@ -392,3 +392,22 @@ html.bdl-open { overflow: hidden; }
 .bpick.is-on.is-done .bpick__pdf, .bpick.is-on.is-done .madd { animation: bpk-in .35s var(--ease) both; }
 @keyframes bpk-in { from { opacity: 0; transform: translateY(6px); } }
 .bpick.is-done .bpick__fill { background: #14b3ae; }
+
+/* Wide phones (unfolded foldables, small tablets, 600-860px): use the width instead of one narrow column */
+@media (min-width: 600px) and (max-width: 860px) {
+  .mbbq__photos { max-width: none; aspect-ratio: 2 / 1; }
+  .mbbq__photos .p1 { inset: 0 38% 8% 0; }
+  .mbbq__photos .p2 { inset: 18% 0 0 50%; }
+  .bpanel__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .bpanel__img { order: 0; }
+  .mgrill__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .mgrill h2 { font-size: 34px; }
+  .mgrill h2 em { white-space: nowrap; }
+  .mgrill .madd { font-size: 12px; }
+  .gcar__track { aspect-ratio: 4 / 5; }
+  .gcar__over { font-size: clamp(26px, 5vw, 40px); white-space: normal; }
+  .mslush__top { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; }
+  .mslush__bubble { align-self: flex-end; margin: 0 0 -6px 0; font-size: 16px; }
+  .cocktails { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ff { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
