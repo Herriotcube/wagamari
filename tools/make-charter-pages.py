@@ -42,7 +42,7 @@ PACKAGES = [
         "alt": "Two guests leaping off Waga Mari into the sea at anchor",
         "pos": "50% 50%",
         "price": 1059,
-        "facts": [("Length", "4 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "S$211.80 each")],
+        "facts": [("Length", "4 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "20% of your total, from S$211.80")],
         "plan": [
             ("Boarding", "Meet us at the marina", "We meet you at Quayside Isle in Sentosa Cove and walk you down to the boat."),
             ("First hour", "Sail to the islands", "Out past Sentosa to the Southern Islands, with the sails up when the wind plays along."),
@@ -64,7 +64,7 @@ PACKAGES = [
         "alt": "Waga Mari at sunset",
         "pos": "62% 50%",
         "price": 1059,
-        "facts": [("Length", "4 hours, evening"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("After 10 pm", "S$150 per hour")],
+        "facts": [("Length", "4 hours, evening"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "20% of your total, from S$211.80"), ("After 10 pm", "S$150 per hour")],
         "plan": [
             ("Late afternoon", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove and sail out to the Southern Islands."),
             ("Golden hour", "Swim and sundowners", "Anchor off the islands for a swim and drinks on deck as the sun drops."),
