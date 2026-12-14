@@ -128,11 +128,12 @@ PACKAGES = [
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
         "og": "assets/img/og-romantic.jpg?v=2",
-        "enquiry": "Romantic voyage",
+        "enquiry": "Romantic voyages",
         "feed_image": "assets/img/romantic-proposal-product.jpg",  # crop without the sail lettering
         "arch_image": "assets/img/romantic-sunset-proposal.jpg",  # "Just ask." band photo (Herriot)
-        "name": "Romantic Voyage: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
-        "h1": 'Romantic <span class="turq">voyage</span>',
+        "name": "Romantic Voyages: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
+        "h1": 'Romantic <span class="turq">voyages</span>',
+        "long_title": True,
         "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
         "desc": "Private catamaran charter on Waga Mari for proposals, weddings on board, anniversaries and romantic days out, from One Degree 15 Marina, Sentosa Cove. Tailored to you, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/romantic-proposal.jpg",
@@ -223,9 +224,9 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=11">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=14">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
-        h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap">\n</head>')
+        h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
@@ -244,12 +245,13 @@ def page(pkg, head, foot, waves):
     if pkg.get("just_ask"):
         a = pkg["just_ask"]
         paras = "".join(f"<p>{t}</p>" for t in a["text"])
-        tags = "".join(f"<li>{t}</li>" for t in a["tags"])
+        sub = f'<p class="pkg__asksub">{a["sub"]}</p>' if a.get("sub") else ""
+        tags = "".join(f"<li>{t}</li>" for t in a.get("tags", []))
         ask = f"""<div class="wrap pkg__sec"><div class="pkg__ask">
-    <i class="pkg__hearts" aria-hidden="true"></i>
-    <div class="pkg__arch"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
-    <div><h2>Just <em>ask.</em></h2>{paras}<ul class="pkg__tags">{tags}</ul>
-    <a class="btn btn--pink" href="{book}">Just ask us <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="pkg__askph"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
+    <i class="pkg__wave" aria-hidden="true"></i><i class="pkg__hearts" aria-hidden="true"></i>
+    <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}<ul class="pkg__tags">{tags}</ul>
+    <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
     cabins = ""
     if pkg.get("cabins"):
