@@ -58,9 +58,9 @@
 .pkg__rates strong { font: 800 18px/1.1 var(--display); color: var(--navy); text-align: right; }
 .pkg__rates small { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
 /* "Just ask." band (Romantic page): photo fills the left and fades into a soft blush panel; text on the right (Herriot's mock) */
-.pkg__ask { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(420px, 38vw, 520px); border-radius: 28px; border: 1px solid var(--line);
+.pkg__ask { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); min-height: clamp(420px, 38vw, 520px); border-radius: 28px; border: 1px solid var(--line);
   background: linear-gradient(90deg, #f6efeb 0%, #faf5f2 55%, #f3f5f9 100%); }
-.pkg__askph { position: absolute; inset: 0 44% 0 0; }
+.pkg__askph { position: absolute; inset: 0 52% 0 0; }
 .pkg__askph img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; display: block;
   -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 98%); }
 .pkg__wave { position: absolute; left: 30%; right: 0; bottom: 0; height: 34%; pointer-events: none;
@@ -73,8 +73,8 @@
 .pkg__ask h2 em { font: italic 800 1.12em/1 "Playfair Display", Georgia, serif; text-transform: none; letter-spacing: 0; color: var(--cta); }
 .pkg__asksub { margin: 0 0 14px; font: italic 500 clamp(24px, 2.6vw, 36px)/1.15 "Playfair Display", Georgia, serif; color: var(--navy); }
 .pkg__ask p:not(.pkg__asksub) { margin: 0 0 12px; font-size: 17px; color: #2a3140; }
-.pkg__tags { list-style: none; margin: 16px 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.pkg__tags li { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--navy); background: var(--white); }
+.pkg__tags { list-style: none; margin: 18px 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.pkg__tags li { padding: 7px 13px; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--navy); background: var(--white); }
 .pkg__tags li:last-child { display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(120deg, var(--navy) 0%, #2e4f6b 100%); border-color: transparent; color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cta) 45%, transparent), 0 10px 22px -10px rgba(11, 22, 38, .6); animation: craze 2.6s ease-in-out infinite; }
 .pkg__tags li:last-child::before { content: "\2665"; color: var(--cta); font-size: 15px; line-height: 1; }
 @keyframes craze { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cta) 45%, transparent), 0 10px 22px -10px rgba(11, 22, 38, .6); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--cta) 18%, transparent), 0 10px 22px -10px rgba(11, 22, 38, .6); } }
