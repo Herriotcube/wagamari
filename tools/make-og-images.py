@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# Headline sizes match og-getting-here.jpg (78px); "|" in line 1 breaks the line.
 # file, photo, object-position (optionally "|width" for a narrower photo or "|flip" to mirror it), line 1, outlined line 2, subline, footer
 CARDS = [
     ("og-faq.jpg", "lagoon-hero.jpg", "70% 50%", "Questions", "&amp; answers.",
@@ -23,13 +24,13 @@ CARDS = [
      "Four hours on your own catamaran:<br>sail, anchor, swim and BBQ", "Waga Mari · Private charters"),
     ("og-sunset.jpg", "charter-sunset.jpg", "62% 50%", "Sunset &amp;", "skyline.",
      "Sunset at anchor, then the city<br>lights across the water", "Waga Mari · Private charters"),
-    ("og-full-day.jpg", "charter-fullday.jpg", "50% 50%", "Full-day", "island hopping.",
+    ("og-full-day.jpg", "charter-fullday.jpg", "50% 50%", "Full-day|island", "hopping.",
      "Lazarus, St John's and Kusu,<br>with a long lunch at anchor", "Waga Mari · Private charters"),
     ("og-overnight.jpg", "charter-overnight.jpg", "50% 62%", "Overnight", "at anchor.",
      "BBQ at sunset, a night in St John's Bay<br>and four ensuite cabins", "Waga Mari · Private charters"),
 ]
 
-LOGO = ('<svg viewBox="0 0 200 140" width="104" fill="none" stroke-linecap="round">'
+LOGO = ('<svg viewBox="0 0 200 140" width="148" fill="none" stroke-linecap="round">'
         '<path stroke="#fff" stroke-width="14" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/>'
         '<path stroke="#fff" stroke-width="9" d="M6 70H194"/>'
         '<path stroke="#fff" stroke-width="14" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></svg>')
@@ -44,17 +45,17 @@ body{{width:1200px;height:630px;position:relative;overflow:hidden;background:#0b
 .ph.flip{{transform:scaleX(-1)}}
 .ph.narrow{{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 260px)}}
 .fade{{position:absolute;inset:0;background:linear-gradient(90deg,#0b1626 0,#0b1626 420px,rgba(11,22,38,.93) 480px,rgba(11,22,38,.72) 560px,rgba(11,22,38,.4) 660px,rgba(11,22,38,.14) 780px,rgba(11,22,38,0) 880px)}}
-.l{{position:absolute;left:72px;top:64px;bottom:56px;display:flex;flex-direction:column;width:640px}}
-h1{{margin-top:90px;font:900 {fs}px/1.02 Unbounded,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}}
-h1 em{{display:block;font-style:normal;font-family:'Unbounded Outline';font-size:{fs}px;color:transparent;-webkit-text-stroke:2px #fff}}
+.l{{position:absolute;left:72px;top:64px;bottom:56px;display:flex;flex-direction:column;width:760px}}
+h1{{margin-top:44px;font:900 {fs}px/.94 Unbounded,sans-serif;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;width:max-content}}
+h1 em{{display:block;font-style:normal;font-family:'Unbounded Outline';font-size:{fs}px;color:transparent;-webkit-text-stroke:2.5px #fff}}
 .rule{{width:62px;height:2px;background:#84acd9;margin:30px 0 26px}}
-p.sub{{font-size:21px;font-weight:500;line-height:1.38;color:rgba(255,255,255,.92)}}
-p.foot{{margin-top:auto;font:800 16px/1 Figtree;letter-spacing:.16em;color:#84acd9;text-transform:uppercase}}
+p.sub{{margin-top:26px;font-size:26px;font-weight:500;line-height:1.3;color:rgba(255,255,255,.92)}}
+p.foot{{margin-top:auto;font:800 20px/1 Figtree;letter-spacing:.14em;color:#84acd9;text-transform:uppercase}}
 </style></head><body>
 <img class="ph{narrow}" src="{root}/assets/img/{photo}"><div class="fade"></div>
-<div class="l"><div>{logo}</div><h1>{a}<em>{b}</em></h1><div class="rule"></div>
+<div class="l"><div>{logo}</div><h1>{a}<em>{b}</em></h1>
 <p class="sub">{sub}</p><p class="foot">{foot}</p></div>
-<script>document.fonts.ready.then(()=>{{const h=document.querySelector('h1');let f={fs};while(h.scrollWidth>600&&f>40){{f-=2;h.style.fontSize=f+'px';h.querySelector('em').style.fontSize=f+'px'}}document.body.dataset.ready=1}})</script>
+<script>document.fonts.ready.then(()=>{{const h=document.querySelector('h1');let f={fs};while(h.scrollWidth>740&&f>40){{f-=2;h.style.fontSize=f+'px';h.querySelector('em').style.fontSize=f+'px'}}document.body.dataset.ready=1}})</script>
 </body></html>"""
 
 only = set(sys.argv[1:])
@@ -67,7 +68,7 @@ with sync_playwright() as p:
         if only and fn not in only:
             continue
         pos, _, pw = pos.partition("|")
-        html = TPL.format(root=ROOT.as_uri(), photo=photo, pos=pos, pw=780 if pw in ("", "flip") else pw, narrow=" flip" if pw == "flip" else (" narrow" if pw else ""), a=a, b=bb, sub=sub, foot=foot, logo=LOGO, fs=62)
+        html = TPL.format(root=ROOT.as_uri(), photo=photo, pos=pos, pw=780 if pw in ("", "flip") else pw, narrow=" flip" if pw == "flip" else (" narrow" if pw else ""), a=a.replace("|", "<br>"), b=bb, sub=sub, foot=foot, logo=LOGO, fs=78)
         tmp = ROOT / "tools" / ".og-tmp.html"
         tmp.write_text(html)
         pg.goto(tmp.as_uri())

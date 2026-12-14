@@ -32,7 +32,7 @@ PACKAGES = [
     {
         "id": "WM-HALF-DAY",
         "slug": "charter-half-day",
-        "og": "assets/img/og-half-day.jpg?v=1",
+        "og": "assets/img/og-half-day.jpg?v=2",
         "enquiry": "Half-day (4 hours)",
         "name": "Half-day Private Catamaran Charter, Singapore",
         "h1": 'Half-day <span class="turq">escape</span>',
@@ -48,7 +48,7 @@ PACKAGES = [
     {
         "id": "WM-SUNSET",
         "slug": "charter-sunset",
-        "og": "assets/img/og-sunset.jpg?v=1",
+        "og": "assets/img/og-sunset.jpg?v=2",
         "enquiry": "Sunset & skyline",
         "name": "Sunset & Skyline Private Yacht Charter, Singapore",
         "h1": 'Sunset &amp; <span class="turq">skyline</span>',
@@ -64,7 +64,7 @@ PACKAGES = [
     {
         "id": "WM-FULL-DAY",
         "slug": "charter-full-day",
-        "og": "assets/img/og-full-day.jpg?v=1",
+        "og": "assets/img/og-full-day.jpg?v=2",
         "enquiry": "Full day",
         "name": "Full-day Island Hopping Private Catamaran Charter, Singapore",
         "h1": 'Full-day <span class="turq">island hopping</span>',
@@ -80,7 +80,7 @@ PACKAGES = [
     {
         "id": "WM-OVERNIGHT",
         "slug": "charter-overnight",
-        "og": "assets/img/og-overnight.jpg?v=1",
+        "og": "assets/img/og-overnight.jpg?v=2",
         "enquiry": "Overnight",
         "name": "Overnight Private Catamaran Charter, Singapore",
         "h1": 'Overnight <span class="turq">at anchor</span>',
