@@ -43,6 +43,12 @@ PACKAGES = [
         "pos": "50% 50%",
         "price": 1059,
         "facts": [("Length", "4 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "S$211.80 each")],
+        "plan": [
+            ("Boarding", "Meet us at the marina", "We meet you at Quayside Isle in Sentosa Cove and walk you down to the boat."),
+            ("First hour", "Sail to the islands", "Out past Sentosa to the Southern Islands, with the sails up when the wind plays along."),
+            ("At anchor", "Swim, paddle and feast", "Drop anchor in a quiet lagoon off Lazarus or St John's. Paddleboards, kayak and the floating mat go in the water, and the BBQ goes on if you've booked it."),
+            ("Last hour", "Sail home", "A slow sail back to the marina."),
+        ],
         "weekend": "Weekends and public holidays: S$1,819, including 10 guests.",
     },
     {
@@ -59,6 +65,12 @@ PACKAGES = [
         "pos": "62% 50%",
         "price": 1059,
         "facts": [("Length", "4 hours, evening"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("After 10 pm", "S$150 per hour")],
+        "plan": [
+            ("Late afternoon", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove and sail out to the Southern Islands."),
+            ("Golden hour", "Swim and sundowners", "Anchor off the islands for a swim and drinks on deck as the sun drops."),
+            ("Sunset", "Dinner with a view", "BBQ or buffet at the cockpit table if you've booked one, or bring your own, while the sky changes colour."),
+            ("After dark", "City lights", "Sail back past the skyline as the city lights come on."),
+        ],
         "weekend": "Weekends and public holidays: S$1,819, including 10 guests.",
     },
     {
@@ -75,6 +87,13 @@ PACKAGES = [
         "pos": "50% 50%",
         "price": 1900,
         "facts": [("Length", "8 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28")],
+        "plan": [
+            ("Morning", "Board and sail out", "We meet you at Quayside Isle in Sentosa Cove and sail out to the Southern Islands."),
+            ("Island hopping", "Lazarus, St John's and Kusu", "Hop between the islands and pick the quietest anchorage of the day."),
+            ("Lunch", "Long lunch at anchor", "BBQ or buffet at the shaded cockpit table, or bring your own."),
+            ("Afternoon", "Water toys out", "Paddleboards, kayak, the floating mat and fishing rods, all afternoon."),
+            ("Late afternoon", "Slow sail home", "Back to the marina as the light turns gold."),
+        ],
         "weekend": "",
     },
     {
@@ -85,15 +104,41 @@ PACKAGES = [
         "name": "Overnight Private Catamaran Charter, Singapore",
         "h1": 'Over<span class="turq">night</span>',
         "lead": "Sail the islands, BBQ at sunset with the city skyline, then sleep at anchor in St John's Bay. Four ensuite cabins and a big breakfast.",
-        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Four ensuite double cabins, up to 8 guests.",
+        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Four ensuite double cabins with bed linen and towels, up to 8 guests. BBQ dinner and breakfast included.",
         "image": "assets/img/charter-overnight.jpg",
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
         "price": 3600,
         "label": "Private charter · overnight",
-        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 8"), ("Cabins", "4 ensuite doubles"), ("Crew", "Two on board overnight")],
+        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 8"), ("Cabins", "4 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Bed linen and towels", "Provided")],
+        "bbq_included": True,
+        "plan": [
+            ("4 pm", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove, show you to your cabins and cast off."),
+            ("Afternoon", "Sail the Southern Islands", "A sail round the islands, then a stop at Lazarus Island to swim, paddleboard, kayak and lounge on the floating mat."),
+            ("Sunset", "BBQ dinner, included", "Our crew fires up the BBQ while the sun goes down behind the islands."),
+            ("Evening", "City skyline", "Watch the Singapore skyline light up across the water."),
+            ("Night", "Anchor in St John's Bay", "We anchor for the night in the calm of St John's Bay. Two Waga Mari crew stay on board all night."),
+            ("Morning", "Big breakfast", "Wake up on the water to a big breakfast, included, then sail back."),
+            ("10 am", "Back at the marina", ""),
+        ],
+        "cabins": True,
         "weekend": "",
     },
+]
+
+
+FOOD = [
+    ("Signature BBQ", "S$50 per guest", "Prime cuts from Huber's Butchery, grilled on board by our crew."),
+    ("Buffets", "From S$469 for 10 guests", "Five halal-certified menus, served hot in self-heating boxes."),
+    ("Grill service", "S$150", "Bring whatever you'd like to grill and our crew does the cooking."),
+    ("Drinks", "Free flow from S$15 per guest", "Prosecco, wine, beer and soft drinks, or frozen cocktails at S$350 per 5 litres."),
+]
+
+GOOD_TO_KNOW = [
+    ("Boarding", 'Meet us at Quayside Isle, dock entrance Door 4, about 15 minutes before your charter. <a href="getting-here.html">Directions and map</a>.'),
+    ("Weather", "It's almost always better at sea than on the mainland. If it's ever unsafe, we reschedule at no charge."),
+    ("Bring your own", "Food and drinks are welcome, with no corkage fee. Please keep red wine to the saloon and cockpit table."),
+    ("Payment", 'PayNow or bank transfer, or card for an additional 3% fee. See our <a href="faq.html">FAQs</a> and <a href="terms.html">terms</a> for cancellations.'),
 ]
 
 
@@ -148,17 +193,36 @@ def page(pkg, head, foot, waves):
         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=2">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=3">\n</head>')
     h = h.replace("</head>", '<script type="application/ld+json">\n'
                   + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
     incl = "".join(f"<li>{html.escape(i)}</li>" for i in INCLUDED)
     book = "index.html?charter=" + pkg["enquiry"].replace(" ", "%20").replace("&", "%26").replace("(", "%28").replace(")", "%29") + "#enquire"
+    plan = ""
+    if pkg.get("plan"):
+        steps = "".join(
+            f'<li><span class="pkg__when">{w}</span><div><strong>{t}</strong>' + (f"<p>{d}</p>" if d else "") + "</div></li>"
+            for w, t, d in pkg["plan"])
+        plan = f'<div class="wrap pkg__sec"><h2>How the {"night" if pkg.get("cabins") else "day"} goes</h2><ol class="pkg__plan">{steps}</ol></div>'
+    cabins = ""
+    if pkg.get("cabins"):
+        cabins = """<div class="wrap pkg__sec pkg__split">
+    <div class="pkg__ph"><img loading="lazy" src="assets/img/tour-bathroom.jpg" alt="An ensuite bathroom with a shower, basin and mirrored cabinets"></div>
+    <div><h2>Your cabins</h2><p>Waga Mari is a French-built Lagoon 450F with four air-conditioned double cabins. On an overnight charter all four are yours, each with its own bathroom, separate shower and basin, so nobody queues.</p><p>The air-conditioned saloon, the shaded cockpit table and the flybridge are all yours too.</p><p class="pkg__small">Photo: Nicolas Claris</p></div>
+  </div>"""
+    food_items = FOOD
+    if pkg.get("bbq_included"):
+        food_items = [(t, "Included" if t == "Signature BBQ" else p, d) for t, p, d in FOOD]
+    food = "".join(f'<div class="pkg__tile"><h3>{t}</h3><p class="pkg__tp">{p}</p><p>{d}</p></div>' for t, p, d in food_items)
+    food_note = ("Your BBQ dinner and breakfast are included. Add a buffet, drinks or cocktails at least 3 days ahead."
+                 if pkg.get("bbq_included") else "Book catering at least 3 days ahead, or the BBQ at least one day ahead.")
+    know = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in GOOD_TO_KNOW)
     weekend = f'<p class="pkg__small">{pkg["weekend"]}</p>' if pkg["weekend"] else ""
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
-    <h1>{pkg['h1']}</h1>
+    <h1><span>{pkg['h1']}</span></h1>
     <p>{pkg['lead']}</p>
   </div>
   {waves}
@@ -178,7 +242,18 @@ def page(pkg, head, foot, waves):
   <div class="wrap pkg__incl">
     <h2>Always included</h2>
     <ul class="ticks">{incl}</ul>
-    <p class="pkg__small">Boarding at <a href="getting-here.html">One Degree 15 Marina, Sentosa Cove</a>. Add food and drinks from our <a href="menu.html">menu</a>.</p>
+  </div>
+  {plan}
+  {cabins}
+  <div class="wrap pkg__sec">
+    <h2>Food &amp; drinks</h2>
+    <div class="pkg__food">{food}</div>
+    <p class="pkg__small">{food_note} <a href="menu.html">See the full menu</a>.</p>
+  </div>
+  <div class="wrap pkg__sec">
+    <h2>Good to know</h2>
+    <dl class="pkg__know">{know}</dl>
+    <a class="btn btn--pink" href="{book}">Check dates and enquire <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 </main>
