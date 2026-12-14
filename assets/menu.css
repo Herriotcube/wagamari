@@ -177,11 +177,10 @@ html:root .ck { background: color-mix(in srgb, var(--white) 45%, transparent); b
 /* "Check dates" tab (quick-check.js) hangs under the logo: keep the section pills clear of it */
 html.qc-past-hero .mnav__in { padding-left: 180px; }
 .mnav__in { transition: padding-left .25s var(--ease); }
+/* Phones: tab and pills share one row; pills scroll sideways beside the tab */
 @media (max-width: 860px) {
-  html.qc-past-hero .mnav__in { padding-left: 0; }
-  html.qc-past-hero .mnav { top: calc(var(--hdr, 72px) + 44px); }
-  /* fill the gap above the pills so the page doesn't show through around the tab */
-  html.qc-past-hero .mnav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 45px; background: var(--white); }
+  html.qc-past-hero .mnav__in { --qcl: calc(var(--qc-tab-w, 150px) + var(--gutter, 20px) + 8px); padding-left: var(--qcl); padding-top: 3px; padding-bottom: 10px;
+    -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--qcl) - 8px), #000 var(--qcl)); mask-image: linear-gradient(90deg, transparent calc(var(--qcl) - 8px), #000 var(--qcl)); scroll-padding-left: var(--qcl); }
 }
 
 .mbbq__photos .p2 img { object-position: 60% 70%; }
