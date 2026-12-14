@@ -155,3 +155,14 @@
   100% { opacity: 0; transform: translate(170px, -360px) scale(1.15) rotate(-6deg); }
 }
 @media (prefers-reduced-motion: reduce) { .pkg__lift { display: none !important; } }
+
+/* Photo gallery (teens camps) */
+.pkg__gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); }
+.pkg__gallery img { grid-column: span 2; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; display: block; background: var(--navy); }
+.pkg__gallery img:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 3 / 2; }
+@media (max-width: 640px) {
+  .pkg__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pkg__gallery img, .pkg__gallery img:nth-child(-n+2) { grid-column: span 1; aspect-ratio: 1; }
+  .pkg__gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+}
+.pkg__split p + p { margin-top: 12px; }

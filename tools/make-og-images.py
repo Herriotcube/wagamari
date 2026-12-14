@@ -30,6 +30,10 @@ CARDS = [
      "BBQ at sunset, a night in St John's Bay<br>and three ensuite cabins", "Waga Mari · Private charters"),
     ("og-romantic.jpg", "romantic-proposal.jpg", "40% 50%", "Romantic", "voyages.",
      "Proposals, weddings and anniversaries<br>on your own private catamaran", "Waga Mari · Private charters"),
+    ("og-celebrations.jpg", "celebrations-night.jpg", "50% 50%", "Celebrations|&amp;", "corporate.",
+     "Birthdays, team days and client hosting<br>for up to 28 guests on deck", "Waga Mari · Private charters"),
+    ("og-teens-camps.jpg", "camps-helm.jpg", "50% 40%", "Charters 4|Teens", "camps.",
+     "School holiday camps of sailing, kayaking<br>and island adventures, ages 9 to 15", "Waga Mari · Holiday camps"),
 ]
 
 LOGO = ('<svg viewBox="0 0 200 140" width="148" fill="none" stroke-linecap="round">'
