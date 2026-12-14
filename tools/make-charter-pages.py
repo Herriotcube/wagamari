@@ -115,7 +115,7 @@ PACKAGES = [
         "plan": [
             ("4 pm", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove, show you to your cabins and cast off."),
             ("Afternoon", "Sail the Southern Islands", "A sail round the islands, then a stop at Lazarus Island to swim, paddleboard, kayak and lounge on the floating mat."),
-            ("Sunset", "BBQ dinner, included", "Our crew fires up the BBQ while the sun goes down behind the islands."),
+            ("Sunset", "BBQ dinner, included", "Our crew fires up the BBQ while you watch the sun sink into the water or behind the city skyline."),
             ("Evening", "City skyline", "Watch the Singapore skyline light up across the water."),
             ("Night", "Anchor in St John's Bay", "We anchor for the night in the calm of St John's Bay. Two Waga Mari crew stay on board all night."),
             ("Morning", "Big breakfast", "Wake up on the water to a big breakfast, included, then sail back."),
