@@ -151,7 +151,7 @@ PACKAGES = [
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
         "just_ask": {
             "text": ["We don't organise your event, but we will help you make it happen. Over the years we've built up a list of people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch wherever necessary and make sure it all works on board.",
-                     "And we love a challenge. Bring us your craziest idea."],
+                     "And we love a challenge. Bring us your craziest ideas."],
         },
     },
 ]
