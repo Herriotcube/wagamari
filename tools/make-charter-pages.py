@@ -193,7 +193,7 @@ def page(pkg, head, foot, waves):
         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=3">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=5">\n</head>')
     h = h.replace("</head>", '<script type="application/ld+json">\n'
                   + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
