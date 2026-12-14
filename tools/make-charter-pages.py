@@ -101,7 +101,7 @@ def money(p):
     return f"S${p:,.2f}".replace(".00", "")
 
 
-def page(pkg, head, foot):
+def page(pkg, head, foot, waves):
     url = f"{SITE}/{pkg['slug']}.html"
     img = f"{SITE}/{pkg['image']}"
     price = money(pkg["price"])
@@ -161,6 +161,7 @@ def page(pkg, head, foot):
     <h1>{pkg['h1']}</h1>
     <p>{pkg['lead']}</p>
   </div>
+  {waves}
 </section>
 <section class="pkg">
   <div class="wrap pkg__grid">
@@ -219,10 +220,12 @@ def feed(pkgs):
 def main():
     src = (ROOT / "paynow.html").read_text()
     head = src[: src.index("<main>")]
+    # faint animated logo in the hero banner, same as paynow/faq/getting-here
+    waves = re.search(r'<svg class="waves waves--anim".*?</svg>', src, re.S).group(0)
     foot = src[src.index("</main>") + len("</main>\n"):]
     live = [p for p in PACKAGES if p["price"]]
     for p in live:
-        (ROOT / f"{p['slug']}.html").write_text(page(p, head, foot))
+        (ROOT / f"{p['slug']}.html").write_text(page(p, head, foot, waves))
         print("wrote", p["slug"] + ".html")
     (ROOT / "google-shopping-feed.xml").write_text(feed(live))
     print("wrote google-shopping-feed.xml with", len(live), "items")
