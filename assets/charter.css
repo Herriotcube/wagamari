@@ -73,7 +73,9 @@
 .pkg__ask h2 em { font: italic 800 1.12em/1 "Playfair Display", Georgia, serif; text-transform: none; letter-spacing: 0; color: var(--cta); }
 .pkg__asksub { margin: 0 0 14px; font: italic 500 clamp(24px, 2.6vw, 36px)/1.15 "Playfair Display", Georgia, serif; color: var(--navy); }
 .pkg__ask p:not(.pkg__asksub) { margin: 0 0 12px; font-size: 17px; color: #2a3140; }
-.pkg__ask .btn { margin: 14px 0 0; }
+.pkg__tags { list-style: none; margin: 16px 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pkg__tags li { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--navy); background: var(--white); }
+.pkg__ask .btn { margin: 0; }
 @media (max-width: 760px) {
   .pkg__ask { grid-template-columns: 1fr; min-height: 0; background: linear-gradient(180deg, #f6efeb, #faf5f2 60%, #f3f5f9); }
   .pkg__askph { position: relative; inset: auto; height: 320px; }

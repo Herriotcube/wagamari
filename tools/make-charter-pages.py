@@ -152,7 +152,7 @@ PACKAGES = [
         "just_ask": {
             "text": ["We don't organise your event, but we will help you make it happen. Over the years we've built up a list of people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch wherever necessary and make sure it all works on board.",
                      "And we love a challenge. Bring us your craziest idea."],
-            "sub": "A day on the water, made yours.",
+            "tags": ["Florists", "Photographers", "Event organisers", "Magicians", "Your craziest idea"],
         },
     },
 ]
@@ -246,10 +246,11 @@ def page(pkg, head, foot, waves):
         a = pkg["just_ask"]
         paras = "".join(f"<p>{t}</p>" for t in a["text"])
         sub = f'<p class="pkg__asksub">{a["sub"]}</p>' if a.get("sub") else ""
+        tags = "".join(f"<li>{t}</li>" for t in a.get("tags", []))
         ask = f"""<div class="wrap pkg__sec"><div class="pkg__ask">
     <div class="pkg__askph"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
     <i class="pkg__wave" aria-hidden="true"></i><i class="pkg__hearts" aria-hidden="true"></i>
-    <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}
+    <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}<ul class="pkg__tags">{tags}</ul>
     <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
     cabins = ""
