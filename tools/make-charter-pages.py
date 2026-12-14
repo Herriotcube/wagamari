@@ -201,8 +201,9 @@ PACKAGES = [
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15, able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina"), ("Led by", "CPR/AED-trained camp leader")],
         "plan_title": "What they get up to",
         "plan": [
-            ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
+            ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, kayaking, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
             ("On deck", "Sailing and knots", "Taking the helm, and learning knots like the fisherman's knot, the bowline and the clove hitch, which come in handy for pitching a tent too."),
+            ("Ashore", "Island adventures", "Exploring the Southern Islands, with a BBQ and beach games."),
             ("Raft building", "Design, build and race", "Everyone sketches a raft and works out how to make it float with car tubes, wooden sticks, ropes and a variety of knots, learning the basics of materials, buoyancy and strength. Then they split into teams, build their rafts and race them."),
             ("Off grid", "New friends, no screens", "So busy having fun that they make new friends and forget all about their phones and tablets."),
         ],
