@@ -82,7 +82,7 @@ PACKAGES = [
         "h1": 'Full <span class="turq">day</span>',
         "lead": "Island hopping between Lazarus, St John's and Kusu, with a long lunch at anchor and the water toys out all afternoon.",
         "desc": "Private 8-hour charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Island hopping around Lazarus, St John's and Kusu with swimming, paddleboards, kayak and lunch at anchor. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.",
-        "image": "assets/img/charter-fullday.jpg",
+        "image": "assets/img/charter-full-day-photo.jpg",
         "alt": "Drone view of Waga Mari at anchor, guests relaxing on deck",
         "pos": "50% 50%",
         "price": 1900,
