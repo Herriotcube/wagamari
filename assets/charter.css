@@ -79,7 +79,8 @@
 .pkg__tags li:last-child::before { content: "\2665"; color: var(--cta); font-size: 15px; line-height: 1; }
 @keyframes craze { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cta) 45%, transparent), 0 10px 22px -10px rgba(11, 22, 38, .6); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--cta) 18%, transparent), 0 10px 22px -10px rgba(11, 22, 38, .6); } }
 @media (prefers-reduced-motion: reduce) { .pkg__tags li:last-child { animation: none; } }
-.pkg__ask .btn { margin: 0; }
+.pkg__ask .btn { margin: 16px 0 0; }
+.pkg__tags + .btn { margin-top: 0; }
 @media (max-width: 760px) {
   .pkg__ask { grid-template-columns: 1fr; min-height: 0; background: linear-gradient(180deg, #f6efeb, #faf5f2 60%, #f3f5f9); }
   .pkg__askph { position: relative; inset: auto; height: 320px; }
