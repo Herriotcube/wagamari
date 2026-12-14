@@ -185,39 +185,56 @@ PACKAGES = [
         "slug": "teens-camps",
         "og": "assets/img/og-teens-camps.jpg?v=1",
         "enquiry": "Charters 4 Teens camp",
-        "feed": False,  # no fixed price yet
-        "price": None,
-        "price_text": "Price on request",
-        "label": "School holiday camps",
+        "feed": False,  # not on Google Shopping until Herriot says so
+        "price": 875,  # per child, 5-day camp, food and drinks included (Herriot 2026-12-14)
+        "label": "5-day camp · per child",
         "cta": "Ask about upcoming camp dates",
-        "small": 'Prices and upcoming camp dates on request. Any questions? See our <a href="faq.html">FAQs</a> or message us.',
-        "name": "Charters 4 Teens Holiday Camps on a Sailing Catamaran, Singapore",
+        "small": 'Food and drinks are included. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. Any questions? See our <a href="faq.html">FAQs</a> or message us.',
+        "name": "Charters 4 Teens: 5-day Holiday Camps on a Sailing Catamaran, Singapore",
         "h1": 'Charters 4 Teens <span class="turq">camps</span>',
         "long_title": True,
-        "lead": "Week-long school holiday camps of sailing, kayaking, paddleboarding and island adventures, for confident swimmers aged 9 to 15.",
-        "desc": "Charters 4 Teens: week-long school holiday camps on Waga Mari, a sailing catamaran from One Degree 15 Marina, Sentosa Cove. Sailing, island adventures, kayaking, paddleboarding, swimming, BBQ and beach games for confident swimmers aged 9 to 15, weekdays 9 am to 3 pm.",
+        "lead": "Five days of jumping in, swimming, sailing and screaming with excitement on Captain Martijn's catamaran. School holiday camps for kids aged 9 to 15 who can swim.",
+        "desc": "Charters 4 Teens: 5-day school holiday camps on Waga Mari, a sailing catamaran from One Degree 15 Marina, Sentosa Cove, Monday to Friday, 9 am to 2:45 pm. Swimming, paddleboarding, the floating mat, knots and raft building for kids aged 9 to 15 who can swim. S$875 per child, food and drinks included.",
         "image": "assets/img/camps-helm.jpg",
         "alt": "A smiling girl at the wheel of the catamaran, with the sea behind her",
         "pos": "50% 40%",
-        "facts": [("Ages", "9 to 15"), ("When", "School holidays"), ("Days", "Weekdays, 9 am – 3 pm"), ("Length", "One week"), ("Swimming", "Confident swimmers"), ("Led by", "CPR/AED-trained camp leader")],
+        "facts": [("Ages", "9 to 15, able to swim"), ("Camp", "5 days, Mon to Fri"), ("Times", "9 am – 2:45 pm"), ("Departs", "One Degree 15 Marina"), ("Food and drinks", "Included"), ("Led by", "CPR/AED-trained camp leader")],
         "plan_title": "What they get up to",
         "plan": [
-            ("On board", "Sailing", "Out to the Southern Islands on Waga Mari with the captain and crew."),
-            ("At anchor", "Kayaking, paddleboarding and swimming", "Life jackets on, and the tender in the water whenever we're at anchor."),
-            ("Ashore", "Island adventures", "Exploring the islands, a BBQ and beach games."),
+            ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
+            ("On deck", "Sailing and knots", "Taking the helm, and learning knots like the fisherman's knot, the bowline and the clove hitch, which come in handy for pitching a tent too."),
+            ("Raft building", "Design, build and race", "Everyone sketches a raft and works out how to make it float with car tubes, wooden sticks, ropes and a variety of knots, learning the basics of materials, buoyancy and strength. Then they split into teams, build their rafts and race them."),
+            ("Off grid", "New friends, no screens", "So busy having fun that they make new friends and forget all about their phones and tablets."),
+        ],
+        "splits": [
+            ("assets/img/camps-captain-helm.jpg", "Captain Martijn at the helm with a laughing camper beside him", "How it started",
+             ["Captain Martijn Piket came up with Charters 4 Teens in early 2021, after seeing how much children loved the water on charters during the Covid-19 pandemic.",
+              "“On several chartered trips for adults, I saw how their children became uninhibited when they jumped off the boat and played in the water, without having to worry about wearing masks or observe social distancing,” he says.",
+              "Being close to nature in a group, on land and at sea, builds confidence, teamwork and stamina. “Most important is that the children make new friends and are fully immersed in the off-grid programmes,” says Martijn. “It is one of those rare moments when they are so busy having fun, they totally forget about their mobile phones or tablets.”",
+              '<a href="https://www.straitstimes.com/life/design-camps-for-kids-make-learning-fun#:~:text=Aye%2C%20aye%20Captain%2C%20and%20away%20we%20go" target="_blank" rel="noopener noreferrer">As featured in The Straits Times, May 2025 ↗</a>']),
+        ],
+        "gallery_title": "Camp life",
+        "gallery": [
+            ("assets/img/camps-floating-mat.jpg", "Campers playing on the yellow floating mat in the sea"),
+            ("assets/img/camps-raft-tubes.jpg", "Campers with the raft they built from tyre tubes, sticks and rope"),
+            ("assets/img/camps-lifejacket.jpg", "A camper in a life jacket climbing along the deck"),
+            ("assets/img/camps-raft-design.jpg", "Campers sketching raft designs at the saloon table"),
+            ("assets/img/camps-bow-nets.jpg", "Campers relaxing on beanbags on the bow nets"),
         ],
         "included": [
             "Captain, crew and a CPR/AED-trained camp leader",
+            "Food and drinks every day",
             "Life jackets for everyone, and the tender in the water at anchor",
-            "Two stand-up paddleboards, one kayak and a giant floating mat",
+            "Paddleboards, kayak and a giant floating mat",
         ],
         "food": False,
         "know": [
-            ("Drop-off", 'Quayside Isle, dock entrance Door 4, Sentosa Cove. Camp days run 9 am – 3 pm. <a href="getting-here.html">Directions and map</a>.'),
-            ("Swimming", "Camps are for confident swimmers, and life jackets are worn on the water."),
-            ("Dates", "Camps run in the school holidays. Ask us for upcoming camp dates and prices."),
+            ("Drop-off", 'We sail from One Degree 15 Marina, Sentosa Cove, at 9 am and are back at 2:45 pm, Monday to Friday. Meet us at Quayside Isle, dock entrance Door 4. <a href="getting-here.html">Directions and map</a>.'),
+            ("Swimming", "Campers need to be able to swim, and life jackets are worn on the water."),
+            ("Food and drinks", "Included every day of the camp."),
+            ("Dates", "Camps run in the school holidays. Ask us for upcoming camp dates."),
         ],
-        "rates": [],
+        "rates": [("5-day camp", "S$875", "per child, food and drinks included")],
     },
 ]
 
@@ -288,7 +305,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=18">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=19">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -333,6 +350,14 @@ def page(pkg, head, foot, waves):
     <div class="pkg__ph"><img loading="lazy" src="assets/img/tour-bathroom.jpg" alt="An ensuite bathroom with a shower, basin and mirrored cabinets"></div>
     <div><h2>Your cabins</h2><p>Waga Mari is a French-built Lagoon 450F with four air-conditioned double cabins. On an overnight charter three are yours, each with its own bathroom, separate shower and basin, so nobody queues. Your two crew use the fourth.</p><p>The air-conditioned saloon, the shaded cockpit table and the flybridge are all yours too.</p><p class="pkg__small">Photo: Nicolas Claris</p></div>
   </div>"""
+    splits = "".join(f"""<div class="wrap pkg__sec pkg__split">
+    <div class="pkg__ph"><img loading="lazy" src="{img}" alt="{html.escape(alt)}" style="object-position:50% 25%"></div>
+    <div><h2>{h}</h2>{"".join(f"<p>{t}</p>" for t in paras)}</div>
+  </div>""" for img, alt, h, paras in pkg.get("splits", []))
+    gallery = ""
+    if pkg.get("gallery"):
+        figs = "".join(f'<img loading="lazy" src="{img}" alt="{html.escape(alt)}">' for img, alt in pkg["gallery"])
+        gallery = f'<div class="wrap pkg__sec"><h2>{pkg.get("gallery_title", "Gallery")}</h2><div class="pkg__gallery">{figs}</div></div>'
     food_items = FOOD
     if pkg.get("bbq_included"):
         food_items = [(t, "Included" if t == "Signature BBQ" else p, d) for t, p, d in FOOD if t not in ("Grill service", "Drinks")]
@@ -377,6 +402,8 @@ def page(pkg, head, foot, waves):
   </div>
   {top}
   {cabins}
+  {splits}
+  {gallery}
   {food_sec}
   <div class="wrap pkg__sec">
     <h2>Good to know</h2>
