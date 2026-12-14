@@ -134,3 +134,24 @@
 /* Just ask button: navy with white text so it stands out from the light blue waves (Herriot) */
 .pkg__ask .btn--pink { background: linear-gradient(120deg, var(--navy) 0%, #2e4f6b 100%); color: #fff; box-shadow: 0 12px 26px -10px rgba(11, 22, 38, .6); }
 .pkg__ask:hover .btn--pink, .pkg__ask .btn--pink:hover { box-shadow: 0 16px 30px -10px rgba(11, 22, 38, .6); }
+
+/* Hearts drifting up from the boat into the sky (Herriot). Desktop only, like the boat */
+.pkg__lift { display: none; }
+@media (min-width: 761px) {
+  .pkg__lift { display: block; position: absolute; right: calc(52% - clamp(40px, 4vw, 55px)); bottom: 13%; width: clamp(80px, 8vw, 110px); height: 70%; pointer-events: none; }
+  .pkg__lift i { position: absolute; bottom: 0; left: 50%; width: 24px; filter: drop-shadow(0 2px 4px rgba(255, 255, 255, .7)); aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-7.5-4.6-9.6-9.2C.9%208.4%203%205%206.4%205c2.1%200%203.6%201.2%204.6%202.6l1%201.3%201-1.3C14%206.2%2015.5%205%2017.6%205%2021%205%2023.1%208.4%2021.6%2011.8%2019.5%2016.4%2012%2021%2012%2021z%27%20fill%3D%27%2384acd9%27/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; animation: pkg-lift 7s ease-out infinite; }
+  .pkg__lift i:nth-child(1) { left: 52%; animation-delay: 0s; }
+  .pkg__lift i:nth-child(2) { left: 36%; width: 15px; animation-delay: 1.2s; animation-duration: 8s; }
+  .pkg__lift i:nth-child(3) { left: 60%; width: 28px; animation-delay: 2.4s; }
+  .pkg__lift i:nth-child(4) { left: 44%; width: 18px; animation-delay: 3.5s; animation-duration: 7.5s; }
+  .pkg__lift i:nth-child(5) { left: 56%; width: 14px; animation-delay: 4.7s; animation-duration: 8.5s; }
+  .pkg__lift i:nth-child(6) { left: 40%; width: 22px; animation-delay: 5.8s; }
+}
+@keyframes pkg-lift {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0); }
+  10% { opacity: 1; }
+  35% { transform: translate(30px, -110px) scale(.85) rotate(-10deg); }
+  70% { transform: translate(100px, -230px) scale(1) rotate(8deg); opacity: .95; }
+  100% { opacity: 0; transform: translate(170px, -360px) scale(1.15) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) { .pkg__lift { display: none !important; } }
