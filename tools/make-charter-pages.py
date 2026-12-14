@@ -86,7 +86,7 @@ PACKAGES = [
         "alt": "Drone view of Waga Mari at anchor, guests relaxing on deck",
         "pos": "50% 50%",
         "price": 1900,
-        "facts": [("Length", "8 hours"), ("Guests included", "5"), ("Extra guests", "S$144 each, up to 28")],
+        "facts": [("Length", "8 hours"), ("Extra guests", "S$144 each, up to 28")],
         "plan": [
             ("Morning", "Board and sail out", "We meet you at Quayside Isle in Sentosa Cove and sail out to the Southern Islands."),
             ("Island hopping", "Lazarus, St John's and Kusu", "Hop between the islands and pick the quietest anchorage of the day."),
@@ -94,7 +94,7 @@ PACKAGES = [
             ("Afternoon", "Water toys out", "Paddleboards, kayak, the floating mat and fishing rods, all afternoon."),
             ("Last hour", "Skyline from the sea", "We lift anchor and head towards Marina Bay to see the Singapore skyline from the sea. On afternoon and evening trips we'll try to catch the sunset over the water, and once it's dark you'll be right in front of the city skyline, one of the highlights of any trip."),
         ],
-        "rates": [("Mon to Fri", "S$1,900", "includes 5 guests")],  # weekend price: asked Herriot
+        "rates": [("Mon to Fri", "S$1,900", "includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$3,274", "includes 10 guests")],
     },
     {
         "id": "WM-OVERNIGHT",
