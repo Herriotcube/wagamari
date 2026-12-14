@@ -142,11 +142,16 @@ PACKAGES = [
         "plan_title": "How we can help",
         "plan": [
             ("Your idea", "Tell us what you have in mind", "A proposal, a wedding on board, an anniversary or a surprise for someone special. Share the plan and we'll work out the details with you."),
-            ("The details", "We can do just about anything", "Whatever would make the day perfect, just ask. We'll take care of it, so all you have to do is enjoy it."),
+            ("The details", "We can do just about anything", "No idea is too crazy. Just ask, and we'll help you make it happen on board."),
             ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your closest people."),
             ("The moment", "Sunset and skyline", "Time it for the sun sinking over the water, or for the city skyline lighting up behind you."),
         ],
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
+        "just_ask": {
+            "text": ["We don't organise your event, we help you make it happen. Over the years we've built up a list of people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch and make sure it all works on board.",
+                     "And we love a challenge. Bring us your craziest idea."],
+            "tags": ["Florists", "Photographers", "Event organisers", "Magicians", "Your craziest idea"],
+        },
     },
 ]
 
@@ -217,7 +222,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=8">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=9">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
@@ -232,6 +237,16 @@ def page(pkg, head, foot, waves):
             f'<li><span class="pkg__when">{w}</span><div><strong>{t}</strong>' + (f"<p>{d}</p>" if d else "") + "</div></li>"
             for w, t, d in pkg["plan"])
         plan = f'<div class="wrap pkg__sec"><h2>{pkg.get("plan_title") or ("How the night goes" if pkg.get("cabins") else "How the day goes")}</h2><ol class="pkg__plan">{steps}</ol></div>'
+    ask = ""
+    if pkg.get("just_ask"):
+        a = pkg["just_ask"]
+        paras = "".join(f"<p>{t}</p>" for t in a["text"])
+        tags = "".join(f"<li>{t}</li>" for t in a["tags"])
+        ask = f"""<div class="wrap pkg__sec"><div class="pkg__ask">
+    <h2>Just <span class="turq">ask.</span></h2>
+    <div>{paras}<ul class="pkg__tags">{tags}</ul>
+    <a class="btn btn--pink" href="{book}">Just ask us <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </div></div>"""
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
@@ -278,6 +293,7 @@ def page(pkg, head, foot, waves):
     <ul class="ticks">{incl}</ul>
   </div>
   {plan}
+  {ask}
   {cabins}
   <div class="wrap pkg__sec">
     <h2>Food &amp; drinks</h2>

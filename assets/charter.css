@@ -57,3 +57,13 @@
 .pkg__rates span { font-weight: 700; font-size: 15px; }
 .pkg__rates strong { font: 800 18px/1.1 var(--display); color: var(--navy); text-align: right; }
 .pkg__rates small { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+/* "Just ask." band (Romantic page): the crew facilitates, open to any idea */
+.pkg__ask { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 56px); align-items: center; background: var(--navy); color: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 60px); }
+.pkg__sec .pkg__ask h2 { margin: 0; font-size: clamp(52px, 8vw, 110px); line-height: .95; color: #fff; }
+.pkg__ask h2 .turq { color: var(--aqua); }
+.pkg__ask p { margin: 0 0 12px; font-size: 17px; color: rgba(255, 255, 255, .86); }
+.pkg__tags { list-style: none; margin: 18px 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pkg__tags li { padding: 7px 14px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; font-size: 14px; font-weight: 700; }
+.pkg__tags li:last-child { border-color: var(--aqua); color: var(--aqua); }
+.pkg__ask .btn { margin: 0; }
+@media (max-width: 760px) { .pkg__ask { grid-template-columns: 1fr; } }
