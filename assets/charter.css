@@ -118,6 +118,8 @@
   .pkg__askph { inset: 0 0 0 52%; }
   /* photo mirrored too (Herriot), so the couple sits away from the fade */
   .pkg__askph { transform: scaleX(-1); }
+  /* soften the rope and rigging at the photo's bottom-left (Herriot): blur + fade to the panel colour. Box is mirrored, so 100% 100% = visual bottom-left */
+  .pkg__askph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(75% 60% at 100% 100%, rgba(248, 243, 240, .92) 0%, rgba(248, 243, 240, .6) 45%, rgba(248, 243, 240, 0) 100%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: radial-gradient(75% 60% at 100% 100%, #000 35%, transparent 100%); mask-image: radial-gradient(75% 60% at 100% 100%, #000 35%, transparent 100%); }
   .pkg__askph img { -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 98%); mask-image: linear-gradient(90deg, #000 55%, transparent 98%); }
   .pkg__asktx { grid-column: 1; padding: clamp(28px, 4vw, 56px) 0 clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px); }
   .pkg__wave { transform: scaleX(-1); }
