@@ -105,13 +105,13 @@ PACKAGES = [
         "h1": 'Overnight <span class="turq">at anchor</span>',
         "long_title": True,
         "lead": "Sail the islands, BBQ at sunset with the city skyline, then sleep at anchor in St John's Bay. Three ensuite cabins and a big breakfast.",
-        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Three ensuite double cabins with bed linen and towels, up to 6 guests. BBQ dinner and breakfast included.",
+        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Three ensuite double cabins with bed linen and towels, up to 6 guests. BBQ dinner, breakfast and free-flow soft drinks, coffee and tea included.",
         "image": "assets/img/charter-overnight.jpg",
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
         "price": 3600,
         "label": "Private charter · overnight",
-        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 6"), ("Cabins", "3 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Bed linen and towels", "Provided")],
+        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 6"), ("Cabins", "3 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Soft drinks, coffee, tea", "Free flow, included"), ("Bed linen and towels", "Provided")],
         "bbq_included": True,
         "plan": [
             ("4 pm", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove, show you to your cabins and cast off."),
@@ -216,9 +216,13 @@ def page(pkg, head, foot, waves):
   </div>"""
     food_items = FOOD
     if pkg.get("bbq_included"):
-        food_items = [(t, "Included" if t == "Signature BBQ" else p, d) for t, p, d in FOOD]
+        food_items = [(t, "Included" if t == "Signature BBQ" else p, d) for t, p, d in FOOD if t not in ("Grill service", "Drinks")]
+        food_items += [
+            ("Grill service", "Included", "Bring anything extra you'd like grilled and our crew cooks it with the BBQ."),
+            ("Drinks", "Soft drinks, coffee and tea included", "Free flow all evening. Prosecco, wine and beer can be added if you like."),
+        ]
     food = "".join(f'<div class="pkg__tile"><h3>{t}</h3><p class="pkg__tp">{p}</p><p>{d}</p></div>' for t, p, d in food_items)
-    food_note = ("Your BBQ dinner and breakfast are included. Add a buffet, drinks or cocktails at least 3 days ahead."
+    food_note = ("Your BBQ dinner, breakfast, soft drinks, coffee and tea are included. Add a buffet, alcohol or cocktails at least 3 days ahead."
                  if pkg.get("bbq_included") else "Book catering at least 3 days ahead, or the BBQ at least one day ahead.")
     know = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in GOOD_TO_KNOW)
     weekend = f'<p class="pkg__small">{pkg["weekend"]}</p>' if pkg["weekend"] else ""
