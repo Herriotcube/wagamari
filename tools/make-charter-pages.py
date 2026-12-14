@@ -187,18 +187,18 @@ PACKAGES = [
         "enquiry": "Charters 4 Teens camp",
         "feed": False,  # not on Google Shopping until Herriot says so
         "price": 875,  # per child, 5-day camp, food and drinks included (Herriot 2026-12-14)
-        "label": "5-day camp · per child",
+        "label": "Per child · five-day camp",
         "cta": "Ask about upcoming camp dates",
-        "small": 'Food and drinks are included. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. Any questions? See our <a href="faq.html">FAQs</a> or message us.',
+        "small": 'Lunch, morning and afternoon snacks, and drinks are included. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. Any questions? See our <a href="faq.html">FAQs</a> or message us.',
         "name": "Charters 4 Teens: 5-day Holiday Camps on a Sailing Catamaran, Singapore",
         "h1": 'Charters 4 Teens <span class="turq">camps</span>',
         "long_title": True,
         "lead": "Five days of jumping in, swimming, sailing and screaming with excitement on Captain Martijn's catamaran. School holiday camps for kids aged 9 to 15 who can swim.",
-        "desc": "Charters 4 Teens: 5-day school holiday camps on Waga Mari, a sailing catamaran from One Degree 15 Marina, Sentosa Cove, Monday to Friday, 9 am to 2:45 pm. Swimming, paddleboarding, the floating mat, knots and raft building for kids aged 9 to 15 who can swim. S$875 per child, food and drinks included.",
+        "desc": "Charters 4 Teens: 5-day school holiday camps on Waga Mari, a sailing catamaran from One Degree 15 Marina, Sentosa Cove, Monday to Friday, 9 am to 2:45 pm. Swimming, paddleboarding, the floating mat, knots and raft building for kids aged 9 to 15 who can swim. S$875 per child, with lunch, snacks and drinks included.",
         "image": "assets/img/camps-helm.jpg",
         "alt": "A smiling girl at the wheel of the catamaran, with the sea behind her",
         "pos": "50% 40%",
-        "facts": [("Ages", "9 to 15, able to swim"), ("Camp", "5 days, Mon to Fri"), ("Times", "9 am – 2:45 pm"), ("Departs", "One Degree 15 Marina"), ("Food and drinks", "Included"), ("Led by", "CPR/AED-trained camp leader")],
+        "facts": [("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15, able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina"), ("Led by", "CPR/AED-trained camp leader")],
         "plan_title": "What they get up to",
         "plan": [
             ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
@@ -223,7 +223,7 @@ PACKAGES = [
         ],
         "included": [
             "Captain, crew and a CPR/AED-trained camp leader",
-            "Food and drinks every day",
+            "Lunch, morning and afternoon snacks, and drinks every day",
             "Life jackets for everyone, and the tender in the water at anchor",
             "Paddleboards, kayak and a giant floating mat",
         ],
@@ -231,10 +231,10 @@ PACKAGES = [
         "know": [
             ("Drop-off", 'We sail from One Degree 15 Marina, Sentosa Cove, at 9 am and are back at 2:45 pm, Monday to Friday. Meet us at Quayside Isle, dock entrance Door 4. <a href="getting-here.html">Directions and map</a>.'),
             ("Swimming", "Campers need to be able to swim, and life jackets are worn on the water."),
-            ("Food and drinks", "Included every day of the camp."),
+            ("Food and drinks", "Lunch, morning and afternoon snacks, and drinks are included every day."),
             ("Dates", "Camps run in the school holidays. Ask us for upcoming camp dates."),
         ],
-        "rates": [("5-day camp", "S$875", "per child, food and drinks included")],
+        "rates": [("Five-day camp", "S$875", "per child, lunch, snacks and drinks included")],
     },
 ]
 
