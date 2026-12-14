@@ -1,0 +1,75 @@
+"""Render the 1200x630 sharing (og:image) cards for secondary pages.
+
+Same look as the homepage card (og-share-navy-gold.jpg): full-bleed photo,
+navy fade from the left, logo, two-line Unbounded headline (second line
+outlined), short rule, subline and a caps footer, in the current light blue.
+
+Run from the repo root:  python3 tools/make-og-images.py
+Needs Playwright + Chromium and Google Fonts access. Writes assets/img/og-*.jpg.
+After changing a card, bump its ?v= in the page's og:image tags.
+"""
+import pathlib, sys
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# file, photo, object-position, line 1, outlined line 2, subline, footer
+CARDS = [
+    ("og-faq.jpg", "lagoon-hero.jpg", "70% 50%", "Questions", "&amp; answers.",
+     "Prices, what's included, boarding,<br>food, weather and payment", "Waga Mari · FAQs"),
+    ("og-availability.jpg", "island-stjohns-aerial.jpg", "60% 50%", "Check", "your date.",
+     "See which charter times are still free,<br>then send us an enquiry", "Waga Mari · Availability"),
+    ("og-half-day.jpg", "half-day-jump.jpg", "50% 38%", "Half-day", "escape.",
+     "Four hours on your own catamaran:<br>sail, anchor, swim and BBQ", "Waga Mari · Private charters"),
+    ("og-sunset.jpg", "charter-sunset.jpg", "62% 50%", "Sunset &amp;", "skyline.",
+     "Sunset at anchor, then the city<br>lights across the water", "Waga Mari · Private charters"),
+    ("og-full-day.jpg", "charter-fullday.jpg", "50% 50%", "Full-day", "island hopping.",
+     "Lazarus, St John's and Kusu,<br>with a long lunch at anchor", "Waga Mari · Private charters"),
+    ("og-overnight.jpg", "charter-overnight.jpg", "50% 62%", "Overnight", "at anchor.",
+     "BBQ at sunset, a night in St John's Bay<br>and four ensuite cabins", "Waga Mari · Private charters"),
+]
+
+LOGO = ('<svg viewBox="0 0 200 140" width="104" fill="none" stroke-linecap="round">'
+        '<path stroke="#fff" stroke-width="14" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/>'
+        '<path stroke="#fff" stroke-width="9" d="M6 70H194"/>'
+        '<path stroke="#fff" stroke-width="14" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></svg>')
+
+TPL = """<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Unbounded:wght@900&display=swap">
+<style>
+@font-face{{font-family:'Unbounded Outline';src:url({root}/assets/unbounded-outline.woff2) format('woff2');font-weight:900}}
+*{{margin:0;box-sizing:border-box}}
+body{{width:1200px;height:630px;position:relative;overflow:hidden;background:#0b1626;font-family:Figtree,sans-serif;color:#fff}}
+.ph{{position:absolute;top:0;right:0;width:780px;height:630px;object-fit:cover;object-position:{pos}}}
+.fade{{position:absolute;inset:0;background:linear-gradient(90deg,#0b1626 0,#0b1626 420px,rgba(11,22,38,.93) 480px,rgba(11,22,38,.72) 560px,rgba(11,22,38,.4) 660px,rgba(11,22,38,.14) 780px,rgba(11,22,38,0) 880px)}}
+.l{{position:absolute;left:72px;top:64px;bottom:56px;display:flex;flex-direction:column;width:640px}}
+h1{{margin-top:90px;font:900 {fs}px/1.02 Unbounded,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}}
+h1 em{{display:block;font-style:normal;font-family:'Unbounded Outline';font-size:{fs}px;color:transparent;-webkit-text-stroke:2px #fff}}
+.rule{{width:62px;height:2px;background:#84acd9;margin:30px 0 26px}}
+p.sub{{font-size:21px;font-weight:500;line-height:1.38;color:rgba(255,255,255,.92)}}
+p.foot{{margin-top:auto;font:800 16px/1 Figtree;letter-spacing:.16em;color:#84acd9;text-transform:uppercase}}
+</style></head><body>
+<img class="ph" src="{root}/assets/img/{photo}"><div class="fade"></div>
+<div class="l"><div>{logo}</div><h1>{a}<em>{b}</em></h1><div class="rule"></div>
+<p class="sub">{sub}</p><p class="foot">{foot}</p></div>
+<script>document.fonts.ready.then(()=>{{const h=document.querySelector('h1');let f={fs};while(h.scrollWidth>600&&f>40){{f-=2;h.style.fontSize=f+'px';h.querySelector('em').style.fontSize=f+'px'}}document.body.dataset.ready=1}})</script>
+</body></html>"""
+
+only = set(sys.argv[1:])
+with sync_playwright() as p:
+    import os
+    exe = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium")
+    b = p.chromium.launch(executable_path=exe) if os.path.exists(exe) else p.chromium.launch()
+    pg = b.new_page(viewport={"width": 1200, "height": 630})
+    for fn, photo, pos, a, bb, sub, foot in CARDS:
+        if only and fn not in only:
+            continue
+        html = TPL.format(root=ROOT.as_uri(), photo=photo, pos=pos, a=a, b=bb, sub=sub, foot=foot, logo=LOGO, fs=62)
+        tmp = ROOT / "tools" / ".og-tmp.html"
+        tmp.write_text(html)
+        pg.goto(tmp.as_uri())
+        pg.wait_for_selector("body[data-ready]")
+        pg.screenshot(path=str(ROOT / "assets/img" / fn), type="jpeg", quality=86)
+        tmp.unlink()
+        print("wrote", fn)
+    b.close()
