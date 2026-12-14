@@ -917,8 +917,9 @@
 })();
 
 /* Tap a photo to see it full size (Getting here photos) */
+/* Photo viewer: Getting here photos and the charter page galleries */
 (function () {
-  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img"));
+  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img, .pkg__gallery img"));
   if (!imgs.length) return;
   var lb = document.createElement("div");
   lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo"); lb.hidden = true;
@@ -930,14 +931,14 @@
   var big = lb.querySelector(".lb__img"), cap = lb.querySelector(".lb__cap"), at = 0, opener = null;
   function show(i) {
     at = (i + imgs.length) % imgs.length;
-    var im = imgs[at], fc = im.closest("figure").querySelector("figcaption");
+    var im = imgs[at], f = im.closest("figure"), fc = f && f.querySelector("figcaption");
     big.src = im.currentSrc || im.src; big.alt = im.alt;
     cap.textContent = fc ? fc.textContent : "";
   }
   function open(i) { opener = document.activeElement; show(i); lb.hidden = false; document.documentElement.classList.add("lb-open"); requestAnimationFrame(function () { lb.classList.add("is-on"); }); lb.querySelector(".lb__close").focus(); }
   function close() { lb.classList.remove("is-on"); document.documentElement.classList.remove("lb-open"); setTimeout(function () { lb.hidden = true; }, 200); if (opener && opener.focus) opener.focus(); }
   imgs.forEach(function (im, i) {
-    var fig = im.closest("figure");
+    var fig = im.closest("figure") || im;
     fig.classList.add("is-zoomable"); fig.tabIndex = 0; fig.setAttribute("role", "button"); fig.setAttribute("aria-label", "Enlarge photo: " + (im.alt || ""));
     fig.addEventListener("click", function () { open(i); });
     fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });

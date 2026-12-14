@@ -166,3 +166,6 @@
   .pkg__gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
 }
 .pkg__split p + p { margin-top: 12px; }
+.pkg__gallery img.is-zoomable { cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
+.pkg__gallery img.is-zoomable:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11, 22, 38, .18); }
+.pkg__gallery img.is-zoomable:focus-visible { outline: 3px solid var(--turq); outline-offset: 3px; }
