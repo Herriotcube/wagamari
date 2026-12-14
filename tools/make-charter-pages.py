@@ -129,7 +129,7 @@ PACKAGES = [
         "slug": "romantic-charters",
         "og": "assets/img/og-romantic.jpg?v=2",
         "enquiry": "Romantic voyage",
-        "feed": False,  # tailored, no fixed price: not in Google Shopping
+        "feed_image": "assets/img/romantic-proposal-product.jpg",  # crop without the sail lettering
         "name": "Romantic Voyage: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
         "h1": 'Romantic <span class="turq">voyage</span>',
         "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
@@ -172,7 +172,7 @@ def money(p):
 
 def page(pkg, head, foot, waves):
     url = f"{SITE}/{pkg['slug']}.html"
-    img = f"{SITE}/{pkg['image']}"
+    img = f"{SITE}/{pkg.get('feed_image', pkg['image'])}"
     price = money(pkg["price"])
     title = f"{pkg['name']} · Waga Mari"
     ld = {
@@ -305,7 +305,7 @@ def feed(pkgs):
       <g:title>{e(p['name'])}</g:title>
       <g:description>{e(p['desc'])}</g:description>
       <g:link>{url}</g:link>
-      <g:image_link>{SITE}/{p['image']}</g:image_link>
+      <g:image_link>{SITE}/{p.get('feed_image', p['image'])}</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>{p['price']:.2f} SGD</g:price>
       <g:condition>new</g:condition>
