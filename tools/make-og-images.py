@@ -27,7 +27,7 @@ CARDS = [
     ("og-full-day.jpg", "charter-fullday.jpg", "50% 50%", "Full-day|island", "hopping.",
      "Lazarus, St John's and Kusu,<br>with a long lunch at anchor", "Waga Mari · Private charters"),
     ("og-overnight.jpg", "charter-overnight.jpg", "50% 62%", "Overnight", "at anchor.",
-     "BBQ at sunset, a night in St John's Bay<br>and four ensuite cabins", "Waga Mari · Private charters"),
+     "BBQ at sunset, a night in St John's Bay<br>and three ensuite cabins", "Waga Mari · Private charters"),
 ]
 
 LOGO = ('<svg viewBox="0 0 200 140" width="148" fill="none" stroke-linecap="round">'
