@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CARDS = [
     ("og-faq.jpg", "lagoon-hero.jpg", "70% 50%", "Questions", "&amp; answers.",
      "Prices, what's included, boarding,<br>food, weather and payment", "Waga Mari · FAQs"),
-    ("og-availability.jpg", "island-stjohns.jpg", "50% 66%|flip", "Check", "your date.",
+    ("og-availability.jpg", "island-stjohns.jpg", "50% 66%|flip", "Check", "your dates.",
      "See which charter times are still free,<br>then send us an enquiry", "Waga Mari · Availability"),
     ("og-half-day.jpg", "half-day-jump.jpg", "50% 38%", "Half-day", "escape.",
      "Four hours on your own catamaran:<br>sail, anchor, swim and BBQ", "Waga Mari · Private charters"),
