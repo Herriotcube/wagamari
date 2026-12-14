@@ -254,6 +254,12 @@ def page(pkg, head, foot, waves):
     <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}<ul class="pkg__tags">{tags}</ul>
     <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
+    incl_html = f"""<div class="wrap pkg__incl">
+    <h2>Always included</h2>
+    <ul class="ticks">{incl}</ul>
+  </div>"""
+    # Romantic page (Herriot): Just ask straight under the prices, then How we can help, then Always included
+    top = "\n  ".join(x for x in ([ask, plan, incl_html] if ask else [incl_html, plan]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
@@ -295,12 +301,7 @@ def page(pkg, head, foot, waves):
       <p class="pkg__small">Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.</p>
     </div>
   </div>
-  <div class="wrap pkg__incl">
-    <h2>Always included</h2>
-    <ul class="ticks">{incl}</ul>
-  </div>
-  {plan}
-  {ask}
+  {top}
   {cabins}
   <div class="wrap pkg__sec">
     <h2>Food &amp; drinks</h2>
