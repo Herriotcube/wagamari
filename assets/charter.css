@@ -121,6 +121,9 @@
   .pkg__askph img { -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 98%); mask-image: linear-gradient(90deg, #000 55%, transparent 98%); }
   .pkg__asktx { grid-column: 1; padding: clamp(28px, 4vw, 56px) 0 clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px); }
   .pkg__wave { transform: scaleX(-1); }
-  .pkg__hearts { background-position: 48% 94%, 12% 12%, 30% 96%, 200% 200%, 4% 7%; }
+  .pkg__hearts { background-size: 30px, 34px, 24px, 120px, 44px; background-position: 49.8% 12%, 12% 12%, 30% 96%, 200% 200%, 4% 7%; }
   .pkg__boat { left: auto; right: calc(52% - clamp(40px, 4vw, 55px)); bottom: 2.5%; rotate: 4deg; }
 }
+
+/* White heart, bottom-left corner of the Just ask band (Herriot) */
+.pkg__hearts::after { content: ""; position: absolute; left: 3%; bottom: 5%; width: clamp(34px, 3.4vw, 46px); aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-7.5-4.6-9.6-9.2C.9%208.4%203%205%206.4%205c2.1%200%203.6%201.2%204.6%202.6l1%201.3%201-1.3C14%206.2%2015.5%205%2017.6%205%2021%205%2023.1%208.4%2021.6%2011.8%2019.5%2016.4%2012%2021%2012%2021z%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.3%27/%3E%3C/svg%3E") center / contain no-repeat; opacity: .9; rotate: -12deg; }
