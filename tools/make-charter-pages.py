@@ -250,7 +250,7 @@ def page(pkg, head, foot, waves):
     <i class="pkg__hearts" aria-hidden="true"></i>
     <div class="pkg__arch"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
     <div><h2>Just <em>ask.</em></h2>{paras}<ul class="pkg__tags">{tags}</ul>
-    <a class="btn btn--pink" href="{book}">Just ask us <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
     cabins = ""
     if pkg.get("cabins"):
