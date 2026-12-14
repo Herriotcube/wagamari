@@ -69,7 +69,7 @@ PACKAGES = [
             ("Late afternoon", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove and sail out to the Southern Islands."),
             ("Golden hour", "Swim and sundowners", "Anchor off the islands for a swim and drinks on deck as the sun drops."),
             ("Sunset", "Dinner with a view", "BBQ or buffet at the cockpit table if you've booked one, or bring your own, while the sky changes colour."),
-            ("After dark", "City lights", "Sail back past the skyline as the city lights come on."),
+            ("Last hour", "Skyline from the sea", "We lift anchor and head towards Marina Bay to see the Singapore skyline from the sea. On afternoon and evening trips we'll try to catch the sunset over the water, and once it's dark you'll be right in front of the city skyline, one of the highlights of any trip."),
         ],
         "weekend": "Weekends and public holidays: S$1,819, including 10 guests.",
     },
