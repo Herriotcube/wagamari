@@ -63,11 +63,11 @@
 .pkg__askph { position: absolute; inset: 0 52% 0 0; }
 .pkg__askph img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; display: block;
   -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 98%); }
-.pkg__wave { position: absolute; left: 30%; right: 0; bottom: 0; height: 34%; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%20160%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%20120C120%20150%20220%2070%20360%2080S520%2060%20600%2010V160H0Z%27%20fill%3D%27rgba%28132%2C172%2C217%2C.18%29%27/%3E%3Cpath%20d%3D%27M0%20150C160%20160%20300%20100%20420%20110S560%2090%20600%2060V160H0Z%27%20fill%3D%27rgba%28132%2C172%2C217%2C.22%29%27/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+.pkg__wave { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%20160%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%20120C120%20150%20220%2070%20360%2080S520%2060%20600%2010V160H0Z%27%20fill%3D%27rgba%28132%2C172%2C217%2C.32%29%27/%3E%3Cpath%20d%3D%27M0%20150C160%20160%20300%20100%20420%20110S560%2090%20600%2060V160H0Z%27%20fill%3D%27rgba%28132%2C172%2C217%2C.42%29%27/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
 .pkg__hearts { position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat;
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-7.5-4.6-9.6-9.2C.9%208.4%203%205%206.4%205c2.1%200%203.6%201.2%204.6%202.6l1%201.3%201-1.3C14%206.2%2015.5%205%2017.6%205%2021%205%2023.1%208.4%2021.6%2011.8%2019.5%2016.4%2012%2021%2012%2021z%27%20fill%3D%27none%27%20stroke%3D%27rgba%28132%2C172%2C217%2C.45%29%27%20stroke-width%3D%271.3%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-7.5-4.6-9.6-9.2C.9%208.4%203%205%206.4%205c2.1%200%203.6%201.2%204.6%202.6l1%201.3%201-1.3C14%206.2%2015.5%205%2017.6%205%2021%205%2023.1%208.4%2021.6%2011.8%2019.5%2016.4%2012%2021%2012%2021z%27%20fill%3D%27none%27%20stroke%3D%27rgba%28132%2C172%2C217%2C.35%29%27%20stroke-width%3D%271.3%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-7.5-4.6-9.6-9.2C.9%208.4%203%205%206.4%205c2.1%200%203.6%201.2%204.6%202.6l1%201.3%201-1.3C14%206.2%2015.5%205%2017.6%205%2021%205%2023.1%208.4%2021.6%2011.8%2019.5%2016.4%2012%2021%2012%2021z%27%20fill%3D%27none%27%20stroke%3D%27rgba%28132%2C172%2C217%2C.55%29%27%20stroke-width%3D%271.3%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-7.5-4.6-9.6-9.2C.9%208.4%203%205%206.4%205c2.1%200%203.6%201.2%204.6%202.6l1%201.3%201-1.3C14%206.2%2015.5%205%2017.6%205%2021%205%2023.1%208.4%2021.6%2011.8%2019.5%2016.4%2012%2021%2012%2021z%27%20fill%3D%27none%27%20stroke%3D%27rgba%28132%2C172%2C217%2C.28%29%27%20stroke-width%3D%271.3%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-7.5-4.6-9.6-9.2C.9%208.4%203%205%206.4%205c2.1%200%203.6%201.2%204.6%202.6l1%201.3%201-1.3C14%206.2%2015.5%205%2017.6%205%2021%205%2023.1%208.4%2021.6%2011.8%2019.5%2016.4%2012%2021%2012%2021z%27%20fill%3D%27none%27%20stroke%3D%27rgba%28132%2C172%2C217%2C.4%29%27%20stroke-width%3D%271.3%27/%3E%3C/svg%3E");
-  background-size: 60px, 34px, 24px, 120px, 44px; background-position: 52% 94%, 88% 12%, 80% 96%, 98% 104%, 96% 7%; }
+  background-size: 60px, 34px, 24px, 120px, 44px; background-position: 52% 94%, 88% 12%, 70% 96%, 200% 200%, 96% 7%; }
 .pkg__asktx { position: relative; grid-column: 2; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; padding: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px) clamp(28px, 4vw, 56px) 0; }
 .pkg__sec .pkg__ask h2 { margin: 0 0 14px; font-size: clamp(44px, 5.6vw, 72px); line-height: 1; color: var(--navy); }
 .pkg__ask h2 em { font: italic 800 1.12em/1 "Playfair Display", Georgia, serif; text-transform: none; letter-spacing: 0; color: var(--cta); }
@@ -88,3 +88,17 @@
   .pkg__wave { left: 0; height: 18%; }
   .pkg__hearts { background-size: 34px, 0, 22px, 90px, 0; background-position: 97% 1.5%, 0 0, 62% 99%, 104% 101%, 0 0; }
 }
+
+/* Our boat (the homepage Feast boat) riding the wave crest over the photo, bottom left */
+.pkg__boat { position: absolute; left: 3.5%; bottom: 7%; width: clamp(96px, 10vw, 136px); height: auto; overflow: visible; pointer-events: none; opacity: .95; rotate: -8deg; animation: pkg-bob 4.5s ease-in-out infinite; transform-origin: 50% 80%; filter: drop-shadow(0 6px 10px rgba(11, 22, 38, .18)); }
+.pkg__boat path { fill: none; stroke: var(--navy); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pkg__boat .b-sail { fill: color-mix(in srgb, var(--cta) 30%, transparent); }
+.pkg__boat .b-flag { fill: var(--cta); stroke: var(--cta); }
+.pkg__boat .b-hull { stroke-width: 5.2; vector-effect: none; }
+.pkg__boat .b-deck { stroke-width: 4; vector-effect: none; }
+.pkg__boat .b-crest { fill: url(#bCrest); stroke: none; }
+.pkg__boat .b-foam { stroke: #fff; stroke-width: 3.4; vector-effect: none; }
+.pkg__boat .b-foam2 { stroke-width: 2.2; opacity: .7; }
+@keyframes pkg-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .pkg__boat { animation: none; } }
+@media (max-width: 760px) { .pkg__boat { display: none; } }
