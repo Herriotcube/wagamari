@@ -167,9 +167,9 @@
         '<form class="bdl__form" novalidate>' +
           '<div class="field full"><label for="bdl-name">Name<span class="req" aria-hidden="true">*</span></label><input id="bdl-name" name="name" required autocomplete="name" maxlength="80"></div>' +
           '<div class="field full"><label for="bdl-email">Email<span class="req" aria-hidden="true">*</span></label><input id="bdl-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>' +
-          '<div class="field full"><label for="bdl-phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label><input id="bdl-phone" name="phone" type="tel" required autocomplete="tel" maxlength="30" pattern="[+()0-9 .\\-]*[0-9]{3}[+()0-9 .\\-]*[0-9]{3}[+()0-9 .\\-]*" placeholder="+65"></div>' +
+          '<div class="field full"><label for="bdl-phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label><input id="bdl-phone" name="phone" type="tel" required autocomplete="tel" maxlength="30" placeholder="+65"></div>' +
           '<div class="field"><label for="bdl-date">Charter date <span class="bdl__opt">(if confirmed)</span></label><input id="bdl-date" name="date" type="date"></div>' +
-          '<div class="field"><label for="bdl-guests">Guests</label><input id="bdl-guests" name="guests" type="number" min="1" max="28" inputmode="numeric" placeholder="Up to 28"></div>' +
+          '<div class="field"><label for="bdl-guests">Guests<span class="req" aria-hidden="true">*</span></label><input id="bdl-guests" name="guests" type="number" min="1" max="28" inputmode="numeric" required placeholder="Up to 28"></div>' +
           '<label class="bdl__hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label>' +
           '<p class="bdl__err full" aria-live="polite"></p>' +
           '<button type="submit" class="btn btn--pink full bdl__go">Download my menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>' +
@@ -238,7 +238,7 @@
   });
   var guestsIn = field("guests");
   guestsIn.addEventListener("input", function () { var n = parseInt(guestsIn.value, 10); if (n > 28) guestsIn.value = 28; else if (n < 1) guestsIn.value = 1; });
-  field("phone").addEventListener("input", function () { field("phone").setCustomValidity(""); });
+  if (window.WMCheck) WMCheck(dForm);
 
   function save(blob, name) {
     var a = document.createElement("a");
@@ -249,7 +249,7 @@
   dForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var ph = field("phone");
-    ph.setCustomValidity(ph.value && (ph.value.replace(/\D/g, "").length < 6 || ph.validity.patternMismatch) ? "Please enter a phone number we can reach you on." : "");
+    if (window.WMCheck) WMCheck.run(dForm);
     if (!dForm.reportValidity()) return;
     var c = { name: field("name").value.trim(), email: field("email").value.trim(), phone: ph.value.trim(), date: dDate.value, guests: guestsIn.value };
     try { localStorage.setItem(CKEY, JSON.stringify(c)); } catch (e2) {}

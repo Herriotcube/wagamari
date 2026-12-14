@@ -381,6 +381,29 @@
     try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: d }); } catch (e) {}
   };
 
+  /* ---------- Email and phone checks ----------
+     The browser's own email check lets "a@b" through, and a tel field takes anything, so both get a stricter check.
+     Phones: 7 to 15 digits (the international maximum), with an optional leading +, and spaces, dashes, dots or
+     brackets between, so "+65 9640 6311", "(+44) 7700-900123" and "96406311" all pass; "abc" does not.
+     Used by the enquiry form here and the buffet PDF form (buffet-pick.js). */
+  var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
+  var PHONE_RE = /^\(?\+?[0-9 ()\-.]+$/;
+  function okEmail(v) { return EMAIL_RE.test(v) && v.indexOf("..") < 0; }
+  function okPhone(v) { var d = v.replace(/\D/g, "").length; return PHONE_RE.test(v) && d >= 7 && d <= 15; }
+  function checkFields(f) {
+    var e = f.querySelector("input[type=email]"), p = f.querySelector("input[type=tel]");
+    if (e) e.setCustomValidity(e.value.trim() && !okEmail(e.value.trim()) ? "Please check your email address, for example name@example.com." : "");
+    if (p) p.setCustomValidity(p.value.trim() && !okPhone(p.value.trim()) ? "Please enter a valid phone number, for example +65 9123 4567." : "");
+  }
+  window.WMCheck = function (f) {
+    /* clear the message as soon as the visitor edits the field, and check again when they leave it */
+    f.querySelectorAll("input[type=email], input[type=tel]").forEach(function (i) {
+      i.addEventListener("input", function () { i.setCustomValidity(""); });
+      i.addEventListener("change", function () { checkFields(f); });
+    });
+  };
+  window.WMCheck.run = checkFields;
+
   /* ---------- Helpers ---------- */
   function openLink(href) {
     var a = document.createElement("a");
@@ -439,8 +462,10 @@
         guestsIn.setCustomValidity(parseInt(guestsIn.value, 10) > MAXG ? "Waga Mari takes up to 28 guests." : "");
       });
     }
+    WMCheck(form);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      checkFields(form);
       if (!form.reportValidity()) return;
       var o = collect();
       var endpoint = form.getAttribute("data-endpoint");
