@@ -164,9 +164,10 @@ PACKAGES = [
         "long_title": True,
         "lead": "Birthdays, team days, client hosting and family reunions. Room for 28 on deck, a shaded cockpit for the long table, and catering sized to your crowd.",
         "desc": "Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
-        "image": "assets/img/celebrations-night.jpg",
-        "alt": "A big group raising drinks on deck at night under string lights, with the city skyline behind",
-        "pos": "50% 50%",
+        "image": "assets/img/celebrations-bow-party.jpg",  # page only; homepage card keeps celebrations-night.jpg (Herriot)
+        "feed_image": "assets/img/celebrations-night.jpg",
+        "alt": "A group of friends posing on the bow nets at sunset, giving thumbs up",
+        "pos": "50% 45%",
         "price": 1059,
         "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
         "plan_title": "Made for your crowd",
