@@ -96,6 +96,8 @@
 .pkg__boat .b-flag { fill: var(--cta); stroke: var(--cta); }
 .pkg__boat .b-hull { stroke-width: 5.2; vector-effect: none; }
 .pkg__boat .b-deck { stroke-width: 4; vector-effect: none; }
+.pkg__boat .b-line { stroke-width: 3.2; vector-effect: none; }
+.pkg__boat .b-refl { opacity: .8; }
 @keyframes pkg-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .pkg__boat { animation: none; } }
 @media (max-width: 760px) { .pkg__boat { display: none; } }

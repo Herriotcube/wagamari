@@ -251,7 +251,7 @@ def page(pkg, head, foot, waves):
     <div class="pkg__askph"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
     <a class="pkg__asklink" href="{book}" tabindex="-1" aria-hidden="true"></a>
     <i class="pkg__wave" aria-hidden="true"></i><i class="pkg__hearts" aria-hidden="true"></i>
-    <svg class="pkg__boat" viewBox="0 -20 100 112" aria-hidden="true" focusable="false"><path class="b-sail" d="M47,-12 L47,45 L14,45 Z"/><path class="b-sail" d="M51,-6 L51,45 L88,45 Z"/><path d="M49,-16 L49,50"/><path class="b-flag" d="M49,-16 L59,-12.5 L49,-9 Z"/><path class="b-deck" d="M8,50 H94"/><path class="b-hull" d="M10 50C17.5 50 23 66 30.5 66C38 66 43.6 50 51 50C58.5 50 64.1 66 71.5 66C79 66 84.6 50 92 50"/></svg>
+    <svg class="pkg__boat" viewBox="0 -20 100 112" aria-hidden="true" focusable="false"><path class="b-sail" d="M47,-12 L47,45 L14,45 Z"/><path class="b-sail" d="M51,-6 L51,45 L88,45 Z"/><path d="M49,-16 L49,50"/><path class="b-flag" d="M49,-16 L59,-12.5 L49,-9 Z"/><path class="b-deck" d="M8,50 H94"/><path class="b-hull" d="M10 50C17.5 50 23 66 30.5 66C38 66 43.6 50 51 50C58.5 50 64.1 66 71.5 66C79 66 84.6 50 92 50"/><path class="b-line" d="M6,70 H94"/><path class="b-hull b-refl" d="M10 90C17.5 90 23 74 30.5 74C38 74 43.6 90 51 90C58.5 90 64.1 74 71.5 74C79 74 84.6 90 92 90"/></svg>
     <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}<ul class="pkg__tags">{tags}</ul>
     <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
