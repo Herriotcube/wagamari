@@ -152,7 +152,7 @@ PACKAGES = [
         "just_ask": {
             "text": ["We don't organise your event, but we will help you make it happen. Over the years we've built up a list of people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch wherever necessary and make sure it all works on board.",
                      "And we love a challenge. Bring us your craziest idea."],
-            "tags": ["Florists", "Photographers", "Event organisers", "Magicians", "Your craziest idea"],
+            "sub": "A day on the water, made yours.",
         },
     },
 ]
@@ -224,9 +224,9 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=12">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=13">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
-        h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap">\n</head>')
+        h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
@@ -245,11 +245,11 @@ def page(pkg, head, foot, waves):
     if pkg.get("just_ask"):
         a = pkg["just_ask"]
         paras = "".join(f"<p>{t}</p>" for t in a["text"])
-        tags = "".join(f"<li>{t}</li>" for t in a["tags"])
+        sub = f'<p class="pkg__asksub">{a["sub"]}</p>' if a.get("sub") else ""
         ask = f"""<div class="wrap pkg__sec"><div class="pkg__ask">
-    <i class="pkg__hearts" aria-hidden="true"></i>
-    <div class="pkg__arch"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
-    <div><h2>Just <em>ask.</em></h2>{paras}<ul class="pkg__tags">{tags}</ul>
+    <div class="pkg__askph"><img loading="lazy" src="{pkg.get('arch_image', pkg.get('feed_image', pkg['image']))}" alt=""></div>
+    <i class="pkg__wave" aria-hidden="true"></i><i class="pkg__hearts" aria-hidden="true"></i>
+    <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}
     <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
     cabins = ""
