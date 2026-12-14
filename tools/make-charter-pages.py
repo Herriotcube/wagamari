@@ -104,20 +104,21 @@ PACKAGES = [
         "name": "Overnight Private Catamaran Charter, Singapore",
         "h1": 'Over<span class="turq">night</span>',
         "lead": "Sail the islands, BBQ at sunset with the city skyline, then sleep at anchor in St John's Bay. Four ensuite cabins and a big breakfast.",
-        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Four ensuite double cabins, up to 8 guests.",
+        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Four ensuite double cabins with bed linen and towels, up to 8 guests. BBQ dinner and breakfast included.",
         "image": "assets/img/charter-overnight.jpg",
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
         "price": 3600,
         "label": "Private charter · overnight",
-        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 8"), ("Cabins", "4 ensuite doubles"), ("Crew", "Two on board overnight"), ("Breakfast", "Included")],
+        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 8"), ("Cabins", "4 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Bed linen and towels", "Provided")],
+        "bbq_included": True,
         "plan": [
             ("4 pm", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove, show you to your cabins and cast off."),
             ("Afternoon", "Sail the Southern Islands", "A sail round the islands, then a stop at Lazarus Island to swim, paddleboard, kayak and lounge on the floating mat."),
-            ("Sunset", "BBQ on board", "Our crew fires up the BBQ while the sun goes down behind the islands."),
+            ("Sunset", "BBQ dinner, included", "Our crew fires up the BBQ while the sun goes down behind the islands."),
             ("Evening", "City skyline", "Watch the Singapore skyline light up across the water."),
             ("Night", "Anchor in St John's Bay", "We anchor for the night in the calm of St John's Bay. Two Waga Mari crew stay on board all night."),
-            ("Morning", "Big breakfast", "Wake up on the water to a big breakfast, then sail back."),
+            ("Morning", "Big breakfast", "Wake up on the water to a big breakfast, included, then sail back."),
             ("10 am", "Back at the marina", ""),
         ],
         "cabins": True,
@@ -210,7 +211,12 @@ def page(pkg, head, foot, waves):
     <div class="pkg__ph"><img loading="lazy" src="assets/img/tour-bathroom.jpg" alt="An ensuite bathroom with a shower, basin and mirrored cabinets"></div>
     <div><h2>Your cabins</h2><p>Waga Mari is a French-built Lagoon 450F with four air-conditioned double cabins. On an overnight charter all four are yours, each with its own bathroom, separate shower and basin, so nobody queues.</p><p>The air-conditioned saloon, the shaded cockpit table and the flybridge are all yours too.</p><p class="pkg__small">Photo: Nicolas Claris</p></div>
   </div>"""
-    food = "".join(f'<div class="pkg__tile"><h3>{t}</h3><p class="pkg__tp">{p}</p><p>{d}</p></div>' for t, p, d in FOOD)
+    food_items = FOOD
+    if pkg.get("bbq_included"):
+        food_items = [(t, "Included" if t == "Signature BBQ" else p, d) for t, p, d in FOOD]
+    food = "".join(f'<div class="pkg__tile"><h3>{t}</h3><p class="pkg__tp">{p}</p><p>{d}</p></div>' for t, p, d in food_items)
+    food_note = ("Your BBQ dinner and breakfast are included. Add a buffet, drinks or cocktails at least 3 days ahead."
+                 if pkg.get("bbq_included") else "Book catering at least 3 days ahead, or the BBQ at least one day ahead.")
     know = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in GOOD_TO_KNOW)
     weekend = f'<p class="pkg__small">{pkg["weekend"]}</p>' if pkg["weekend"] else ""
     body = f"""<main>
@@ -242,7 +248,7 @@ def page(pkg, head, foot, waves):
   <div class="wrap pkg__sec">
     <h2>Food &amp; drinks</h2>
     <div class="pkg__food">{food}</div>
-    <p class="pkg__small">Book catering at least 3 days ahead, or the BBQ at least one day ahead. <a href="menu.html">See the full menu</a>.</p>
+    <p class="pkg__small">{food_note} <a href="menu.html">See the full menu</a>.</p>
   </div>
   <div class="wrap pkg__sec">
     <h2>Good to know</h2>
