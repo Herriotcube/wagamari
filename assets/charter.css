@@ -70,6 +70,7 @@
 .pkg__ask p { margin: 0 0 12px; font-size: 17px; color: var(--muted); }
 .pkg__tags { list-style: none; margin: 18px 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .pkg__tags li { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--navy); background: var(--white); }
-.pkg__tags li:last-child { background: var(--cta); border-color: var(--cta); color: var(--on-cta); }
+.pkg__tags li:last-child { background: transparent; border: 2px dashed var(--cta); color: var(--navy); font: italic 800 17px/1.1 "Playfair Display", Georgia, serif; padding: 6px 16px 7px; rotate: -2deg; display: inline-flex; align-items: center; gap: 7px; }
+.pkg__tags li:last-child::before { content: "\2726"; font: normal 14px/1 var(--body); color: var(--cta); }
 .pkg__ask .btn { margin: 0; }
 @media (max-width: 760px) { .pkg__ask { grid-template-columns: 1fr; } .pkg__arch { aspect-ratio: 1 / 1; } .pkg__hearts { background-size: 34px, 0, 22px, 90px, 0; background-position: 97% 1.5%, 0 0, 62% 99%, 104% 101%, 0 0; } }
