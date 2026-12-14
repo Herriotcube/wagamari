@@ -32,6 +32,7 @@ PACKAGES = [
     {
         "id": "WM-HALF-DAY",
         "slug": "charter-half-day",
+        "og": "assets/img/og-half-day.jpg?v=1",
         "enquiry": "Half-day (4 hours)",
         "name": "Half-day Private Catamaran Charter, Singapore",
         "h1": 'Half-day <span class="turq">escape</span>',
@@ -47,6 +48,7 @@ PACKAGES = [
     {
         "id": "WM-SUNSET",
         "slug": "charter-sunset",
+        "og": "assets/img/og-sunset.jpg?v=1",
         "enquiry": "Sunset & skyline",
         "name": "Sunset & Skyline Private Yacht Charter, Singapore",
         "h1": 'Sunset &amp; <span class="turq">skyline</span>',
@@ -62,6 +64,7 @@ PACKAGES = [
     {
         "id": "WM-FULL-DAY",
         "slug": "charter-full-day",
+        "og": "assets/img/og-full-day.jpg?v=1",
         "enquiry": "Full day",
         "name": "Full-day Island Hopping Private Catamaran Charter, Singapore",
         "h1": 'Full-day <span class="turq">island hopping</span>',
@@ -77,6 +80,7 @@ PACKAGES = [
     {
         "id": "WM-OVERNIGHT",
         "slug": "charter-overnight",
+        "og": "assets/img/og-overnight.jpg?v=1",
         "enquiry": "Overnight",
         "name": "Overnight Private Catamaran Charter, Singapore",
         "h1": 'Overnight <span class="turq">at anchor</span>',
@@ -133,7 +137,12 @@ def page(pkg, head, foot):
         f'<meta property="og:description" content="{html.escape(pkg["lead"])}">\n'
         f'<meta property="og:url" content="{url}">\n'
         f'<link rel="canonical" href="{url}">\n'
-        f'<meta property="og:image" content="{img}">\n'
+        f'<meta property="og:image" content="{SITE}/{pkg["og"]}">\n'
+        f'<meta property="og:image:secure_url" content="{SITE}/{pkg["og"]}">\n'
+        '<meta property="og:image:type" content="image/jpeg">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        f'<meta property="og:image:alt" content="{html.escape(pkg["alt"])}">\n'
         f'<meta property="product:price:amount" content="{pkg["price"]:.2f}">\n'
         '<meta property="product:price:currency" content="SGD">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
