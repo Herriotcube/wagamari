@@ -650,6 +650,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 /* ---------- Captain ---------- */
 .captain { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 6vw, 90px); align-items: center; }
 .captain .ph { aspect-ratio: 4/5; border-radius: 26px; }
+.captain .ph img { position: absolute; left: 0; top: -9%; height: 118%; } /* room for the parallax shift, no blank strip */
 .captain blockquote { margin: 0; font: 800 clamp(26px, 3.4vw, 46px)/1.1 var(--display); letter-spacing: -.02em; }
 .captain blockquote span { color: var(--turq); }
 .captain p { margin-top: 22px; color: rgba(255,255,255,.8); max-width: 560px; }
