@@ -99,19 +99,19 @@ PACKAGES = [
     {
         "id": "WM-OVERNIGHT",
         "slug": "charter-overnight",
-        "og": "assets/img/og-overnight.jpg?v=2",
+        "og": "assets/img/og-overnight.jpg?v=3",
         "enquiry": "Overnight",
         "name": "Overnight Private Catamaran Charter, Singapore",
         "h1": 'Overnight <span class="turq">at anchor</span>',
         "long_title": True,
-        "lead": "Sail the islands, BBQ at sunset with the city skyline, then sleep at anchor in St John's Bay. Four ensuite cabins and a big breakfast.",
-        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Four ensuite double cabins with bed linen and towels, up to 8 guests. BBQ dinner and breakfast included.",
+        "lead": "Sail the islands, BBQ at sunset with the city skyline, then sleep at anchor in St John's Bay. Three ensuite cabins and a big breakfast.",
+        "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Three ensuite double cabins with bed linen and towels, up to 6 guests. BBQ dinner and breakfast included.",
         "image": "assets/img/charter-overnight.jpg",
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
         "price": 3600,
         "label": "Private charter · overnight",
-        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 8"), ("Cabins", "4 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Bed linen and towels", "Provided")],
+        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 6"), ("Cabins", "3 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Bed linen and towels", "Provided")],
         "bbq_included": True,
         "plan": [
             ("4 pm", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove, show you to your cabins and cast off."),
@@ -198,7 +198,7 @@ def page(pkg, head, foot, waves):
     h = h.replace("</head>", '<script type="application/ld+json">\n'
                   + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
-    cab = ("Air-conditioned saloon and all four ensuite cabins" if pkg.get("cabins")
+    cab = ("Air-conditioned saloon and three ensuite cabins" if pkg.get("cabins")
            else "Air-conditioned saloon and two ensuite cabins for changing and showers")
     incl = "".join(f"<li>{html.escape(cab if i.startswith('Air-conditioned saloon') else i)}</li>" for i in INCLUDED)
     book = "index.html?charter=" + pkg["enquiry"].replace(" ", "%20").replace("&", "%26").replace("(", "%28").replace(")", "%29") + "#enquire"
@@ -212,7 +212,7 @@ def page(pkg, head, foot, waves):
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
     <div class="pkg__ph"><img loading="lazy" src="assets/img/tour-bathroom.jpg" alt="An ensuite bathroom with a shower, basin and mirrored cabinets"></div>
-    <div><h2>Your cabins</h2><p>Waga Mari is a French-built Lagoon 450F with four air-conditioned double cabins. On an overnight charter all four are yours, each with its own bathroom, separate shower and basin, so nobody queues.</p><p>The air-conditioned saloon, the shaded cockpit table and the flybridge are all yours too.</p><p class="pkg__small">Photo: Nicolas Claris</p></div>
+    <div><h2>Your cabins</h2><p>Waga Mari is a French-built Lagoon 450F with four air-conditioned double cabins. On an overnight charter three are yours, each with its own bathroom, separate shower and basin, so nobody queues. Your two crew use the fourth.</p><p>The air-conditioned saloon, the shaded cockpit table and the flybridge are all yours too.</p><p class="pkg__small">Photo: Nicolas Claris</p></div>
   </div>"""
     food_items = FOOD
     if pkg.get("bbq_included"):

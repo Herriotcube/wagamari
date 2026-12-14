@@ -442,24 +442,32 @@
         o.message ? "\n" + (via === "email" ? "MESSAGE:" : "*Message:*") + "\n" + o.message : ""
       ].filter(Boolean).join("\n");
     };
-    /* Guests: Waga Mari takes at most 28 guests. Anything higher is brought back to 28 as you type, with a note. */
-    var guestsIn = form.querySelector("#f-guests");
+    /* Guests: Waga Mari takes at most 28 guests, or 6 on an overnight charter. Anything higher is
+       brought back to the limit as you type, with a note. */
+    var guestsIn = form.querySelector("#f-guests"), charterSel = form.querySelector("#f-charter");
     if (guestsIn) {
-      var MAXG = 28, gNote = document.createElement("small");
+      var gNote = document.createElement("small");
       gNote.className = "field__note"; gNote.setAttribute("aria-live", "polite");
       guestsIn.insertAdjacentElement("afterend", gNote);
       var gTimer;
-      guestsIn.addEventListener("input", function () {
-        var n = parseInt(guestsIn.value, 10);
-        if (n > MAXG) {
-          guestsIn.value = MAXG;
-          gNote.textContent = "Waga Mari takes up to 28 guests.";
+      var overnight = function () { return !!charterSel && /overnight/i.test(charterSel.value); };
+      var maxG = function () { return overnight() ? 6 : 28; };
+      var maxMsg = function () { return overnight() ? "Overnight charters take up to 6 guests." : "Waga Mari takes up to 28 guests."; };
+      var clamp = function () {
+        var n = parseInt(guestsIn.value, 10), m = maxG();
+        guestsIn.max = m;
+        guestsIn.placeholder = "Up to " + m;
+        if (n > m) {
+          guestsIn.value = m;
+          gNote.textContent = maxMsg();
           clearTimeout(gTimer); gTimer = setTimeout(function () { gNote.textContent = ""; }, 4000);
         } else if (n < 1) guestsIn.value = 1;
         guestsIn.setCustomValidity("");
-      });
+      };
+      guestsIn.addEventListener("input", clamp);
+      if (charterSel) charterSel.addEventListener("change", clamp);
       guestsIn.addEventListener("invalid", function () {
-        guestsIn.setCustomValidity(parseInt(guestsIn.value, 10) > MAXG ? "Waga Mari takes up to 28 guests." : "");
+        guestsIn.setCustomValidity(parseInt(guestsIn.value, 10) > maxG() ? maxMsg() : "");
       });
     }
     WMCheck(form);
