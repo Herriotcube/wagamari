@@ -110,7 +110,7 @@ PACKAGES = [
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
         "price": 3600,
-        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 6"), ("Cabins", "3 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Soft drinks, coffee, tea", "Free flow, included"), ("Bed linen and towels", "Provided")],
+        "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 6"), ("Cabins", "3 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Grill service", "Included, no extra cost"), ("Breakfast", "Included"), ("Soft drinks, coffee, tea", "Free flow, included"), ("Bed linen and towels", "Provided")],
         "bbq_included": True,
         "plan": [
             ("4 pm", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove, show you to your cabins and cast off."),
@@ -242,7 +242,7 @@ def page(pkg, head, foot, waves):
     if pkg.get("bbq_included"):
         food_items = [(t, "Included" if t == "Signature BBQ" else p, d) for t, p, d in FOOD if t not in ("Grill service", "Drinks")]
         food_items += [
-            ("Grill service", "Included", "Bring anything extra you'd like grilled and our crew cooks it with the BBQ."),
+            ("Grill service", "Included at no additional cost", "Bring anything extra you'd like grilled and our crew cooks it with the BBQ."),
             ("Drinks", "Soft drinks, coffee and tea included", "Free flow all evening. Prosecco, wine and beer can be added if you like."),
         ]
     food = "".join(f'<div class="pkg__tile"><h3>{t}</h3><p class="pkg__tp">{p}</p><p>{d}</p></div>' for t, p, d in food_items)
