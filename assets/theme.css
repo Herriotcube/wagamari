@@ -84,9 +84,9 @@ html:root .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pin
 .page-hero--faq h1 { font-size: clamp(42px, 5.5vw, 78px); }
 .faq { padding-block: 60px 100px; background: var(--white); }
 .faq__grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
-.faq__toc { position: sticky; top: 100px; display: grid; gap: 16px; font-size: 18px; }
-.faq__toc a { color: var(--navy); text-decoration: none; font-weight: 800; letter-spacing: -.005em; }
-.faq__toc a:hover { color: var(--ocean); }
+.faq__toc { position: sticky; top: 100px; display: grid; justify-items: start; gap: 10px; font-size: 17px; }
+.faq__toc a { color: var(--navy); text-decoration: none; font-weight: 800; padding: 10px 18px; border-radius: 999px; background: color-mix(in srgb, var(--cta) 22%, transparent); border: 1.5px solid color-mix(in srgb, var(--cta) 60%, transparent); transition: background .2s, box-shadow .2s; }
+.faq__toc a:hover, .faq__toc a.is-on { background: var(--cta); color: var(--on-cta); box-shadow: 0 8px 22px color-mix(in srgb, var(--cta) 38%, transparent); }
 .faq__group { scroll-margin-top: 100px; }
 .faq__group + .faq__group { margin-top: 48px; }
 .faq__group h2 { font-size: 20px; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 14px; }
@@ -109,7 +109,7 @@ html:root .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pin
 .faq__more { margin-top: 56px; padding: 30px; border-radius: 22px; background: var(--foam); display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between; }
 .faq__more h3 { font-size: 20px; }
 .faq__more p { color: var(--muted); margin-top: 6px; }
-@media (max-width: 860px) { .faq__grid { grid-template-columns: 1fr; gap: 24px; } .faq__toc { position: static; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 17px; } .faq details > div { padding-right: 0; } }
+@media (max-width: 860px) { .faq__grid { grid-template-columns: 1fr; gap: 24px; } .faq__toc { position: static; display: flex; flex-wrap: wrap; gap: 10px; font-size: 16px; } .faq__toc a { padding: 9px 16px; } .faq details > div { padding-right: 0; } }
 
 /* Luxury palettes: on dark areas the second accent reads as silver */
 html:root :is(.section--navy, .section--deep, .islands, .page-hero, .hero, .slide--own, .camps, .enquire, .site-footer) :is(.eyebrow, .turq):not(.own__item) { color: var(--aqua); }
