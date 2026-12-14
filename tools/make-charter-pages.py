@@ -159,7 +159,6 @@ PACKAGES = [
         "slug": "celebrations-charters",
         "og": "assets/img/og-celebrations.jpg?v=1",
         "enquiry": "Celebration or corporate",
-        "feed": False,  # not on Google Shopping until Herriot says so
         "name": "Celebrations & Corporate Private Yacht Charters, Singapore",
         "h1": 'Celebrations &amp; <span class="turq">corporate</span>',
         "long_title": True,
@@ -185,7 +184,7 @@ PACKAGES = [
         "slug": "teens-camps",
         "og": "assets/img/og-teens-camps.jpg?v=1",
         "enquiry": "Charters 4 Teens camp",
-        "feed": False,  # not on Google Shopping until Herriot says so
+        "product_type": "Experiences &gt; Holiday camps &gt; Singapore",
         "price": 875,  # per child, 5-day camp, food and drinks included (Herriot 2026-12-14)
         "label": "Per child · five-day camp",
         "cta": "Ask about upcoming camp dates",
@@ -432,7 +431,7 @@ def feed(pkgs):
       <g:condition>new</g:condition>
       <g:brand>Waga Mari</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Experiences &gt; Yacht charters &gt; Singapore</g:product_type>
+      <g:product_type>{p.get('product_type', 'Experiences &gt; Yacht charters &gt; Singapore')}</g:product_type>
       <g:shipping>
         <g:country>SG</g:country>
         <g:service>No shipping, board at Sentosa Cove</g:service>
