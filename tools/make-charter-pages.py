@@ -222,9 +222,9 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=10">\n</head>')
-    if pkg.get("just_ask"):  # handwriting accent for the "Just ask." band
-        h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=11">\n</head>')
+    if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
+        h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
@@ -245,8 +245,9 @@ def page(pkg, head, foot, waves):
         paras = "".join(f"<p>{t}</p>" for t in a["text"])
         tags = "".join(f"<li>{t}</li>" for t in a["tags"])
         ask = f"""<div class="wrap pkg__sec"><div class="pkg__ask">
-    <h2>Just <span class="turq">ask.</span></h2><i class="pkg__hearts" aria-hidden="true"></i>
-    <div>{paras}<ul class="pkg__tags">{tags}</ul>
+    <i class="pkg__hearts" aria-hidden="true"></i>
+    <div class="pkg__arch"><img loading="lazy" src="{pkg.get('feed_image', pkg['image'])}" alt=""></div>
+    <div><h2>Just <em>ask.</em></h2>{paras}<ul class="pkg__tags">{tags}</ul>
     <a class="btn btn--pink" href="{book}">Just ask us <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
     cabins = ""
