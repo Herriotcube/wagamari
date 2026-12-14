@@ -116,6 +116,8 @@ html:root .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pin
 .faq .app-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .faq .app-badges a { display: block; line-height: 0; transition: transform .2s; }
 .faq .app-badges a:hover { transform: translateY(-2px); }
+.faq .faq-photo { margin: 16px 0 6px; }
+.faq .faq-photo img { display: block; width: min(100%, 320px); height: auto; border-radius: 18px; box-shadow: 0 12px 30px rgba(20,35,58,.14); }
 .faq .app-badges img { height: 44px; width: auto; }
 .faq__more { margin-top: 56px; padding: 30px; border-radius: 22px; background: var(--foam); display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between; }
 .faq__more h3 { font-size: 20px; }
