@@ -35,8 +35,8 @@ PACKAGES = [
         "og": "assets/img/og-half-day.jpg?v=2",
         "enquiry": "Half-day (4 hours)",
         "name": "Half-day Private Catamaran Charter, Singapore",
-        "h1": 'Half-day <span class="turq">escape</span>',
-        "lead": "Your own sailing catamaran for four hours: sail out to Singapore's Southern Islands, drop anchor in a quiet lagoon, swim, paddle and feast before heading home.",
+        "h1": 'Half <span class="turq">day</span>',
+        "lead": "Four hours on your own catamaran: sail out to the Southern Islands, anchor in a quiet lagoon, swim, paddle and feast before heading home.",
         "desc": "Private 4-hour charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Sail to the Southern Islands, anchor, swim, paddleboard, kayak and BBQ. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.",
         "image": "assets/img/half-day-jump.jpg",
         "alt": "Two guests leaping off Waga Mari into the sea at anchor",
@@ -51,8 +51,8 @@ PACKAGES = [
         "og": "assets/img/og-sunset.jpg?v=2",
         "enquiry": "Sunset & skyline",
         "name": "Sunset & Skyline Private Yacht Charter, Singapore",
-        "h1": 'Sunset &amp; <span class="turq">skyline</span>',
-        "lead": "Cocktails as the sun drops behind the islands, then the city lights coming on across the water. Four hours on your own private catamaran.",
+        "h1": 'Sun<span class="turq">set</span>',
+        "lead": "Cocktails as the sun drops behind the islands, then the city skyline lighting up across the water. Four hours on a boat that's all yours.",
         "desc": "Private 4-hour evening charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Sunset at anchor off the Southern Islands, then the Marina Bay skyline at night. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.",
         "image": "assets/img/charter-sunset.jpg",
         "alt": "Waga Mari at sunset",
@@ -67,8 +67,8 @@ PACKAGES = [
         "og": "assets/img/og-full-day.jpg?v=2",
         "enquiry": "Full day",
         "name": "Full-day Island Hopping Private Catamaran Charter, Singapore",
-        "h1": 'Full-day <span class="turq">island hopping</span>',
-        "lead": "Hop between Lazarus, St John's and Kusu. Long lunch at anchor, the water toys out all afternoon, and a slow sail back as the light turns gold.",
+        "h1": 'Full <span class="turq">day</span>',
+        "lead": "Island hopping between Lazarus, St John's and Kusu, with a long lunch at anchor and the water toys out all afternoon.",
         "desc": "Private 8-hour charter on Waga Mari, a sailing catamaran with captain and crew, from One Degree 15 Marina, Sentosa Cove. Island hopping around Lazarus, St John's and Kusu with swimming, paddleboards, kayak and lunch at anchor. Price is for Monday to Friday and includes 5 guests; extra guests S$80 each, up to 28.",
         "image": "assets/img/charter-fullday.jpg",
         "alt": "Drone view of Waga Mari at anchor, guests relaxing on deck",
@@ -83,8 +83,8 @@ PACKAGES = [
         "og": "assets/img/og-overnight.jpg?v=2",
         "enquiry": "Overnight",
         "name": "Overnight Private Catamaran Charter, Singapore",
-        "h1": 'Overnight <span class="turq">at anchor</span>',
-        "lead": "Sail the islands, BBQ at sunset with the city skyline, then anchor in St John's Bay. Four ensuite cabins, two crew on board and a big breakfast.",
+        "h1": 'Over<span class="turq">night</span>',
+        "lead": "Sail the islands, BBQ at sunset with the city skyline, then sleep at anchor in St John's Bay. Four ensuite cabins and a big breakfast.",
         "desc": "Private overnight charter on Waga Mari, a sailing catamaran with two crew, 4 pm to 10 am from One Degree 15 Marina, Sentosa Cove. Southern Islands sail, BBQ at sunset, a night at anchor in St John's Bay and a big breakfast. Four ensuite double cabins, up to 8 guests.",
         "image": "assets/img/charter-overnight.jpg",
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
@@ -101,7 +101,7 @@ def money(p):
     return f"S${p:,.2f}".replace(".00", "")
 
 
-def page(pkg, head, foot):
+def page(pkg, head, foot, waves):
     url = f"{SITE}/{pkg['slug']}.html"
     img = f"{SITE}/{pkg['image']}"
     price = money(pkg["price"])
@@ -148,7 +148,7 @@ def page(pkg, head, foot):
         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=1">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=2">\n</head>')
     h = h.replace("</head>", '<script type="application/ld+json">\n'
                   + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
@@ -161,6 +161,7 @@ def page(pkg, head, foot):
     <h1>{pkg['h1']}</h1>
     <p>{pkg['lead']}</p>
   </div>
+  {waves}
 </section>
 <section class="pkg">
   <div class="wrap pkg__grid">
@@ -219,10 +220,12 @@ def feed(pkgs):
 def main():
     src = (ROOT / "paynow.html").read_text()
     head = src[: src.index("<main>")]
+    # faint animated logo in the hero banner, same as paynow/faq/getting-here
+    waves = re.search(r'<svg class="waves waves--anim".*?</svg>', src, re.S).group(0)
     foot = src[src.index("</main>") + len("</main>\n"):]
     live = [p for p in PACKAGES if p["price"]]
     for p in live:
-        (ROOT / f"{p['slug']}.html").write_text(page(p, head, foot))
+        (ROOT / f"{p['slug']}.html").write_text(page(p, head, foot, waves))
         print("wrote", p["slug"] + ".html")
     (ROOT / "google-shopping-feed.xml").write_text(feed(live))
     print("wrote google-shopping-feed.xml with", len(live), "items")
