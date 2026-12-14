@@ -363,6 +363,15 @@
      Fields are matched to the sheet's column headers by name. Left empty, nothing is logged. */
   var SHEET_URL = "https://script.google.com/macros/s/AKfycby1ZTQlUh2sKu-evs3pgZnb-0MSBcUg2_gWYGv_9IKm5HkVgPQu3mbUAuIGODlv-jOP/exec";
   window.WMLog = function (source, fields) {
+    /* Google Analytics: the same submissions as GA4 events. Enquiries are the recommended
+       "generate_lead" event, so they can be marked as a key event (conversion) in GA. */
+    try {
+      if (window.gtag) {
+        var ev = /^Enquiry/.test(source) ? "generate_lead" : /^News/.test(source) ? "sign_up" : /^Buffet/.test(source) ? "buffet_menu_download" : "form_submit";
+        var how = (/\(([^)]+)\)/.exec(source) || [])[1];
+        gtag("event", ev, { form_source: source, method: how || undefined, charter_type: (fields && fields["Charter"]) || undefined });
+      }
+    } catch (e) {}
     if (!SHEET_URL) return;
     var d = new URLSearchParams();
     d.append("Source", source);
