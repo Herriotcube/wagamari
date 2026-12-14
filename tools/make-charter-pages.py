@@ -126,7 +126,7 @@ PACKAGES = [
     },
     {
         "id": "WM-ROMANTIC",
-        "slug": "charter-romantic",
+        "slug": "romantic-charters",
         "og": "assets/img/og-romantic.jpg?v=1",
         "enquiry": "Romantic voyage",
         "feed": False,  # tailored, no fixed price: not in Google Shopping
