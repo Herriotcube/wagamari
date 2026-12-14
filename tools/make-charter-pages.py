@@ -42,14 +42,14 @@ PACKAGES = [
         "alt": "Two guests leaping off Waga Mari into the sea at anchor",
         "pos": "50% 50%",
         "price": 1059,
-        "facts": [("Length", "4 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "20% of your total, from S$211.80")],
+        "facts": [("Length", "4 hours"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "20% of your total, from S$211.80")],
         "plan": [
             ("Boarding", "Meet us at the marina", "We meet you at Quayside Isle in Sentosa Cove and walk you down to the boat."),
             ("First hour", "Sail to the islands", "Out past Sentosa to the Southern Islands, with the sails up when the wind plays along."),
             ("At anchor", "Swim, paddle and feast", "Drop anchor in a quiet lagoon off Lazarus or St John's. Paddleboards, kayak and the floating mat go in the water, and the BBQ goes on if you've booked it."),
             ("Last hour", "Skyline from the sea", "We lift anchor and head towards Marina Bay to see the Singapore skyline from the sea. On afternoon and evening trips we'll try to catch the sunset over the water, and once it's dark you'll be right in front of the city skyline, one of the highlights of any trip."),
         ],
-        "weekend": "Weekends and public holidays: S$1,819, including 10 guests.",
+        "rates": [("Mon to Fri", "S$1,059", "includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "includes 10 guests")],
     },
     {
         "id": "WM-SUNSET",
@@ -64,14 +64,14 @@ PACKAGES = [
         "alt": "Waga Mari at sunset",
         "pos": "62% 50%",
         "price": 1059,
-        "facts": [("Length", "4 hours, evening"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "20% of your total, from S$211.80"), ("After 10 pm", "S$150 per hour")],
+        "facts": [("Length", "4 hours, evening"), ("Extra guests", "S$80 each, up to 28"), ("Extra hours", "20% of your total, from S$211.80"), ("After 10 pm", "S$150 per hour")],
         "plan": [
             ("Late afternoon", "Board at the marina", "We meet you at Quayside Isle in Sentosa Cove and sail out to the Southern Islands."),
             ("Golden hour", "Swim and sundowners", "Anchor off the islands for a swim and drinks on deck as the sun drops."),
             ("Sunset", "Dinner with a view", "BBQ or buffet at the cockpit table if you've booked one, or bring your own, while the sky changes colour."),
             ("Last hour", "Skyline from the sea", "We lift anchor and head towards Marina Bay to see the Singapore skyline from the sea. On afternoon and evening trips we'll try to catch the sunset over the water, and once it's dark you'll be right in front of the city skyline, one of the highlights of any trip."),
         ],
-        "weekend": "Weekends and public holidays: S$1,819, including 10 guests.",
+        "rates": [("Mon to Fri", "S$1,059", "includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "includes 10 guests")],
     },
     {
         "id": "WM-FULL-DAY",
@@ -86,7 +86,7 @@ PACKAGES = [
         "alt": "Drone view of Waga Mari at anchor, guests relaxing on deck",
         "pos": "50% 50%",
         "price": 1900,
-        "facts": [("Length", "8 hours"), ("Guests included", "5 (Mon to Fri)"), ("Extra guests", "S$144 each, up to 28")],
+        "facts": [("Length", "8 hours"), ("Guests included", "5"), ("Extra guests", "S$144 each, up to 28")],
         "plan": [
             ("Morning", "Board and sail out", "We meet you at Quayside Isle in Sentosa Cove and sail out to the Southern Islands."),
             ("Island hopping", "Lazarus, St John's and Kusu", "Hop between the islands and pick the quietest anchorage of the day."),
@@ -94,7 +94,7 @@ PACKAGES = [
             ("Afternoon", "Water toys out", "Paddleboards, kayak, the floating mat and fishing rods, all afternoon."),
             ("Last hour", "Skyline from the sea", "We lift anchor and head towards Marina Bay to see the Singapore skyline from the sea. On afternoon and evening trips we'll try to catch the sunset over the water, and once it's dark you'll be right in front of the city skyline, one of the highlights of any trip."),
         ],
-        "weekend": "",
+        "rates": [("Mon to Fri", "S$1,900", "includes 5 guests")],  # weekend price: asked Herriot
     },
     {
         "id": "WM-OVERNIGHT",
@@ -110,7 +110,6 @@ PACKAGES = [
         "alt": "A double cabin with a made-up bed, hull windows and an opening hatch overhead",
         "pos": "50% 62%",
         "price": 3600,
-        "label": "Private charter · overnight",
         "facts": [("Times", "4 pm – 10 am"), ("Guests", "Up to 6"), ("Cabins", "3 ensuite doubles"), ("Crew", "Two on board overnight"), ("BBQ dinner", "Included"), ("Breakfast", "Included"), ("Soft drinks, coffee, tea", "Free flow, included"), ("Bed linen and towels", "Provided")],
         "bbq_included": True,
         "plan": [
@@ -123,7 +122,7 @@ PACKAGES = [
             ("10 am", "Back at the marina", ""),
         ],
         "cabins": True,
-        "weekend": "",
+        "rates": [("Every day", "S$3,600", "up to 6 guests")],
     },
 ]
 
@@ -194,7 +193,7 @@ def page(pkg, head, foot, waves):
         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=7">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=8">\n</head>')
     h = h.replace("</head>", '<script type="application/ld+json">\n'
                   + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
@@ -225,7 +224,10 @@ def page(pkg, head, foot, waves):
     food_note = ("Your BBQ dinner, breakfast, soft drinks, coffee and tea are included. Add a buffet, alcohol or cocktails at least 3 days ahead."
                  if pkg.get("bbq_included") else "Book catering at least 3 days ahead, or the BBQ at least one day ahead.")
     know = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in GOOD_TO_KNOW)
-    weekend = f'<p class="pkg__small">{pkg["weekend"]}</p>' if pkg["weekend"] else ""
+    rates = ""
+    if len(pkg["rates"]) > 1:
+        rates = '<ul class="pkg__rates">' + "".join(f"<li><span>{d}</span><strong>{p}</strong><small>{n}</small></li>" for d, p, n in pkg["rates"]) + "</ul>"
+    label = "Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}"
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
@@ -238,10 +240,10 @@ def page(pkg, head, foot, waves):
   <div class="wrap pkg__grid">
     <div class="pkg__ph"><img src="{pkg['image']}" alt="{html.escape(pkg['alt'])}" style="object-position:{pkg['pos']}"></div>
     <div class="pkg__card">
-      <p class="pkg__label">{pkg.get("label", "Private charter · Mon to Fri")}</p>
+      <p class="pkg__label">{label}</p>
       <p class="pkg__price">{price}</p>
+      {rates}
       <ul class="pkg__facts">{facts}</ul>
-      {weekend}
       <a class="btn btn--pink" href="{book}">Check dates and enquire <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       <p class="pkg__small">Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.</p>
     </div>
