@@ -152,7 +152,7 @@ PACKAGES = [
         "just_ask": {
             "text": ["We don't organise your event, but we will help you make it happen. Over the years we've built up a list of people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch wherever necessary and make sure it all works on board.",
                      "And we love a challenge. Bring us your craziest idea."],
-            "tags": ["Florists", "Photographers", "Event organisers", "Magicians", "Your craziest idea"],
+            "tags": ["Your craziest idea"],
         },
     },
 ]
@@ -224,7 +224,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=16">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=17">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
