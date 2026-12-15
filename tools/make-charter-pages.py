@@ -136,7 +136,7 @@ PACKAGES = [
         "long_title": True,
         "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
         "desc": "Private catamaran charter on Waga Mari for proposals, weddings on board, anniversaries and romantic days out, from One Degree 15 Marina, Sentosa Cove. Tailored to you, from S$1,059 for four hours on weekdays.",
-        "image": "assets/img/romantic-proposal.jpg",
+        "image": "assets/img/romantic-proposal.jpg?v=4",
         "alt": "A marriage proposal on deck under a Will You Marry Me sail",
         "pos": "40% 50%",
         "price": 1059,
@@ -170,13 +170,22 @@ PACKAGES = [
         "pos": "50% 45%",
         "price": 1059,
         "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
-        "plan_title": "Made for your crowd",
+        "plan_title": "Made for the big days",
         "plan": [
             ("Birthdays", "A party on the water", "Sail out to the Southern Islands, swim and paddle at anchor, then cake and drinks on deck as the sun goes down."),
             ("Team days", "Out of the office", "Get the whole team on board for swimming, paddleboarding and a long lunch at the cockpit table."),
             ("Client hosting", "Impress your guests", "Sundowners at anchor, then the Singapore skyline lighting up across the water."),
             ("Family reunions", "Everyone together", "Room for 28 on deck, from grandparents to kids, with life jackets in every size."),
+            ("Themed parties", "Dress the part", "Hawaiian shirts, matching outfits, a pink flamingo or two. Bring the theme and the deck makes the backdrop."),
             ("The details", "We'll help you make it happen", "We don't organise your event, but we know people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch and make sure it all works on board."),
+        ],
+        # "Made for the big days" rows: (main photo, alt, object-position, second photo, alt) per plan item (Herriot's picks, 2026-12-15)
+        "plan_photos": [
+            ("bd-birthday-lights.jpg", "HAPPY BDAY marquee lights and a birthday cake under a ceiling of balloons in the saloon", "50% 60%", "bd-birthday-lunch.jpg", "Friends cheering around a birthday lunch at the table"),
+            ("bd-team-sundowners.jpg", "A group of colleagues with drinks on the foredeck at golden hour", "50% 55%", "bd-team-pontoon.jpg", "A big group in white cheering on the marina pontoon before boarding"),
+            ("bd-client-table.jpg", "The saloon table set for lunch with flowers, plates and a menu card", "50% 60%", "bd-client-skyline.jpg", "Guests on the foredeck at dusk with the Marina Bay skyline lighting up"),
+            ("bd-family-cakes.jpg", "Three generations around the cockpit table with three birthday cakes", "50% 50%", "bd-family-platters.jpg", "Guests holding up platters of food in the galley"),
+            ("bd-theme-hawaiian.jpg", "A Hawaiian-themed party on the bow with leis, bunting and a pink flamingo float", "45% 50%", "bd-theme-lavender.jpg", "A group in matching lavender outfits posing by the mast"),
         ],
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests"), ("Full day, Mon to Fri", "S$1,900", "8 hours, includes 5 guests"), ("Full day, Sat, Sun &amp; public holidays", "S$3,274", "8 hours, includes 10 guests")],
     },
@@ -307,7 +316,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=20">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=21">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -324,6 +333,16 @@ def page(pkg, head, foot, waves):
             f'<li><span class="pkg__when">{w}</span><div><strong>{t}</strong>' + (f"<p>{d}</p>" if d else "") + "</div></li>"
             for w, t, d in pkg["plan"])
         plan = f'<div class="wrap pkg__sec"><h2>{pkg.get("plan_title") or ("How the night goes" if pkg.get("cabins") else "How the day goes")}</h2><ol class="pkg__plan">{steps}</ol></div>'
+        if pkg.get("plan_photos"):
+            ph = pkg["plan_photos"]; rows = []; notes = []
+            for i, (w, t, d) in enumerate(pkg["plan"]):
+                if i >= len(ph):
+                    notes.append(f'<p class="bd__note"><strong>{t}.</strong> {d}</p>')
+                    continue
+                a, aa, pos, b, ba = ph[i]
+                flip = " bd__row--flip" if i % 2 else ""
+                rows.append(f'<article class="bd__row rv{flip}"><div class="bd__ph"><img class="bd__a" loading="lazy" src="assets/img/{a}" alt="{aa}" style="object-position:{pos}"><img class="bd__b" loading="lazy" src="assets/img/{b}" alt="{ba}"></div><div class="bd__txt"><span class="pkg__when">{w}</span><h3>{t}</h3><p>{d}</p></div></article>')
+            plan = f'<div class="wrap pkg__sec"><h2>{pkg["plan_title"]}</h2><div class="bd">{"".join(rows)}</div>{"".join(notes)}</div>'
     ask = ""
     if pkg.get("just_ask"):
         a = pkg["just_ask"]
