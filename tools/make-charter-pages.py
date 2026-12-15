@@ -127,9 +127,9 @@ PACKAGES = [
     {
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
-        "og": "assets/img/og-romantic.jpg?v=2",
+        "og": "assets/img/og-romantic.jpg?v=3",
         "enquiry": "Romantic voyages",
-        "feed_image": "assets/img/romantic-proposal-product.jpg",  # crop without the sail lettering
+        "feed_image": "assets/img/romantic-proposal-product.jpg?v=2",  # crop without the sail lettering
         "arch_image": "assets/img/romantic-sunset-proposal.jpg",  # "Just ask." band photo (Herriot)
         "name": "Romantic Voyages: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
         "h1": 'Romantic <span class="turq">voyages</span>',
