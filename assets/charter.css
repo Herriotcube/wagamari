@@ -2,7 +2,7 @@
 .pkg { padding-block: 60px 100px; background: var(--foam); }
 .pkg__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(22px, 4vw, 56px); align-items: stretch; }
 .pkg__ph { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--navy); }
-.pkg__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pkg__ph img, .pkg__ph video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pkg__card { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 3vw, 34px); }
 .pkg__label { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pkg__price { margin: 6px 0 18px; font: 900 clamp(40px, 5vw, 58px)/1 var(--display); color: var(--navy); letter-spacing: -.02em; }
