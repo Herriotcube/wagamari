@@ -201,12 +201,18 @@ PACKAGES = [
         "small": 'Every multi-yacht charter is quoted for your group and subject to availability. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. Any questions? See our <a href="faq.html">FAQs</a> or message us.',
         "name": "Larger Groups: Two or More Private Yachts Rafted Together, Singapore",
         "h1": 'Larger <span class="turq">groups</span>',
-        "lead": "Too many friends for one boat? We charter two or more yachts, sail out together and join them side by side at anchor, with catering for everyone across every boat.",
-        "desc": "Private multi-yacht charters from One Degree 15 Marina, Sentosa Cove, for groups too big for one boat. Waga Mari and partner yachts sail out together to the Southern Islands and raft up side by side at anchor, with captain and crew on every yacht and catering for everyone across all vessels. Tailored to your group and subject to availability, from S$2,118 for two yachts for four hours on weekdays.",
+        "lead": "Corporate gatherings, team building and school parties that need more than one boat. We charter two or more yachts, join them side by side at anchor and cater for everyone across every boat.",
+        "desc": "Private multi-yacht charters from One Degree 15 Marina, Sentosa Cove, for corporate gatherings, team building events, school parties and other groups too big for one boat. Waga Mari and partner yachts sail out together to the Southern Islands and raft up side by side at anchor, with captain and crew on every yacht and catering for everyone across all vessels. Tailored to your group and subject to availability, from S$2,118 for two yachts for four hours on weekdays.",
         "image": "assets/img/celebrations-bow-party.jpg",  # placeholder until Herriot sends a rafted-up photo
         "alt": "A big group of friends on the bow nets at sunset, giving thumbs up",
         "pos": "50% 50%",
         "facts": [("Yachts", "Two or more, joined at anchor"), ("Guests", "Up to 28 on Waga Mari, more on every extra yacht"), ("Crew", "Captain and crew on every yacht"), ("Catering", "For everyone, across every boat"), ("Length", "Any length, from 4 hours"), ("Availability", "Subject to availability")],
+        "splits": [
+            ("assets/img/bd-team-sundowners.jpg", "A group of colleagues with drinks on the foredeck at golden hour", "Made for big groups",
+             ["Corporate gatherings, team building events, school parties, company celebrations: whenever your group is too big for one boat, we bring more boats.",
+              "Recently we hosted a trading firm's party on three yachts for 85 guests, tied together at anchor with food and drinks flowing across all three.",
+              "Tell us how many are coming and what you have in mind, and we'll put the fleet together."]),
+        ],
         "plan_title": "How it works",
         "plan": [
             ("Boarding", "One meeting point", "Everyone meets at Quayside Isle in Sentosa Cove and boards their yacht together."),
