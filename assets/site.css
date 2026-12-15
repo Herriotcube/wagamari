@@ -272,6 +272,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .charter p { color: rgba(255,255,255,.86); font-size: 16px; }
 .charter__time { margin-top: 16px; font: 700 13px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--aqua); }
 .charter--wide { grid-column: span 2; }
+/* Full-width card (Larger groups): photo on the left half stays clear, text bottom-left as usual */
+.charter--full { grid-column: 1 / -1; min-height: 420px; }
+.charter--full p { max-width: 52ch; }
 /* Text on the right, for photos whose subject sits bottom-left */
 .charter--right { align-items: flex-end; text-align: right; }
 .charter--right p { max-width: 19ch; font-size: 15px; }
@@ -280,7 +283,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .charter--right::before { background: linear-gradient(105deg, rgba(11, 22, 38,0) 40%, rgba(11, 22, 38,.88) 100%), linear-gradient(180deg, rgba(11, 22, 38,0) 55%, rgba(11, 22, 38,.45) 100%); }
 @media (max-width: 980px) { .charters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Two columns: let single cards fill the gaps the wide ones leave, and stretch a lone last card */
-@media (min-width: 641px) and (max-width: 980px) { .charters { grid-auto-flow: row dense; } .charters > .charter:last-child { grid-column: span 2; } }
+@media (min-width: 641px) and (max-width: 980px) { .charters { grid-auto-flow: row dense; } .charters > .charter:last-child { grid-column: span 2; } .charters > .charter.charter--full { grid-column: auto; } }
 @media (max-width: 640px) { .charters { grid-template-columns: 1fr; } .charter--wide { grid-column: auto; } .charter { min-height: 380px; } }
 
 /* Rates */
