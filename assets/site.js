@@ -918,7 +918,7 @@
 
 /* Photo viewer: Getting here photos and the charter page galleries */
 (function () {
-  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img, .pkg__gallery img, .bd img"));
+  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img, .pkg__ph img, .pkg__gallery img, .bd img"));
   if (!imgs.length) return;
   var lb = document.createElement("div");
   lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo"); lb.hidden = true;
