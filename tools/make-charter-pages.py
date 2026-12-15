@@ -194,7 +194,7 @@ PACKAGES = [
         "slug": "larger-groups-charters",
         "og": "assets/img/og-larger-groups.jpg?v=1",
         "enquiry": "Larger groups (two or more yachts)",
-        "price": 2118,  # feed/JSON-LD: two yachts x weekday 4h (Herriot 2026-12-15)
+        "price": 3958,  # feed/JSON-LD from price: weekday 4h, 28 guests on Waga Mari + 5 on a second yacht (Herriot 2026-12-15)
         "price_text": "Tailored",  # Herriot 2026-12-15: tailored, subject to availability
         "label": "Two or more yachts · priced for your group",  # big price shows "Tailored"
         "cta": "Tell us about your group",
@@ -202,7 +202,7 @@ PACKAGES = [
         "name": "Larger Groups: Two or More Private Yachts Rafted Together, Singapore",
         "h1": 'Larger <span class="turq">groups</span>',
         "lead": "Corporate gatherings, team building and school parties that need more than one boat. We charter two or more yachts, join them side by side at anchor and cater for everyone across every boat.",
-        "desc": "Private multi-yacht charters from One Degree 15 Marina, Sentosa Cove, for corporate gatherings, team building events, school parties and other groups too big for one boat. Waga Mari and partner yachts sail out together to the Southern Islands and raft up side by side at anchor, with captain and crew on every yacht and catering for everyone across all vessels. Tailored to your group and subject to availability, from S$2,118 for two yachts for four hours on weekdays.",
+        "desc": "Private multi-yacht charters from One Degree 15 Marina, Sentosa Cove, for corporate gatherings, team building events, school parties and other groups too big for one boat. Waga Mari and partner yachts sail out together to the Southern Islands and raft up side by side at anchor, with captain and crew on every yacht and catering for everyone across all vessels. Tailored to your group and subject to availability, from S$3,958 for two yachts and 33 guests for four hours on weekdays.",
         "image": "assets/img/celebrations-bow-party.jpg",  # placeholder until Herriot sends a rafted-up photo
         "alt": "A big group of friends on the bow nets at sunset, giving thumbs up",
         "pos": "50% 50%",
@@ -228,7 +228,7 @@ PACKAGES = [
             "Catering planned for everyone, across every boat",
             "Waga Mari's paddleboards, kayak and giant floating mat for everyone to share",
         ],
-        "rates": [("Two yachts, Mon to Fri", "From S$2,118", "4 hours"), ("More yachts, weekends or longer", "Tailored", "quoted for your group")],
+        "rates": [("Two yachts, Mon to Fri", "From S$3,958", "4 hours, 33 guests (28 + 5)"), ("More yachts, weekends or longer", "Tailored", "quoted for your group")],
     },
     {
         "id": "WM-TEENS-CAMPS",
