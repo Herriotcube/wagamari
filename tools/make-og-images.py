@@ -32,7 +32,7 @@ CARDS = [
      "Proposals, weddings and anniversaries<br>on your own private catamaran", "Waga Mari · Private charters"),
     ("og-celebrations.jpg", "celebrations-night.jpg", "50% 50%", "Celebrations|&amp;", "corporate.",
      "Birthdays, team days and client hosting<br>for up to 28 guests on deck", "Waga Mari · Private charters"),
-    ("og-larger-groups.jpg", "celebrations-bow-party.jpg", "50% 50%", "Larger", "groups.",
+    ("og-larger-groups.jpg", "larger-groups-raft-top.jpg", "50% 45%", "Larger", "groups.",
      "Two or more yachts joined at anchor,<br>with catering for everyone", "Waga Mari · Private charters"),
     ("og-teens-camps.jpg", "camps-helm.jpg", "50% 40%", "Charters 4|Teens", "camps.",
      "School holiday camps of sailing, kayaking<br>and island adventures, ages 9 to 15", "Waga Mari · Holiday camps"),
