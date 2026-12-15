@@ -304,7 +304,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rates__note li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--turq); }
 @media (max-width: 600px) { .rates__note { grid-template-columns: 1fr; } }
 /* Notes sit under Always included (Herriot), one column there */
-.rates__incl .rates__note { grid-template-columns: 1fr; font-size: 14px; gap: 8px; }
+.rates__incl .rates__note { grid-template-columns: 1fr; font-size: inherit; color: inherit; gap: 12px; }
+.rates__incl .rates__note li { padding-left: 36px; }
+.rates__incl .rates__note li::before { left: 6px; top: .5em; width: 10px; height: 10px; }
 .rates__incl .rates__notes-h { margin-top: 34px; }
 .rates__incl h3 { font-size: 22px; text-transform: uppercase; margin-bottom: 16px; }
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
