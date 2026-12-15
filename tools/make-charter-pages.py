@@ -316,7 +316,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=21">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=22">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -341,8 +341,8 @@ def page(pkg, head, foot, waves):
                     continue
                 a, aa, pos, b, ba = ph[i]
                 flip = " bd__row--flip" if i % 2 else ""
-                rows.append(f'<article class="bd__row rv{flip}"><div class="bd__ph"><img class="bd__a" loading="lazy" src="assets/img/{a}" alt="{aa}" style="object-position:{pos}"><img class="bd__b" loading="lazy" src="assets/img/{b}" alt="{ba}"></div><div class="bd__txt"><span class="pkg__when">{w}</span><h3>{t}</h3><p>{d}</p></div></article>')
-            plan = f'<div class="wrap pkg__sec"><h2>{pkg["plan_title"]}</h2><div class="bd">{"".join(rows)}</div>{"".join(notes)}</div>'
+                rows.append(f'<article class="bd__row rv{flip}"><div class="bd__ph"><div class="bd__frame"><img class="bd__a" loading="lazy" src="assets/img/{a}" alt="{aa}" style="object-position:{pos}"></div><img class="bd__b" loading="lazy" src="assets/img/{b}" alt="{ba}"></div><div class="bd__txt"><span class="pkg__when">{w}</span><h3>{t}</h3><p>{d}</p></div></article>')
+            plan = f'<div class="wrap pkg__sec pkg__sec--bd"><h2>{pkg["plan_title"]}</h2><div class="bd">{"".join(rows)}</div>{"".join(notes)}</div>'
     ask = ""
     if pkg.get("just_ask"):
         a = pkg["just_ask"]

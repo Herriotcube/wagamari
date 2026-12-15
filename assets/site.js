@@ -916,10 +916,9 @@
   window.addEventListener("resize", function () { fit(false); });
 })();
 
-/* Tap a photo to see it full size (Getting here photos) */
 /* Photo viewer: Getting here photos and the charter page galleries */
 (function () {
-  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img, .pkg__gallery img"));
+  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img, .pkg__gallery img, .bd img"));
   if (!imgs.length) return;
   var lb = document.createElement("div");
   lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo"); lb.hidden = true;
@@ -1098,4 +1097,27 @@
   ro.observe(document.body);
   window.addEventListener("load", function () { pin(); clearTimeout(timer); timer = setTimeout(stop, 4000); });
   timer = setTimeout(stop, 12000);
+})();
+
+/* Celebrations page "Made for the big days": gentle parallax (main photo drifts inside its frame,
+   second photo and text move at different speeds). Off for reduced motion. */
+(function () {
+  var bd = document.querySelector(".bd");
+  if (!bd || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var rows = [].slice.call(bd.querySelectorAll(".bd__row")), ticking = false;
+  bd.classList.add("bd--px");
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    rows.forEach(function (r) {
+      var b = r.getBoundingClientRect();
+      if (b.bottom < -200 || b.top > vh + 200) return;
+      var p = ((vh / 2) - (b.top + b.height / 2)) / ((vh + b.height) / 2);
+      r.style.setProperty("--p", Math.max(-1, Math.min(1, p)).toFixed(3));
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  update();
 })();
