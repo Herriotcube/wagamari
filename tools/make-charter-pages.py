@@ -208,7 +208,7 @@ PACKAGES = [
         "pos": "50% 50%",
         "facts": [("Yachts", "Two or more, joined at anchor"), ("Guests", "Up to 28 on Waga Mari, more on every extra yacht"), ("Crew", "Captain and crew on every yacht"), ("Catering", "For everyone, across every boat"), ("Length", "Any length, from 4 hours"), ("Availability", "Subject to availability")],
         "splits": [
-            ("assets/img/bd-team-sundowners.jpg", "A group of colleagues with drinks on the foredeck at golden hour", "Made for big groups",
+            ("assets/img/larger-groups-raft.mp4", "Guests swimming and relaxing between boats and inflatable floating platforms tied together at anchor", "Made for big groups",
              ["Corporate gatherings, team building events, school parties, company celebrations: whenever your group is too big for one boat, we bring more boats.",
               "Recently we hosted a trading firm's party on three yachts for 85 guests, tied together at anchor with food and drinks flowing across all three.",
               "Tell us how many are coming and what you have in mind, and we'll put the fleet together."]),
@@ -357,7 +357,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=23">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=24">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -413,7 +413,7 @@ def page(pkg, head, foot, waves):
     <div><h2>Your cabins</h2><p>Waga Mari is a French-built Lagoon 450F with four air-conditioned double cabins. On an overnight charter three are yours, each with its own bathroom, separate shower and basin, so nobody queues. Your two crew use the fourth.</p><p>The air-conditioned saloon, the shaded cockpit table and the flybridge are all yours too.</p><p class="pkg__small">Photo: Nicolas Claris</p></div>
   </div>"""
     splits = "".join(f"""<div class="wrap pkg__sec pkg__split">
-    <div class="pkg__ph"><img loading="lazy" src="{img}" alt="{html.escape(alt)}" style="object-position:50% 25%"></div>
+    <div class="pkg__ph">{f'<video src="{img}" poster="{img[:-4]}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{html.escape(alt)}"></video>' if img.endswith(".mp4") else f'<img loading="lazy" src="{img}" alt="{html.escape(alt)}" style="object-position:50% 25%">'}</div>
     <div><h2>{h}</h2>{"".join(f"<p>{t}</p>" for t in paras)}</div>
   </div>""" for img, alt, h, paras in pkg.get("splits", []))
     gallery = ""
