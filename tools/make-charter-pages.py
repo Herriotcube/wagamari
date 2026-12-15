@@ -192,7 +192,7 @@ PACKAGES = [
     {
         "id": "WM-LARGER-GROUPS",
         "slug": "larger-groups-charters",
-        "og": "assets/img/og-larger-groups.jpg?v=2",
+        "og": "assets/img/og-larger-groups.jpg?v=3",
         "enquiry": "Larger groups (two or more yachts)",
         "price": 3958,  # feed/JSON-LD from price: weekday 4h, 28 guests on Waga Mari + 5 on a second yacht (Herriot 2026-12-15)
         "price_text": "Tailored",  # Herriot 2026-12-15: tailored, subject to availability
@@ -203,8 +203,8 @@ PACKAGES = [
         "h1": 'Larger <span class="turq">groups</span>',
         "lead": "Corporate gatherings, team building and school parties that need more than one boat. We charter two or more yachts, join them side by side at anchor and cater for everyone across every boat.",
         "desc": "Private multi-yacht charters from One Degree 15 Marina, Sentosa Cove, for corporate gatherings, team building events, school parties and other groups too big for one boat. Waga Mari and partner yachts sail out together to the Southern Islands and raft up side by side at anchor, with captain and crew on every yacht and catering for everyone across all vessels. Tailored to your group and subject to availability, from S$3,958 for two yachts and 33 guests for four hours on weekdays.",
-        "image": "assets/img/larger-groups-raft-top.jpg",  # Herriot's overhead line drawing (2026-12-15)
-        "alt": "Drawing from above of two catamarans tied together at anchor, with swimmers and paddleboarders around them",
+        "image": "assets/img/larger-groups-aerial.jpg",  # Herriot's aerial photo (2026-12-15), replaced the line drawing
+        "alt": "Aerial view of two catamarans tied together at anchor, with guests on deck, paddleboarders and a swimmer in the turquoise sea",
         "pos": "50% 50%",
         "facts": [("Yachts", "Two or more, joined at anchor"), ("Guests", "Up to 28 on Waga Mari, more on every extra yacht"), ("Crew", "Captain and crew on every yacht"), ("Catering", "For everyone, across every boat"), ("Length", "Any length, from 4 hours"), ("Availability", "Subject to availability")],
         "splits": [
