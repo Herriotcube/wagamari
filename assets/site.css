@@ -300,10 +300,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rates__band small { position: relative; margin-left: auto; font: 700 12px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #cfe0f3; text-align: right; }
 .rates__scroll { overflow-x: auto; padding: 6px clamp(22px, 3vw, 36px) 10px; }
 .rates__scroll + .rates__band { margin-top: 14px; }
+/* Every photo header rounded the same, inset from the card edge */
+.rates__band { margin: 10px 10px 0; border-radius: 18px; overflow: hidden; }
 .rates td strong { color: var(--navy); }
 .rates__incl .rates__note { background: #e9f0f9; border-radius: 20px; padding: 22px 24px 22px 20px; border-left: 5px solid #84acd9; }
 /* Always included heading lines up with the Day charters heading on the photo */
-@media (min-width: 861px) { .rates__incl { padding-top: 82px; } }
+@media (min-width: 861px) { .rates__incl { padding-top: 92px; } }
 @media (max-width: 600px) { .rates__band { height: 100px; } .rates__table .rates__band h3 { font-size: 20px; } .rates__band small { font-size: 10.5px; max-width: 9em; } }
 .rates td a { color: inherit; font-weight: 700; }
 .rates table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 460px; }
