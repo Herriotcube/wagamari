@@ -179,3 +179,6 @@ html .bdl__go:hover { box-shadow: 0 14px 34px rgba(250, 15, 0, .38); }
   .faq__toc a { flex: none; }
   .faq__group { scroll-margin-top: 150px; }
 }
+/* Larger groups line drawing: darker wash under the text so the white lines don't fight it */
+.charter--full::before { background: linear-gradient(180deg, transparent 15%, color-mix(in srgb, var(--deep) 60%, transparent) 50%, color-mix(in srgb, var(--deep) 94%, transparent) 100%); }
+@media (max-width: 640px) { .charter--full::before { background: linear-gradient(180deg, transparent 5%, color-mix(in srgb, var(--deep) 75%, transparent) 38%, color-mix(in srgb, var(--deep) 95%, transparent) 100%); } }

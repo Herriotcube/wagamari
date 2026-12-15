@@ -275,6 +275,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Full-width card (Larger groups): photo on the left half stays clear, text bottom-left as usual */
 .charter--full { grid-column: 1 / -1; min-height: 420px; }
 .charter--full p { max-width: 52ch; }
+/* Line drawing: darker wash under the text so the white lines don't fight it */
 /* Text on the right, for photos whose subject sits bottom-left */
 .charter--right { align-items: flex-end; text-align: right; }
 .charter--right p { max-width: 19ch; font-size: 15px; }
