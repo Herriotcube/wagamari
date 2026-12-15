@@ -190,6 +190,41 @@ PACKAGES = [
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests"), ("Full day, Mon to Fri", "S$1,900", "8 hours, includes 5 guests"), ("Full day, Sat, Sun &amp; public holidays", "S$3,274", "8 hours, includes 10 guests")],
     },
     {
+        "id": "WM-LARGER-GROUPS",
+        "slug": "larger-groups-charters",
+        "og": "assets/img/og-larger-groups.jpg?v=1",
+        "enquiry": "Larger groups (two or more yachts)",
+        "price": 2118,  # feed/JSON-LD: two yachts x weekday 4h (Herriot 2026-12-15)
+        "price_text": "Tailored",  # Herriot 2026-12-15: tailored, subject to availability
+        "label": "Two or more yachts · priced for your group",  # big price shows "Tailored"
+        "cta": "Tell us about your group",
+        "small": 'Every multi-yacht charter is quoted for your group and subject to availability. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. Any questions? See our <a href="faq.html">FAQs</a> or message us.',
+        "name": "Larger Groups: Two or More Private Yachts Rafted Together, Singapore",
+        "h1": 'Larger <span class="turq">groups</span>',
+        "lead": "Too many friends for one boat? We charter two or more yachts, sail out together and join them side by side at anchor, with catering for everyone across every boat.",
+        "desc": "Private multi-yacht charters from One Degree 15 Marina, Sentosa Cove, for groups too big for one boat. Waga Mari and partner yachts sail out together to the Southern Islands and raft up side by side at anchor, with captain and crew on every yacht and catering for everyone across all vessels. Tailored to your group and subject to availability, from S$2,118 for two yachts for four hours on weekdays.",
+        "image": "assets/img/celebrations-bow-party.jpg",  # placeholder until Herriot sends a rafted-up photo
+        "alt": "A big group of friends on the bow nets at sunset, giving thumbs up",
+        "pos": "50% 50%",
+        "facts": [("Yachts", "Two or more, joined at anchor"), ("Guests", "Up to 28 on Waga Mari, more on every extra yacht"), ("Crew", "Captain and crew on every yacht"), ("Catering", "For everyone, across every boat"), ("Length", "Any length, from 4 hours"), ("Availability", "Subject to availability")],
+        "plan_title": "How it works",
+        "plan": [
+            ("Boarding", "One meeting point", "Everyone meets at Quayside Isle in Sentosa Cove and boards their yacht together."),
+            ("Sailing out", "A small fleet", "The yachts sail out to the Southern Islands side by side, so the party starts before you anchor."),
+            ("At anchor", "Joined together", "We drop anchor and tie the boats together, so everyone can move between decks, swim, paddle and hang out as one group."),
+            ("Food and drinks", "Catering for everyone", "BBQ, buffets and free-flow drinks served across every yacht, sized to your whole crowd."),
+            ("Last hour", "Skyline from the sea", "The fleet heads back past Marina Bay for the city skyline from the water."),
+        ],
+        "included": [
+            "Captain and crew on every yacht",
+            "The yachts joined together at anchor, so your group stays together",
+            "One point of contact for the whole charter, from planning to the day",
+            "Catering planned for everyone, across every boat",
+            "Waga Mari's paddleboards, kayak and giant floating mat for everyone to share",
+        ],
+        "rates": [("Two yachts, Mon to Fri", "From S$2,118", "4 hours"), ("More yachts, weekends or longer", "Tailored", "quoted for your group")],
+    },
+    {
         "id": "WM-TEENS-CAMPS",
         "slug": "teens-camps",
         "og": "assets/img/og-teens-camps.jpg?v=1",
