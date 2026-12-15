@@ -164,10 +164,10 @@ PACKAGES = [
         "long_title": True,
         "lead": "Birthdays, team days, client hosting and family reunions. Room for 28 on deck, a shaded cockpit for the long table, and catering sized to your crowd.",
         "desc": "Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
-        "image": "assets/img/celebrations-bow-party.jpg",  # page only; homepage card keeps celebrations-night.jpg (Herriot)
+        "image": "assets/img/celebrations-hawaiian.jpg",  # page only (Herriot 2026-12-15, was bow-party); homepage card keeps celebrations-night.jpg
         "feed_image": "assets/img/celebrations-night.jpg",
-        "alt": "A group of friends posing on the bow nets at sunset, giving thumbs up",
-        "pos": "50% 45%",
+        "alt": "A Hawaiian-themed party on the bow with leis, bunting and a pink flamingo float",
+        "pos": "46% 50%",
         "price": 1059,
         "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
         "plan_title": "Made for the big days",
@@ -185,7 +185,7 @@ PACKAGES = [
             ("bd-team-sundowners.jpg", "A group of colleagues with drinks on the foredeck at golden hour", "50% 55%", "bd-team-pontoon.jpg", "A big group in white cheering on the marina pontoon before boarding"),
             ("bd-client-table.jpg", "The saloon table set for lunch with flowers, plates and a menu card", "50% 60%", "bd-client-skyline.jpg", "Guests on the foredeck at dusk with the Marina Bay skyline lighting up"),
             ("bd-family-cakes.jpg", "Three generations around the cockpit table with three birthday cakes", "50% 50%", "bd-family-platters.jpg", "Guests holding up platters of food in the galley"),
-            ("bd-theme-hawaiian.jpg", "A Hawaiian-themed party on the bow with leis, bunting and a pink flamingo float", "45% 50%", "bd-theme-lavender.jpg", "A group in matching lavender outfits posing by the mast"),
+            ("bd-theme-lavender.jpg", "A group in matching lavender outfits posing by the mast", "50% 45%", "celebrations-bow-party.jpg", "A group of friends posing on the bow nets at sunset, giving thumbs up"),
         ],
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests"), ("Full day, Mon to Fri", "S$1,900", "8 hours, includes 5 guests"), ("Full day, Sat, Sun &amp; public holidays", "S$3,274", "8 hours, includes 10 guests")],
     },
