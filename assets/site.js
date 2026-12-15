@@ -1072,3 +1072,30 @@
     }
   }
 })();
+
+/* Arriving with a #section in the link (e.g. the charter pages' "Check dates and enquire" -> #enquire):
+   the browser jumps there at once, but the Google reviews and Instagram widgets above load later and
+   push the section down, leaving the visitor on the Instagram feed. Keep the target in view while the
+   page settles, until the visitor scrolls or taps themselves. */
+(function () {
+  var id = decodeURIComponent(location.hash.slice(1));
+  if (!id || !window.ResizeObserver) return;
+  var el = document.getElementById(id);
+  if (!el) return;
+  var done = false, ro, timer;
+  function stop() {
+    if (done) return; done = true;
+    if (ro) ro.disconnect(); clearTimeout(timer);
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.removeEventListener(t, stop, true); });
+  }
+  function pin() {
+    if (done) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo({ top: y, behavior: "instant" });
+  }
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, stop, { capture: true, passive: true }); });
+  ro = new ResizeObserver(pin);
+  ro.observe(document.body);
+  window.addEventListener("load", function () { pin(); clearTimeout(timer); timer = setTimeout(stop, 4000); });
+  timer = setTimeout(stop, 12000);
+})();
