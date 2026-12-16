@@ -471,7 +471,16 @@
     var got = m.cats.filter(function (c) { return c.dish; }).length;
     textR(R, y, got + " of " + m.cats.length + " chosen", 8.5, false, muted);
     y -= 12;
-    var dx = L + 178, dw = R - dx, rows = m.cats.map(function (c) { return c.dish ? wrap(c.dish, 11.5, dw) : ["Not chosen yet"]; });
+    /* "(vegan)" / "(vegetarian)" on a dish becomes a teal pill after the name (Herriot) */
+    function pillW(d) { return tw(cap(d), 8, true, 0.3) + 27; }
+    var dx = L + 178, dw = R - dx, diets = [], pillOwn = [], rows = m.cats.map(function (c, i) {
+      if (!c.dish) return ["Not chosen yet"];
+      var mt = c.dish.match(/^(.*) \((vegan|vegetarian)\)$/), base = mt ? mt[1] : c.dish;
+      diets[i] = mt ? mt[2] : "";
+      var ls = wrap(base, 11.5, dw);
+      if (diets[i] && tw(ls[ls.length - 1], 11.5, false) + 8 + pillW(diets[i]) > dw) { pillOwn[i] = true; ls.push(""); }
+      return ls;
+    });
     var notesL = m.notes ? wrap("Dietary notes: " + m.notes, 9, R - L, true).slice(0, 3) : [];
     var foot = 128, need = rows.reduce(function (a, r) { return a + r.length * 14; }, 0), room = y - foot - 34 - notesL.length * 12;
     var pad = Math.max(8, Math.min(22, (room - need) / m.cats.length));
@@ -482,7 +491,13 @@
       ops.push(rgb(c.dish ? sky : rule) + " rg " + circ(L + 10, mid, 9.5) + " f");
       text(L + 10 - tw(c.n, 7.5, true) / 2, mid - 2.6, c.n, 7.5, true, navy);
       text(L + 28, mid - 3, c.cat.toUpperCase(), 8, true, navy, 0.7);
-      lines.forEach(function (ln, j) { text(dx, fy - j * 14, ln, 11.5, false, c.dish ? navy : "#9aa6b6"); });
+      lines.forEach(function (ln, j) { if (ln) text(dx, fy - j * 14, ln, 11.5, false, c.dish ? navy : "#9aa6b6"); });
+      if (diets[i]) {
+        var li = lines.length - 1, by = fy - li * 14, bx = pillOwn[i] ? dx : dx + tw(lines[li], 11.5, false) + 8, pw = pillW(diets[i]);
+        rrect(bx, by - 4, pw, 15, 7.5, "#14b3ae");
+        ops.push("q 1 1 1 RG 1.4 w 1 J 1 j " + (bx + 8) + " " + (by + 3.3) + " m " + (bx + 10.5) + " " + (by + 0.8) + " l " + (bx + 15) + " " + (by + 6.3) + " l S Q");
+        text(bx + 19, by, cap(diets[i]), 8, true, "#ffffff", 0.3);
+      }
       y -= rh + 4;
     });
     function circ(x, yy, r) { var k = r * 0.5523; return [x + r, yy, "m", x + r, yy + k, x + k, yy + r, x, yy + r, "c", x - k, yy + r, x - r, yy + k, x - r, yy, "c", x - r, yy - k, x - k, yy - r, x, yy - r, "c", x + k, yy - r, x + r, yy - k, x + r, yy, "c"].join(" "); }
