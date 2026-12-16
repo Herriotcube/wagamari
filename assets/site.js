@@ -1012,8 +1012,8 @@
   function check() {
     var d = input.value, my = ++seq, pl = plan();
     if (!d) { show("", ""); return; }
-    var now = new Date();
-    var cands = pl.starts.filter(function (h) { return sgt(d, h) > now; });
+    var soon = new Date(Date.now() + 36e5); // 1 hour's notice: hide times starting within the hour
+    var cands = pl.starts.filter(function (h) { return sgt(d, h) > soon; });
     if (!cands.length) { show("", ""); return; }
     var last = Math.max.apply(null, cands) + pl.hours;
     show("wait", "Checking the calendar\u2026");
