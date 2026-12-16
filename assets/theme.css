@@ -113,7 +113,7 @@ html:root .marquee:not(.marquee--pink) .marquee__track span i { color: var(--pin
 .faq details > div li + li { margin-top: 4px; }
 .faq details > div strong { color: var(--navy); }
 .faq details a { color: var(--navy); font-weight: 600; }
-.faq .app-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.faq .app-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 .faq .app-badges a { display: block; line-height: 0; transition: transform .2s; }
 .faq .app-badges a:hover { transform: translateY(-2px); }
 .faq .faq-photo { margin: 16px 0 6px; }
