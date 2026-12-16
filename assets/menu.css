@@ -378,16 +378,6 @@ html.bdl-open { overflow: hidden; }
 .bdl__form .field { align-content: end; }
 .bdl__opt { font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--muted); white-space: nowrap; }
 
-/* ---------- Buffet picks: "Make it Vegetarian / Vegan" on picked dishes with the leaf icon ---------- */
-.bcat li.is-pickable { flex-wrap: wrap; }
-.bveg { display: none; flex: 1 0 100%; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px 31px; font-size: 12.5px; color: var(--muted); }
-.mbuf.is-picking .bcat li.is-picked .bveg { display: flex; }
-.bveg > span { font-weight: 700; margin-right: 2px; }
-.bveg button { padding: 5px 11px; border-radius: 999px; border: 1.5px solid #14b3ae; background: none; color: var(--navy); font: 700 12px/1.2 var(--body); cursor: pointer; }
-.bveg button:hover { background: color-mix(in srgb, #14b3ae 12%, transparent); }
-.bveg button[aria-pressed="true"] { background: #14b3ae; color: #fff; }
-.bveg button[aria-pressed="true"]::before { content: "✓ "; }
-.bveg button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .bcat li.is-pickable > span { flex: 1 1 0; }
 .bpick__bar { height: 6px; }
 /* PDF + Add to enquiry appear once every category has a dish (Herriot); until then only the count and progress bar */
@@ -414,3 +404,25 @@ html.bdl-open { overflow: hidden; }
   .cocktails { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ff { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Buffet popup step 1: "Check your menu" (dietary choices + notes) ---------- */
+.brev { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--line); }
+.brev > li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.brev > li > em { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--cta, var(--pink)); color: var(--navy); font: 800 10px/1 var(--display); font-style: normal; }
+.brev > li > div { min-width: 0; flex: 1; }
+.brev small { display: block; font: 800 10.5px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ocean); }
+.brev b { display: block; color: var(--navy); font-size: 15px; line-height: 1.35; }
+.brev__veg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.brev__veg > span { display: inline-flex; align-items: center; gap: 5px; margin-right: 2px; }
+.brev__veg .tg { width: 20px; height: 20px; }
+.brev__veg button { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #14b3ae; background: none; color: var(--navy); font: 700 12.5px/1.2 var(--body); cursor: pointer; }
+.brev__veg button:hover { background: color-mix(in srgb, #14b3ae 12%, transparent); }
+.brev__veg button[aria-pressed="true"] { background: #14b3ae; color: #fff; }
+.brev__veg button[aria-pressed="true"]::before { content: "✓ "; }
+.brev__veg button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.brev__notes { margin-bottom: 16px; }
+.brev__notes label { font-size: 12px; }
+.brev__notes textarea { min-height: 64px; }
+.bdl__acts--rev { justify-content: flex-start; margin: 0; }
+.bdl__acts--rev .btn { justify-content: center; }
+@media (max-width: 560px) { .bdl__acts--rev > * { flex: 1 1 100%; } }

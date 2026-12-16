@@ -5,8 +5,10 @@
   var bar = document.querySelector(".bpick");
   if (!panels.length || !bar) return;
   var KEY = "wm-buffet";
-  /* choices offered under a picked dish that has the leaf icon */
-  var VEG_OPTS = ["vegetarian", "vegan"];
+  /* Leaf-icon dishes are vegetarian already, so they only offer "vegan" in the "Check your menu" step,
+     except these, which usually contain meat, seafood or oyster sauce and offer "vegetarian" too (Herriot) */
+  var NOT_VEG = ["yang chow fried rice", "caesar salad", "kimchi fried rice", "nasi briyani", "kai lan", "nai bai"];
+  function vegOpts(dish) { dish = dish.toLowerCase(); return NOT_VEG.some(function (k) { return dish.indexOf(k) > -1; }) ? ["vegetarian", "vegan"] : ["vegan"]; }
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY + "-all") || "{}") || {}; } catch (e) {}
 
@@ -20,7 +22,7 @@
       var v = r && r.closest("li").getAttribute("data-veg");
       return { n: em ? em.textContent : "", cat: name, dish: r ? r.value + (v ? " (" + v + ")" : "") : "" };
     });
-    return { menu: id, price: price, cats: cats };
+    return { menu: id, price: price, cats: cats, notes: ((saved[id] || {}).notes || "").trim() };
   }
 
   panels.forEach(function (p) {
@@ -37,31 +39,14 @@
         if (mine[ci] === dish) { r.checked = true; li.classList.add("is-picked"); }
         li.insertBefore(r, li.firstChild);
         li.classList.add("is-pickable");
-        /* dishes with the leaf icon: once picked, the guest can ask for it vegetarian or vegan */
+        /* leaf-icon dishes: "Make it vegetarian / vegan" is asked in the "Check your menu" step (data-veg) */
         if (li.querySelector(".tg--v")) {
-          var vb = document.createElement("div");
-          vb.className = "bveg"; vb.setAttribute("role", "group"); vb.setAttribute("aria-label", "Make " + dish + " vegetarian or vegan");
-          vb.innerHTML = '<span>Make it</span>' + VEG_OPTS.map(function (v) { return '<button type="button" data-v="' + v + '" aria-pressed="false">' + v.charAt(0).toUpperCase() + v.slice(1) + '</button>'; }).join("");
-          li.appendChild(vb);
-          var setVeg = function (v) {
-            if (v) li.setAttribute("data-veg", v); else li.removeAttribute("data-veg");
-            [].forEach.call(vb.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
-          };
-          li._setVeg = setVeg;
-          if (r.checked && mine["v" + ci]) setVeg(mine["v" + ci]);
-          vb.addEventListener("click", function (e) {
-            var b = e.target.closest("button"); if (!b || !picking) return;
-            var v = b.getAttribute("data-v");
-            setVeg(li.getAttribute("data-veg") === v ? "" : v);
-            saved[id] = saved[id] || {};
-            if (li.getAttribute("data-veg")) saved[id]["v" + ci] = li.getAttribute("data-veg"); else delete saved[id]["v" + ci];
-            try { localStorage.setItem(KEY + "-all", JSON.stringify(saved)); } catch (e2) {}
-            update();
-          });
+          li._setVeg = function (v) { if (v) li.setAttribute("data-veg", v); else li.removeAttribute("data-veg"); };
+          if (r.checked && mine["v" + ci]) li._setVeg(mine["v" + ci]);
         }
         /* tap anywhere on the row; tapping the picked dish again clears it */
         li.addEventListener("click", function (e) {
-          if (!picking || e.target === r || e.target.closest(".bveg")) return;
+          if (!picking || e.target === r) return;
           if (r.checked) { r.checked = false; } else { r.checked = true; }
           r.dispatchEvent(new Event("change", { bubbles: true }));
         });
@@ -146,10 +131,10 @@
   }
   document.querySelector(".btabs").addEventListener("click", function () { setTimeout(update, 0); });
   document.querySelector(".btabs").addEventListener("keydown", function () { setTimeout(update, 0); });
-  addBtn.addEventListener("click", function () {
+  addBtn.addEventListener("click", function (e) {
     if (!picking) return;
-    var m = menuOf(active());
-    try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {}
+    e.preventDefault();
+    openRev("enq");
   });
   /* ---- "Download my menu" asks for the guest's details first (popup .bdl), puts them on the PDF and
      emails the picks + details to the Web3Forms inbox (same key as the enquiry form in site.js) ---- */
@@ -160,7 +145,15 @@
     '<div class="bdl__scrim"></div>' +
     '<div class="bdl__card" role="dialog" aria-modal="true" aria-labelledby="bdl-t" tabindex="-1">' +
       '<button type="button" class="bdl__x" aria-label="Close">&times;</button>' +
-      '<div class="bdl__ask">' +
+      '<div class="bdl__rev">' +
+        '<p class="bdl__eye bdl__eye--rev"></p>' +
+        '<h2 id="bdl-rt">Check your <em>menu</em></h2>' +
+        '<p class="bdl__lead bdl__rlead"></p>' +
+        '<ol class="brev"></ol>' +
+        '<div class="field brev__notes"><label for="bdl-notes">Allergies or other dietary needs <span class="bdl__opt">(optional)</span></label><textarea id="bdl-notes" maxlength="300" rows="2" placeholder="For example: one guest has a nut allergy"></textarea></div>' +
+        '<div class="bdl__acts bdl__acts--rev"><button type="button" class="btn btn--pink bdl__next"></button><button type="button" class="bdl__back bdl__chg">Change my picks</button></div>' +
+      '</div>' +
+      '<div class="bdl__ask" hidden>' +
         '<p class="bdl__eye"></p>' +
         '<h2 id="bdl-t">Your menu is ready to <em>download</em></h2>' +
         '<p class="bdl__lead">Add your details and we will put them on your menu, so Captain Martijn can match it to your charter.</p>' +
@@ -188,6 +181,74 @@
   var card = dl.querySelector(".bdl__card"), dForm = dl.querySelector("form"), ask = dl.querySelector(".bdl__ask"), done = dl.querySelector(".bdl__done");
   var dErr = dl.querySelector(".bdl__err"), dMsg = dl.querySelector(".bdl__msg"), dEye = dl.querySelector(".bdl__eye");
   var dDate = dl.querySelector("#bdl-date"), lastPdf = null, lastFocus = null;
+  var rev = dl.querySelector(".bdl__rev"), revList = dl.querySelector(".brev"), revNext = dl.querySelector(".bdl__next"), notesIn = dl.querySelector("#bdl-notes"), revMode = "pdf";
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  /* Step 1 (both buttons): every chosen dish, a "Make it" choice on leaf-icon dishes, and a dietary note */
+  function renderRev() {
+    var p = active(), id = p.id.replace("bp-", ""), leaf = 0;
+    revList.innerHTML = "";
+    [].forEach.call(p.querySelectorAll(".bcat"), function (c, ci) {
+      var h = c.querySelector("h4"), em = h.querySelector("em"), r = c.querySelector("input.pick:checked");
+      if (!r) return;
+      var li = r.closest("li"), row = document.createElement("li");
+      row.innerHTML = '<em>' + esc(em ? em.textContent : "") + '</em><div><small>' + esc(h.textContent.replace(em ? em.textContent : "", "").trim()) + '</small><b>' + esc(r.value) + '</b></div>';
+      if (li._setVeg) {
+        leaf++;
+        var g = document.createElement("div");
+        g.className = "brev__veg"; g.setAttribute("role", "group"); g.setAttribute("aria-label", "Make " + r.value + " vegetarian or vegan");
+        g.innerHTML = '<span><i class="tg tg--v" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></svg></i>Make it</span>' + vegOpts(r.value).map(function (v) {
+          return '<button type="button" data-v="' + v + '" aria-pressed="' + (li.getAttribute("data-veg") === v) + '">' + cap(v) + '</button>';
+        }).join("");
+        g.addEventListener("click", function (e) {
+          var b = e.target.closest("button"); if (!b) return;
+          var v = li.getAttribute("data-veg") === b.getAttribute("data-v") ? "" : b.getAttribute("data-v");
+          li._setVeg(v);
+          saved[id] = saved[id] || {};
+          if (v) saved[id]["v" + ci] = v; else delete saved[id]["v" + ci];
+          try { localStorage.setItem(KEY + "-all", JSON.stringify(saved)); } catch (e2) {}
+          [].forEach.call(g.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-v") === v)); });
+        });
+        row.querySelector("div").appendChild(g);
+      }
+      revList.appendChild(row);
+    });
+    dl.querySelector(".bdl__rlead").textContent = leaf
+      ? "Need any dishes meat-free or plant-based? Choose below and our caterer will adapt them. All our buffets are halal."
+      : "All our buffets are halal. Let us know about any allergies or other dietary needs below.";
+    notesIn.value = (saved[id] || {}).notes || "";
+    dl.querySelector(".bdl__eye--rev").textContent = "Menu " + id + " · " + (revMode === "pdf" ? "step 1 of 2" : "nearly there");
+    revNext.innerHTML = revMode === "pdf" ? 'Continue <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : 'Add Menu ' + id + ' to my enquiry';
+  }
+  function saveNotes() {
+    var id = active().id.replace("bp-", "");
+    saved[id] = saved[id] || {};
+    if (notesIn.value.trim()) saved[id].notes = notesIn.value.trim(); else delete saved[id].notes;
+    try { localStorage.setItem(KEY + "-all", JSON.stringify(saved)); } catch (e) {}
+  }
+  notesIn.addEventListener("input", saveNotes);
+  function showDl() {
+    lastFocus = document.activeElement;
+    dl.hidden = false; document.documentElement.classList.add("bdl-open");
+    card.setAttribute("aria-labelledby", rev.hidden ? "bdl-t" : "bdl-rt");
+    requestAnimationFrame(function () { dl.classList.add("is-in"); });
+  }
+  function openRev(mode) {
+    revMode = mode; renderRev();
+    rev.hidden = false; ask.hidden = true; done.hidden = true;
+    showDl();
+    setTimeout(function () { var b = revList.querySelector("button") || revNext; b.focus({ preventScroll: true }); }, 60);
+  }
+  revNext.addEventListener("click", function () {
+    saveNotes();
+    if (revMode === "enq") {
+      try { localStorage.setItem(KEY, JSON.stringify(menuOf(active()))); } catch (e) {}
+      location.href = addBtn.getAttribute("href");
+      return;
+    }
+    openDl(true);
+  });
+  dl.querySelector(".bdl__chg").addEventListener("click", function () { closeDl(); });
 
   /* the charter date uses the site's own calendar when it is on the page (date-picker.js) */
   var dateBtn = null;
@@ -205,16 +266,14 @@
   function syncDate() { if (dateBtn) { dateBtn.querySelector(".dd__val").textContent = dDate.value ? niceDate(dDate.value) : "Pick a date"; dateBtn.classList.toggle("is-empty", !dDate.value); } }
 
   function field(n) { return dForm.elements[n]; }
-  function openDl() {
+  function openDl(fromRev) {
     var m = menuOf(active()), got = m.cats.filter(function (c) { return c.dish; }).length;
-    dEye.textContent = "Menu " + m.menu + " · " + got + " of " + m.cats.length + " dishes chosen";
+    dEye.textContent = "Menu " + m.menu + " · step 2 of 2";
     var c = {}; try { c = JSON.parse(localStorage.getItem(CKEY) || "{}") || {}; } catch (e) {}
     ["name", "email", "phone", "date", "guests"].forEach(function (k) { if (!field(k).value && c[k]) field(k).value = c[k]; });
     syncDate();
-    ask.hidden = false; done.hidden = true; dErr.textContent = "";
-    lastFocus = document.activeElement;
-    dl.hidden = false; document.documentElement.classList.add("bdl-open");
-    requestAnimationFrame(function () { dl.classList.add("is-in"); });
+    rev.hidden = true; ask.hidden = false; done.hidden = true; dErr.textContent = "";
+    if (fromRev) { card.setAttribute("aria-labelledby", "bdl-t"); card.scrollTop = 0; } else showDl();
     var first = ["name", "email", "phone"].map(field).filter(function (i) { return !i.value; })[0];
     setTimeout(function () { (first || dl.querySelector(".bdl__go")).focus({ preventScroll: true }); }, 60);
   }
@@ -230,7 +289,7 @@
   dl.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !(window.WMCal && WMCal.isOpen())) { e.preventDefault(); closeDl(); }
     if (e.key === "Tab") { /* keep Tab inside the popup */
-      var f = [].filter.call(card.querySelectorAll("a[href], button, input:not([type=hidden]):not([tabindex='-1'])"), function (x) { return x.offsetParent !== null && !x.disabled; });
+      var f = [].filter.call(card.querySelectorAll("a[href], button, textarea, input:not([type=hidden]):not([tabindex='-1'])"), function (x) { return x.offsetParent !== null && !x.disabled; });
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -263,7 +322,7 @@
     dMsg.textContent = "Thanks, " + first + ". Your Menu " + m.menu + " picks are saved as a PDF with your details on it.";
     done.querySelector("h2").focus({ preventScroll: true });
     var bot = dForm.elements.botcheck.checked;
-    var picks = "Menu " + m.menu + " (" + m.price + " nett, 10 guests)\n" + m.cats.map(function (x) { return x.n + " " + x.cat + ": " + (x.dish || "not chosen yet"); }).join("\n");
+    var picks = "Menu " + m.menu + " (" + m.price + " nett, 10 guests)\n" + m.cats.map(function (x) { return x.n + " " + x.cat + ": " + (x.dish || "not chosen yet"); }).join("\n") + (m.notes ? "\nDietary notes: " + m.notes : "");
     if (!bot && window.WMLog) WMLog("Buffet menu PDF", {
       "Name": c.name, "Email": c.email, "Phone / WhatsApp": c.phone, "Charter date": c.date, "Guests": c.guests, "Buffet menu": picks
     });
@@ -288,7 +347,7 @@
     });
   });
   dl.querySelector(".bdl__again").addEventListener("click", function () { if (lastPdf) save(lastPdf.blob, lastPdf.name); });
-  pdfBtn.addEventListener("click", openDl);
+  pdfBtn.addEventListener("click", function () { openRev("pdf"); });
   setPicking(Object.keys(saved).some(function (k) { return saved[k] && Object.keys(saved[k]).length; }));
 
   /* ---- Tiny one-page PDF writer: built-in Helvetica (WinAnsi), plus the Unbounded ExtraBold outlines
@@ -412,7 +471,8 @@
     textR(R, y, got + " of " + m.cats.length + " chosen", 8.5, false, muted);
     y -= 12;
     var dx = L + 178, dw = R - dx, rows = m.cats.map(function (c) { return c.dish ? wrap(c.dish, 11.5, dw) : ["Not chosen yet"]; });
-    var foot = 128, need = rows.reduce(function (a, r) { return a + r.length * 14; }, 0), room = y - foot - 34;
+    var notesL = m.notes ? wrap("Dietary notes: " + m.notes, 9, R - L, true).slice(0, 3) : [];
+    var foot = 128, need = rows.reduce(function (a, r) { return a + r.length * 14; }, 0), room = y - foot - 34 - notesL.length * 12;
     var pad = Math.max(8, Math.min(22, (room - need) / m.cats.length));
     m.cats.forEach(function (c, i) {
       var lines = rows[i], rh = lines.length * 14 + pad - 4, mid = y - rh / 2 - 1;
@@ -427,7 +487,9 @@
     function circ(x, yy, r) { var k = r * 0.5523; return [x + r, yy, "m", x + r, yy + k, x + k, yy + r, x, yy + r, "c", x - k, yy + r, x - r, yy + k, x - r, yy, "c", x - r, yy - k, x - k, yy - r, x, yy - r, "c", x + k, yy - r, x + r, yy - k, x + r, yy, "c"].join(" "); }
     ops.push(rgb(rule) + " RG 0.6 w " + L + " " + y + " m " + R + " " + y + " l S");
     y -= 18;
-    text(L, y, "Please order at least 3 days before your charter. Many dishes can be made vegetarian or vegan, just ask.", 8.5, false, muted);
+    notesL.forEach(function (ln) { text(L, y, ln, 9, true, navy); y -= 12; });
+    if (notesL.length) y -= 4;
+    text(L, y, "Please order at least 3 days before your charter. Halal-certified. Dishes marked vegetarian or vegan are adapted by our caterer.", 8.5, false, muted);
 
     /* footer */
     wave(104, 5, -1);
