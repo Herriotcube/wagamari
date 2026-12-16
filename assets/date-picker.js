@@ -45,7 +45,7 @@
   }
   // "full" (no departure time free), "some" (some taken) or "" for a day
   function dayState(d, busy, plan) {
-    var now = new Date(), cands = plan.starts.filter(function (h) { return at(d, h) > now; });
+    var soon = new Date(Date.now() + 36e5), cands = plan.starts.filter(function (h) { return at(d, h) > soon; }); // 1 hour's notice
     if (!cands.length) return "";
     var free = cands.filter(function (h) { var a = at(d, h), z = at(d, h + plan.hours); return !busy.some(function (b) { return b[0] < z && b[1] > a; }); });
     if (!free.length) return "full";

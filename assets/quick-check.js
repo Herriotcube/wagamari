@@ -39,7 +39,7 @@
       dv.textContent = d ? short(d) : LABEL;
       el.classList.remove("has-out"); out.innerHTML = "";
       if (!d) return;
-      var now = new Date(), cands = STARTS.filter(function (h) { return sgt(d, h) > now; });
+      var soon = new Date(Date.now() + 36e5), cands = STARTS.filter(function (h) { return sgt(d, h) > soon; }); // 1 hour's notice: hide times starting within the hour
       if (!cands.length) { prefill(d, null); return; }
       el.classList.add("has-out"); out.innerHTML = '<p class="qc__msg qc__wait">Checking the calendar…</p>';
       fetch("https://www.googleapis.com/calendar/v3/freeBusy?key=" + encodeURIComponent(GCAL_KEY), {
