@@ -28,8 +28,15 @@
     [/faq|question/, "/faq.html"],
     [/getting|direction|find-us|location|marina/, "/getting-here.html"],
     [/paynow|payment|pay/, "/paynow.html"],
-    [/terms|condition/, "/terms.html"],
     [/privacy/, "/privacy.html"],
+    [/refund|cancel/, "/terms.html#t6"],
+    [/terms|condition|polic|shipping/, "/terms.html"],
+    [/half-?day|4-?hour|4-?hr/, "/charter-half-day.html"],
+    [/full-?day|8-?hour|8-?hr|island-?hop/, "/charter-full-day.html"],
+    [/sunset|skyline/, "/charter-sunset.html"],
+    [/overnight|sleepover/, "/charter-overnight.html"],
+    [/romantic|propos|wedding|anniversar|honeymoon|valentine/, "/romantic-charters.html"],
+    [/larger|large-group|big-group/, "/larger-groups-charters.html"],
     [/camp|teen|kid/, "/teens-camps.html"],
     [/celebrat|corporate|birthday|party|team|event/, "/celebrations-charters.html"],
     [/island/, "/#islands"],
@@ -37,7 +44,7 @@
     [/rate|price|charter|product|collection/, "/#charters"]
   ];
   for (var i = 0; i < map.length; i++) if (map[i][0].test(p)) { location.replace(map[i][1]); return; }
-  if (/^\/(pages|collections|products|blogs|cart|account)/.test(p)) location.replace("/");
+  if (/^\/(pages|collections|products|blogs|cart|account|policies|search)/.test(p)) location.replace("/");
 })();
 </script>
 <style>
