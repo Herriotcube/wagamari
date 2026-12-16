@@ -77,7 +77,8 @@
   bar.querySelector(".bpick__info").insertBefore(xBtn, bar.querySelector(".bpick__bar"));
   var starts = panels.map(function (p) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "bstart"; b.textContent = "Start my selection";
+    b.type = "button"; b.className = "bstart";
+    b.innerHTML = '<span class="bstart__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15h18M5 15a7 7 0 0 1 14 0M12 8V6.5M10.5 6.5h3M2.5 18h19"/></svg></span><span>Create your own buffet now!</span><svg class="bstart__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     (p.querySelector(".bkey") || p.querySelector(".bpanel__head")).appendChild(b);
     b.addEventListener("click", function () {
       setPicking(true);

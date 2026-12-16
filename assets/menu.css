@@ -314,9 +314,16 @@ input.pick:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; 
 /* Picking starts with "Start my selection"; until then no ticks and no sticky bar */
 .mbuf:not(.is-picking) input.pick { display: none; }
 .mbuf:not(.is-picking) .bcat li.is-pickable { cursor: default; }
-.bstart { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 22px; border: 0; border-radius: 999px; background: var(--pink); color: var(--on-pink, #fff); font: 800 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; transition: transform .2s; }
-.bstart::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; box-shadow: inset 0 0 0 2.5px var(--pink), inset 0 0 0 8px currentColor; }
-.bstart:hover, .bstart:focus-visible { transform: translateY(-2px); }
+.bstart { position: relative; display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 24px 10px 10px; border: 0; border-radius: 999px; background: var(--navy); color: var(--white); font: 800 15px/1.2 var(--display); text-transform: uppercase; letter-spacing: .03em; text-align: left; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(20, 35, 58, .55); transition: transform .25s var(--ease), box-shadow .25s; }
+.bstart__i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--cta, var(--pink)); }
+.bstart__i svg { width: 24px; height: 24px; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bstart__arr { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.bstart::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta, var(--pink)) 70%, transparent); animation: bstart-pulse 2.4s ease-out infinite; pointer-events: none; }
+@keyframes bstart-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta, var(--pink)) 70%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+@media (prefers-reduced-motion: reduce) { .bstart::after { animation: none; } }
+.bstart:hover, .bstart:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(20, 35, 58, .65); }
+.bstart:hover .bstart__arr { transform: translateX(4px); }
+@media (max-width: 560px) { .bstart { display: flex; width: 100%; font-size: 14px; padding-right: 18px; } .bstart > span:nth-child(2) { flex: 1; } }
 .is-picking .bstart { display: none; }
 .bpick__x { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 10px; padding: 0; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 50%; background: none; color: var(--white); font: 400 18px/1 var(--body); vertical-align: middle; cursor: pointer; }
 .bpick__x:hover, .bpick__x:focus-visible { background: rgba(255, 255, 255, .14); border-color: var(--white); }
