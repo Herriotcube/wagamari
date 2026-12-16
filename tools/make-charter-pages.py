@@ -333,6 +333,25 @@ def page(pkg, head, foot, waves):
             "availability": "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {"@type": "Organization", "name": "Waga Mari Yacht Charters Pte Ltd"},
+            # A charter is a service: nothing is shipped (matches "free delivery" in Merchant Center)
+            "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "SGD"},
+                "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "SG"},
+                "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                    "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                },
+            },
+            # Nothing to return; cancellations follow the refund table in terms.html section 6
+            # (matches "no returns" in Merchant Center)
+            "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "SG",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "merchantReturnLink": f"{SITE}/terms.html#t6",
+            },
         },
     }
     meta = (
