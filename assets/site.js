@@ -799,14 +799,14 @@
   var got = sel.cats.filter(function (c) { return c.dish; }).length;
   var text = "Menu " + sel.menu + " (" + sel.price + " nett, 10 guests)\n" + sel.cats.map(function (c) {
     return c.n + " " + c.cat + ": " + (c.dish || "not chosen yet");
-  }).join("\n");
+  }).join("\n") + (sel.notes ? "\nDietary notes: " + sel.notes : "");
   var menuPage = "menu.html";
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
   var wrap = document.createElement("div");
   wrap.className = "fbuf";
   wrap.innerHTML = '<input type="hidden" name="buffet">' +
     '<div class="fbuf__head"><b>Your buffet: Menu ' + esc(sel.menu) + '</b><span>' + esc(sel.price) + ' · ' + got + ' of ' + sel.cats.length + ' dishes chosen</span></div>' +
-    '<ul>' + sel.cats.map(function (c) { return '<li><em>' + esc(c.cat) + '</em><span' + (c.dish ? '' : ' class="no"') + '>' + esc(c.dish || "Not chosen yet") + '</span></li>'; }).join("") + '</ul>' +
+    '<ul>' + sel.cats.map(function (c) { return '<li><em>' + esc(c.cat) + '</em><span' + (c.dish ? '' : ' class="no"') + '>' + esc(c.dish || "Not chosen yet") + '</span></li>'; }).join("") + (sel.notes ? '<li><em>Dietary notes</em><span>' + esc(sel.notes) + '</span></li>' : '') + '</ul>' +
     '<div class="fbuf__act"><a href="' + menuPage + '#buffet">Change my picks</a><button type="button">Remove</button></div>';
   var hidden = wrap.querySelector("input");
   hidden.value = text;
