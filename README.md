@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies.
 - `paynow.html`: PayNow payment page (QR in `assets/paynow-qr.png`)
 - `terms.html`: Terms of Service (rewritten from the General Terms and Conditions v1.0, 2021)
 - `privacy.html`: Privacy Policy (Singapore PDPA)
+- `pages/`, `products/`, `collections/`, `policies/`: forwarding pages for old Shopify addresses, built by `tools/make-redirects.py`
 
 ## Hosting
 Deploy the repository root as a static site on Netlify, Vercel, Cloudflare Pages or GitHub Pages. No build command; publish directory is `/`.
