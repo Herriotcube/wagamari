@@ -26,12 +26,20 @@ INCLUDED = [
     "Two JBL PartyBox speakers, free wifi and free corkage",
 ]
 
+# seo_title / seo_desc: what Google shows in search results. Keep titles to about
+# 60 characters and descriptions to about 155, or they get cut off. "name" and
+# "desc" are the longer Google Shopping versions.
+# card: (name, length) on the "More charters" cards. related: the four shown.
 # price: the fixed price Google shows (SGD). None = no page yet.
 # Full day S$1,900 and overnight S$3,600 set by Herriot 2026-12-13.
 PACKAGES = [
     {
         "id": "WM-HALF-DAY",
         "slug": "charter-half-day",
+        "seo_title": "Half-day Catamaran Charter Singapore · Waga Mari",
+        "seo_desc": "Private 4-hour catamaran charter in Singapore with captain and crew. Sail from Sentosa Cove to the Southern Islands, swim, paddle and BBQ. From S$1,059.",
+        "card": ("Half-day escape", "4 hours"),
+        "related": ["charter-sunset", "charter-full-day", "charter-overnight", "celebrations-charters"],
         "og": "assets/img/og-half-day.jpg?v=2",
         "enquiry": "Half-day (4 hours)",
         "name": "Half-day Private Catamaran Charter, Singapore",
@@ -54,6 +62,10 @@ PACKAGES = [
     {
         "id": "WM-SUNSET",
         "slug": "charter-sunset",
+        "seo_title": "Sunset & Skyline Yacht Charter Singapore · Waga Mari",
+        "seo_desc": "Private 4-hour sunset cruise on a sailing catamaran in Singapore. Anchor off the Southern Islands, then see the Marina Bay skyline at night. From S$1,059.",
+        "card": ("Sunset & skyline", "Evening · 4 hours"),
+        "related": ["romantic-charters", "charter-overnight", "charter-half-day", "celebrations-charters"],
         "og": "assets/img/og-sunset.jpg?v=2",
         "enquiry": "Sunset & skyline",
         "name": "Sunset & Skyline Private Yacht Charter, Singapore",
@@ -76,6 +88,10 @@ PACKAGES = [
     {
         "id": "WM-FULL-DAY",
         "slug": "charter-full-day",
+        "seo_title": "Full-day Island Hopping Yacht Charter Singapore · Waga Mari",
+        "seo_desc": "Private 8-hour catamaran charter around Lazarus, St John's and Kusu islands, with captain, crew, water toys and lunch at anchor. From S$1,900.",
+        "card": ("Full-day island hopping", "8 hours"),
+        "related": ["charter-half-day", "charter-overnight", "charter-sunset", "larger-groups-charters"],
         "og": "assets/img/og-full-day.jpg?v=2",
         "enquiry": "Full day",
         "name": "Full-day Island Hopping Private Catamaran Charter, Singapore",
@@ -99,6 +115,10 @@ PACKAGES = [
     {
         "id": "WM-OVERNIGHT",
         "slug": "charter-overnight",
+        "seo_title": "Overnight Yacht Charter Singapore · Waga Mari",
+        "seo_desc": "Sleep on board a private catamaran in Singapore: 4 pm to 10 am, three ensuite cabins, BBQ dinner and breakfast included. S$3,600 for up to 6 guests.",
+        "card": ("Overnight at anchor", "4 pm – 10 am"),
+        "related": ["romantic-charters", "charter-sunset", "charter-full-day", "charter-half-day"],
         "og": "assets/img/og-overnight.jpg?v=3",
         "enquiry": "Overnight",
         "name": "Overnight Private Catamaran Charter, Singapore",
@@ -127,6 +147,10 @@ PACKAGES = [
     {
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
+        "seo_title": "Yacht Proposals & Weddings in Singapore · Waga Mari",
+        "seo_desc": "Propose, marry or celebrate an anniversary on a private catamaran in Singapore. Sail from Sentosa Cove, tailored to you, from S$1,059 for four hours.",
+        "card": ("Romantic voyages", "Tailored"),
+        "related": ["charter-sunset", "charter-overnight", "celebrations-charters", "charter-half-day"],
         "og": "assets/img/og-romantic.jpg?v=3",
         "enquiry": "Romantic voyages",
         "feed_image": "assets/img/romantic-proposal-product.jpg?v=2",  # crop without the sail lettering
@@ -157,6 +181,10 @@ PACKAGES = [
     {
         "id": "WM-CELEBRATIONS",
         "slug": "celebrations-charters",
+        "seo_title": "Birthday & Corporate Yacht Charter Singapore · Waga Mari",
+        "seo_desc": "Private catamaran for birthdays, team days, client hosting and family reunions in Singapore. Up to 28 guests, from S$1,059 for four hours on weekdays.",
+        "card": ("Celebrations & corporate", "Up to 28 guests"),
+        "related": ["larger-groups-charters", "charter-sunset", "charter-full-day", "charter-half-day"],
         "og": "assets/img/og-celebrations.jpg?v=1",
         "enquiry": "Celebration or corporate",
         "name": "Celebrations & Corporate Private Yacht Charters, Singapore",
@@ -192,6 +220,10 @@ PACKAGES = [
     {
         "id": "WM-LARGER-GROUPS",
         "slug": "larger-groups-charters",
+        "seo_title": "Large Group Yacht Charter Singapore · Waga Mari",
+        "seo_desc": "Too many guests for one boat? Charter two or more yachts in Singapore, joined at anchor and catered throughout. For corporate events, teams and schools.",
+        "card": ("Larger groups", "Two or more yachts"),
+        "related": ["celebrations-charters", "charter-full-day", "charter-sunset", "teens-camps"],
         "og": "assets/img/og-larger-groups.jpg?v=3",
         "enquiry": "Larger groups (two or more yachts)",
         "price": 3958,  # feed/JSON-LD from price: weekday 4h, 28 guests on Waga Mari + 5 on a second yacht (Herriot 2026-12-15)
@@ -233,6 +265,10 @@ PACKAGES = [
     {
         "id": "WM-TEENS-CAMPS",
         "slug": "teens-camps",
+        "seo_title": "Teen Sailing Holiday Camps Singapore · Waga Mari",
+        "seo_desc": "5-day school holiday camps on a sailing catamaran in Singapore for ages 9 to 15. Swimming, paddleboarding and raft building. S$875 with lunch included.",
+        "card": ("Charters 4 Teens camps", "Ages 9 to 15 · 5 days"),
+        "related": ["charter-full-day", "charter-half-day", "celebrations-charters", "larger-groups-charters"],
         "og": "assets/img/og-teens-camps.jpg?v=1",
         "enquiry": "Charters 4 Teens camp",
         "product_type": "Experiences &gt; Holiday camps &gt; Singapore",
@@ -310,11 +346,23 @@ def money(p):
     return f"S${p:,.2f}".replace(".00", "")
 
 
+def more_card(p):
+    name, length = p["card"]
+    price = p.get("price_text") or money(p["price"])
+    if p["slug"] == "teens-camps":
+        price += " per child"
+    elif len(p["rates"]) > 1 and not p.get("price_text"):
+        price = "From " + price
+    return (f'<a class="pkg__mcard" href="{p["slug"]}.html">'
+            f'<img loading="lazy" src="{p["image"]}" alt="" style="object-position:{p["pos"]}">'
+            f'<span class="pkg__mtx"><strong>{html.escape(name)}</strong><span>{length}</span><b>{price}</b></span></a>')
+
+
 def page(pkg, head, foot, waves):
     url = f"{SITE}/{pkg['slug']}.html"
     img = f"{SITE}/{pkg.get('feed_image', pkg['image'])}"
     price = pkg.get("price_text") or money(pkg["price"])
-    title = f"{pkg['name']} · Waga Mari"
+    title = pkg["seo_title"]
     ld = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -358,7 +406,7 @@ def page(pkg, head, foot, waves):
         f'<title>{html.escape(title)}</title>\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<meta name="claude:viewport-fit-sides" content="cover">\n'
-        f'<meta name="description" content="{html.escape(pkg["desc"])}">\n'
+        f'<meta name="description" content="{html.escape(pkg["seo_desc"])}">\n'
         '<meta property="og:type" content="product">\n'
         '<meta property="og:site_name" content="Waga Mari Yacht Charters">\n'
         f'<meta property="og:title" content="{html.escape(title)}">\n'
@@ -376,7 +424,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=24">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=25">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -461,6 +509,8 @@ def page(pkg, head, foot, waves):
     <div class="pkg__food">{food}</div>
     <p class="pkg__small">{food_note} <a href="menu.html">See the full menu</a>.</p>
   </div>"""
+    by_slug = {p["slug"]: p for p in PACKAGES}
+    more = "".join(more_card(by_slug[s]) for s in pkg["related"])
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
@@ -490,6 +540,10 @@ def page(pkg, head, foot, waves):
     <h2>Good to know</h2>
     <dl class="pkg__know">{know}</dl>
     <a class="btn btn--pink" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="wrap pkg__sec">
+    <h2>More charters</h2>
+    <div class="pkg__more">{more}</div>
   </div>
 </section>
 </main>
