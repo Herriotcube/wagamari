@@ -214,3 +214,11 @@
 @media (max-width: 960px) { .pkg__more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 440px) { .pkg__more { gap: 12px; } .pkg__mtx { padding: 12px 13px 14px; } .pkg__mtx strong { font-size: 15.5px; } }
 @media (prefers-reduced-motion: reduce) { .pkg__mcard { transition: none; } .pkg__mcard:hover { transform: none; } }
+/* Occasion cards (Romantic and Celebrations pages) */
+.pkg__occ { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0; }
+.pkg__occ .pkg__tile { padding: 26px 24px; }
+.pkg__occ .pkg__tile h3 { margin-bottom: 12px; font-size: 19px; line-height: 1.2; color: var(--navy); }
+.pkg__occ .pkg__tile p { font-size: 16px; }
+.pkg__occ .pkg__tile p + p { margin-top: 12px; }
+.pkg__occ a { color: var(--ocean); font-weight: 700; }
+@media (max-width: 860px) { .pkg__occ { grid-template-columns: 1fr; } }

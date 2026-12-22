@@ -20,6 +20,11 @@ REDIRECTS = {
     "pages/media-feature": "/#captain",
     "pages/holiday-camps": "/teens-camps.html",
     "pages/pricing": "/#rates",
+    "pages/packages": "/#charters",
+    "pages/the-boat": "/#yacht",
+    "pages/waga-mari-summer-camp-sign-up": "/teens-camps.html",
+    "collections/sea-spirits-sunset-cocktail-cruises": "/charter-sunset.html",
+    "collections/all/yacht-charter-singapore": "/#charters",
     "pages/waga-mari-food-menu": "/menu.html",
     "pages/availability": "/#enquire",
     "products/sunset-charter": "/charter-sunset.html",
@@ -28,7 +33,7 @@ REDIRECTS = {
     "pages/contact-us": "/#enquire",
     "pages/faq": "/faq.html",
     "pages/faqs": "/faq.html",
-    "collections/all": "/#charters",
+    "collections/all/index": "/#charters",
     "collections/index": "/#charters",
     "policies/refund-policy": "/terms.html#t6",
     "policies/shipping-policy": "/terms.html",
@@ -56,7 +61,7 @@ def main():
         if dest != "/" and not (ROOT / dest.lstrip("/")).exists():
             raise SystemExit(f"{old}: {dest} does not exist")
         out = ROOT / f"{old}.html"
-        out.parent.mkdir(exist_ok=True)
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(PAGE.format(target=target, canonical=SITE + dest))
     print("wrote", len(REDIRECTS), "forwarding pages")
 

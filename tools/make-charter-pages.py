@@ -147,8 +147,8 @@ PACKAGES = [
     {
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
-        "seo_title": "Yacht Proposals & Weddings in Singapore · Waga Mari",
-        "seo_desc": "Propose, marry or celebrate an anniversary on a private catamaran in Singapore. Sail from Sentosa Cove, tailored to you, from S$1,059 for four hours.",
+        "seo_title": "Yacht Proposal, Wedding & ROM Singapore · Waga Mari",
+        "seo_desc": "Yacht proposals, weddings, ROM ceremonies and anniversaries on a private catamaran in Singapore. Just the two of you or up to 28 guests, from S$1,059.",
         "card": ("Romantic voyages", "Tailored"),
         "related": ["charter-sunset", "charter-overnight", "celebrations-charters", "charter-half-day"],
         "og": "assets/img/og-romantic.jpg?v=3",
@@ -173,6 +173,15 @@ PACKAGES = [
             ("The moment", "Sunset and skyline", "Time it for the sun sinking over the water, or for the city skyline lighting up behind you."),
         ],
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
+        "occasions_title": "Proposals, weddings &amp; anniversaries",
+        "occasions": [
+            ("Yacht proposals", ["We've hosted multiple proposals on board. Ask the question at anchor off the Southern Islands, on the bow nets at sunset, or with the Singapore skyline lighting up behind you.",
+                                 "A yacht proposal starts from S$1,059 for four hours on a weekday, with the whole boat to yourselves. Let us know if it's a surprise, and tell us if you'd like flowers, a photographer or music."]),
+            ("Weddings &amp; ROM on board", ["We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset. There's room for up to 28 guests.",
+                                          "Planning your ROM solemnisation on a yacht? A ceremony away from the Registry of Marriages needs a licensed solemniser, whom you invite yourselves. Please check the requirements for a ceremony on board with the Registry before you book. Wedding and ROM photo shoots are welcome too."]),
+            ("Anniversaries for two", ["A yacht for just the two of you: swim in a quiet lagoon, have dinner at the cockpit table and sail home past the city lights.",
+                                       'The weekday price is the same for two guests as for five. To make a night of it, <a href="charter-overnight.html">sleep on board</a> at anchor in St John\'s Bay.']),
+        ],
         "just_ask": {
             "text": ["We don't organise your event, but we will help you make it happen. Over the years we've built up a list of people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch wherever necessary and make sure it all works on board.",
                      "And we love a challenge. Bring us your craziest ideas."],
@@ -181,8 +190,8 @@ PACKAGES = [
     {
         "id": "WM-CELEBRATIONS",
         "slug": "celebrations-charters",
-        "seo_title": "Birthday & Corporate Yacht Charter Singapore · Waga Mari",
-        "seo_desc": "Private catamaran for birthdays, team days, client hosting and family reunions in Singapore. Up to 28 guests, from S$1,059 for four hours on weekdays.",
+        "seo_title": "Birthday & Corporate Yacht Party Singapore · Waga Mari",
+        "seo_desc": "Host a yacht birthday party, team day or family reunion on a private catamaran in Singapore. Up to 28 guests, from S$1,059, with BBQ and buffet options.",
         "card": ("Celebrations & corporate", "Up to 28 guests"),
         "related": ["larger-groups-charters", "charter-sunset", "charter-full-day", "charter-half-day"],
         "og": "assets/img/og-celebrations.jpg?v=1",
@@ -206,6 +215,15 @@ PACKAGES = [
             ("Family reunions", "Everyone together", "Room for 28 on deck, from grandparents to kids, with life jackets in every size."),
             ("Themed parties", "Dress the part", "Hawaiian shirts, matching outfits, a pink flamingo or two. Bring the theme and the deck makes the backdrop."),
             ("The details", "We'll help you make it happen", "We don't organise your event, but we know people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch and make sure it all works on board."),
+        ],
+        "occasions_title": "Birthday &amp; yacht parties",
+        "occasions": [
+            ("Yacht birthday parties", ["From a first birthday to a sixtieth, you get the whole catamaran: bow nets, a shaded cockpit, an air-conditioned saloon and the sea to jump into.",
+                                       'Bring the cake and we\'ll look after the rest of the table with our <a href="menu.html#bbq">BBQ</a> or a <a href="menu.html#buffet">halal-certified buffet</a>.']),
+            ("Private boat parties", ["Hen and stag parties, farewells, reunions or simply a good excuse. Play your own music on two JBL PartyBox speakers and bring your own drinks with no corkage fee.",
+                                      'Or let us stock the bar with <a href="menu.html#drinks">free-flow drinks</a> and <a href="menu.html#slushies">slushy frozen cocktails</a>.']),
+            ("What a yacht party costs", ["Four hours for 15 guests on a weekday is S$1,859. For 20 guests on a weekend it's S$2,619. Both include captain, crew, fuel, paddleboards, kayak and floating mat.",
+                                         "Food and drinks are extra. For more than 28 guests, we can <a href=\"larger-groups-charters.html\">join two or more yachts together</a>."]),
         ],
         # "Made for the big days" rows: (main photo, alt, object-position, second photo, alt) per plan item (Herriot's picks, 2026-12-15)
         "plan_photos": [
@@ -424,7 +442,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=25">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=26">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -451,6 +469,10 @@ def page(pkg, head, foot, waves):
                 flip = " bd__row--flip" if i % 2 else ""
                 rows.append(f'<article class="bd__row rv{flip}"><div class="bd__ph"><div class="bd__frame"><img class="bd__a" loading="lazy" src="assets/img/{a}" alt="{aa}" style="object-position:{pos}"></div><img class="bd__b" loading="lazy" src="assets/img/{b}" alt="{ba}"></div><div class="bd__txt"><span class="pkg__when">{w}</span><h3>{t}</h3><p>{d}</p></div></article>')
             plan = f'<div class="wrap pkg__sec pkg__sec--bd"><h2>{pkg["plan_title"]}</h2><div class="bd">{"".join(rows)}</div>{"".join(notes)}</div>'
+    occ = ""
+    if pkg.get("occasions"):  # text cards for the occasions people search for
+        cards = "".join(f'<div class="pkg__tile"><h3>{t}</h3>{"".join(f"<p>{x}</p>" for x in paras)}</div>' for t, paras in pkg["occasions"])
+        occ = f'<div class="wrap pkg__sec"><h2>{pkg["occasions_title"]}</h2><div class="pkg__food pkg__occ">{cards}</div></div>'
     ask = ""
     if pkg.get("just_ask"):
         a = pkg["just_ask"]
@@ -472,7 +494,7 @@ def page(pkg, head, foot, waves):
     <ul class="ticks">{incl}</ul>
   </div>"""
     # Romantic page (Herriot): Just ask straight under the prices, then How we can help, then Always included
-    top = "\n  ".join(x for x in ([ask, plan, incl_html] if ask else [incl_html, plan]) if x)
+    top = "\n  ".join(x for x in ([ask, plan, occ, incl_html] if ask else [incl_html, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
