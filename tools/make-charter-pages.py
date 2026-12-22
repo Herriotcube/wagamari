@@ -175,9 +175,9 @@ PACKAGES = [
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
         "occasions_title": "Proposals, weddings &amp; anniversaries",
         "occasions": [
-            ("Yacht proposals", ["Ask the question at anchor off the Southern Islands, on the bow nets at sunset, or with the Singapore skyline lighting up behind you.",
+            ("Yacht proposals", ["We've hosted multiple proposals on board. Ask the question at anchor off the Southern Islands, on the bow nets at sunset, or with the Singapore skyline lighting up behind you.",
                                  "A yacht proposal starts from S$1,059 for four hours on a weekday, with the whole boat to yourselves. Let us know if it's a surprise, and tell us if you'd like flowers, a photographer or music."]),
-            ("Weddings &amp; ROM on board", ["Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset. There's room for up to 28 guests.",
+            ("Weddings &amp; ROM on board", ["We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset. There's room for up to 28 guests.",
                                           "Planning your ROM solemnisation on a yacht? A ceremony away from the Registry of Marriages needs a licensed solemniser, whom you invite yourselves. Please check the requirements for a ceremony on board with the Registry before you book. Wedding and ROM photo shoots are welcome too."]),
             ("Anniversaries for two", ["A yacht for just the two of you: swim in a quiet lagoon, have dinner at the cockpit table and sail home past the city lights.",
                                        'The weekday price is the same for two guests as for five. To make a night of it, <a href="charter-overnight.html">sleep on board</a> at anchor in St John\'s Bay.']),
