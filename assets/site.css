@@ -371,6 +371,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .isle .ph img[src*="island-stjohns"] { object-position: 50% 62%; }
 .isle .ph img[src*="island-sisters"] { object-position: 50% 45%; }
 .isle .ph img[src*="island-sentosa"] { object-position: 62% 45%; }
+.isle .ph img[src*="lagoon-drone-anchor"] { object-position: 25% 65%; }
 @media (max-width: 760px) {
   /* Stacked card: the text takes only the height it needs and the photo gets all the rest,
      so it is never squeezed into a thin strip (and survives enlarged phone text). */
