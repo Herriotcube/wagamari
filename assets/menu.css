@@ -86,6 +86,17 @@
 /* Drinks */
 .mdrinks { background: var(--navy); color: var(--white); }
 .mdrinks .mlead, .mdrinks .mnote { color: rgba(255, 255, 255, .75); }
+/* Group toast photo beside the heading, fading into the navy; tucks in behind the free-flow cards. Small phones: above the heading */
+.mdrinks { --pad: clamp(56px, 8vw, 110px); overflow: clip; }
+.mdrinks__head { position: relative; }
+.mdrinks__txt, .mdrinks .ff { position: relative; z-index: 1; }
+.mdrinks__ph { position: absolute; top: calc(-1 * var(--pad)); right: calc(50% - 50vw); width: 58vw; max-width: none; height: calc(100% + var(--pad) + clamp(30px, 4vw, 52px) + 45px); object-fit: cover; object-position: 50% 60%;
+  -webkit-mask: linear-gradient(90deg, transparent 1%, #000 36%) no-repeat, linear-gradient(#000 62%, transparent) no-repeat; -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 1%, #000 36%) no-repeat, linear-gradient(#000 62%, transparent) no-repeat; mask-composite: intersect; }
+.mdrinks .ff__card:not(.ff__card--main) { background: color-mix(in srgb, var(--navy) 91%, white); }
+@media (min-width: 600px) and (max-width: 860px) { .mdrinks__txt .mlead { max-width: 44vw; } .mdrinks__ph { width: 54vw; object-position: 58% 60%; } }
+@media (max-width: 599px) {
+  .mdrinks__ph { position: static; display: block; width: 100vw; height: auto; aspect-ratio: 4 / 3; margin: calc(-1 * var(--pad)) calc(50% - 50vw) -40px; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+}
 .ff { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-bottom: clamp(40px, 5vw, 64px); }
 .ff__card { border-radius: 26px; padding: clamp(24px, 3vw, 38px); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); display: grid; gap: 10px; align-content: start; }
 .ff__card--main { background: linear-gradient(140deg, var(--turq), color-mix(in srgb, var(--turq) 85%, black)); border-color: transparent; color: var(--navy); }
