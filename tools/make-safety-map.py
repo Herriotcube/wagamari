@@ -68,6 +68,9 @@ def lookout(x, y, turn=0):  # crew member from above, facing the swimmers, binoc
             f'<rect x="7" y="-5.5" width="9" height="4.5" rx="1.5" fill="{NAVY}"/><rect x="7" y="1" width="9" height="4.5" rx="1.5" fill="{NAVY}"/>'
             f'<circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g>')
 
+def towline(d, x, y):  # thin line from the back of the boat to the mat
+    return f'<path d="{d}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="{x}" cy="{y}" r="3" fill="{NAVY}"/>'
+
 def ripples(pts):
     return "".join(f'<path d="M{x} {y}q9 -8 18 0t18 0t18 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".16"/>' for x, y in pts)
 
@@ -84,9 +87,10 @@ wide = [[(417, 91), (520, 20), (800, 10), (800, 170)], [(800, 170), (800, 330), 
     + rope(wide, 11, view(wide, "M389 170L760 -150H900V490H760Z", "url(#v)"))
     + boat(420, 170) + lookout(386, 170)
     + f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
+    + towline("M393 198C440 200 505 232 567 228", 567, 228)
     + swimmer(590, 221, 170) + swimmer(655, 214, 20, "#c79a55") + swimmer(545, 110, 10) + swimmer(590, 124, -14, "#7a4a28") + swimmer(690, 120, 30, "#c79a55") + swimmer(722, 156, 60)
     + '<use href="#tender" x="868" y="151"/><use href="#passing" x="1040" y="70"/>'
-    + num(1, 356, 170) + num(2, 442, 226) + num(3, 908, 122) + num(4, 800, 170)))
+    + num(1, 356, 170) + num(2, 444, 234) + num(3, 908, 122) + num(4, 800, 170)))
 
 tall = [[(101, 175), (0, 240), (20, 400), (170, 400)], [(170, 400), (320, 400), (340, 240), (259, 175)]]
 (OUT / "camps-safety-map-phone.svg").write_text(svg(360, 480,
@@ -94,6 +98,7 @@ tall = [[(101, 175), (0, 240), (20, 400), (170, 400)], [(170, 400), (320, 400), 
     + rope(tall, 9, view(tall, "M180 147L-100 330V420H460V330Z", "url(#vd)"))
     + boat(180, 178, 90) + lookout(180, 144, 90)
     + f'<rect x="150" y="296" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 208 320)"/>'
+    + towline("M206 152C196 190 184 255 204 302", 204, 302)
     + swimmer(180, 322, 170) + swimmer(238, 314, 20, "#c79a55") + swimmer(88, 268, 10) + swimmer(120, 296, -14, "#7a4a28") + swimmer(222, 232, 60) + swimmer(258, 256, 30, "#c79a55")
     + '<use href="#tender" x="262" y="418"/>'
     + num(1, 180, 114) + num(2, 124, 200) + num(3, 240, 437) + num(4, 62, 350)))
