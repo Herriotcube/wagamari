@@ -202,18 +202,23 @@
   }
 
 
+  /* Page position that brings an island card into view while the track is pinned (null when it isn't). */
+  function isleY(card) {
+    if (!islands || !(pinDist > 0) || !track.contains(card)) return null;
+    var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    var p = Math.min(1, Math.max(0, (card.offsetLeft - pad) / pinDist));
+    return islands.getBoundingClientRect().top + window.scrollY + p * pinDist + 2;
+  }
+  window.wmIsleY = isleY; // also used when arriving from another page with #isle-... in the link
+
   /* ---------- Island ticker links scroll the pinned islands track to that card ---------- */
   document.querySelectorAll('a[href^="#isle-"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
       var card = document.getElementById(a.getAttribute("href").slice(1));
       if (!card || !islands) return;
       e.preventDefault();
-      var y;
-      if (pinDist > 0) {
-        var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-        var p = Math.min(1, Math.max(0, (card.offsetLeft - pad) / pinDist));
-        y = islands.getBoundingClientRect().top + window.scrollY + p * pinDist + 2;
-      } else {
+      var y = isleY(card);
+      if (y === null) {
         y = card.getBoundingClientRect().top + window.scrollY - 90;
         card.parentNode.scrollTo && card.parentNode.scrollTo({ left: card.offsetLeft - 20, behavior: "smooth" });
       }
@@ -1089,10 +1094,13 @@
   }
   function pin() {
     if (done) return;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    var y = window.wmIsleY ? window.wmIsleY(el) : null;
+    if (y === null) y = el.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
     if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo({ top: y, behavior: "instant" });
   }
   ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, stop, { capture: true, passive: true }); });
+  // Island cards: the browser jumps again once loaded and lands beside the card, so correct that too.
+  if (/^isle-/.test(id)) window.addEventListener("scroll", pin, { passive: true });
   ro = new ResizeObserver(pin);
   ro.observe(document.body);
   window.addEventListener("load", function () { pin(); clearTimeout(timer); timer = setTimeout(stop, 4000); });
