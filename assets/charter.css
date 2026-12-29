@@ -256,6 +256,7 @@ html:root .safe .turq { color: var(--aqua); }
 .safe__pts li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 50%; background: #fff; color: var(--navy); font: 800 17px/1 var(--body, Figtree), sans-serif; }
 .safe__pts h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.25; color: #fff; }
 .safe__pts p { margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, .82); }
+.safe__pts p strong { font-weight: 700; color: #fff; }
 @media (max-width: 1000px) { .safe__pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .safe__head { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {

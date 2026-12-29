@@ -319,7 +319,7 @@ PACKAGES = [
             "map_alt": "Drawing of the swim area seen from above: the catamaran at anchor, a crew member on lookout at the back, campers in life jackets inside a ring of rope and buoys. The tender sits between them and passing boats",
             "points": [
                 ("Engines off", "Nobody gets in until we're at anchor with the engines off. The tender keeps watch outside the swim area, so other boats stay well clear."),
-                ("A marked swim area", "Floating rope and bright buoys show campers how far they can go and show other boats where to keep out. Life jackets are worn on the water at all times."),
+                ("A marked swim area", "Floating rope and bright buoys show campers how far they can go and show other boats where to keep out. <strong>Life jackets are worn on the water at all times.</strong>"),
                 ("Eyes on the water", "Campers are under constant supervision in the water. Two crew members keep watch, one at the back of the boat and one in the tender. That is their only job until everyone is back on board. Our camp leader is CPR/AED-trained."),
                 ("Everyone counted", "Campers swim in buddy pairs. We count them in and we count them out. The boat doesn't move until every child is accounted for."),
             ],
@@ -466,7 +466,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=33">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=34">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
