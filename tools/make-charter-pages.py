@@ -313,6 +313,17 @@ PACKAGES = [
             ("Raft building", "Design, build and race", "Everyone sketches a raft and works out how to make it float with car tubes, wooden sticks, ropes and a variety of knots, learning the basics of materials, buoyancy and strength. Then they split into teams, build their rafts and race them."),
             ("Off grid", "New friends, no screens", "So busy having fun that they make new friends and forget all about their phones and tablets."),
         ],
+        "safety": {
+            "title": "Safety first",
+            "intro": "Jumping off the boat is the best part of camp, and the part parents ask us about most. This is how we look after your child in the water.",
+            "map_alt": "Drawing of the swim area seen from above: the catamaran at anchor, a crew member on lookout at the back, campers in life jackets inside a ring of rope and buoys, and the tender between them and passing boats",
+            "points": [
+                ("Eyes on the water", "One crew member is on lookout whenever campers are swimming, and that is their only job until everyone is back on board. Our camp leader is CPR/AED-trained."),
+                ("Everyone counted", "Campers swim in buddy pairs. We count them in, count them out, and the boat doesn't move until every child is accounted for."),
+                ("Engines off", "Nobody gets in until we're at anchor with the engines off. The tender keeps watch outside the swim area, so other boats stay well clear."),
+                ("A marked swim area", "Floating rope and bright buoys show campers how far they can go, and show other boats where to keep out. Life jackets are worn on the water."),
+            ],
+        },
         "splits": [
             ("assets/img/camps-captain-helm.jpg", "Captain Martijn at the helm with a laughing camper beside him", "How it started",
              ["Captain Martijn Piket came up with Charters 4 Teens in early 2021, after seeing how much children loved the water on charters during the Covid-19 pandemic.",
@@ -453,7 +464,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=30">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=31">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -505,7 +516,16 @@ def page(pkg, head, foot, waves):
     <ul class="ticks">{incl}</ul>
   </div>"""
     # Romantic page (Herriot): Just ask straight under the prices, then How we can help, then Always included
-    top = "\n  ".join(x for x in ([ask, plan, occ, incl_html] if ask else [incl_html, plan, occ]) if x)
+    safety = ""
+    if pkg.get("safety"):  # navy panel: swim-area map (tools/make-safety-map.py) with numbered points
+        sf = pkg["safety"]
+        pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
+        safety = f"""<div class="wrap pkg__sec"><div class="safe">
+    <div class="safe__head"><h2>{sf["title"]}</h2><p>{sf["intro"]}</p></div>
+    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="480"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <ol class="safe__pts">{pts}</ol>
+  </div></div>"""
+    top = "\n  ".join(x for x in ([ask, plan, occ, incl_html] if ask else [incl_html, safety, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
