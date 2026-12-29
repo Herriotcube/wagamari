@@ -314,7 +314,7 @@ PACKAGES = [
             ("Off grid", "New friends, no screens", "So busy having fun that they make new friends and forget all about their phones and tablets."),
         ],
         "safety": {
-            "title": "Safety first",
+            "title": "Safety first,<br>always",
             "intro": "Jumping off the boat is the best part of camp, and the part parents ask us about most. This is how we look after your child in the water.",
             "map_alt": "Drawing of the swim area seen from above: the catamaran at anchor, a crew member on lookout at the back, campers in life jackets inside a ring of rope and buoys, and the tender between them and passing boats",
             "points": [
