@@ -1084,8 +1084,13 @@
 (function () {
   var id = decodeURIComponent(location.hash.slice(1));
   if (!id || !window.ResizeObserver) return;
-  var el = document.getElementById(id);
+  var el = document.getElementById(id), gap = null;
   if (!el) return;
+  // With a date picked on another page (?qd=, quick-check.js) hold the form itself, not the section heading above it
+  if (id === "enquire" && /[?&]qd=/.test(location.search)) {
+    var f = document.getElementById("enquiry-form"), hdr = document.querySelector(".site-header");
+    if (f) { el = f; gap = (hdr ? hdr.offsetHeight : 76) + 16; }
+  }
   var done = false, ro, timer;
   function stop() {
     if (done) return; done = true;
@@ -1095,7 +1100,7 @@
   function pin() {
     if (done) return;
     var y = window.wmIsleY ? window.wmIsleY(el) : null;
-    if (y === null) y = el.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    if (y === null) y = el.getBoundingClientRect().top + window.pageYOffset - (gap !== null ? gap : parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
     if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo({ top: y, behavior: "instant" });
   }
   ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, stop, { capture: true, passive: true }); });
