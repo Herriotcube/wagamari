@@ -303,7 +303,7 @@ PACKAGES = [
         "alt": "A smiling girl at the wheel of the catamaran, with the sea behind her",
         "pos": "50% 40%",
         "facts": [("Works out at", "S$175 per day"), ("When", "April, June, July and August"),
-                  ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15, able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina"), ("Led by", "CPR/AED-trained camp leader")],
+                  ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina"), ("Led by", "CPR/AED-trained camp leader")],
         "plan_title": "What they get up to",
         "plan": [
             ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, kayaking, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
