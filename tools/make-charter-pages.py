@@ -375,6 +375,8 @@ GOOD_TO_KNOW = [
 ]
 
 
+# Lifebuoy beside the "Safety first" heading
+LIFEBUOY = '<svg class="safe__buoy" viewBox="-90 -90 180 180" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8"><circle cx="-62" cy="-62" r="12"/><circle cx="-62" cy="62" r="12"/><circle cx="62" cy="-62" r="12"/><circle cx="62" cy="62" r="12"/></g><circle r="86" fill="var(--navy)"/><path fill="currentColor" fill-rule="evenodd" d="M89 0A89 89 0 1 1 -89 0A89 89 0 1 1 89 0ZM39 0A39 39 0 1 0 -39 0A39 39 0 1 0 39 0ZM75.1 24.4A79 79 0 0 1 24.4 75.1L16.2 44.6A47.5 47.5 0 0 0 44.6 16.2ZM-24.4 75.1A79 79 0 0 1 -75.1 24.4L-44.6 16.2A47.5 47.5 0 0 0 -16.2 44.6ZM-75.1 -24.4A79 79 0 0 1 -24.4 -75.1L-16.2 -44.6A47.5 47.5 0 0 0 -44.6 -16.2ZM24.4 -75.1A79 79 0 0 1 75.1 -24.4L44.6 -16.2A47.5 47.5 0 0 0 16.2 -44.6Z"/></svg>'
 # Icons for the highlighted safety box ("trust"): .h is the filled shape, .p the navy detail lines
 TRUST_ICONS = {
     "cpr": '<path class="h" d="M12 21C5.5 16.2 2.5 12.6 2.5 8.7A5.2 5.2 0 0 1 12 5.8a5.2 5.2 0 0 1 9.5 2.9c0 3.9-3 7.5-9.5 12.3Z"/><path class="p" d="M5.5 12h3.7l1.6-3.2 2.6 5.8 1.5-2.6h3.6"/>',
@@ -464,7 +466,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=31">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=32">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -521,7 +523,7 @@ def page(pkg, head, foot, waves):
         sf = pkg["safety"]
         pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
         safety = f"""<div class="wrap pkg__sec"><div class="safe">
-    <div class="safe__head"><h2>{sf["title"]}</h2><p>{sf["intro"]}</p></div>
+    <div class="safe__head"><h2>{LIFEBUOY}<span>{sf["title"]}</span></h2><p>{sf["intro"]}</p></div>
     <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="480"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
     <ol class="safe__pts">{pts}</ol>
   </div></div>"""
