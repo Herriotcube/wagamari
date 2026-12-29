@@ -61,8 +61,12 @@ def num(n, x, y):
     return (f'<circle cx="{x}" cy="{y}" r="18" fill="#fff" stroke="{NAVY}" stroke-width="3"/><text x="{x}" y="{y+6.5}" text-anchor="middle" '
             f'font-family="Figtree,Arial,Helvetica,sans-serif" font-weight="800" font-size="19" fill="{NAVY}">{n}</text>')
 
-def lookout(x, y):
-    return f'<circle cx="{x}" cy="{y}" r="11" fill="{SKY}" stroke="{NAVY}" stroke-width="2.5"/><circle cx="{x}" cy="{y}" r="5.5" fill="{NAVY}"/>'
+def lookout(x, y, turn=0):  # crew member from above, facing the swimmers, binoculars up
+    return (f'<g transform="translate({x} {y}) rotate({turn}) scale(1.15)"><ellipse cx="-1" cy="1.5" rx="10" ry="16" fill="{NAVY}" opacity=".25"/>'
+            f'<path d="M0 -12L11 -5M0 12L11 5" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
+            f'<rect x="-7" y="-15" width="13" height="30" rx="6.5" fill="{SKY}" stroke="{NAVY}" stroke-width="1.5"/>'
+            f'<rect x="7" y="-5.5" width="9" height="4.5" rx="1.5" fill="{NAVY}"/><rect x="7" y="1" width="9" height="4.5" rx="1.5" fill="{NAVY}"/>'
+            f'<circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g>')
 
 def ripples(pts):
     return "".join(f'<path d="M{x} {y}q9 -8 18 0t18 0t18 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".16"/>' for x, y in pts)
@@ -78,18 +82,18 @@ wide = [[(417, 91), (520, 20), (800, 10), (800, 170)], [(800, 170), (800, 330), 
     ripples([(40, 50), (30, 290), (250, 40), (330, 312), (860, 60), (850, 300), (1000, 290), (930, 200)])
     + '<path d="M112 170H28" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>'
     + rope(wide, 11, view(wide, "M389 170L760 -150H900V490H760Z", "url(#v)"))
-    + boat(420, 170) + lookout(389, 170)
+    + boat(420, 170) + lookout(386, 170)
     + f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
     + swimmer(590, 221, 170) + swimmer(655, 214, 20, "#c79a55") + swimmer(545, 110, 10) + swimmer(590, 124, -14, "#7a4a28") + swimmer(690, 120, 30, "#c79a55") + swimmer(722, 156, 60)
     + '<use href="#tender" x="868" y="151"/><use href="#passing" x="1040" y="70"/>'
-    + num(1, 428, 170) + num(2, 442, 226) + num(3, 908, 122) + num(4, 800, 170)))
+    + num(1, 356, 170) + num(2, 442, 226) + num(3, 908, 122) + num(4, 800, 170)))
 
 tall = [[(101, 175), (0, 240), (20, 400), (170, 400)], [(170, 400), (320, 400), (340, 240), (259, 175)]]
 (OUT / "camps-safety-map-phone.svg").write_text(svg(360, 480,
     ripples([(14, 60), (290, 90), (20, 440), (200, 456)])
     + rope(tall, 9, view(tall, "M180 147L-100 330V420H460V330Z", "url(#vd)"))
-    + boat(180, 178, 90) + lookout(180, 147)
+    + boat(180, 178, 90) + lookout(180, 144, 90)
     + f'<rect x="150" y="296" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 208 320)"/>'
     + swimmer(180, 322, 170) + swimmer(238, 314, 20, "#c79a55") + swimmer(88, 268, 10) + swimmer(120, 296, -14, "#7a4a28") + swimmer(222, 232, 60) + swimmer(258, 256, 30, "#c79a55")
     + '<use href="#tender" x="262" y="418"/>'
-    + num(1, 180, 186) + num(2, 124, 200) + num(3, 240, 437) + num(4, 62, 350)))
+    + num(1, 180, 114) + num(2, 124, 200) + num(3, 240, 437) + num(4, 62, 350)))
