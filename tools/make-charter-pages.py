@@ -304,7 +304,7 @@ PACKAGES = [
         "pos": "50% 40%",
         "facts": [("Works out at", "S$175 per day"), ("When", "April, June, July and August"),
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
-        "trust": ("CPR/AED-trained camp leader", "Life jackets for everyone, and the tender in the water at anchor"),
+        "trust": [("cpr", "CPR/AED-trained camp leader"), ("jacket", "Life jackets for everyone")],
         "plan_title": "What they get up to",
         "plan": [
             ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, kayaking, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
@@ -362,6 +362,13 @@ GOOD_TO_KNOW = [
     ("Bring your own", "Food and drinks are welcome, with no corkage fee. Please keep red wine to the saloon and cockpit table."),
     ("Payment", 'PayNow or bank transfer, or card for an additional 3% fee. See our <a href="faq.html">FAQs</a> and <a href="terms.html">terms</a> for cancellations.'),
 ]
+
+
+# Icons for the highlighted safety box ("trust"): .h is the filled shape, .p the navy detail lines
+TRUST_ICONS = {
+    "cpr": '<path class="h" d="M12 21C5.5 16.2 2.5 12.6 2.5 8.7A5.2 5.2 0 0 1 12 5.8a5.2 5.2 0 0 1 9.5 2.9c0 3.9-3 7.5-9.5 12.3Z"/><path class="p" d="M5.5 12h3.7l1.6-3.2 2.6 5.8 1.5-2.6h3.6"/>',
+    "jacket": '<path class="h" d="M6.6 2.5h2.6c.2 2.6 1.2 4.6 2.8 6 1.6-1.4 2.6-3.4 2.8-6h2.6c.6 0 1 .4 1 1 0 2.7.5 4.6 2 6.2.3.3.4.6.4 1V20a1.5 1.5 0 0 1-1.5 1.5H4.7A1.5 1.5 0 0 1 3.2 20v-9.3c0-.4.1-.7.4-1 1.5-1.6 2-3.5 2-6.2 0-.6.4-1 1-1Z"/><path class="p" d="M12 8.5v13M3.2 13h17.6M3.2 17.3h17.6"/><path class="b" d="M10.3 11.8h3.4v2.4h-3.4ZM10.3 16.1h3.4v2.4h-3.4Z"/>',
+}
 
 
 def money(p):
@@ -446,7 +453,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=29">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=30">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -529,9 +536,8 @@ def page(pkg, head, foot, waves):
         rates = '<ul class="pkg__rates">' + "".join(f"<li><span>{d}</span><strong>{p}</strong><small>{n}</small></li>" for d, p, n in pkg["rates"]) + "</ul>"
     trust = ""
     if pkg.get("trust"):  # highlighted safety note above the facts
-        t, d = pkg["trust"]
-        trust = ('<div class="pkg__trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h" d="M12 21C5.5 16.2 2.5 12.6 2.5 8.7A5.2 5.2 0 0 1 12 5.8a5.2 5.2 0 0 1 9.5 2.9c0 3.9-3 7.5-9.5 12.3Z"/><path class="p" d="M5.500 12h3.700l1.600-3.200 2.600 5.800 1.500-2.600h3.600"/></svg>'
-                 f'<p><strong>{t}</strong><span>{d}</span></p></div>')
+        items = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{TRUST_ICONS[i]}</svg><strong>{t}</strong></li>' for i, t in pkg["trust"])
+        trust = f'<ul class="pkg__trust">{items}</ul>'
     label = pkg.get("label") or ("Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}")
     cta = pkg.get("cta", "Check dates and enquire")
     small = pkg.get("small", 'Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.')
