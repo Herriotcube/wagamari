@@ -10,7 +10,9 @@
 .pkg__facts li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .pkg__facts span { color: var(--muted); }
 .pkg__facts strong { text-align: right; }
-.pkg__card .btn { margin: 8px 0 18px; }
+/* The blue enquiry buttons sit centred in the price card and under Good to know */
+.pkg__card .btn, .pkg__know + .btn { display: flex; width: fit-content; margin-inline: auto; }
+.pkg__card .btn { margin-block: 8px 18px; }
 .pkg__small { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; }
 .pkg__incl { margin-top: clamp(40px, 6vw, 70px); }
 .pkg__incl h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 900; text-transform: uppercase; margin-bottom: 18px; }
