@@ -303,7 +303,8 @@ PACKAGES = [
         "alt": "A smiling girl at the wheel of the catamaran, with the sea behind her",
         "pos": "50% 40%",
         "facts": [("Works out at", "S$175 per day"), ("When", "April, June, July and August"),
-                  ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina"), ("Led by", "CPR/AED-trained camp leader")],
+                  ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
+        "trust": ("CPR/AED-trained camp leader", "Life jackets for everyone, and the tender in the water at anchor"),
         "plan_title": "What they get up to",
         "plan": [
             ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, kayaking, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
@@ -445,7 +446,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=28">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=29">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -526,6 +527,11 @@ def page(pkg, head, foot, waves):
     rates = ""
     if len(pkg["rates"]) > 1:
         rates = '<ul class="pkg__rates">' + "".join(f"<li><span>{d}</span><strong>{p}</strong><small>{n}</small></li>" for d, p, n in pkg["rates"]) + "</ul>"
+    trust = ""
+    if pkg.get("trust"):  # highlighted safety note above the facts
+        t, d = pkg["trust"]
+        trust = ('<div class="pkg__trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h" d="M12 21C5.5 16.2 2.5 12.6 2.5 8.7A5.2 5.2 0 0 1 12 5.8a5.2 5.2 0 0 1 9.5 2.9c0 3.9-3 7.5-9.5 12.3Z"/><path class="p" d="M5.500 12h3.700l1.600-3.200 2.600 5.800 1.500-2.600h3.600"/></svg>'
+                 f'<p><strong>{t}</strong><span>{d}</span></p></div>')
     label = pkg.get("label") or ("Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}")
     cta = pkg.get("cta", "Check dates and enquire")
     small = pkg.get("small", 'Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.')
@@ -550,7 +556,7 @@ def page(pkg, head, foot, waves):
     <div class="pkg__card">
       <p class="pkg__label">{label}</p>
       <p class="pkg__price">{price}</p>
-      {rates}
+      {rates}{trust}
       <ul class="pkg__facts">{facts}</ul>
       <a class="btn btn--pink" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       <p class="pkg__small">{small}</p>

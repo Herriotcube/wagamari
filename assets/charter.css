@@ -13,6 +13,14 @@
 /* The blue enquiry buttons sit centred in the price card and under Good to know */
 .pkg__card .btn, .pkg__know + .btn { display: flex; width: fit-content; margin-inline: auto; }
 .pkg__card .btn { margin-block: 8px 18px; }
+/* highlighted safety note (teens camps) */
+.pkg__trust { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; background: var(--navy); color: #fff; }
+.pkg__trust svg { flex: none; width: 42px; height: 42px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pkg__trust .h { fill: var(--cta); }
+.pkg__trust .p { stroke: var(--navy); stroke-width: 1.7; }
+.pkg__trust p { margin: 0; }
+.pkg__trust strong { display: block; font-size: 18px; line-height: 1.25; }
+.pkg__trust span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; opacity: .85; }
 .pkg__small { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; }
 .pkg__incl { margin-top: clamp(40px, 6vw, 70px); }
 .pkg__incl h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 900; text-transform: uppercase; margin-bottom: 18px; }
