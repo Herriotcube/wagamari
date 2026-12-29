@@ -116,12 +116,43 @@
     tab.addEventListener("click", function () {
       if (!drop.hidden) { closeDrop(); return; }
       if (tog && document.documentElement.classList.contains("menu-open")) tog.click();
-      window.WMCal.open(tab, { onPick: function (d) {
+      window.WMCal.open(tab, { value: freeSat, onPick: function (d) {
         drop.hidden = false; tab.classList.add("is-open");
         dropQc.setDate(d); // a fully booked day jumps to the form (and closes the band)
       } });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrop(); });
+    // The tab names the next Saturday with at least one half-day departure time free ("Free Saturday / 2 Jan") and
+    // the calendar opens on it. It stays "Check dates" if the calendar can't be read or no Saturday is free for 8 weeks.
+    var freeSat = "", now = Date.now(), sats = [];
+    for (var i = 0; i < 56; i++) {
+      var day = new Date(now + 8 * 36e5 + i * 864e5); // Singapore date
+      if (day.getUTCDay() === 6) sats.push(day.toISOString().slice(0, 10));
+    }
+    fetch("https://www.googleapis.com/calendar/v3/freeBusy?key=" + encodeURIComponent(GCAL_KEY), {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ timeMin: sgt(sats[0], 0).toISOString(), timeMax: sgt(sats[sats.length - 1], 23).toISOString(), timeZone: "Asia/Singapore", items: [{ id: GCAL_ID }] })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      var cal = res.calendars && res.calendars[GCAL_ID];
+      if (!cal || cal.errors) return;
+      var soon = Date.now() + 36e5; // 1 hour's notice, as above
+      freeSat = sats.filter(function (d) {
+        return STARTS.some(function (h) {
+          var a = sgt(d, h), z = sgt(d, h + HOURS);
+          return a > soon && !cal.busy.some(function (b) { return new Date(b.start) < z && new Date(b.end) > a; });
+        });
+      })[0] || "";
+      if (!freeSat) return;
+      var dm = new Date(freeSat + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+      tab.classList.add("has-date"); tab.setAttribute("aria-label", "Free Saturday " + dm + ": check dates");
+      tab.querySelector(".qc-tab__t").innerHTML = '<span class="qc-tab__l">Free Saturday</span><b>' + dm + "</b>";
+    }).catch(function () {});
+    // Drops in with a small bounce the first time it appears in a visit
+    var seen; try { seen = sessionStorage.getItem("qcTabSeen"); } catch (e) {}
+    if (!seen) {
+      tab.classList.add("is-first");
+      tab.addEventListener("animationend", function () { tab.classList.remove("is-first"); try { sessionStorage.setItem("qcTabSeen", "1"); } catch (e) {} });
+    }
     if (watch && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
       var past = !es[0].isIntersecting;
       document.documentElement.classList.toggle("qc-past-hero", past);

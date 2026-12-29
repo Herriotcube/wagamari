@@ -1,7 +1,8 @@
 /* Waga Mari site theme: navy & light blue palette with satin metal touches (launched 2026-12).
    Loaded on every page after site.css. Palette values live in site.css :root. */
 /* Text colour on accent fills (navy on the light blue accent) and the call-to-action button colours */
-:root { --on-pink: #14233a; --cta: #84acd9; --on-cta: #14233a; }
+:root { --on-pink: #14233a; --cta: #84acd9; --on-cta: #14233a;
+  --dates: #edb84f; --on-dates: #14233a; } /* warm gold, only for the "check dates" buttons, tab and calendar */
 
 /* ---------- Logo: plain white, no colours ---------- */
 .lg-top, .lg-line, .lg-bot { stroke: var(--white); }
@@ -43,10 +44,13 @@
 
 /* ---------- Call-to-action buttons: --cta / --on-cta (same as the accent in this palette) ----------
    Navy text on #84acd9 */
-html .btn--pink, html .madd:not(.mslush .madd), html .qc-tab, html .qc__date.is-set { background: var(--cta, var(--pink)); color: var(--on-cta, var(--on-pink)); border-color: var(--cta, var(--pink)); box-shadow: 0 10px 28px color-mix(in srgb, var(--cta, var(--pink)) 32%, transparent); }
+html .btn--pink, html .madd:not(.mslush .madd) { background: var(--cta, var(--pink)); color: var(--on-cta, var(--on-pink)); border-color: var(--cta, var(--pink)); box-shadow: 0 10px 28px color-mix(in srgb, var(--cta, var(--pink)) 32%, transparent); }
 html .btn--pink:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--cta, var(--pink)) 42%, transparent); }
-html .qc__clear { border-color: var(--cta, var(--pink)); }
-html .qc__clear:hover { background: var(--cta, var(--pink)); color: var(--on-cta, var(--on-pink)); }
+/* Everything that checks dates is gold: quick-check pills and tab, "Check dates and enquire" on the charter pages */
+html .btn--dates, html .qc-tab, html .qc .qc__date, html .qc .qc__date.is-set { background: var(--dates); color: var(--on-dates); border-color: var(--dates); box-shadow: 0 10px 28px color-mix(in srgb, var(--dates) 35%, transparent); }
+html .btn--dates:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--dates) 48%, transparent); }
+html .qc__clear { border-color: var(--dates); }
+html .qc__clear:hover { background: var(--dates); color: var(--on-dates); }
 .marquee--pink, .food__sticker, .charter__tag.hot, .charter:hover .charter__tag, .isle__facts span.p, .tour__n, .steps .num,
 .dd__list li[aria-selected="true"]::after, .field .pills input:checked + label::before { color: var(--on-pink); }
 .marquee--pink .marquee__track span i { color: var(--on-pink); opacity: .6; }

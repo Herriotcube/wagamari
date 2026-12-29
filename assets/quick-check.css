@@ -1,4 +1,4 @@
-/* Quick availability check. See assets/quick-check.js. */
+/* Quick availability check. See assets/quick-check.js. The gold fill of the date buttons is in theme.css (--dates). */
 .qc { display: flex; align-items: center; gap: 12px 18px; color: var(--white); font-family: var(--body); }
 .qc__date { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border-radius: 999px;
   border: 1.5px solid color-mix(in srgb, var(--pink) 85%, white); background: rgba(255,255,255,.08); color: var(--white); font: 700 15px/1 var(--body); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background .2s, border-color .2s, color .2s; }
@@ -29,7 +29,7 @@ html.qc-on .slide--hero .hero__inner { width: 100%; } /* with the buttons and in
 .qc-hero .wrap { display: flex; justify-content: center; }
 html.qc-on .hero__dots { bottom: 10px; }
 .qc--hero { pointer-events: auto; max-width: 100%; }
-.qc--hero:not(.has-out) .qc__date { height: 54px; padding: 0 26px 0 22px; font-size: 16px; background: rgba(11,22,38,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.qc--hero:not(.has-out) .qc__date { height: 54px; padding: 0 26px 0 22px; font-size: 16px; }
 .qc--hero.has-out { padding: 12px 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,.18); }
 .qc--hero.has-out { background: rgba(11,22,38,.55); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
 @media (min-width: 861px) { html.qc-on .slide--hero, html.qc-on .slide--own { padding-bottom: 150px; } }
@@ -77,13 +77,27 @@ html.qc-past-hero .qc-tab.is-open { display: none; } /* band open: its × closes
 html.qc-tab-off .qc-tab { opacity: 0; transform: translateY(-8px); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
 .qc-tab { border: 0; } .qc-tab:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 .qc-tab { z-index: 3; }
+/* Two lines once the next free Saturday is known; keep 48px in step with the islands/food pins in site.css */
+.qc-tab.has-date { height: 48px; gap: 10px; text-align: left; letter-spacing: .01em; text-transform: none; }
+.qc-tab.has-date svg { width: 19px; height: 19px; }
+.has-date .qc-tab__t { display: grid; gap: 4px; }
+.qc-tab__l { font-size: 11px; font-weight: 600; letter-spacing: .04em; } .qc-tab b { font-size: 15px; font-weight: 800; }
+/* Drop-in, once per visit: slides out from under the header (the clip hides whatever is still above its edge) */
+.qc-tab.is-first::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px; background: inherit; }
+html.qc-past-hero .qc-tab.is-first { animation: qc-drop .75s both; }
+@keyframes qc-drop {
+  0% { transform: translateY(-100%); clip-path: inset(100% -30px -40px); }
+  50% { transform: translateY(8px); clip-path: inset(-8px -30px -40px); }
+  75% { transform: translateY(-3px); clip-path: inset(3px -30px -40px); }
+  100% { transform: none; clip-path: inset(0 -30px -40px); }
+}
+@media (prefers-reduced-motion: reduce) { html.qc-past-hero .qc-tab.is-first { animation: none; } }
 /* Footer: date on top, then the message and slots, all centred (no box) */
 @media (min-width: 861px) { .qc--foot.has-out .qc__out { display: flex; flex-direction: column; } .qc--foot .qc__pills { flex-wrap: wrap; justify-content: center; } }
-/* 4. Inside page text on a white card (FAQs page): left-aligned, dark text, navy pill */
+/* 4. Inside page text on a white card (FAQs page): left-aligned, dark text */
 .qc-inline { margin-top: 16px; }
 .qc.qc--inline { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px; color: var(--navy); text-align: left; }
 .qc--inline .qc__dwrap, .qc--inline .qc__dwrap .qc__date { flex: 0 0 auto; }
-.qc--inline .qc__date:not(.is-set) { background: var(--navy); border-color: var(--navy); color: #fff; }
 .qc--inline .qc__date:focus-visible, .qc--inline .qc__pill:focus-visible { outline-color: var(--navy); }
 .qc.qc--inline .qc__out { display: flex; flex-direction: column; align-items: flex-start; flex: none; gap: 10px; }
 .qc--inline .qc__msg { flex: none; white-space: normal; }
