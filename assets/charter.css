@@ -246,6 +246,8 @@
 .safe { background: var(--navy); color: #fff; border-radius: 24px; overflow: hidden; }
 .safe__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px clamp(24px, 5vw, 72px); align-items: center; padding: clamp(26px, 4vw, 44px) clamp(22px, 4vw, 48px); }
 .safe__head h2 { margin: 0; color: #fff; display: flex; align-items: center; gap: .4em; }
+/* accent word in a heading on navy: same light blue as the other navy sections */
+html:root .safe .turq { color: var(--aqua); }
 .safe__buoy { flex: none; width: 2.5em; height: 2.5em; margin-block: -.3em; }
 .safe__head p { margin: 0; font-size: 17px; max-width: 60ch; color: rgba(255, 255, 255, .85); }
 .safe__map { display: block; width: 100%; height: auto; }
@@ -257,7 +259,7 @@
 @media (max-width: 1000px) { .safe__pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .safe__head { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
-  .safe__head h2 span { width: min-content; }
+  .safe__head h2 > span { width: min-content; }
   .safe__buoy { width: 2.8em; height: 2.8em; margin-block: 0; }
   .safe__pts { grid-template-columns: 1fr; gap: 24px; }
   .safe__pts li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; }

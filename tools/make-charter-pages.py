@@ -314,7 +314,7 @@ PACKAGES = [
             ("Off grid", "New friends, no screens", "So busy having fun that they make new friends and forget all about their phones and tablets."),
         ],
         "safety": {
-            "title": "Safety first,<br>always",
+            "title": "Safety first,<br><span class=\"turq\">always</span>",
             "intro": "Jumping off the boat is the best part of camp, and the part parents ask us about most. This is how we look after your child in the water.",
             "map_alt": "Drawing of the swim area seen from above: the catamaran at anchor, a crew member on lookout at the back, campers in life jackets inside a ring of rope and buoys, and the tender between them and passing boats",
             "points": [
@@ -466,7 +466,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=32">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=33">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
