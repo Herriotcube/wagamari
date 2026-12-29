@@ -320,7 +320,7 @@ PACKAGES = [
             "points": [
                 ("Engines off", "Nobody gets in until we're at anchor with the engines off. The tender keeps watch outside the swim area, so other boats stay well clear."),
                 ("A marked swim area", "Floating rope and bright buoys show campers how far they can go and show other boats where to keep out. <strong>Life jackets are worn on the water at all times.</strong>"),
-                ("Eyes on the water", "Campers are under constant supervision in the water. Two crew members keep watch, one at the back of the boat and one in the tender. That is their only job until everyone is back on board. Our camp leader is CPR/AED-trained."),
+                ("All eyes on the water", "Campers are under constant supervision in the water. Two crew members keep watch, one at the back of the boat and one in the tender. That is their only job until everyone is back on board. Our camp leader is CPR/AED-trained."),
                 ("Everyone counted", "Campers swim in buddy pairs. We count them in and we count them out. The boat doesn't move until every child is accounted for."),
             ],
         },
