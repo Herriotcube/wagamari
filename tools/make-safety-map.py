@@ -32,8 +32,11 @@ TENDER = f"""<g id="tender"><path d="M0 19C10 4 22 0 36 0H66Q72 0 72 6V32Q72 38 
 PASSING = """<g id="passing" opacity=".5"><path d="M20 0C32 14 36 28 36 44V72Q36 78 30 78H10Q4 78 4 72V44C4 28 8 14 20 0Z" fill="#fff"/>
 <path d="M11 40H29V56H11Z" fill="#14233a" opacity=".6"/><path d="M8 88C4 110 -4 128 -14 146M32 88C36 110 44 128 54 146" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></g>"""
 
-def swimmer(x, y, a=0, hair="#3a2a20"):
-    return (f'<g transform="translate({x} {y}) rotate({a})"><circle r="19" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/>'
+def swimmer(x, y, a=0, hair="#3a2a20", mat=False, shorts="#2b6cb0"):  # legs show faintly through the water, fully on the mat
+    ring = "" if mat else '<circle r="19" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/>'
+    legs = (f'<g opacity="{1 if mat else .5}" stroke-linecap="round" fill="none"><path d="M12 -5L25 -8M12 5L25 7" stroke="#f2c9a0" stroke-width="4.5"/>'
+            f'<path d="M9 -4.5L15 -6M9 4.5L15 5.5" stroke="{shorts}" stroke-width="7.5"/></g>')
+    return (f'<g transform="translate({x} {y}) rotate({a})">{ring}{legs}'
             f'<path d="M-6 -8L-15 -13M-6 8L-15 13" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
             f'<rect x="-9" y="-10" width="20" height="20" rx="6" fill="{JACKET}"/><path d="M2 -10V10" stroke="{NAVY}" stroke-width="2"/><circle cx="-10" r="7" fill="{hair}"/></g>')
 
@@ -88,7 +91,7 @@ wide = [[(417, 91), (520, 20), (800, 10), (800, 170)], [(800, 170), (800, 330), 
     + boat(420, 170) + lookout(386, 170)
     + f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
     + towline("M393 198C440 200 505 232 567 228", 567, 228)
-    + swimmer(590, 221, 170) + swimmer(655, 214, 20, "#c79a55") + swimmer(545, 110, 10) + swimmer(590, 124, -14, "#7a4a28") + swimmer(690, 120, 30, "#c79a55") + swimmer(722, 156, 60)
+    + swimmer(601, 220, 170, mat=True) + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a") + swimmer(545, 110, 10) + swimmer(590, 124, -14, "#7a4a28") + swimmer(690, 120, 30, "#c79a55") + swimmer(722, 156, 60)
     + '<use href="#tender" x="868" y="151"/><use href="#passing" x="1040" y="70"/>'
     + num(1, 356, 170) + num(2, 444, 234) + num(3, 908, 122) + num(4, 800, 170)))
 
@@ -99,6 +102,6 @@ tall = [[(101, 175), (0, 240), (20, 400), (170, 400)], [(170, 400), (320, 400), 
     + boat(180, 178, 90) + lookout(180, 144, 90)
     + f'<rect x="150" y="296" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 208 320)"/>'
     + towline("M206 152C196 190 184 255 204 302", 204, 302)
-    + swimmer(180, 322, 170) + swimmer(238, 314, 20, "#c79a55") + swimmer(88, 268, 10) + swimmer(120, 296, -14, "#7a4a28") + swimmer(222, 232, 60) + swimmer(258, 256, 30, "#c79a55")
+    + swimmer(185, 322, 170, mat=True) + swimmer(235, 315, 14, "#c79a55", True, "#1f8a7a") + swimmer(88, 268, 10) + swimmer(120, 296, -14, "#7a4a28") + swimmer(222, 232, 60) + swimmer(258, 256, 30, "#c79a55")
     + '<use href="#tender" x="262" y="418"/>'
     + num(1, 180, 114) + num(2, 124, 200) + num(3, 240, 437) + num(4, 62, 350)))
