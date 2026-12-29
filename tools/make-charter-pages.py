@@ -315,13 +315,13 @@ PACKAGES = [
         ],
         "safety": {
             "title": "Safety first,<br><span class=\"turq\">always</span>",
-            "intro": "Jumping off the boat is the best part of camp, and the part parents ask us about most. This is how we look after your child in the water.",
+            "intro": "Jumping off the boat is the best part of camp and the part parents ask us about most. This is how we look after your child in the water.",
             "map_alt": "Drawing of the swim area seen from above: the catamaran at anchor, a crew member on lookout at the back, campers in life jackets inside a ring of rope and buoys, and the tender between them and passing boats",
             "points": [
-                ("Eyes on the water", "Campers are under constant supervision in the water. One crew member is on lookout, and that is their only job until everyone is back on board. Our camp leader is CPR/AED-trained."),
-                ("Everyone counted", "Campers swim in buddy pairs. We count them in, count them out, and the boat doesn't move until every child is accounted for."),
+                ("Eyes on the water", "Campers are under constant supervision in the water. One crew member is on lookout and that is their only job until everyone is back on board. Our camp leader is CPR/AED-trained."),
+                ("Everyone counted", "Campers swim in buddy pairs. We count them in and we count them out. The boat doesn't move until every child is accounted for."),
                 ("Engines off", "Nobody gets in until we're at anchor with the engines off. The tender keeps watch outside the swim area, so other boats stay well clear."),
-                ("A marked swim area", "Floating rope and bright buoys show campers how far they can go, and show other boats where to keep out. Life jackets are worn on the water at all times."),
+                ("A marked swim area", "Floating rope and bright buoys show campers how far they can go and show other boats where to keep out. Life jackets are worn on the water at all times."),
             ],
         },
         "splits": [
