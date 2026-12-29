@@ -540,6 +540,7 @@ def page(pkg, head, foot, waves):
         trust = f'<ul class="pkg__trust">{items}</ul>'
     label = pkg.get("label") or ("Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}")
     cta = pkg.get("cta", "Check dates and enquire")
+    cta_cls = " btn--dates" if cta.startswith("Check dates") else ""  # date checks are gold (theme.css)
     small = pkg.get("small", 'Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.')
     food_sec = "" if pkg.get("food") is False else f"""<div class="wrap pkg__sec">
     <h2>Food &amp; drinks</h2>
@@ -564,7 +565,7 @@ def page(pkg, head, foot, waves):
       <p class="pkg__price">{price}</p>
       {rates}{trust}
       <ul class="pkg__facts">{facts}</ul>
-      <a class="btn btn--pink" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       <p class="pkg__small">{small}</p>
     </div>
   </div>
@@ -576,7 +577,7 @@ def page(pkg, head, foot, waves):
   <div class="wrap pkg__sec">
     <h2>Good to know</h2>
     <dl class="pkg__know">{know}</dl>
-    <a class="btn btn--pink" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="wrap pkg__sec">
     <h2>More charters</h2>

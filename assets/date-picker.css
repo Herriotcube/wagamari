@@ -1,5 +1,5 @@
-/* Waga Mari date picker (see date-picker.js). Gold accents follow the theme's --pink. */
-.wmcal { position: fixed; z-index: 10001; width: 328px; padding: 18px 18px 14px; border-radius: 20px; color: #fff; font-family: var(--body); text-align: left;
+/* Waga Mari date picker (see date-picker.js). Accents are the date gold (theme.css --dates), set here as --pink. */
+.wmcal { --pink: var(--dates); --on-pink: var(--on-dates); position: fixed; z-index: 10001; width: 328px; padding: 18px 18px 14px; border-radius: 20px; color: #fff; font-family: var(--body); text-align: left;
   background: linear-gradient(180deg, #13284a, #0b1c38); border: 1px solid color-mix(in srgb, var(--pink) 45%, transparent);
   box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); animation: wmcal-in .18s ease; }
 @keyframes wmcal-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
