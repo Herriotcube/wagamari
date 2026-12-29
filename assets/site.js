@@ -921,9 +921,9 @@
   window.addEventListener("resize", function () { fit(false); });
 })();
 
-/* Photo viewer: Getting here photos and the charter page galleries */
+/* Photo viewer: Getting here photos, the charter page galleries and the menu page's grill carousel */
 (function () {
-  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img, .pkg__ph img, .pkg__gallery img, .bd img"));
+  var imgs = [].slice.call(document.querySelectorAll(".gh-photos img, .pkg__ph img, .pkg__gallery img, .bd img, .gcar__slide img"));
   if (!imgs.length) return;
   var lb = document.createElement("div");
   lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo"); lb.hidden = true;
