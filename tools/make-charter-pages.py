@@ -352,6 +352,9 @@ FOOD = [
     ("Drinks", "Free flow from S$15 per guest", "Prosecco, wine, beer and soft drinks, or frozen cocktails at S$350 per 5 litres."),
 ]
 
+# menu.html section each food tile opens
+FOOD_LINKS = {"Signature BBQ": "bbq", "Buffets": "buffet", "Grill service": "grill", "Drinks": "drinks"}
+
 GOOD_TO_KNOW = [
     ("Boarding", 'Meet us at Quayside Isle, dock entrance Door 4, about 15 minutes before your charter. <a href="getting-here.html">Directions and map</a>.'),
     ("Weather", "It's almost always better at sea than on the mainland. If it's ever unsafe, we reschedule at no charge."),
@@ -442,7 +445,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=26">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=28">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -516,7 +519,7 @@ def page(pkg, head, foot, waves):
             ("Grill service", "Included at no additional cost", "Bring anything extra you'd like grilled and our crew cooks it with the BBQ."),
             ("Drinks", "Soft drinks, coffee and tea included", "Free flow all evening. Prosecco, wine and beer can be added if you like."),
         ]
-    food = "".join(f'<div class="pkg__tile"><h3>{t}</h3><p class="pkg__tp">{p}</p><p>{d}</p></div>' for t, p, d in food_items)
+    food = "".join(f'<a class="pkg__tile pkg__tile--go" href="menu.html#{FOOD_LINKS[t]}"><h3>{t} <svg class="pkg__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></h3><p class="pkg__tp">{p}</p><p>{d}</p></a>' for t, p, d in food_items)
     food_note = ("Your BBQ dinner, breakfast, soft drinks, coffee and tea are included. Add a buffet, alcohol or cocktails at least 3 days ahead."
                  if pkg.get("bbq_included") else "Book catering at least 3 days ahead, or the BBQ at least one day ahead.")
     know = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in pkg.get("know", GOOD_TO_KNOW))

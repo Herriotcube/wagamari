@@ -38,6 +38,14 @@
 .pkg__tile h3 { font-size: 17px; text-transform: uppercase; }
 .pkg__tile .pkg__tp { margin: 8px 0 6px; font-weight: 800; color: var(--navy); }
 .pkg__tile p { margin: 0; color: var(--muted); font-size: 14.5px; }
+/* Food & drinks tiles open their section of the menu page */
+.pkg__tile--go { display: block; color: var(--navy); text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.pkg__tile--go:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(11, 22, 38, .5); }
+.pkg__tile--go:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+.pkg__tile--go h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pkg__go { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.pkg__tile--go:hover .pkg__go { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .pkg__tile--go, .pkg__go { transition: none; } .pkg__tile--go:hover, .pkg__tile--go:hover .pkg__go { transform: none; } }
 .pkg__know { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; margin: 0 0 30px; max-width: 980px; }
 .pkg__know dt { font-weight: 800; font-size: 16px; }
 .pkg__know dd { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
