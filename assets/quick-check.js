@@ -85,6 +85,11 @@
     }, 150);
   }
 
+  // 0. Inside page text (the "How last-minute can I book?" answer on the FAQs page): replaces the plain link
+  // in any [data-qc-inline] box. <body data-qc-inline-only> = no hero, header tab or footer check on that page.
+  document.querySelectorAll("[data-qc-inline]").forEach(function (box) { box.innerHTML = ""; box.appendChild(build("qc--inline")); });
+  if (document.body.hasAttribute("data-qc-inline-only")) return;
+
   document.documentElement.classList.add("qc-on");
 
   // 1. Over the hero, on every slide (it sits on the hero itself, outside the slides).

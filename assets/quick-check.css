@@ -79,3 +79,12 @@ html.qc-tab-off .qc-tab { opacity: 0; transform: translateY(-8px); pointer-event
 .qc-tab { z-index: 3; }
 /* Footer: date on top, then the message and slots, all centred (no box) */
 @media (min-width: 861px) { .qc--foot.has-out .qc__out { display: flex; flex-direction: column; } .qc--foot .qc__pills { flex-wrap: wrap; justify-content: center; } }
+/* 4. Inside page text on a white card (FAQs page): left-aligned, dark text, navy pill */
+.qc-inline { margin-top: 16px; }
+.qc.qc--inline { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px; color: var(--navy); text-align: left; }
+.qc--inline .qc__dwrap, .qc--inline .qc__dwrap .qc__date { flex: 0 0 auto; }
+.qc--inline .qc__date:not(.is-set) { background: var(--navy); border-color: var(--navy); color: #fff; }
+.qc--inline .qc__date:focus-visible, .qc--inline .qc__pill:focus-visible { outline-color: var(--navy); }
+.qc.qc--inline .qc__out { display: flex; flex-direction: column; align-items: flex-start; flex: none; gap: 10px; }
+.qc--inline .qc__msg { flex: none; white-space: normal; }
+.qc--inline .qc__pills { flex-wrap: wrap; justify-content: flex-start; }
