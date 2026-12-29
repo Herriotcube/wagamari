@@ -307,7 +307,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=103"></script>
+<script src="assets/site.js?v=104"></script>
 <script src="assets/date-picker.js?v=4"></script>
 <script src="assets/quick-check.js?v=14"></script>
 <script src="assets/buffet-pick.js?v=12"></script>
@@ -348,7 +348,7 @@
   car.querySelector(".gcar__prev").addEventListener("click", function () { go(cur - 1); restart(); });
   car.querySelector(".gcar__next").addEventListener("click", function () { go(cur + 1); restart(); });
   var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () { var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) { cur = i; mark(); } }, 80); }, { passive: true });
-  function restart() { clearInterval(timer); if (!still) timer = setInterval(function () { if (!document.hidden && inView) go(cur + 1); }, 4500); }
+  function restart() { clearInterval(timer); if (!still) timer = setInterval(function () { if (!document.hidden && inView && !document.documentElement.classList.contains("lb-open")) go(cur + 1); }, 4500); }
   var inView = false;
   new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: .4 }).observe(car);
   /* pause only when the mouse really moves over the photos: after a jump from the homepage the page can land

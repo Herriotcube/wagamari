@@ -255,6 +255,14 @@ html:root .mend .turq { color: var(--pink); }
 .gcar__track:focus-visible { outline: 3px solid var(--turq); outline-offset: 3px; }
 .gcar__slide { flex: 0 0 100%; margin: 0; position: relative; overflow: hidden; scroll-snap-align: start; }
 .gcar__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gcar__slide.is-zoomable { cursor: zoom-in; }
+.gcar__slide.is-zoomable:focus-visible { outline: 3px solid var(--turq); outline-offset: -5px; border-radius: 22px; }
+/* Expand hint, bottom right of each photo; the whole photo is the button */
+.gcar__slide.is-zoomable::after { content: ""; position: absolute; z-index: 1; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; pointer-events: none; transition: background-color .2s;
+  background: rgba(11, 22, 38, .62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.gcar__slide.is-zoomable:hover::after { background-color: rgba(11, 22, 38, .88); }
+/* Photo viewer arrows sit over the photo on tablets and unfolded phones: darker so they stay readable */
+@media (min-width: 561px) and (max-width: 1240px) { .lb__nav, .lb__nav:hover { background: rgba(11, 22, 38, .72); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55); } }
 .gcar__nav { position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--white) 88%, transparent); color: var(--navy); font: 400 30px/1 var(--body); padding-bottom: 4px; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5); transition: background .2s; }
 .gcar__nav:hover { background: var(--white); }
 .gcar__nav:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
