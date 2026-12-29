@@ -524,7 +524,7 @@ def page(pkg, head, foot, waves):
         pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
         safety = f"""<div class="wrap pkg__sec"><div class="safe">
     <div class="safe__head"><h2>{LIFEBUOY}<span>{sf["title"]}</span></h2><p>{sf["intro"]}</p></div>
-    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="480"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="594"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
     <ol class="safe__pts">{pts}</ol>
   </div></div>"""
     top = "\n  ".join(x for x in ([ask, plan, occ, incl_html] if ask else [incl_html, safety, plan, occ]) if x)
