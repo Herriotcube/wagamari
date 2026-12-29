@@ -333,7 +333,7 @@ PACKAGES = [
         ],
         "gallery_title": "Camp life",
         "gallery": [
-            ("assets/img/camps-floating-mat-buoys.jpg", "Campers playing on the yellow floating mat in the sea"),
+            ("assets/img/camps-floating-mat.jpg", "Campers playing on the yellow floating mat in the sea"),
             ("assets/img/camps-raft-tubes.jpg", "Campers with the raft they built from tyre tubes, sticks and rope"),
             ("assets/img/camps-lifejacket.jpg", "A camper in a life jacket climbing along the deck"),
             ("assets/img/camps-raft-design.jpg", "Campers sketching raft designs at the saloon table"),
