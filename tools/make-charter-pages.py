@@ -460,7 +460,7 @@ def page(pkg, head, foot, waves):
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
-    cab = ("Air-conditioned saloon and three ensuite cabins" if pkg.get("cabins")
+    cab = ("Air-conditioned saloon and three ensuite cabins with bed linen and towels" if pkg.get("cabins")
            else "Air-conditioned saloon and two ensuite cabins for changing and showers")
     incl = "".join(f"<li>{html.escape(cab if i.startswith('Air-conditioned saloon') else i)}</li>" for i in pkg.get("included", INCLUDED))
     book = "index.html?charter=" + pkg["enquiry"].replace(" ", "%20").replace("&", "%26").replace("(", "%28").replace(")", "%29") + "#enquire"
