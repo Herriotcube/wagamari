@@ -156,9 +156,9 @@ PACKAGES = [
         "feed_image": "assets/img/romantic-proposal-product.jpg?v=2",  # crop without the sail lettering
         "arch_image": "assets/img/romantic-sunset-proposal.jpg",  # "Just ask." band photo (Herriot)
         "name": "Romantic Voyages: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
-        "h1": 'Romantic <span class="turq">voyages</span>',
-        "long_title": True,
-        "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
+        "h1": 'Yacht proposals &amp; <span class="turq">weddings</span>',
+        "long_title": "two",  # half-size, so two lines match the other banners,
+        "lead": "A sunset proposal, a yacht wedding in Singapore or simply a day that belongs to the two of you. Tell us your plan and we'll make it happen.",
         "desc": "Private catamaran charter on Waga Mari for proposals, weddings on board, anniversaries and romantic days out, from One Degree 15 Marina, Sentosa Cove. Tailored to you, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/romantic-proposal.jpg?v=4",
         "alt": "A marriage proposal on deck under a Will You Marry Me sail",
@@ -177,7 +177,7 @@ PACKAGES = [
         "occasions": [
             ("Yacht proposals", ["We've hosted multiple proposals on board. Ask the question at anchor off the Southern Islands, on the bow nets at sunset, or with the Singapore skyline lighting up behind you.",
                                  "A yacht proposal starts from S$1,059 for four hours on a weekday, with the whole boat to yourselves. Let us know if it's a surprise, and tell us if you'd like flowers, a photographer or music."]),
-            ("Weddings &amp; ROM on board", ["We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset. There's room for up to 28 guests.",
+            ("Yacht weddings &amp; ROM", ["Yacht weddings for up to 28 guests. We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset.",
                                           "Planning your ROM solemnisation on a yacht? A ceremony away from the Registry of Marriages needs a licensed solemniser, whom you invite yourselves. Please check the requirements for a ceremony on board with the Registry before you book. Wedding and ROM photo shoots are welcome too."]),
             ("Anniversaries for two", ["A yacht for just the two of you: swim in a quiet lagoon, have dinner at the cockpit table and sail home past the city lights.",
                                        'The weekday price is the same for two guests as for five. To make a night of it, <a href="charter-overnight.html">sleep on board</a> at anchor in St John\'s Bay.']),
@@ -191,15 +191,15 @@ PACKAGES = [
         "id": "WM-CELEBRATIONS",
         "slug": "celebrations-charters",
         "seo_title": "Birthday & Corporate Yacht Party Singapore · Waga Mari",
-        "seo_desc": "Host a yacht birthday party, team day or family reunion on a private catamaran in Singapore. Up to 28 guests, from S$1,059, with BBQ and buffet options.",
+        "seo_desc": "Plan a yacht party in Singapore on a private catamaran: birthdays, team days and family reunions. Up to 28 guests, from S$1,059, with BBQ or buffet.",
         "card": ("Celebrations & corporate", "Up to 28 guests"),
         "related": ["larger-groups-charters", "charter-sunset", "charter-full-day", "charter-half-day"],
         "og": "assets/img/og-celebrations.jpg?v=1",
         "enquiry": "Celebration or corporate",
         "name": "Celebrations & Corporate Private Yacht Charters, Singapore",
-        "h1": 'Celebrations &amp; <span class="turq">corporate</span>',
-        "long_title": True,
-        "lead": "Birthdays, team days, client hosting and family reunions. Room for 28 on deck, a shaded cockpit for the long table, and catering sized to your crowd.",
+        "h1": 'Yacht parties &amp; <span class="turq">corporate charters</span>',
+        "long_title": "two",  # half-size, so two lines match the other banners,
+        "lead": "Host your yacht party in Singapore: birthdays, team days, client hosting and reunions. Room for 28 on deck and catering sized to your crowd.",
         "desc": "Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/celebrations-hawaiian.jpg",  # page only (Herriot 2026-12-15, was bow-party); homepage card keeps celebrations-night.jpg
         "feed_image": "assets/img/celebrations-night.jpg",
@@ -218,7 +218,7 @@ PACKAGES = [
         ],
         "occasions_title": "Birthday &amp; yacht parties",
         "occasions": [
-            ("Yacht birthday parties", ["From a first birthday to a sixtieth, you get the whole catamaran: bow nets, a shaded cockpit, an air-conditioned saloon and the sea to jump into.",
+            ("Yacht birthday parties", ["Planning a yacht birthday party in Singapore? From a first birthday to a sixtieth, you get the whole catamaran: bow nets, a shaded cockpit, an air-conditioned saloon and the sea to jump into.",
                                        'Bring the cake and we\'ll look after the rest of the table with our <a href="menu.html#bbq">BBQ</a> or a <a href="menu.html#buffet">halal-certified buffet</a>.']),
             ("Private boat parties", ["Hen and stag parties, farewells, reunions or simply a good excuse. Play your own music on two JBL PartyBox speakers and bring your own drinks with no corkage fee.",
                                       'Or let us stock the bar with <a href="menu.html#drinks">free-flow drinks</a> and <a href="menu.html#slushies">slushy frozen cocktails</a>.']),
@@ -453,7 +453,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=30">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=31">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -552,7 +552,7 @@ def page(pkg, head, foot, waves):
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
-    <h1{' class="h1--long"' if pkg.get('long_title') else ''}><span>{pkg['h1']}</span></h1>
+    <h1{' class="h1--long h1--two"' if pkg.get('long_title') == 'two' else ' class="h1--long"' if pkg.get('long_title') else ''}><span>{pkg['h1']}</span></h1>
     <p>{pkg['lead']}</p>
   </div>
   {waves}
