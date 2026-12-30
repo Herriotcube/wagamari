@@ -169,7 +169,7 @@ PACKAGES = [
         "plan": [
             ("Your idea", "Tell us what you have in mind", "A proposal, a wedding on board, an anniversary or a surprise for someone special. Share the plan and we'll work out the details with you."),
             ("The details", "We can do just about anything", "No idea is too crazy. Just ask, and we'll help you make it happen on board."),
-            ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your closest people."),
+            ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your family and friends."),
             ("The moment", "Sunset and skyline", "Time it for the sun sinking over the water, or for the city skyline lighting up behind you."),
         ],
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
