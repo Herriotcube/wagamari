@@ -121,7 +121,7 @@
     tog.addEventListener("click", function () { open(body.hidden); });
     document.addEventListener("click", function (e) { if (e.target.closest('a[href="#price"]')) { open(true); setTimeout(function () { tog.focus({ preventScroll: true }); }, 0); } });
     window.addEventListener("hashchange", asked); open(false); asked();
-    var out = box.querySelector(".pc__out"), rng = box.querySelector("#pc-g"), db = box.querySelector(".pc-date"), inf = 0, buf = { n: 0, m: "A", m2: "" };
+    var out = box.querySelector(".pc__out"), rng = box.querySelector("#pc-g"), db = box.querySelector(".pc-date"), inf = 0, est, buf = { n: 0, m: "A", m2: "" };
     function val(n) { var e = box.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ""; }
     function has(v) { var e = box.querySelector('[name="pc-food"][value="' + v + '"]'); return !!(e && e.checked); }
     function draw() {
@@ -139,11 +139,15 @@
       box.querySelector(".pc__bar b").textContent = q.quote ? "On request" : money(q.total);
       say(box.querySelector(".pc-live"), q.quote ? "Price on request" : "Estimate " + money(q.total));
       if (q.quote) { out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t pc-t--w">On request</p><p class="pc-n">New Year\'s Eve and National Day are priced individually. Send us your plans and Captain Martijn will come back with a quote.</p>' + btn; return; }
+      var bn = buf.n || suggest(pay), fs = []; /* for the PDF (price-pdf.js) */
+      if (st.food.bbq) fs.push("Signature BBQ"); if (st.food.buffet) fs.push("Buffet menu " + buf.m + (bn > 15 && buf.m2 && buf.m2 !== buf.m ? " and " + buf.m2 : "") + " for " + bn + " guests"); if (st.food.drinks) fs.push(st.food.drinks === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks"); if (st.food.slushy) fs.push("Slushy cocktails"); if (st.food.grill) fs.push("Grill service");
+      est = { charter: ch, date: date, day: date ? niceDate(date) + " " + date.slice(0, 4) : type === "overnight" ? "Date to be confirmed" : day === "we" ? "Weekend or public holiday" : "Monday to Friday", guests: g, infants: inf, food: fs.join(", "),
+        length: type === "overnight" ? "Overnight" : type === "full" ? "8 hours" : st.hours + " hours" + (st.late ? ", until " + (st.late === 24 ? "midnight" : "11 pm") : ""), lines: q.lines, total: q.total, each: pay > 1 ? Math.round(q.total / pay) : 0, url: "index.html?" + new URLSearchParams(pr) + "#enquire" };
       var other = type !== "overnight" && day === "we" ? q.total - quote(Object.assign({}, st, { day: "wd" })).total : 0;
       out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t">' + money(q.total) + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
         (q.spare ? '<p class="pc-tip">You can bring ' + s(q.spare, "more guest") + " at no extra charter cost.</p>" : other > 0 ? '<p class="pc-tip">Go Monday to Friday and save ' + money(other) + ".</p>" : g === max && type !== "overnight" ? '<p class="pc-tip">More than 28? <a href="larger-groups-charters.html">We can sail with two or more yachts</a>.</p>' : "") +
         (pay > 1 ? '<p class="pc-pp">' + money(Math.round(q.total / pay)) + " per guest" + (inf ? "<small>not counting little ones</small>" : "") + "</p>" : "") +
-        btn + '<p class="pc-n">Nett, with no GST or service charge.<br>The Captain confirms the final price when you book.</p>';
+        btn + '<button type="button" class="pc-pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Save as PDF</button><p class="pc-n">Nett, with no GST or service charge.<br>The Captain confirms the final price when you book.</p>';
     }
     box.addEventListener("input", function (e) { if (e.target.name === "pc-day") { date = ""; db.textContent = "or pick your date"; db.classList.remove("on"); }
       var n = e.target.name, v = e.target.value; if (n === "pc-food") { var sy = box.querySelector(".pc-say"); sy.hidden = !e.target.checked; sy.innerHTML = e.target.checked ? box.querySelector("#pc-say-" + v).innerHTML : ""; } if (n === "pc-bn") buf.n = +v; if (n === "pc-b") buf.m = v; if (n === "pc-b2") buf.m2 = v; draw(); });
@@ -154,7 +158,7 @@
       box.classList.remove("pc-hush");
       f.style.setProperty("--dx", Math.min(0, box.querySelector(".pc__in").getBoundingClientRect().right - 16 - f.getBoundingClientRect().left - bub.offsetWidth) + "px");
     }); });
-    box.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { rng.value = +rng.value + +b.getAttribute("data-s"); draw(); }
+    box.addEventListener("click", function (e) { if (e.target.closest(".pc-pdf") && window.WMPricePdf) WMPricePdf.open(est); var b = e.target.closest("[data-s]"); if (b) { rng.value = +rng.value + +b.getAttribute("data-s"); draw(); }
       b = e.target.closest("[data-i]"); if (b) { inf = Math.max(0, inf + +b.getAttribute("data-i")); draw(); } });
     function setDate(d) { date = d; var t = dayType(d); db.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
     if (db) db.addEventListener("click", function () { if (window.WMCal) WMCal.open(db, { value: date, plan: WMCal.planFor(type, +val("pc-h") || 4, +val("pc-late") || 0), onPick: setDate }); });
