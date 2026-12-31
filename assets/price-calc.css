@@ -54,12 +54,14 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-tip { margin: 0 0 18px; font-weight: 600; font-size: 15.5px; color: var(--pink); }
 .pc__out .btn { align-self: stretch; justify-content: center; margin-top: auto; } .pc__out .pc-pp + .btn { margin-top: 0; }
 .pc-n { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--aqua); } .pc-t--w + .pc-n { margin: 0 0 22px; }
-.pe { background: var(--navy); color: var(--white); border-radius: 18px; padding: 18px 20px; }
-.pe .pc-sub { margin: 0 0 12px; } .pe .pc-sub b { color: var(--white); width: 100%; margin: 0; }
-.pe .pc-chip span { color: var(--white); border-color: rgba(255,255,255,.4); } .pe .pc-chip input:checked + span { background: var(--cta); border-color: var(--cta); color: var(--navy); }
+/* In the enquiry form: questions on the form's own white, only the estimate itself is navy (Herriot: match the calculator) */
+.pe { position: relative; } .pe__opts { color: var(--navy); margin-bottom: 18px; }
+.pe__out { background: var(--navy); color: var(--white); border-radius: 18px; padding: 18px 20px; }
+.pe .pc-sub { margin: 0 0 16px; } .pe .pc-sub b { width: 100%; margin: 0; }
+.pe .pc-sub b, .pe .pc-mh b { font-size: 13px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
 .pe__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; } .pe__top span { font-weight: 700; } .pe__top strong { font: 900 clamp(24px, 2.6vw, 30px)/1.1 var(--display); } .pe__top small { font: 600 15px var(--body); }
-.pe .pc-l { margin: 12px 0; } .pe p { font-size: 14px; line-height: 1.45; color: var(--aqua); }
-.pe__two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; align-items: end; } .pe__two strong { display: block; color: var(--white); font: 900 clamp(17px, 2vw, 22px)/1.3 var(--display); }
+.pe .pc-l { margin: 12px 0; } .pe__out p { font-size: 14px; line-height: 1.45; color: var(--aqua); }
+.pe__two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 12px; margin: 10px 0; align-items: end; } .pe__two strong { display: block; color: var(--white); font: 900 clamp(17px, 2vw, 22px)/1.3 var(--display); }
 @media (max-width: 860px) { .pc__body { grid-template-columns: minmax(0, 1fr); } }
 .pc { overflow: clip; } .pc__out { scroll-margin-top: 90px; } .pc__out .btn { text-align: center; }
 .pc__bar { display: none; }
@@ -67,12 +69,12 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 @media (max-width: 860px) { .pc__bar { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 58px; padding: 8px 84px 8px clamp(22px, 3.4vw, 42px); background: var(--cta); color: var(--navy); text-decoration: none; font-weight: 700; } .pc__bar b { font: 900 21px/1 var(--display); } }
 .pc-jump { display: block; text-align: center; margin: -4px 0 18px; font-weight: 700; color: var(--ocean); }
 .pc-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
-.pc-hint { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--muted); } .pe .pc-hint { margin: -4px 0 12px; }
+.pe__opts:empty { display: none; }
+.pc-hint { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--muted); } .pe .pc-hint { margin: -4px 0 14px; }
 .pc-inf { display: grid; grid-template-columns: minmax(0, 1fr) 44px 30px 44px; align-items: center; gap: 6px; margin-top: 12px; font-weight: 600; font-size: 16px; line-height: 1.3; max-width: 420px; }
 .pc-inf small { display: block; font-weight: 500; font-size: 14px; color: var(--muted); } .pc-inf output { text-align: center; font: 800 18px/1 var(--display); }
 .pc-inf button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--navy) 24%, transparent); background: none; font: 600 20px/1 var(--body); color: inherit; cursor: pointer; }
-.pe .pc-inf { margin: 0 0 12px; max-width: none; } .pe .pc-inf small { color: var(--aqua); } .pe .pc-inf button { border-color: rgba(255,255,255,.4); }
+.pe .pc-inf { margin: 0 0 16px; max-width: none; }
 @media (max-width: 600px) { .pc-sub b { width: 100%; margin: 0; } }
 @media (max-width: 360px) { .pc-inf { grid-template-columns: 44px 30px 44px; } .pc-inf span { grid-column: 1 / -1; } }
 @media (max-width: 390px) { .pc-t { font-size: 8.4vw; } }
@@ -125,9 +127,7 @@ html .pc-menu { position: relative; display: block; margin: 0; letter-spacing: 0
 .pc-menu:hover .pc-menu__in { border-color: var(--navy); }
 .pc-menu input:checked + .pc-menu__in { border-color: var(--navy); background: color-mix(in srgb, var(--cta) 20%, transparent); } .pc-menu input:checked + .pc-menu__in i { background: var(--navy); color: var(--white); }
 .pc-menu input:focus-visible + .pc-menu__in { outline: 3px solid var(--pink); outline-offset: 2px; }
-.pe .pc-menus { margin: 0 0 12px; max-width: none; } .pe .pc-mh, .pe .pc-mh a { color: var(--white); }
-.pe .pc-menu__in { color: var(--white); border-color: rgba(255,255,255,.3); } .pe .pc-menu small { color: var(--aqua); } .pe .pc-menu i { background: rgba(255,255,255,.14); }
-.pe .pc-menu:hover .pc-menu__in, .pe .pc-menu input:checked + .pc-menu__in { border-color: var(--cta); } .pe .pc-menu input:checked + .pc-menu__in i { background: var(--cta); color: var(--navy); }
+.pe .pc-menus { margin: 0 0 16px; max-width: none; } .pe__opts > :last-child { margin-bottom: 0; }
 @media (max-width: 560px) { .pc-menu__in { grid-template-areas: "i b p" "i d d"; } }
 @media (max-width: 360px) { .pc-menu__in { grid-template: "i b" auto "i d" auto "i p" auto / 30px minmax(0, 1fr); gap: 0 8px; padding: 10px; } .pc-menu i { width: 30px; height: 30px; } .pc-menu strong { text-align: left; } }
 html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
