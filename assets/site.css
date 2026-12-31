@@ -1137,7 +1137,7 @@ html.lb-open { overflow: hidden; }
 /* Captain's qualifications with the issuers' logos: homepage trust section and teens camps */
 .trust__captain .certs { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
 /* Customer logos: a grey band across the full page width, headings in line with the rest */
-.trust { padding-block: 0; scroll-margin-top: 110px; } /* gap above comes from .food; the logo band runs straight into the Captain section */
+.trust { padding-block: 0; scroll-margin-top: 138px; } /* 138px clears the header and the Check dates tab; gap above comes from .food; the logo band runs straight into the Captain section */
 .trust__clients { margin-top: clamp(36px, 4.5vw, 60px); padding: clamp(28px, 3.4vw, 48px) 0; background: var(--foam); }
 .trust__clients h3 { font-size: clamp(20px, 2vw, 27px); font-weight: 800; }
 .trust__clients .logos { margin-top: 24px; -webkit-mask-image: none; mask-image: none; }
