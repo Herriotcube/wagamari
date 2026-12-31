@@ -351,7 +351,7 @@ PACKAGES = [
                 ("Confident swimmers only", "Every camper is at least 9 years old. Parents sign a form to confirm that their child can swim 100 metres on their own without getting into trouble."),
                 ("Clear life jacket rules", "<strong>Life jackets must be worn whenever the boat is moving, in the tender and for all paddleboarding and kayaking.</strong> Boards and kayaks also need our OK first. Campers may swim behind the boat and play on the mat without one, under our supervision."),
                 ("We stay together", "Nobody swims away from the boat on their own. When we swim to the beach, we all go together and the tender comes with us."),
-                ("Everyone counted", "We take no more than 16 kids and we know them all by name. We count them many times a day. A full camp has five team members on board, about one for every three kids."),
+                ("Everyone counted", "We take no more than 16 kids and we know them all by name. We count them many times a day. A full camp has five team members, three crew and two camp leaders on board. That's about one for every three kids."),
             ],
         },
         "splits": [
