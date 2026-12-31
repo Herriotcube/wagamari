@@ -36,7 +36,7 @@ PACKAGES = [
     {
         "id": "WM-HALF-DAY",
         "slug": "charter-half-day",
-        "calc": ("hours", 8, False),  # price calculator: type, guests to start with, offer the 11 pm finish
+        "calc": ("hours", 5, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Half-day Catamaran Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour catamaran charter in Singapore with captain and crew. Sail from Sentosa Cove to the Southern Islands, swim, paddle and BBQ. From S$1,059.",
         "card": ("Half-day escape", "4 hours"),
@@ -63,7 +63,7 @@ PACKAGES = [
     {
         "id": "WM-SUNSET",
         "slug": "charter-sunset",
-        "calc": ("hours", 12, True),  # price calculator: type, guests to start with, offer the 11 pm finish
+        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Sunset & Skyline Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour sunset cruise on a sailing catamaran in Singapore. Anchor off the Southern Islands, then see the Marina Bay skyline at night. From S$1,059.",
         "card": ("Sunset & skyline", "Evening · 4 hours"),
@@ -90,7 +90,7 @@ PACKAGES = [
     {
         "id": "WM-FULL-DAY",
         "slug": "charter-full-day",
-        "calc": ("full", 10, False),  # price calculator: type, guests to start with, offer the 11 pm finish
+        "calc": ("full", 5, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Full-day Island Hopping Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 8-hour catamaran charter around Lazarus, St John's and Kusu islands, with captain, crew, water toys and lunch at anchor. From S$1,900.",
         "card": ("Full-day island hopping", "8 hours"),
@@ -195,7 +195,7 @@ PACKAGES = [
     {
         "id": "WM-CELEBRATIONS",
         "slug": "celebrations-charters",
-        "calc": ("hours", 18, True),  # price calculator: type, guests to start with, offer the 11 pm finish
+        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Birthday & Corporate Yacht Party Singapore · Waga Mari",
         "seo_desc": "Plan a yacht party in Singapore on a private catamaran: birthdays, team days and family reunions. Up to 28 guests, from S$1,059, with BBQ or buffet.",
         "card": ("Celebrations & corporate", "Up to 28 guests"),
@@ -517,8 +517,8 @@ def page(pkg, head, foot, waves):
         calc = (f'<div class="wrap pkg__incl"><div class="pc" id="price" data-price-calc data-type="{t}" data-guests="{g}" data-charter="{html.escape(pkg["enquiry"])}"'
                 + (' data-late="1"' if late else "") + '><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
         jump = '\n      <a class="pc-jump" href="#price">Calculate your price</a>'
-        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=11">\n</head>')
-        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=15"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=8"></script>\n</body>')
+        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=12">\n</head>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=16"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=8"></script>\n</body>')
     top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [calc, incl_html, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):

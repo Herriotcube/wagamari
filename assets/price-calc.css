@@ -12,7 +12,7 @@
 .pc-tog__b svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; } .pc-tog[aria-expanded="true"] svg { transform: rotate(180deg); }
 @media (hover: hover) { .pc-tog:hover .pc-tog__b { background: var(--navy); color: var(--white); } }
 @media (max-width: 480px) { .pc-tog__b { width: 44px; padding: 0; justify-content: center; } .pc-tog__b i { position: absolute; clip-path: inset(50%); } }
-.pc legend, .pc-f > label { display: block; padding: 0; margin-bottom: 10px; font-weight: 800; font-size: 17px; color: var(--navy); }
+.pc legend, .pc-f > label, .pc-ch > span { display: block; padding: 0; margin-bottom: 10px; font-weight: 800; font-size: 17px; color: var(--navy); }
 .pc legend small { font-weight: 500; font-size: 14px; color: var(--muted); margin-left: 4px; }
 .pc-row, .pc-sub { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pc-sub { margin-top: 12px; } .pc-sub[hidden] { display: none; }
@@ -25,7 +25,11 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-chip input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--white); }
 .pc-chip input:focus-visible + span { outline: 3px solid var(--pink); outline-offset: 2px; }
 .pc-date { margin-top: 8px; padding: 10px 0; border: 0; background: none; font: 700 15px/1.2 var(--body); color: var(--ocean); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pc-date--pick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 !important; padding: 0 16px; border: 2px solid color-mix(in srgb, var(--navy) 24%, transparent); border-radius: 999px; color: var(--navy); text-decoration: none; }
+.pc-date--pick:hover { border-color: var(--navy); } .pc-date--pick.on { border-color: var(--dates); }
+.pc-date--pick svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .pc-date.on { padding: 10px 16px; border-radius: 999px; background: var(--dates); color: var(--on-dates); text-decoration: none; }
+.pc-ch b { font: 900 21px/1.15 var(--display); color: var(--navy); }
 .pc-g { display: grid; grid-template-columns: 44px 58px 44px minmax(0, 1fr); align-items: center; gap: 6px; }
 .pc-g button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--navy) 24%, transparent); background: none; font: 600 22px/1 var(--body); color: var(--navy); cursor: pointer; }
 .pc-g button:hover { background: var(--navy); color: var(--white); }
@@ -89,7 +93,8 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
 @container (min-width: 540px) {
   .pc__in > fieldset, .pc-f { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 20px; }
   .pc__in > fieldset > *, .pc-f > * { grid-column: 2; }
-  .pc__in > fieldset > legend, .pc-f > label { float: left; grid-column: 1; grid-row: 1; align-self: start; width: auto; min-height: 44px; margin: 0; display: flex; flex-direction: column; justify-content: center; line-height: 1.25; }
+  .pc__in > fieldset > legend, .pc-f > label, .pc-ch > span { float: left; grid-column: 1; grid-row: 1; align-self: start; width: auto; min-height: 44px; margin: 0; display: flex; flex-direction: column; justify-content: center; line-height: 1.25; }
+  .pc-f.pc-ch { align-items: center; } .pc-f.pc-ch > span { min-height: 0; }
   .pc__in > fieldset > legend small { margin: 0; }
   .pc-date { justify-self: start; margin-top: 4px; }
 }

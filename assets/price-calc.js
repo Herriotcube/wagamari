@@ -120,7 +120,8 @@
     box.innerHTML =
       '<h2 class="pc-h"><button type="button" class="pc-tog" aria-expanded="false" aria-controls="pc-body"><span class="pc-tog__t">Calculate <span class="turq">your price</span><small>Your group, your extras, your total</small></span><span class="pc-tog__b"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>' +
       '<div class="pc__body" id="pc-body" hidden><div class="pc__in">' +
-      (type === "overnight" ? "" : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
+      '<div class="pc-f pc-ch"><span>Your charter</span><b>' + ch.replace(/ \(.*/, "").replace("&", "&amp;") + "</b></div>" +
+      (type === "overnight" ? '<fieldset><legend>Which night?</legend><button type="button" class="pc-date pc-date--pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick your date</button></fieldset>' : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
       '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><div class="pc-sl"><input id="pc-g" type="range" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '">' + scale(max) + "</div></div>" + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
       (hrs ? '<fieldset><legend>How long?</legend><div class="pc-row">' + [4, 5, 6, 7, 8].map(function (h) { return chip("pc-h", h, h + (h === 4 ? " hours" : "&nbsp;h"), h === 4); }).join("") + "</div>" + (box.getAttribute("data-late") ? lateRow("pc", 0) : "") + "</fieldset>" : "") +
       '<fieldset><legend>Food &amp; drinks <small>optional</small></legend><div class="pc-row">' +
@@ -173,7 +174,7 @@
     }); });
     box.addEventListener("click", function (e) { if (e.target.closest(".pc-pdf") && window.WMPricePdf) WMPricePdf.open(est); var b = e.target.closest("[data-s]"); if (b) { rng.value = +rng.value + +b.getAttribute("data-s"); draw(); }
       b = e.target.closest("[data-i]"); if (b) { inf = Math.max(0, inf + +b.getAttribute("data-i")); draw(); } });
-    function setDate(d) { date = d; var t = dayType(d); db.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
+    function setDate(d) { date = d; var t = dayType(d); db.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" && type !== "overnight" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
     if (db) db.addEventListener("click", function () { if (window.WMCal) WMCal.open(db, { value: date, plan: WMCal.planFor(type, +val("pc-h") || 4, +val("pc-late") || 0), onPick: setDate }); });
     draw();
   }
