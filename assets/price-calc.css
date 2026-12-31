@@ -4,10 +4,10 @@
 .pc__in { padding: clamp(22px, 3.4vw, 42px); display: grid; gap: 26px; align-content: start; }
 .pc__body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); border-top: 1px solid var(--line); animation: pc-in .3s ease; } .pc__body[hidden] { display: none; }
 @keyframes pc-in { from { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .pc__body { animation: none; } }
-.pkg .pc .pc-h { margin: 0; font-size: clamp(20px, 2.5vw, 30px); line-height: 1.1; font-weight: 900; text-transform: uppercase; }
+html .pc.pc .pc-h { margin: 0; font-size: clamp(20px, 2.5vw, 30px); line-height: 1.1; font-weight: 900; text-transform: uppercase; }
 .pc-tog { display: flex; justify-content: space-between; align-items: center; gap: 14px 20px; width: 100%; padding: clamp(18px, 2.2vw, 26px) clamp(22px, 3.4vw, 42px); border: 0; border-radius: 23px; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; color: var(--navy); cursor: pointer; }
 .pc-tog__i { flex: none; width: clamp(28px, 3.4vw, 42px); aspect-ratio: 6 / 7; fill: none; stroke: var(--cta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pc-tog__t { flex: 1; min-width: 0; }
-@media (max-width: 480px) { .pkg .pc .pc-tog { gap: 12px; } }
+@media (max-width: 480px) { html .pc.pc .pc-tog { gap: 12px; } }
 @media (max-width: 350px) { .pc-tog__i { display: none; } } /* folded phones: the heading needs the room */
 .pc-tog:focus-visible { outline: 3px solid var(--pink); outline-offset: -4px; }
 .pc-tog small { display: block; margin-top: 7px; font: 500 15px/1.4 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
@@ -92,7 +92,7 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-g { padding-bottom: 14px; }
 @media (max-width: 372px) { .pc-scale i:nth-last-child(3) { font-size: 0; } } /* no room for "20" beside "28" */
 @media (max-width: 340px) { .pc-sl { display: none; } .pc-g { padding-bottom: 0; } }
-@media (max-width: 340px) { .pkg .pc .pc-h { font-size: 16px; } .pc-tog { gap: 10px; } }
+@media (max-width: 340px) { html .pc.pc .pc-h { font-size: 16px; } .pc-tog { gap: 10px; } }
 /* the bar is navy so it stands out on the pale page (Herriot, Dec 2026) */
 .pc { background: var(--navy); border-color: var(--navy); } .pc__in { background: var(--white); }
 .pc-tog, .pc-tog small { color: var(--white); } .pc .pc-tog .turq { color: var(--cta); } .pc-tog__b { border-color: var(--white); }
@@ -138,3 +138,18 @@ html .pc-menu { position: relative; display: block; margin: 0; letter-spacing: 0
 @media (max-width: 560px) { .pc-menu__in { grid-template-areas: "i b p" "i d d"; } }
 @media (max-width: 360px) { .pc-menu__in { grid-template: "i b" auto "i d" auto "i p" auto / 30px minmax(0, 1fr); gap: 0 8px; padding: 10px; } .pc-menu i { width: 30px; height: 30px; } .pc-menu strong { text-align: left; } }
 html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
+/* inside an answer on the FAQ page: full width of the card, minus the page's own text rules */
+.faq .pc { margin: 20px -50px 4px 0; line-height: 1.45; } @media (max-width: 860px) { .faq .pc { margin-right: 0; } }
+.faq__group:has(.pc) { overflow: clip; } /* hidden would stop the phone total from sticking to the screen */
+.faq details > div .pc-l { margin: 18px 0; padding: 0; } .faq details > div .pc-l li { margin: 0; } .faq details > div .pc-tip { margin-top: 0; } .faq details > div .pc-pp { margin-top: auto; }
+.faq .pc__out a:not(.btn) { color: inherit; }
+.faq .pc__body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .faq :is(.pc__in, .pc__out) { padding: clamp(20px, 2.4vw, 28px); } .faq .pc-tog { padding-inline: clamp(20px, 2.4vw, 28px); }
+.faq .pc-t { font-size: clamp(30px, 3.2vw, 40px); } .faq .pc-t--w { font-size: 30px; } .faq .pc-pp { font-size: 22px; } .faq .pc__out .btn { padding-inline: 16px; }
+@media (max-width: 1160px) { .faq .pc__body { grid-template-columns: minmax(0, 1fr); } .faq .pc-pp { margin-top: 0 !important; } .faq .pc__out .pc-t { font-size: 38px; } } /* beside the page's own menu the two halves get too thin */
+@media (max-width: 480px) { .faq .pc__out .pc-t { font-size: 8.4vw; } .faq .pc-pp { font-size: 19px; } }
+@media (max-width: 340px) { .faq .pc-pp { font-size: 16px; } }
+/* the same calculator under the homepage rates and the menus */
+.rates + .pc { margin-top: clamp(34px, 5vw, 64px); } .mquote { padding-block: clamp(36px, 5vw, 64px); background: var(--foam); }
+@media (min-width: 861px) and (max-width: 1160px) { .faq .pc__bar { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 58px; padding: 8px 84px 8px clamp(22px, 3.4vw, 42px); background: var(--cta); color: var(--navy); text-decoration: none; font-weight: 700; } .faq .pc__bar b { font: 900 21px/1 var(--display); } }
+@media (max-width: 340px) { .pc__bar span { display: none; } .pc__bar b { font-size: 18px; } } /* folded phones: room for the price alone */
+.mquote .pc { scroll-margin-top: 150px; } /* clear of the menu page's own tabs */

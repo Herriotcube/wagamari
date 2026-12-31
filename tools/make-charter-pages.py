@@ -465,6 +465,35 @@ def more_card(p):
             f'<span class="pkg__mtx"><strong>{html.escape(name)}</strong><span>{length}</span><b>{price}</b></span></a>')
 
 
+def included(pkg):
+    cab = ("Air-conditioned saloon and three ensuite cabins with bed linen and towels" if pkg.get("cabins")
+           else "Air-conditioned saloon and two ensuite cabins for changing and showers")
+    return [cab if i.startswith("Air-conditioned saloon") else i for i in pkg.get("included", INCLUDED)]
+
+
+# Pages outside the charter pages that carry the calculator, with the heading level it gets there
+CALC_PAGES = {"faq.html": "h3", "index.html": "h3", "menu.html": "h2"}
+
+
+def shared_calc(page_html):
+    """Fills the calc markers on CALC_PAGES with a calculator that offers every charter, and keeps its file versions in step."""
+    order = ["Half-day (4 hours)", "Full day", "Sunset & skyline", "Overnight", "Celebration or corporate", "Romantic voyages"]  # as in the enquiry form
+    pk = sorted((p for p in PACKAGES if p.get("calc")), key=lambda p: order.index(p["enquiry"]))
+    data = [{"charter": p["enquiry"], "type": p["calc"][0], "guests": p["calc"][1], "late": p["calc"][2], "incl": included(p)} for p in pk]
+    versions = re.findall(r"assets/((?:price-calc|price-pdf|pdf-kit|pdf-popup|date-picker)\.(?:js|css))\?v=(\d+)", page_html)
+    for name, level in CALC_PAGES.items():
+        f = ROOT / name
+        s = f.read_text()
+        assert s.count("<!-- calc -->") == 1, name
+        box = (f'<div class="pc" id="price" data-price-calc data-h="{level}" data-charters=\'' + html.escape(json.dumps(data, ensure_ascii=False)) + "'>"
+               '<noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div>')
+        s = re.sub(r"(<!-- calc -->).*?(<!-- /calc -->)", lambda m: m[1] + box + m[2], s, flags=re.S)
+        for file, v in versions:
+            s = re.sub(re.escape(file) + r"\?v=\d+", f"{file}?v={v}", s)
+        f.write_text(s)
+        print("updated", name)
+
+
 def page(pkg, head, foot, waves):
     url = f"{SITE}/{pkg['slug']}.html"
     img = f"{SITE}/{pkg.get('feed_image', pkg['image'])}"
@@ -538,9 +567,7 @@ def page(pkg, head, foot, waves):
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
-    cab = ("Air-conditioned saloon and three ensuite cabins with bed linen and towels" if pkg.get("cabins")
-           else "Air-conditioned saloon and two ensuite cabins for changing and showers")
-    incl = "".join(f"<li>{html.escape(cab if i.startswith('Air-conditioned saloon') else i)}</li>" for i in pkg.get("included", INCLUDED))
+    incl = "".join(f"<li>{html.escape(i)}</li>" for i in included(pkg))
     book = "index.html?charter=" + pkg["enquiry"].replace(" ", "%20").replace("&", "%26").replace("(", "%28").replace(")", "%29") + "#enquire"
     plan = ""
     if pkg.get("plan"):
@@ -616,8 +643,8 @@ def page(pkg, head, foot, waves):
         calc = (f'<div class="wrap pkg__incl"><div class="pc" id="price" data-price-calc data-type="{t}" data-guests="{g}" data-charter="{html.escape(pkg["enquiry"])}"'
                 + (' data-late="1"' if late else "") + '><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
         jump = '\n      <a class="pc-jump" href="#price">Build your quote</a>'
-        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=16">\n</head>')
-        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=19"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=9"></script>\n</body>')
+        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=17">\n</head>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=20"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=10"></script>\n</body>')
     top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [corp, calc, incl_html, safety, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
@@ -755,6 +782,7 @@ def main():
     for p in live:
         (ROOT / f"{p['slug']}.html").write_text(page(p, head, foot, waves))
         print("wrote", p["slug"] + ".html")
+    shared_calc((ROOT / "charter-half-day.html").read_text())
     (ROOT / "google-shopping-feed.xml").write_text(feed([p for p in live if p.get("feed", True)]))
     print("wrote google-shopping-feed.xml with", len([p for p in live if p.get("feed", True)]), "items")
 
