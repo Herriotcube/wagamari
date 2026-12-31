@@ -138,10 +138,10 @@
       p.bin = s;
     }).catch(function () { p.wait = null; });
   }
-  /* what every charter includes, read from the page's own "Always included" list */
-  function included(K, top, bottom) {
+  /* what every charter includes, read from the page's own "Always included" list (or passed in, on the FAQ page) */
+  function included(K, top, bottom, list) {
     var C = K.C, L = K.L, R = K.R, h = Math.min(top - bottom, 208), pic = photo.bin && h >= 88,
-      items = [].map.call(document.querySelectorAll(".pkg__incl .ticks li"), function (li) { return li.textContent.trim(); });
+      items = list || [].map.call(document.querySelectorAll(".pkg__incl .ticks li"), function (li) { return li.textContent.trim(); });
     if (!items.length || h < 66) return;
     var pw = pic ? (h > 150 ? 218 : h > 115 ? 180 : 156) : 0, x = L + (pic ? pw + 22 : 0), cols = pic ? 1 : 2, cw = (R - x - (cols - 1) * 20) / cols, per = Math.ceil(items.length / cols), z = 10.5, rows, need;
     do { z -= 0.5; rows = items.map(function (t) { return K.wrap(t, z, cw - 17, false); });
@@ -204,7 +204,7 @@
     K.rrect(bx, y - bh2, bw, bh2, bh2 / 2, "#edb84f"); K.text(mid(bx, bw, btw), y - bh2 / 2 - 4, b, 10.5, true, C.navy, 0.6); K.link(bx, y - bh2 + 3, bw, bh2 - 3, href);
     if (snug) { K.text(L, y - gh - 16, n1 + " " + n2, 9, false, C.muted); y -= gh + 34; }
     else { K.text(L + bw + 18, y - 14, n1, 9, false, C.muted); K.text(L + bw + 18, y - 27, n2, 9, false, C.muted); y -= 58; }
-    included(K, y, snug ? 122 : 126);
+    included(K, y, snug ? 122 : 126, e.incl);
     /* footer */
     K.wave(104, 5, -1); K.disp(L, 66, "Ready to set sail?", 15, "#ffffff");
     K.text(L, 49, "Tap the gold button to book, or message the Captain directly.", 9, false, C.aqua);
