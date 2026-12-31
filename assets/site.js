@@ -448,7 +448,7 @@
         o.guests ? "Guests: " + o.guests : "",
         o.charter ? "Charter: " + o.charter : "",
         o.food ? "Food & drinks: " + o.food : "",
-        o.estimate ? "Estimate shown on the website: " + o.estimate : "",
+        o.estimate ? "Quote shown on the website: " + o.estimate : "",
         o.quotation ? "Quotation: " + o.quotation : "",
         o.buffet ? "\n" + (via === "email" ? "BUFFET MENU:" : "*Buffet menu:*") + "\n" + o.buffet : "",
         o.message ? "\n" + (via === "email" ? "MESSAGE:" : "*Message:*") + "\n" + o.message : ""
@@ -520,7 +520,7 @@
           botcheck: hp && hp.checked ? "on" : "",
           "Name": o.name || "", "Email": o.email || "", "Phone / WhatsApp": o.phone || "",
           "Preferred date": o.date || "", "Start time": o.start || "", "Guests": o.guests || "", "Charter": o.charter || "",
-          "Food & drinks": o.food || "", "Buffet menu": o.buffet || "", "Length": o.length || "", "Estimate shown on the website": o.estimate || "", "Quotation": o.quotation || "", "Message": o.message || ""
+          "Food & drinks": o.food || "", "Buffet menu": o.buffet || "", "Length": o.length || "", "Quote shown on the website": o.estimate || "", "Quotation": o.quotation || "", "Message": o.message || ""
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.success) throw new Error(j.message || "failed");
@@ -544,7 +544,7 @@
       var first = (o.name || "").trim().split(/\s+/)[0];
       done.querySelector(".fd-name").textContent = first ? ", " + first : "";
       done.querySelector(".fd-email").innerHTML = o.email ? ' at <b>' + esc(o.email) + '</b>' : "";
-      var rows = [["Charter", o.charter], ["Date", o.date ? new Date(o.date + "T00:00").toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : ""], ["Guests", o.guests], ["Length", o.length], ["Food & drinks", o.food], ["Estimate", o.estimate]];
+      var rows = [["Charter", o.charter], ["Date", o.date ? new Date(o.date + "T00:00").toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : ""], ["Guests", o.guests], ["Length", o.length], ["Food & drinks", o.food], ["Quote", o.estimate]];
       done.querySelector(".form-done__sum").innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return "<li><span>" + r[0] + "</span><b>" + esc(r[1]) + "</b></li>"; }).join("");
       done.hidden = false; form.classList.add("is-done");
       var card = done.querySelector(".form-done__card"); if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: card.offsetHeight > window.innerHeight - 110 ? "start" : "center" });
