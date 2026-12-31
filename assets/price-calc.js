@@ -120,21 +120,6 @@
      x = how far across an item ends, v = how far down. */
   var TILT = Math.tan(10.5 * Math.PI / 180);
   function refit() { var b = document.querySelector("#charters > .pc"); if (b) fit(b); }
-  /* ...and let it drop onto the strip as the page scrolls: 0 = floating, 1 = landed. Opened, or with reduced motion, it stays landed. */
-  function land() {
-    var strip = document.querySelector("#charters + .ticker-tilt"), root = document.documentElement, at = null, busy = false;
-    if (!strip || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    function step() {
-      var b = document.querySelector("#charters > .pc"), r = strip.getBoundingClientRect(), h = innerHeight, open = b.querySelector(".pc-tog").getAttribute("aria-expanded") === "true";
-      var to = open ? 1 : Math.max(0, Math.min(1, (h * .86 - (r.top + r.height / 2)) / (h * .34))), was = at;
-      at = at === null ? to : Math.abs(to - at) < .004 ? to : at + (to - at) * .16;
-      b.style.translate = at < 1 ? "0 calc(var(--q-up) * " + (at * at - 1).toFixed(4) + ")" : "";
-      if (at === 1 && was !== null && was < 1 && !open) root.classList.add("q-land"); else if (at < .9) root.classList.remove("q-land");
-      busy = at !== to; if (busy) requestAnimationFrame(step);
-    }
-    function go() { if (!busy) { busy = true; requestAnimationFrame(step); } }
-    addEventListener("scroll", go, { passive: true }); addEventListener("resize", go); document.addEventListener("click", function () { setTimeout(go, 0); }); step();
-  }
   function fit(box) {
     var t = box.querySelector(".pc-tog"), r = t.getBoundingClientRect(), w = document.createTreeWalker(t.querySelector(".pc-tog__t"), 4), left = 0, rise, spots = [], items = [t.querySelector(".pc-tog__i"), t.querySelector(".pc-tog__b")];
     while (w.nextNode()) { var rg = document.createRange(); rg.selectNodeContents(w.currentNode); items.push(rg); }
@@ -165,7 +150,7 @@
       [["bbq", "Signature BBQ"], ["buffet", "Buffet"], ["drinks", "Free-flow drinks"], ["slushy", "Slushy cocktails"], ["grill", "Grill service"]].filter(function (o) { return type !== "overnight" || (o[0] !== "bbq" && o[0] !== "grill"); }).map(function (o) { return foodChip(o[0], o[1], type === "overnight"); }).join("") + "</div>" +
       '<p class="pc-say" hidden></p><div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + "</div></fieldset>" +
       '</div><a class="pc__bar" href="#pc-out"><span>Your <i>charter </i>quote</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
-    if (box.matches("#charters > .pc")) { fit(box); if (!keep) { if (document.fonts) document.fonts.ready.then(refit); addEventListener("resize", refit); setTimeout(land, 0); } }
+    if (box.matches("#charters > .pc")) { fit(box); if (!keep) { if (document.fonts) document.fonts.ready.then(refit); addEventListener("resize", refit); } }
     /* Closed until asked for: the bar itself, or any link to #price, opens it */
     var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
     function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : "Open"; }

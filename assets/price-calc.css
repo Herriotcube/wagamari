@@ -156,7 +156,7 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 /* Homepage: a full-width navy triangle, flat on top, with the island strip as its sloping edge (Herriot's sketch).
    price-calc.js works out the slope that leaves room for the words and sets, on <html>: --q-a the strip's angle, --q-r how far it
    climbs across the screen, --q-l the height of the triangle's left side. Phones are too narrow for a full point, so there the
-   right side keeps some height. It floats --q-up above the strip and drops onto it as the page scrolls (land() in price-calc.js);
+   right side keeps some height. It floats --q-up above the strip and drops onto it as the page scrolls (quote-land.js);
    landed, 4px of navy tucks under the strip so no gap can show. */
 :root { --q-a: 3deg; --q-r: 5.24vw; --q-l: 200px; --q-up: clamp(84px, 9.5vw, 150px); }
 #charters:has(> .pc) { padding-bottom: 0; }
@@ -177,8 +177,6 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
   #charters > .pc .pc-tog__b { width: auto; margin: 0 40% 0 0; padding: 0 14px 0 18px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
 }
 @media (max-width: 340px) { #charters > .pc .pc-tog__i { display: none; } #charters > .pc .pc-tog__t { max-width: 100%; } }
-@keyframes q-land { 30% { translate: 0 9px; } 62% { translate: 0 -3px; } } /* the strip gives a little as the triangle lands */
-.q-land #charters > .pc, .q-land #charters + .ticker-tilt { animation: q-land .5s ease-out; }
 /* the Open pill is gold like "Check your dates"; once open it goes quiet again, so the gold button inside stands out */
 .pc-tog[aria-expanded="false"] .pc-tog__b { background: var(--dates); border-color: var(--dates); color: var(--on-dates); }
 @media (hover: hover) { .pc-tog[aria-expanded="false"]:hover .pc-tog__b { background: var(--white); border-color: var(--white); color: var(--navy); } }
