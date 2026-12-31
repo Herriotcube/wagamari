@@ -165,7 +165,7 @@
     K.wave(H - 112 + up, 5, 1); K.logo(L, H - 38 + up / 2, 50, "#ffffff"); K.disp(L + 64, H - 64 + up / 2, "WAGA MARI", 17, "#ffffff", 0.06);
     K.textR(R, H - 48 + up / 2, "PRICE ESTIMATE", 8.5, true, C.sky, 1.6); K.textR(R, H - 63 + up / 2, "Quotation no. " + e.no, 10.5, true, "#ffffff"); K.textR(R, H - 77 + up / 2, today, 9, false, C.aqua);
     /* charter and total */
-    K.text(L, y, K.fit(e.charter.replace(/ \(.*\)/, "") + (e.length === "Overnight" ? " charter" : "  ·  " + e.length), 13, R - L, true), 13, true, C.navy);
+    K.text(L, y, K.fit(e.charter.replace(/ \(.*\)/, "") + (e.length === "Overnight" ? " charter" : "") + "  ·  " + e.day, 13, R - L, true), 13, true, C.navy);
     K.disp(L, y - 44, money(e.total), 36, C.navy, -0.01);
     y -= 60;
     /* prepared for */
@@ -177,7 +177,7 @@
     var nm = K.wrap(who.name, 14, c2 - c1 - 14, true); if (nm.length > 2) nm = [nm[0], nm.slice(1).join(" ")];
     nm.forEach(function (n, i) { K.text(c1, y - 40 - i * 16, K.fit(n, 14, c2 - c1 - 14, true), 14, true, C.navy); });
     lab(c2, y - 22, "EMAIL"); val(c2, y - 35, who.email, c3 - c2 - 14); lab(c2, y - 52, "PHONE / WHATSAPP"); val(c2, y - 65, who.phone, c3 - c2 - 14);
-    lab(c3, y - 22, "DAY"); val(c3, y - 35, e.day, R - c3 - 12); lab(c3, y - 52, "GUESTS"); val(c3, y - 65, e.guests + (e.infants ? " (" + e.infants + " aged 2 or under)" : ""), R - c3 - 12);
+    lab(c3, y - 22, "LENGTH"); val(c3, y - 35, e.length, R - c3 - 12); lab(c3, y - 52, "GUESTS"); val(c3, y - 65, e.guests + (e.infants ? " (" + e.infants + " aged 2 or under)" : ""), R - c3 - 12);
     y -= bh + (snug ? 24 : 30);
     /* the breakdown */
     K.text(L, y, "YOUR ESTIMATE", 8, true, C.ocean, 1.4); y -= 12;
@@ -198,7 +198,7 @@
       if (e.infants) { var s = "not counting little ones"; K.text(mid(L, gw, K.tw(s, 9, false)), y - gh / 2 - 15, s, 9, false, C.navy); }
       if (!snug) y -= gh;
     }
-    var b = "CHECK DATES AND ENQUIRE", btw = K.tw(b, 10.5, true, 0.6), bw = snug ? half : btw + 56, bx = snug && e.each ? L + half + 14 : L, bh2 = snug ? gh : 36, href = new URL(e.link, location.href).href,
+    var b = "BOOK THIS CHARTER", btw = K.tw(b, 10.5, true, 0.6), bw = snug ? half : btw + 56, bx = snug && e.each ? L + half + 14 : L, bh2 = snug ? gh : 36, href = new URL(e.link, location.href).href,
       n1 = "Nett, with no GST or service charge.", n2 = "The Captain will confirm the final price with you directly.";
     if (!snug) y -= 14;
     K.rrect(bx, y - bh2, bw, bh2, bh2 / 2, "#edb84f"); K.text(mid(bx, bw, btw), y - bh2 / 2 - 4, b, 10.5, true, C.navy, 0.6); K.link(bx, y - bh2 + 3, bw, bh2 - 3, href);
@@ -207,7 +207,7 @@
     included(K, y, snug ? 122 : 126);
     /* footer */
     K.wave(104, 5, -1); K.disp(L, 66, "Ready to set sail?", 15, "#ffffff");
-    K.text(L, 49, "Tap the gold button to check your date, or message the Captain directly.", 9, false, C.aqua);
+    K.text(L, 49, "Tap the gold button to book, or message the Captain directly.", 9, false, C.aqua);
     var x = L;
     [["WhatsApp +65 9640 6311", "https://wa.me/6596406311"], ["contact@yachtcharters.sg", "mailto:contact@yachtcharters.sg"], ["wagamari.com", "https://wagamari.com/"]].forEach(function (it, i) {
       if (i) x += K.text(x, 30, "   ·   ", 9.5, false, C.sky);
