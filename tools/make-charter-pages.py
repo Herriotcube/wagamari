@@ -222,11 +222,11 @@ PACKAGES = [
             "uses": [("Team days", "Swimming, paddleboarding and a long lunch at anchor"),
                      ("Client hosting", "Sundowners, then the Singapore skyline lighting up"),
                      ("Company celebrations", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>')],
-            "clients_title": "They have all sailed with us!",
+            "clients_title": "In good company",
             # Herriot's order (2026-12-31)
             "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", "deloitte"), ("Caterpillar", "caterpillar"), ("HP", "hp"),
                         ("Lufthansa", "lufthansa"), ("DBS", "dbs"), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
-            "schools_title": "Schools on board",
+            "schools_title": "Schools aboard",
             "schools": [("Holland International School", "holland-international-school.webp"), ("Dover Court International School", "dover-court.webp"),
                         ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("St.Gallen Institute of Management in Asia", "st-gallen-singapore")],
         },
