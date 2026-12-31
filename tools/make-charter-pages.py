@@ -347,7 +347,7 @@ PACKAGES = [
             "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat and a paddleboarder in a life jacket. A second crew member watches from the tender. Two more team members are in the water, one with the swimmers and one beside the mat. The fifth is on the front deck with two children. A dotted line shows the group swim to the beach with the tender alongside.",
             "points": [
                 ("All engines off", "The main boat's engines are never on while we swim or do watersports. Our tender turns its engine off completely before it gets close to swimmers."),
-                ("All eyes on the water", "Campers are under constant supervision in the water. One team member watches from the boat and another from the tender at all times."),
+                ("All eyes on the water", "Campers are under constant supervision in the water. At least one team member watches from the boat and another from the tender at all times."),
                 ("Confident swimmers only", "Every camper is at least 9 years old. Parents sign a form to confirm that their child can swim 100 metres on their own without getting into trouble."),
                 ("Clear life jacket rules", "<strong>Life jackets must be worn whenever the boat is moving, in the tender and for all paddleboarding and kayaking.</strong> Boards and kayaks also need our OK first. Campers may swim behind the boat and play on the mat without one, under our supervision."),
                 ("We stay together", "Nobody swims away from the boat on their own. When we swim to the beach, we all go together and the tender comes with us."),
