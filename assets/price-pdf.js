@@ -40,7 +40,7 @@
   function open(e) {
     est = e; back = document.activeElement;
     /* no-break spaces keep each part whole when the line wraps on a phone */
-    $(".bdl__eye").textContent = [e.charter, e.date || e.length !== "Overnight" ? { "Monday to Friday": "Mon to Fri", "Weekend or public holiday": "Weekend or holiday" }[e.day] || e.day : "", money(e.total)].filter(Boolean).map(function (x) { return x.replace(/ /g, "\u00a0"); }).join("\u00a0· ");
+    $(".bdl__eye").textContent = [e.charter, e.date || e.length !== "Overnight" ? { "Monday to Friday": "Mon to Fri", "Weekend or public holiday": "Weekend or holiday" }[e.day] || e.day : "", e.guests + (e.guests > 1 ? " guests" : " guest"), money(e.total)].filter(Boolean).map(function (x) { return x.replace(/ /g, "\u00a0"); }).join("\u00a0· ");
     $(".bdl__acts a").href = e.url;
     var c = saved(), f = form.elements;
     ["name", "email", "phone"].forEach(function (k) { if (!f[k].value && c[k]) f[k].value = c[k]; });
