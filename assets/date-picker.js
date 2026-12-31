@@ -135,7 +135,9 @@
     setTimeout(function () { document.addEventListener("pointerdown", outside, true); }, 0);
     var fb = el.querySelector('[tabindex="0"]'); if (fb) fb.focus({ preventScroll: true });
   }
-  window.WMCal = { open: open, close: function () { close(false); }, isOpen: function () { return !!el; } };
+  // Departure times for a full day, or for a charter of 4 to 8 hours that is back by 11 pm
+  function planFor(type, len) { return type === "full" ? { starts: [9, 10, 11], hours: 8 } : { starts: HALF.starts.filter(function (h) { return h + len <= 23; }), hours: len }; }
+  window.WMCal = { planFor: planFor, open: open, close: function () { close(false); }, isOpen: function () { return !!el; } };
 
   // Enquiry form: swap the native date field for a button that opens the picker
   var input = document.getElementById("f-date"), charter = document.getElementById("f-charter");
@@ -152,7 +154,7 @@
     if (input.form) input.form.addEventListener("reset", function () { setTimeout(sync, 0); });
     btn.addEventListener("click", function () {
       var v = charter ? charter.value.toLowerCase() : "";
-      open(btn, { value: input.value, plan: /full/.test(v) ? { starts: [9, 10, 11], hours: 8 } : HALF,
+      open(btn, { value: input.value, plan: planFor(/full/.test(v) ? "full" : "", window.WMPrice && WMPrice.hours ? WMPrice.hours() : 4),
         onPick: function (d) { input.value = d; input.dispatchEvent(new Event("change", { bubbles: true })); } });
     });
   }
