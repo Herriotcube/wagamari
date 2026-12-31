@@ -327,7 +327,6 @@ PACKAGES = [
         "pos": "50% 40%",
         "facts": [("Works out at", "S$175 per day"), ("When", "April, June, July and August"),
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
-        # MOCKUP: Herriot to check licence and insurance wording against the papers before this goes live (same facts as #trust on the homepage).
         "papers": [
             ("The boat", "Singapore Commercial Pleasure Craft Licence (SZH), Maritime and Port Authority of Singapore"),
             ("Insurance", "Liability (P&amp;I) cover of up to US$500 million. It includes swimming, paddleboarding and other activities in the water, as well as activities on land."),
