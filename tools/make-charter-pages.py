@@ -329,7 +329,7 @@ PACKAGES = [
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
         "papers": [
             ("boat", "Licensed in Singapore", "Commercial Pleasure Craft Licence SZH&nbsp;1688&nbsp;E<br>Maritime and Port Authority of Singapore"),
-            ("shield", "Insured up to US$500&nbsp;million", "Liability (P&amp;I) cover. It includes swimming, paddleboarding and other activities in the water, as well as activities on land."),
+            ("shield", "Insured up to US$500m", "Liability (P&amp;I) cover. It includes swimming, paddleboarding and other activities in the water, as well as activities on land."),
             ("heart", "CPR/AED-trained camp leader", "On every camp"),
         ],
         "trust": [("cpr", "CPR/AED-trained camp leader"), ("jacket", "Life jackets for everyone")],
