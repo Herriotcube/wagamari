@@ -427,7 +427,7 @@ def teammate(skin, hair, long=False, leader=False):  # front view, same white ca
 
 
 # The five team members of a full camp, in the head of the safety panel
-SAFE_TEAM = f"""<div class="safe__team"><p>On a full camp of 16 kids</p><ul>
+SAFE_TEAM = f"""<div class="safe__team"><p>Five team members on a full camp of 16 children</p><ul>
       <li><span>{teammate("#e8b88f", "#5a3a25")}{teammate("#a86f47", "#1f1713")}{teammate("#f2c9a0", "#9a5630", True)}</span><b>3 crew</b></li>
       <li><span>{teammate("#f2c9a0", "#b98546", True, True)}{teammate("#d9a273", "#1f1713", False, True)}</span><b>2 camp leaders</b></li>
     </ul></div>"""
