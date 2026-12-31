@@ -1132,30 +1132,7 @@ html.lb-open { overflow: hidden; }
 .trust__papers > div:last-child { padding-bottom: 0; }
 .trust__papers dt { font-weight: 700; }
 .trust__papers dd { margin: 0; color: rgba(255,255,255,.8); }
-.trust__reviews { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 44px); margin-top: clamp(36px, 4.5vw, 60px); align-items: start; }
-.trust__score { display: grid; font-size: 15px; line-height: 1.45; color: var(--muted); }
-.trust__score b { font: 900 clamp(54px, 5.4vw, 78px)/.9 var(--display); letter-spacing: -.04em; color: var(--navy); }
-.trust__stars { color: #b67c0c; font-size: 20px; letter-spacing: .12em; margin-top: 8px; }
-.trust__score small { font-size: 15px; }
-.trust__reviews figure { margin: 0; }
-.trust__reviews blockquote { margin: 0; font-size: 19px; line-height: 1.45; font-weight: 600; text-wrap: pretty; }
-.trust__reviews figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
-.trust__reviews figcaption b { color: var(--navy); margin-right: 6px; }
-.trust__facts { list-style: none; margin: clamp(36px, 4.5vw, 60px) 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(20px, 3vw, 40px); font-size: 16px; color: var(--muted); }
-.trust__facts b { display: block; font-size: 17px; color: var(--navy); }
-.trust__facts a { color: var(--ocean); font-weight: 600; }
-@media (max-width: 980px) {
-  .trust__reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .trust__score { grid-column: 1 / -1; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; }
-  .trust__score b { grid-row: 1 / 4; }
-  .trust__stars { margin: 0; }
-  .trust__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 599px) {
-  .trust__top, .trust__reviews { grid-template-columns: minmax(0, 1fr); }
-  .trust__papers > div { grid-template-columns: minmax(0, 1fr); }
-  .trust__facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-}
+@media (max-width: 599px) { .trust__top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .trust__papers > div { grid-template-columns: minmax(0, 1fr); } }
 /* Captain's qualifications with the issuers' logos: homepage trust section and teens camps */
 .trust__captain .certs { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
