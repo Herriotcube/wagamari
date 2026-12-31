@@ -95,9 +95,27 @@
       </g:shipping>
     </item>
     <item>
+      <g:id>WM-CORPORATE</g:id>
+      <g:title>Corporate Private Yacht Charters, Singapore</g:title>
+      <g:description>Private catamaran charter on Waga Mari for team building days, client entertainment and company celebrations, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.</g:description>
+      <g:link>https://wagamari.com/corporate-charters.html</g:link>
+      <g:image_link>https://wagamari.com/assets/img/bd-team-sundowners.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1059.00 SGD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Waga Mari</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Experiences &gt; Yacht charters &gt; Singapore</g:product_type>
+      <g:shipping>
+        <g:country>SG</g:country>
+        <g:service>No shipping, board at Sentosa Cove</g:service>
+        <g:price>0.00 SGD</g:price>
+      </g:shipping>
+    </item>
+    <item>
       <g:id>WM-CELEBRATIONS</g:id>
-      <g:title>Celebrations &amp; Corporate Private Yacht Charters, Singapore</g:title>
-      <g:description>Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.</g:description>
+      <g:title>Celebrations: Private Yacht Party Charters, Singapore</g:title>
+      <g:description>Private catamaran charter on Waga Mari for birthdays, family reunions and themed parties, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.</g:description>
       <g:link>https://wagamari.com/celebrations-charters.html</g:link>
       <g:image_link>https://wagamari.com/assets/img/celebrations-night.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
