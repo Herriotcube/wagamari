@@ -430,8 +430,9 @@
       var fd = new FormData(form), o = {};
       fd.forEach(function (v, k) { if (k === "botcheck") return; o[k] = o[k] ? o[k] + ", " + v : v; });
       /* choices from the estimate box (price-calc.js) */
+      if (o.food && o.bbqfor) o.food = o.food.replace("Signature BBQ", "Signature BBQ for " + o.bbqfor);
       if (o.food && o.bufmenu) o.food = o.food.replace("Buffet (halal)", "Buffet (halal) " + o.bufmenu);
-      if (o.food && o.freeflow) o.food = o.food.replace("Drinks package", o.freeflow === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks");
+      if (o.food && o.freeflow) o.food = o.food.replace("Drinks package", (o.freeflow === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks") + (o.drinksfor ? " for " + o.drinksfor : ""));
       if (o.guests && o.infants) o.guests += " (" + o.infants + " aged 2 or under)";
       return o;
     };
@@ -1079,6 +1080,7 @@
   var want = new URLSearchParams(location.search).get("charter");
   var sel = document.getElementById("f-charter");
   if (!want || !sel) return;
+  if (want === "Celebration or corporate") want = "Celebration"; // one option until 2026-12-31, still in saved quote PDFs
   for (var i = 0; i < sel.options.length; i++) {
     if (sel.options[i].text === want) {
       sel.selectedIndex = i;
