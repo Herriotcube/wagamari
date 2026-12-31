@@ -152,6 +152,7 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 .mquote { padding-block: clamp(36px, 5vw, 64px); background: var(--foam); }
 @media (min-width: 861px) and (max-width: 1160px) { .faq .pc__bar { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 58px; padding: 8px 84px 8px clamp(22px, 3.4vw, 42px); background: var(--cta); color: var(--navy); text-decoration: none; font-weight: 700; } .faq .pc__bar b { font: 900 21px/1 var(--display); } }
 @media (max-width: 340px) { .pc__bar span { display: none; } .pc__bar b { font-size: 18px; } } /* folded phones: room for the price alone */
+.mquote { position: relative; z-index: 10; } /* the Drinks section stays pinned behind the last sections (stacked sheets, menu.html): sit in front of it, below the tabs */
 .mquote .pc { scroll-margin-top: 150px; } /* clear of the menu page's own tabs */
 /* Homepage: a full-width navy triangle, flat on top, with the island strip as its sloping edge (Herriot's sketch).
    price-calc.js works out the slope that leaves room for the words and sets, on <html>: --q-a the strip's angle, --q-r how far it
