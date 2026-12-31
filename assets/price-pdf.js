@@ -198,7 +198,7 @@
       if (e.infants) { var s = "not counting little ones"; K.text(mid(L, gw, K.tw(s, 9, false)), y - gh / 2 - 15, s, 9, false, C.navy); }
       if (!snug) y -= gh;
     }
-    var b = "CHECK DATES AND ENQUIRE", btw = K.tw(b, 10.5, true, 0.6), bw = snug ? half : btw + 56, bx = snug && e.each ? L + half + 14 : L, bh2 = snug ? gh : 36, href = new URL(e.link, location.href).href,
+    var b = "BOOK THIS CHARTER", btw = K.tw(b, 10.5, true, 0.6), bw = snug ? half : btw + 56, bx = snug && e.each ? L + half + 14 : L, bh2 = snug ? gh : 36, href = new URL(e.link, location.href).href,
       n1 = "Nett, with no GST or service charge.", n2 = "The Captain will confirm the final price with you directly.";
     if (!snug) y -= 14;
     K.rrect(bx, y - bh2, bw, bh2, bh2 / 2, "#edb84f"); K.text(mid(bx, bw, btw), y - bh2 / 2 - 4, b, 10.5, true, C.navy, 0.6); K.link(bx, y - bh2 + 3, bw, bh2 - 3, href);
@@ -207,7 +207,7 @@
     included(K, y, snug ? 122 : 126);
     /* footer */
     K.wave(104, 5, -1); K.disp(L, 66, "Ready to set sail?", 15, "#ffffff");
-    K.text(L, 49, "Tap the gold button to check your date, or message the Captain directly.", 9, false, C.aqua);
+    K.text(L, 49, "Tap the gold button to book, or message the Captain directly.", 9, false, C.aqua);
     var x = L;
     [["WhatsApp +65 9640 6311", "https://wa.me/6596406311"], ["contact@yachtcharters.sg", "mailto:contact@yachtcharters.sg"], ["wagamari.com", "https://wagamari.com/"]].forEach(function (it, i) {
       if (i) x += K.text(x, 30, "   ·   ", 9.5, false, C.sky);
