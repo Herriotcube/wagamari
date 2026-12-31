@@ -1,6 +1,8 @@
 """Draws the two "Safety first" swim maps for teens-camps.html:
-assets/img/camps-safety-map.svg (wide) and camps-safety-map-phone.svg (tall)."""
-import base64, io
+assets/img/camps-safety-map.svg (wide) and camps-safety-map-phone.svg (tall), plus a -still.svg of each.
+The swimmers play behind the boat, swim to the beach together with a team member and the tender, and swim back.
+The still pictures (reduced motion, or the pause button) show the group on its way to the beach."""
+import base64, io, math
 from pathlib import Path
 from PIL import Image
 OUT = Path(__file__).resolve().parent.parent / "assets/img"
@@ -31,11 +33,11 @@ TENDER = f"""<g id="tender"><path d="M0 19C10 4 22 0 36 0H66Q72 0 72 6V32Q72 38 
 <rect x="-7" y="-15" width="13" height="30" rx="6.5" fill="{SKY}" stroke="{NAVY}" stroke-width="1.5"/>
 <circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g></g>"""
 def swimmer(x, y, a=0, hair="#3a2a20", mat=False, shorts="#2b6cb0", top="#e4572e"):  # legs show faintly through the water, fully on the mat
-    ring = "" if mat else '<circle r="19" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/>'
-    legs = (f'<g opacity="{1 if mat else .5}" stroke-linecap="round" fill="none"><path d="M12 -5L25 -8M12 5L25 7" stroke="#f2c9a0" stroke-width="4.5"/>'
-            f'<path d="M9 -4.5L15 -6M9 4.5L15 5.5" stroke="{shorts}" stroke-width="7.5"/></g>')
+    ring = "" if mat else '<circle class="ring" r="19" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/>'
+    legs = (f'<g class="{"" if mat else "legs"}" opacity="{1 if mat else .5}" stroke-linecap="round" fill="none"><g class="{"" if mat else "kick"}"><path d="M12 -5L25 -8M12 5L25 7" stroke="#f2c9a0" stroke-width="4.5"/>'
+            f'<path d="M9 -4.5L15 -6M9 4.5L15 5.5" stroke="{shorts}" stroke-width="7.5"/></g></g>')
     return (f'<g transform="translate({x} {y}) rotate({a})">{ring}{legs}'
-            f'<path d="M-6 -8L-15 -13M-6 8L-15 13" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
+            f'<path class="{"" if mat else "arms"}" d="M-6 -8L-15 -13M-6 8L-15 13" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
             f'<rect x="-9" y="-10" width="20" height="20" rx="6" fill="{top}"/><circle cx="-10" r="7" fill="{hair}"/></g>')
 
 def view(cone, fill):  # what the lookout sees
@@ -51,8 +53,58 @@ def paddler(x, y, turn=0):  # paddleboarder kneeling, life jacket on
             f'<path d="M-2 -8L10 -14M-2 8L8 11" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/><rect x="-14" y="-11" width="18" height="22" rx="6" fill="#ff8a3d" stroke="{NAVY}" stroke-width="1"/>'
             f'<path d="M-9 -11V11" stroke="{NAVY}" stroke-width="2"/><circle cx="1" r="7" fill="#3a2a20"/></g>')
 
-def route(d, head):  # group swim to the beach
-    return f'<path d="{d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><path d="{head}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+# Animation. A track is a list of (second, x, y, heading) stops; heading 0 = right, 90 = down. Between stops people move
+# evenly, smoothed so that starts, stops and turns are gentle. Everything loops after LOOP seconds.
+LOOP, STEP, STILL_AT = 34, .5, 15.5
+
+def pose(track, t):  # smoothed position at second t
+    first, last = track[0], (LOOP,) + tuple(track[0][1:])
+    wind = 360 * round((track[-1][3] - first[3]) / 360)  # a full turn over the loop is fine
+    stops = track + [last[:3] + (first[3] + wind,)]
+    def at(u):
+        laps, u = divmod(u, LOOP)
+        k = max(n for n, p in enumerate(stops) if p[0] <= u)
+        a, b = stops[k], stops[min(k + 1, len(stops) - 1)]
+        f = (u - a[0]) / (b[0] - a[0]) if b[0] > a[0] else 0
+        return [a[n] + f * (b[n] - a[n]) + (laps * wind if n == 3 else 0) for n in (1, 2, 3)]
+    w = [(d / 6, math.exp(-.5 * (d / 6 / .5) ** 2)) for d in range(-9, 10)]
+    total = sum(g for _, g in w)
+    return [sum(g * at(t + d)[n] for d, g in w) / total for n in range(3)]
+
+class Moves:
+    """Collects the keyframes of one drawing."""
+    def __init__(self):
+        self.css, self.n = [], 0
+    def __call__(self, track, body, turn=0, spin=True):  # turn: degrees between the way the body is drawn and heading 0
+        self.n += 1
+        def tf(t, unit):
+            x, y, a = pose(track, t)
+            px, deg = ("px", "deg") if unit else ("", "")
+            return f"translate({x:.1f}{px},{y:.1f}{px})" + (f" rotate({a + turn:.0f}{deg})" if spin else "")
+        frames = "".join(f"{100 * k * STEP / LOOP:.2f}%{{transform:{tf(k * STEP, True)}}}" for k in range(int(LOOP / STEP) + 1))
+        self.css.append(f"@keyframes m{self.n}{{{frames}}}.m{self.n}{{animation:m{self.n} {LOOP}s linear infinite}}")
+        return f'<g class="m{self.n}" transform="{tf(STILL_AT, False)}">{body}</g>'
+    def style(self):
+        def at(*t):
+            return ",".join(f"{100 * x / LOOP:.1f}%" for x in t)
+        def ashore(water, sand):  # one look in the water, another on the beach
+            return f"0%,{at(LAND - .4)}{{{water}}}{at(LAND + .6, LEAVE)}{{{sand}}}{at(LEAVE + 1)},100%{{{water}}}"
+        legs, ring = ashore("opacity:.5;transform:none", "opacity:1;transform:scaleX(.45)"), ashore("opacity:.35", "opacity:0")
+        return ("<style>" + "".join(self.css)
+                + f"@keyframes legs{{{legs}}}@keyframes ring{{{ring}}}"
+                + "@keyframes kick{from{transform:scaleX(.86)}to{transform:scaleX(1.06)}}@keyframes arms{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}"
+                + f".swim .legs{{animation:legs {LOOP}s linear infinite}}.swim .ring{{animation:ring {LOOP}s linear infinite}}"
+                + ".kick{animation:kick .7s ease-in-out infinite alternate}.arms{animation:arms 1.1s ease-in-out infinite alternate}"
+                + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>")
+
+GATHER, GO, SHORE, LAND, LEAVE, BACK, NEAR = 8, 11, 17.5, 19, 23.5, 25.5, 31  # seconds
+
+def trip(home, near, far, sand, h0, out, back):
+    """Play around home, line up, swim across, stand on the sand, swim back. out / back: headings of the swim; h0: heading at home."""
+    x, y = home
+    return [(0, x, y, h0), (2, x + 9, y - 6, h0 + 25), (4, x + 3, y + 7, h0 - 15), (6, x - 8, y + 2, h0 + 12), (GATHER, x, y, h0),
+            (GO, *near, out), (SHORE, *far, out), (LAND, *sand, out), (LAND + 1.2, *sand, out + (back - out) * .92), (LEAVE, *sand, back),
+            (BACK, *far, back), (NEAR, *near, back), (LOOP - .8, x, y, h0 + 360 * round((back - h0) / 360))]
 
 def num(n, x, y):
     return (f'<circle cx="{x}" cy="{y}" r="18" fill="#fff" stroke="{NAVY}" stroke-width="3"/><text x="{x}" y="{y+6.5}" text-anchor="middle" '
@@ -66,9 +118,9 @@ def lookout(x, y, turn=0):  # crew member from above, facing the swimmers, binoc
             f'<circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g>')
 
 def crew(x, y, turn=0, water=False, arms="M0 -12L12 -14M0 12L12 14"):  # the rest of the team: same cap and top as the lookout, no binoculars
-    under = ('<circle cx="3" r="21" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/><path d="M-8 -5L-22 -8M-8 5L-22 7" stroke="#f2c9a0" stroke-width="4.5" stroke-linecap="round" opacity=".5"/>' if water
+    under = ('<circle class="ring" cx="3" r="21" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/><g class="legs" opacity=".5"><path class="kick" d="M-8 -5L-22 -8M-8 5L-22 7" stroke="#f2c9a0" stroke-width="4.5" stroke-linecap="round"/></g>' if water
              else f'<ellipse cx="-1" cy="1.5" rx="10" ry="16" fill="{NAVY}" opacity=".25"/>')
-    return (f'<g transform="translate({x} {y}) rotate({turn}) scale(1.15)">{under}<path d="{arms}" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
+    return (f'<g transform="translate({x} {y}) rotate({turn}) scale(1.15)">{under}<path class="{"arms" if water else ""}" d="{arms}" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
             f'<rect x="-7" y="-15" width="13" height="30" rx="6.5" fill="{SKY}" stroke="{NAVY}" stroke-width="1.5"/>'
             f'<circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g>')
 
@@ -85,48 +137,75 @@ def anchor(line, x, y):  # anchor symbol with its ring at x, y, and the dotted l
 def ripples(pts):
     return "".join(f'<path d="M{x} {y}q9 -8 18 0t18 0t18 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".16"/>' for x, y in pts)
 
-def svg(w, h, body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{BOAT}{TENDER}'
+def svg(w, h, body, style=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{style}<defs>{BOAT}{TENDER}'
             f'<linearGradient id="v" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<linearGradient id="vd" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
             f'<rect width="{w}" height="{h}" fill="#33507f"/>{body}</svg>\n')
 
-(OUT / "camps-safety-map.svg").write_text(svg(1120, 340,
-    ripples([(70, 50), (30, 290), (250, 40), (330, 312), (820, 50), (470, 300)])
-    + '<path d="M1030 0C985 50 1010 110 990 170C970 230 1000 290 975 340H1120V0Z" fill="#fff" opacity=".14"/>'
-    + f'<path d="M1050 0C1008 55 1030 110 1012 170C994 235 1022 285 1000 340H1120V0Z" fill="{SAND}"/>'
-    + palm(1082, 48, 24) + palm(1058, 92, 19) + palm(1090, 262, 26) + palm(1060, 304, 20)
-    + view("M389 170L780 -146H880V486H780Z", "url(#v)")
-    + route("M762 160C830 130 910 140 984 160", "M977 149L989 161L974 169")
-    + anchor("M108 170C84 170 66 144 48 146", 38, 146)
-    + boat(420, 170) + lookout(386, 170)
-    + f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
-    + towline("M393 198C440 200 505 232 567 228", 567, 228)
-    + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
-    + swimmer(528, 104, 10, top="#e4572e") + swimmer(588, 146, -24, "#7a4a28", top="#2fa38f") + swimmer(646, 86, 30, "#c79a55", top="#8b5fbf") + swimmer(712, 138, 60, top="#3b82c4")
-    + '<use href="#tender" transform="translate(912 178) scale(-1.25 1.25)"/>'
-    + paddler(800, 282, -8)
-    + crew(652, 142, 180, True) + crew(636, 286, -97, True)  # two in the water
-    + swimmer(131, 143, 4, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(131, 199, -4, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180, arms=SIDES)  # front deck
-    + num(1, 38, 112) + num(2, 356, 170) + num(2, 936, 202) + num(3, 596, 92) + num(4, 734, 290) + num(5, 868, 138) + num(6, 444, 234)))
+TEAM_BOAT = '<g transform="scale(-1.25 1.25) translate(-37 -19)"><use href="#tender"/></g>'  # tender around its middle, bow at heading 0
 
-# phone: turned upright, whole boat so the anchor shows
-(OUT / "camps-safety-map-phone.svg").write_text(svg(360, 656,
-    '<g transform="translate(0 128)">'
-    + ripples([(16, 20), (290, 60), (278, -90), (14, 200)])
-    + '<path d="M0 470C60 450 120 474 180 462C250 448 300 472 360 454V536H0Z" fill="#fff" opacity=".14"/>'
-    + f'<path d="M0 488C60 468 120 492 180 480C250 466 300 490 360 472V536H0Z" fill="{SAND}"/>'
-    + palm(28, 510, 19) + palm(326, 502, 21) + palm(290, 518, 15)
-    + view("M180 156L-150 330V420H510V330Z", "url(#vd)")
-    + route("M88 326C66 360 76 426 94 462", "M81 457L95 466L101 450")
-    + anchor("M180 -50C180 -92 152 -118 114 -109", 104, -108)
-    + boat(180, 178, 90, .3) + lookout(180, 153, 90)
-    + f'<rect x="170" y="288" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 228 312)"/>'
-    + towline("M203 158C196 190 206 250 224 294", 224, 294)
-    + swimmer(205, 314, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(255, 307, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
-    + swimmer(62, 238, 10, top="#e4572e") + swimmer(124, 262, -24, "#7a4a28", top="#2fa38f") + swimmer(270, 226, 60, top="#3b82c4") + swimmer(84, 300, 30, "#c79a55", top="#8b5fbf")
-    + '<use href="#tender" transform="translate(150 398) scale(1.2)"/>'
-    + paddler(294, 374, -6)
-    + crew(164, 228, 150, True) + crew(152, 366, -50, True)
-    + swimmer(159, -27, 92, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(201, -27, 88, "#c79a55", True, "#e4572e", "#2fa38f") + crew(180, 15, -90, arms=SIDES)
-    + num(1, 54, -90) + num(2, 180, 121) + num(2, 276, 422) + num(3, 32, 284) + num(4, 230, 372) + num(5, 72, 394) + num(6, 122, 204) + "</g>"))
+def save(name, w, h, body, moves):
+    (OUT / f"{name}.svg").write_text(svg(w, h, body, moves.style()))
+    (OUT / f"{name}-still.svg").write_text(svg(w, h, body))
+
+def wide():
+    mv = Moves()
+    def kid(home, row, sand, h0, **look):
+        x, y = row
+        return mv(trip(home, (650 + x, 112 + y), (945 + x, 118 + y), sand, h0, 360, 180), swimmer(0, 0, 0, **look), 180)
+    body = (ripples([(70, 50), (30, 290), (250, 40), (330, 312), (470, 300)])
+        + '<path d="M1030 0C985 50 1010 110 990 170C970 230 1000 290 975 340H1120V0Z" fill="#fff" opacity=".14"/>'
+        + f'<path d="M1050 0C1008 55 1030 110 1012 170C994 235 1022 285 1000 340H1120V0Z" fill="{SAND}"/>'
+        + palm(1082, 44, 24) + palm(1056, 84, 18) + palm(1090, 270, 25) + palm(1058, 308, 19)
+        + view("M389 170L780 -146H880V486H780Z", "url(#v)")
+        + anchor("M108 170C84 170 66 144 48 146", 38, 146)
+        + boat(420, 170) + lookout(386, 170)
+        + f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
+        + towline("M393 198C440 200 505 232 567 228", 567, 228)
+        + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
+        + crew(636, 286, -97, True)  # stays with the children on the mat
+        + swimmer(131, 143, 4, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(131, 199, -4, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180, arms=SIDES)  # front deck
+        + mv([(0, 800, 296, -8), (8, 808, 292, -5), (17, 800, 297, -9), (26, 793, 294, -6)], paddler(0, 0))
+        + '<g class="swim">'
+        + kid((574, 68), (-4, -22), (1050, 124), 190, top="#e4572e") + kid((638, 148), (0, 22), (1048, 180), 156, hair="#7a4a28", top="#2fa38f")
+        + kid((652, 82), (48, -22), (1086, 128), 210, hair="#c79a55", top="#8b5fbf") + kid((712, 126), (52, 22), (1086, 182), 240, top="#3b82c4")
+        # the team member swims last on the way out and first on the way back
+        + mv(trip((578, 134), (588, 112), (884, 118), (1016, 152), 330, 360, 180), crew(0, 0, 0, True)) + "</g>"
+        + mv([(0, 776, 230, 0), (GO, 776, 230, 0), (SHORE, 908, 232, 0), (LAND + 1, 910, 232, 0), (LEAVE, 910, 232, 180), (BACK, 908, 232, 180), (NEAR, 776, 230, 180), (LOOP - .5, 776, 230, 360)], TEAM_BOAT)
+        + mv([(0, 846, 230, 0), (GO, 846, 230, 0), (SHORE, 976, 232, 0), (BACK, 976, 232, 0), (NEAR, 846, 230, 0)], num(2, 0, 0), spin=False)
+        + mv([(0, 613, 44, 0), (GATHER, 613, 44, 0), (GO, 672, 46, 0), (SHORE, 924, 48, 0), (BACK, 924, 48, 0), (NEAR, 672, 46, 0), (LOOP - .8, 613, 44, 0)], num(3, 0, 0), spin=False)
+        + num(1, 38, 112) + num(2, 356, 170) + num(4, 734, 298) + num(5, 976, 52) + num(6, 444, 234))
+    save("camps-safety-map", 1120, 340, body, mv)
+
+def tall():  # phone: turned upright, whole boat so the anchor shows
+    mv = Moves()
+    def kid(home, row, sand, h0, **look):
+        x, y = row
+        return mv(trip(home, (84 + x, 318 + y), (84 + x, 452 + y), sand, h0, 90, 270), swimmer(0, 0, 0, **look), 180)
+    body = ('<g transform="translate(0 128)">'
+        + ripples([(16, 20), (290, 60), (278, -90), (14, 180)])
+        + '<path d="M0 500C60 480 120 504 180 492C250 478 300 502 360 484V566H0Z" fill="#fff" opacity=".14"/>'
+        + f'<path d="M0 518C60 498 120 522 180 510C250 496 300 520 360 502V566H0Z" fill="{SAND}"/>'
+        + palm(326, 532, 21) + palm(290, 548, 15)
+        + view("M180 156L-150 330V420H510V330Z", "url(#vd)")
+        + anchor("M180 -50C180 -92 152 -118 114 -109", 104, -108)
+        + boat(180, 178, 90, .3) + lookout(180, 153, 90)
+        + f'<rect x="170" y="288" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 228 312)"/>'
+        + towline("M203 158C196 190 206 250 224 294", 224, 294)
+        + swimmer(205, 314, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(255, 307, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
+        + crew(170, 366, -55, True)
+        + swimmer(159, -27, 92, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(201, -27, 88, "#c79a55", True, "#e4572e", "#2fa38f") + crew(180, 15, -90, arms=SIDES)
+        + mv([(0, 294, 374, -6), (8, 299, 371, -3), (17, 294, 376, -7), (26, 290, 373, -4)], paddler(0, 0))
+        + '<g class="swim">'
+        + kid((58, 236), (-22, 26), (66, 546), 190, top="#e4572e") + kid((116, 262), (22, 22), (168, 546), 156, hair="#7a4a28", top="#2fa38f")
+        + kid((66, 304), (-22, 72), (100, 548), 210, hair="#c79a55", top="#8b5fbf") + kid((114, 322), (22, 68), (134, 545), 240, top="#3b82c4")
+        + mv(trip((162, 226), (84, 288), (84, 414), (116, 508), 330, 450, 270), crew(0, 0, 0, True)) + "</g>"
+        + mv([(0, 196, 428, 180), (GO, 196, 428, 180), (SHORE, 208, 450, 100), (LEAVE, 208, 450, 100), (BACK, 208, 450, 100), (NEAR, 196, 428, 180)], TEAM_BOAT)
+        + mv([(0, 268, 428, 0), (GO, 268, 428, 0), (SHORE, 254, 460, 0), (BACK, 254, 460, 0), (NEAR, 268, 428, 0)], num(2, 0, 0), spin=False)
+        + mv([(0, 24, 270, 0), (GATHER, 24, 270, 0), (GO, 22, 366, 0), (SHORE, 22, 476, 0), (BACK, 22, 476, 0), (NEAR, 22, 366, 0), (LOOP - .8, 24, 270, 0)], num(3, 0, 0), spin=False)
+        + num(1, 54, -90) + num(2, 180, 121) + num(4, 230, 372) + num(5, 28, 540) + num(6, 122, 204) + "</g>")
+    save("camps-safety-map-phone", 360, 694, body, mv)
+
+wide()
+tall()

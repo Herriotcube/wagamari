@@ -344,7 +344,7 @@ PACKAGES = [
         "safety": {
             "title": "Safety first,<br><span class=\"turq\">always</span>",
             "intro": "Jumping off the boat is the best part of camp and the part parents ask us about most. This is how we look after your child in the water.",
-            "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat and a paddleboarder in a life jacket. A second crew member watches from the tender. Two more team members are in the water, one with the swimmers and one beside the mat. The fifth is on the front deck with two children. A dotted line shows the group swim to the beach with the tender alongside.",
+            "map_alt": "Animated drawing seen from above: the catamaran is at anchor with a team member on lookout at the back. Four children and a team member swim behind the boat, then swim to the beach and back together while the tender goes with them. Two children stay on the floating mat with a team member beside them, two more stay on the front deck with a team member and a paddleboarder wears a life jacket.",
             "points": [
                 ("All engines off", "The main boat's engines are never on while we swim or do watersports. Our tender turns its engine off completely before it gets close to swimmers."),
                 ("All eyes on the water", "Campers are under constant supervision in the water. At least one team member watches from the boat and another from the tender at all times."),
@@ -526,7 +526,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=38">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=39">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -602,7 +602,9 @@ def page(pkg, head, foot, waves):
         pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
         safety = f"""<div class="wrap pkg__sec"><div class="safe">
     <div class="safe__head"><h2>{LIFEBUOY}<span>{sf["title"]}</span></h2><div><p>{sf["intro"]}</p>{SAFE_TEAM}</div></div>
-    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="656"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <div class="safe__stage"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/img/camps-safety-map-phone-still.svg?v=2" width="360" height="694"><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/camps-safety-map-still.svg?v=2" width="1120" height="340"><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg?v=2" width="360" height="694"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg?v=2" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <button class="safe__pause" type="button" aria-label="Pause the animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="safe__ii" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="safe__go" d="M8 5l11 7-11 7z"/></svg></button></div>
+    <script>document.querySelector(".safe__pause").addEventListener("click",function(){{var on=this.classList.toggle("is-paused");this.setAttribute("aria-label",on?"Play the animation":"Pause the animation");this.parentNode.querySelectorAll("source,img").forEach(function(e){{var a=e.srcset?"srcset":"src",u=e.getAttribute(a);if(e.media&&e.media.indexOf("reduced")>0)return;e.setAttribute(a,on?u.replace(".svg","-still.svg"):u.replace("-still.svg",".svg"))}})}})</script>
     <ol class="safe__pts">{pts}</ol>
   </div></div>"""
     calc = jump = ""
