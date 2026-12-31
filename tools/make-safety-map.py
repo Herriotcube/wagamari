@@ -65,12 +65,14 @@ def lookout(x, y, turn=0):  # crew member from above, facing the swimmers, binoc
             f'<rect x="7" y="-5.5" width="9" height="4.5" rx="1.5" fill="{NAVY}"/><rect x="7" y="1" width="9" height="4.5" rx="1.5" fill="{NAVY}"/>'
             f'<circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g>')
 
-def crew(x, y, turn=0, water=False):  # the rest of the team: same cap and top as the lookout, no binoculars
+def crew(x, y, turn=0, water=False, arms="M0 -12L12 -14M0 12L12 14"):  # the rest of the team: same cap and top as the lookout, no binoculars
     under = ('<circle cx="3" r="21" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/><path d="M-8 -5L-22 -8M-8 5L-22 7" stroke="#f2c9a0" stroke-width="4.5" stroke-linecap="round" opacity=".5"/>' if water
              else f'<ellipse cx="-1" cy="1.5" rx="10" ry="16" fill="{NAVY}" opacity=".25"/>')
-    return (f'<g transform="translate({x} {y}) rotate({turn}) scale(1.15)">{under}<path d="M0 -12L12 -14M0 12L12 14" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
+    return (f'<g transform="translate({x} {y}) rotate({turn}) scale(1.15)">{under}<path d="{arms}" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
             f'<rect x="-7" y="-15" width="13" height="30" rx="6.5" fill="{SKY}" stroke="{NAVY}" stroke-width="1.5"/>'
             f'<circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g>')
+
+SIDES = "M0 -14L-3 -18M0 14L-3 18"  # arms by the side
 
 def towline(d, x, y):  # thin line from the back of the boat to the mat
     return f'<path d="{d}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="{x}" cy="{y}" r="3" fill="{NAVY}"/>'
@@ -105,7 +107,7 @@ def svg(w, h, body):
     + '<use href="#tender" transform="translate(912 178) scale(-1.25 1.25)"/>'
     + paddler(800, 282, -8)
     + crew(652, 142, 180, True) + crew(636, 286, -97, True)  # two in the water
-    + swimmer(134, 143, 8, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(134, 199, -10, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180)  # front deck
+    + swimmer(131, 143, 4, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(131, 199, -4, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180, arms=SIDES)  # front deck
     + num(1, 38, 112) + num(2, 356, 170) + num(2, 936, 202) + num(3, 596, 92) + num(4, 734, 290) + num(5, 868, 138) + num(6, 444, 234)))
 
 # phone: turned upright, whole boat so the anchor shows
@@ -126,5 +128,5 @@ def svg(w, h, body):
     + '<use href="#tender" transform="translate(150 398) scale(1.2)"/>'
     + paddler(294, 374, -6)
     + crew(164, 228, 150, True) + crew(152, 366, -50, True)
-    + swimmer(160, -25, 96, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(200, -25, 84, "#c79a55", True, "#e4572e", "#2fa38f") + crew(180, 15, -90)
+    + swimmer(159, -27, 92, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(201, -27, 88, "#c79a55", True, "#e4572e", "#2fa38f") + crew(180, 15, -90, arms=SIDES)
     + num(1, 54, -90) + num(2, 180, 121) + num(2, 276, 422) + num(3, 32, 284) + num(4, 230, 372) + num(5, 72, 394) + num(6, 122, 204) + "</g>"))
