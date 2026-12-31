@@ -36,6 +36,7 @@ PACKAGES = [
     {
         "id": "WM-HALF-DAY",
         "slug": "charter-half-day",
+        "calc": ("hours", 8, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Half-day Catamaran Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour catamaran charter in Singapore with captain and crew. Sail from Sentosa Cove to the Southern Islands, swim, paddle and BBQ. From S$1,059.",
         "card": ("Half-day escape", "4 hours"),
@@ -62,6 +63,7 @@ PACKAGES = [
     {
         "id": "WM-SUNSET",
         "slug": "charter-sunset",
+        "calc": ("hours", 12, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Sunset & Skyline Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour sunset cruise on a sailing catamaran in Singapore. Anchor off the Southern Islands, then see the Marina Bay skyline at night. From S$1,059.",
         "card": ("Sunset & skyline", "Evening · 4 hours"),
@@ -88,6 +90,7 @@ PACKAGES = [
     {
         "id": "WM-FULL-DAY",
         "slug": "charter-full-day",
+        "calc": ("full", 10, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Full-day Island Hopping Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 8-hour catamaran charter around Lazarus, St John's and Kusu islands, with captain, crew, water toys and lunch at anchor. From S$1,900.",
         "card": ("Full-day island hopping", "8 hours"),
@@ -115,6 +118,7 @@ PACKAGES = [
     {
         "id": "WM-OVERNIGHT",
         "slug": "charter-overnight",
+        "calc": ("overnight", 4, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Overnight Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Sleep on board a private catamaran in Singapore: 4 pm to 10 am, three ensuite cabins, BBQ dinner and breakfast included. S$3,600 for up to 6 guests.",
         "card": ("Overnight at anchor", "4 pm – 10 am"),
@@ -147,6 +151,7 @@ PACKAGES = [
     {
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
+        "calc": ("hours", 2, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Yacht Proposal, Wedding & ROM Singapore · Waga Mari",
         "seo_desc": "Yacht proposals, weddings, ROM ceremonies and anniversaries on a private catamaran in Singapore. Just the two of you or up to 28 guests, from S$1,059.",
         "card": ("Romantic voyages", "Tailored"),
@@ -190,6 +195,7 @@ PACKAGES = [
     {
         "id": "WM-CELEBRATIONS",
         "slug": "celebrations-charters",
+        "calc": ("hours", 18, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Birthday & Corporate Yacht Party Singapore · Waga Mari",
         "seo_desc": "Plan a yacht party in Singapore on a private catamaran: birthdays, team days and family reunions. Up to 28 guests, from S$1,059, with BBQ or buffet.",
         "card": ("Celebrations & corporate", "Up to 28 guests"),
@@ -505,7 +511,15 @@ def page(pkg, head, foot, waves):
     <ul class="ticks">{incl}</ul>
   </div>"""
     # Romantic page (Herriot): Just ask straight under the prices, then How we can help, then Always included
-    top = "\n  ".join(x for x in ([ask, plan, occ, incl_html] if ask else [incl_html, plan, occ]) if x)
+    calc = jump = ""
+    if pkg.get("calc"):  # filled in by assets/price-calc.js
+        t, g, late = pkg["calc"]
+        calc = (f'<div class="wrap pkg__incl"><div class="pc" id="price" data-price-calc data-type="{t}" data-guests="{g}" data-charter="{html.escape(pkg["enquiry"])}"'
+                + (' data-late="1"' if late else "") + '><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
+        jump = '\n      <a class="pc-jump" href="#price">Work out your price</a>'
+        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=3">\n<link rel="stylesheet" href="assets/price-calc.css?v=1">\n</head>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=5"></script>\n<script src="assets/price-calc.js?v=1"></script>\n</body>')
+    top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [calc, incl_html, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
@@ -565,7 +579,7 @@ def page(pkg, head, foot, waves):
       <p class="pkg__price">{price}</p>
       {rates}{trust}
       <ul class="pkg__facts">{facts}</ul>
-      <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{jump}
       <p class="pkg__small">{small}</p>
     </div>
   </div>
