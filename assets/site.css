@@ -1139,11 +1139,10 @@ html.lb-open { overflow: hidden; }
 /* Customer logos: a grey band across the full page width, headings in line with the rest */
 .trust { padding-block: 0; scroll-margin-top: 138px; } /* 138px clears the header and the Check dates tab; gap above comes from .food; the logo band runs straight into the Captain section */
 .trust__clients { margin-top: clamp(36px, 4.5vw, 60px); padding: clamp(28px, 3.4vw, 48px) 0; background: var(--foam); }
-.trust__clients h3 { font-size: clamp(20px, 2vw, 27px); font-weight: 800; }
+.trust__clients h3 { text-align: center; font-size: clamp(26px, 3.4vw, 44px); font-weight: 900; line-height: 1; text-transform: uppercase; letter-spacing: -.02em; }
 .trust__clients .logos { margin-top: 24px; -webkit-mask-image: none; mask-image: none; }
 .trust__clients .logos--back img { max-width: 230px; } /* school logos are wider */
-.trust__clients .logos + .wrap { margin-top: 34px; }
-.trust__clients .logos + .wrap h3 { font-size: clamp(17px, 1.5vw, 20px); }
+.trust__clients .logos + .wrap { margin-top: clamp(34px, 4vw, 52px); }
 @media (prefers-reduced-motion: reduce) { .trust__clients .logos { max-width: var(--wrap); margin-inline: auto; padding: 0 var(--gutter-r) 0 var(--gutter); } }
 .certs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 2.6vw, 36px); }
 .certs li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; }
