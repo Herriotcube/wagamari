@@ -1159,6 +1159,7 @@ html.lb-open { overflow: hidden; }
 .trust__captain .certs { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
 .trust__clients { margin-top: 22px; }
 .trust__clients .logos { margin-top: 24px; }
+.trust__clients .logos--back img { max-width: 230px; } /* school logos are wider */
 .trust__clients .logos + h3 { margin-top: 34px; font-size: clamp(17px, 1.5vw, 20px); }
 .certs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 2.6vw, 36px); }
 .certs li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; }
