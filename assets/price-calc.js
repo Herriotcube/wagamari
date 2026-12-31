@@ -119,8 +119,9 @@
       say(box.querySelector(".pc-live"), q.quote ? "Price on request" : "Estimate " + money(q.total));
       if (q.quote) { out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t pc-t--w">On request</p><p class="pc-n">New Year\'s Eve and National Day are priced individually. Send us your plans and Captain Martijn will come back with a quote.</p>' + btn; return; }
       var other = type !== "overnight" && day === "we" ? q.total - quote(Object.assign({}, st, { day: "wd" })).total : 0;
-      out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t">' + money(q.total) + '</p><p class="pc-pp">' + (pay > 1 ? "That's " + money(Math.round(q.total / pay)) + " per guest" + (inf ? ", not counting little ones" : "") : "&nbsp;") + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
+      out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t">' + money(q.total) + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
         (q.spare ? '<p class="pc-tip">You can bring ' + s(q.spare, "more guest") + " at no extra charter cost.</p>" : other > 0 ? '<p class="pc-tip">Go Monday to Friday and save ' + money(other) + ".</p>" : g === max && type !== "overnight" ? '<p class="pc-tip">More than 28? <a href="larger-groups-charters.html">We can sail with two or more yachts</a>.</p>' : "") +
+        (pay > 1 ? '<p class="pc-pp">That\'s <b>' + money(Math.round(q.total / pay)) + "</b> per guest" + (inf ? "<small>not counting little ones</small>" : "") + "</p>" : "") +
         btn + '<p class="pc-n">Nett, with no GST or service charge. Captain Martijn confirms the final price when you book.</p>';
     }
     box.addEventListener("input", function (e) { if (e.target.name === "pc-day") { date = ""; db.textContent = "or pick your date"; db.classList.remove("on"); }
