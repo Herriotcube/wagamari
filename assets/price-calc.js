@@ -88,6 +88,19 @@
   function infantRow(n) { return '<div class="pc-inf"><span>Aged 2 or under <small>free, but they count towards the 28</small></span><button type="button" data-i="-1" aria-label="One fewer aged 2 or under">−</button><output>' + n + '</output><button type="button" data-i="1" aria-label="One more aged 2 or under">+</button></div>'; }
   function lateRow(p, v) { return row("Finish", [[0, "By 10 pm"], [23, "11 pm"], [24, "Midnight"]].map(function (x) { return chip(p + "-late", x[0], x[1], x[0] === v); }).join("")); }
 
+  /* One appetising line per option: a bubble on hover or keyboard focus, or a line under the pills where there is no hover */
+  function promo(v, night) {
+    return { bbq: ["Ribeye, baby back ribs and burgers from Huber's Butchery, grilled on deck. Guests talk about it all the way home.", money(P.bbq) + " per guest"],
+      buffet: ["Five halal-certified menus, from coffee chicken to seafood laksa goreng, served hot on board.", "From " + money(P.buffet.A) + " for 10 guests"],
+      drinks: night ? ["Prosecco, wine and beer, chilled and poured for four hours.", money(P.free) + " per guest"] : ["Prosecco, wine and beer, or just soft drinks, chilled and poured for your whole charter.", "From " + money(P.soft) + " per guest for 4 hours"],
+      slushy: ["Spritz, margarita, rum punch or Montegroni, frozen and straight from our slushy machine.", money(P.slushy) + " per 5 litres"],
+      grill: ["You bring it, we grill it! Our crew does the cooking while you enjoy your day at sea.", money(P.grill)] }[v];
+  }
+  function foodChip(v, t, night) {
+    var m = promo(v, night);
+    return '<span class="pc-fd">' + chip("pc-food", v, t, 0, "checkbox").replace("<input ", '<input aria-describedby="pc-say-' + v + '" ') + '<span class="pc-bub" role="tooltip" id="pc-say-' + v + '">' + m[0] + " <b>" + m[1] + "</b></span></span>";
+  }
+
   /* ---------- Charter pages: <section class="pc" data-type data-guests data-charter> ---------- */
   function mount(box) {
     var type = box.getAttribute("data-type"), max = type === "overnight" ? 6 : 28, ch = box.getAttribute("data-charter"), hrs = type === "hours", date = "";
@@ -98,8 +111,8 @@
       '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><input id="pc-g" type="range" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '"></div>' + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
       (hrs ? '<fieldset><legend>How long?</legend><div class="pc-row">' + [4, 5, 6, 7, 8].map(function (h) { return chip("pc-h", h, h + (h === 4 ? " hours" : "&nbsp;h"), h === 4); }).join("") + "</div>" + (box.getAttribute("data-late") ? lateRow("pc", 0) : "") + "</fieldset>" : "") +
       '<fieldset><legend>Food &amp; drinks <small>optional</small></legend><div class="pc-row">' +
-      (type === "overnight" ? "" : chip("pc-food", "bbq", "Signature BBQ", 0, "checkbox")) + chip("pc-food", "buffet", "Buffet", 0, "checkbox") + chip("pc-food", "drinks", "Free-flow drinks", 0, "checkbox") + chip("pc-food", "slushy", "Slushy cocktails", 0, "checkbox") + (type === "overnight" ? "" : chip("pc-food", "grill", "Grill service", 0, "checkbox")) + "</div>" +
-      '<div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + "</div></fieldset>" +
+      [["bbq", "Signature BBQ"], ["buffet", "Buffet"], ["drinks", "Free-flow drinks"], ["slushy", "Slushy cocktails"], ["grill", "Grill service"]].filter(function (o) { return type !== "overnight" || (o[0] !== "bbq" && o[0] !== "grill"); }).map(function (o) { return foodChip(o[0], o[1], type === "overnight"); }).join("") + "</div>" +
+      '<p class="pc-say" hidden></p><div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + "</div></fieldset>" +
       '</div><a class="pc__bar" href="#pc-out"><span>Your estimate</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
     /* Closed until asked for: the bar itself, or any link to #price, opens it */
     var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
@@ -129,11 +142,18 @@
       var other = type !== "overnight" && day === "we" ? q.total - quote(Object.assign({}, st, { day: "wd" })).total : 0;
       out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t">' + money(q.total) + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
         (q.spare ? '<p class="pc-tip">You can bring ' + s(q.spare, "more guest") + " at no extra charter cost.</p>" : other > 0 ? '<p class="pc-tip">Go Monday to Friday and save ' + money(other) + ".</p>" : g === max && type !== "overnight" ? '<p class="pc-tip">More than 28? <a href="larger-groups-charters.html">We can sail with two or more yachts</a>.</p>' : "") +
-        (pay > 1 ? '<p class="pc-pp">That\'s <b>' + money(Math.round(q.total / pay)) + "</b> per guest" + (inf ? "<small>not counting little ones</small>" : "") + "</p>" : "") +
+        (pay > 1 ? '<p class="pc-pp">' + money(Math.round(q.total / pay)) + " per guest" + (inf ? "<small>not counting little ones</small>" : "") + "</p>" : "") +
         btn + '<p class="pc-n">Nett, with no GST or service charge.<br>The Captain confirms the final price when you book.</p>';
     }
     box.addEventListener("input", function (e) { if (e.target.name === "pc-day") { date = ""; db.textContent = "or pick your date"; db.classList.remove("on"); }
-      var n = e.target.name, v = e.target.value; if (n === "pc-bn") buf.n = +v; if (n === "pc-b") buf.m = v; if (n === "pc-b2") buf.m2 = v; draw(); });
+      var n = e.target.name, v = e.target.value; if (n === "pc-food") { var sy = box.querySelector(".pc-say"); sy.hidden = !e.target.checked; sy.innerHTML = e.target.checked ? box.querySelector("#pc-say-" + v).innerHTML : ""; } if (n === "pc-bn") buf.n = +v; if (n === "pc-b") buf.m = v; if (n === "pc-b2") buf.m2 = v; draw(); });
+    /* Keep an open bubble inside the white panel; Escape hides it until the pointer or focus moves on */
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.classList.add("pc-hush"); });
+    ["pointerover", "focusin"].forEach(function (t) { box.addEventListener(t, function (e) {
+      var f = e.target.closest(".pc-fd"), bub = f && f.querySelector(".pc-bub"); if (!f) return;
+      box.classList.remove("pc-hush");
+      f.style.setProperty("--dx", Math.min(0, box.querySelector(".pc__in").getBoundingClientRect().right - 16 - f.getBoundingClientRect().left - bub.offsetWidth) + "px");
+    }); });
     box.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { rng.value = +rng.value + +b.getAttribute("data-s"); draw(); }
       b = e.target.closest("[data-i]"); if (b) { inf = Math.max(0, inf + +b.getAttribute("data-i")); draw(); } });
     function setDate(d) { date = d; var t = dayType(d); db.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
