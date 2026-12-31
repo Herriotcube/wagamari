@@ -56,7 +56,7 @@ def paddler(x, y, turn=0):  # paddleboarder kneeling, life jacket on
 
 # Animation. A track is a list of (second, x, y, heading) stops; heading 0 = right, 90 = down. Between stops people move
 # evenly, smoothed so that starts, stops and turns are gentle. Everything loops after LOOP seconds.
-LOOP, STEP, STILL_AT = 34, .5, 15.5
+LOOP, STEP, STILL_AT = 34, .5, 16.4
 
 def pose(track, t):  # smoothed position at second t
     first, last = track[0], (LOOP,) + tuple(track[0][1:])
