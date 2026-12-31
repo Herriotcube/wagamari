@@ -228,7 +228,7 @@ PACKAGES = [
                         ("Lufthansa", "lufthansa"), ("DBS", "dbs"), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
             "schools_title": "Schools on board",
             "schools": [("Holland International School", "holland-international-school.webp"), ("Dover Court International School", "dover-court.webp"),
-                        ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("University of St.Gallen", "st-gallen")],
+                        ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("St.Gallen Institute of Management in Asia", "st-gallen-singapore")],
         },
         "plan_title": "Made for the big days",
         "plan": [
