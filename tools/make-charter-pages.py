@@ -518,7 +518,7 @@ def page(pkg, head, foot, waves):
                 + (' data-late="1"' if late else "") + '><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
         jump = '\n      <a class="pc-jump" href="#price">Calculate your price</a>'
         h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=10">\n</head>')
-        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=13"></script>\n<script src="assets/pdf-kit.js?v=1"></script>\n<script src="assets/price-pdf.js?v=3"></script>\n</body>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=13"></script>\n<script src="assets/pdf-kit.js?v=2"></script>\n<script src="assets/price-pdf.js?v=4"></script>\n</body>')
     top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [calc, incl_html, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):

@@ -39,6 +39,7 @@
 
   function open(e) {
     est = e; back = document.activeElement;
+    getPhoto(e);
     /* no-break spaces keep each part whole when the line wraps on a phone */
     $(".bdl__eye").textContent = [e.charter, e.date || e.length !== "Overnight" ? { "Monday to Friday": "Mon to Fri", "Weekend or public holiday": "Weekend or holiday" }[e.day] || e.day : "", e.guests + (e.guests > 1 ? " guests" : " guest"), money(e.total)].filter(Boolean).map(function (x) { return x.replace(/ /g, "\u00a0"); }).join("\u00a0· ");
     $(".bdl__acts a").href = e.url;
@@ -79,8 +80,8 @@
     var f = form.elements, c = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() }, bot = f.botcheck.checked;
     var keep = Object.assign(saved(), c, { guests: String(est.guests) }); if (est.date) keep.date = est.date;
     try { localStorage.setItem(CKEY, JSON.stringify(keep)); } catch (e) {}
-    last = { blob: pdf(est, c), name: "waga-mari-price-estimate.pdf" };
-    download();
+    function make() { last = { blob: pdf(est, c), name: fileName(est, c.name) }; download(); }
+    if (photo.bin || !photo.wait) make(); else Promise.race([photo.wait, new Promise(function (r) { setTimeout(r, 1500); })]).then(make); /* slow line: go without the photo */
     ask.hidden = true; done.hidden = false; card.scrollTop = 0; $(".bdl__done h2").id = "ppd-d"; card.setAttribute("aria-labelledby", "ppd-d");
     msg.textContent = "Thanks, " + c.name.split(/\s+/)[0] + ". Your estimate is saved as a PDF, ready to share with your group.";
     $(".bdl__done h2").focus({ preventScroll: true });
@@ -102,6 +103,47 @@
       msg.textContent += " The Captain has a copy too.";
     }).catch(function () { msg.textContent += " To book, message us on WhatsApp +65 9640 6311 or send an enquiry."; });
   });
+
+  /* Waga-Mari-estimate-Herriot-Stobo-16-jan-2027-8-guests.pdf (Herriot's format): name in capital initials, the rest lower case.
+     Plain letters only, so it is safe on every device; a name in another alphabet is left out */
+  function fileName(e, name) {
+    var odd = { "ß": "ss", "ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe", "ı": "i" };
+    var who = name.toLowerCase().replace(/[ßøłđæœı]/g, function (c) { return odd[c]; }).normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "").replace(/(^|-)[a-z]/g, function (c) { return c.toUpperCase(); });
+    var d = e.date && e.date.split("-"), day = d ? [+d[2], "jan feb mar apr may jun jul aug sep oct nov dec".split(" ")[d[1] - 1], d[0]].join("-") :
+      e.length === "Overnight" ? "overnight" : e.day === "Monday to Friday" ? "mon-to-fri" : "weekend-or-holiday";
+    return ["Waga-Mari-estimate", who, day, e.guests + (e.guests > 1 ? "-guests" : "-guest")].filter(Boolean).join("-") + ".pdf";
+  }
+  /* the photo on the PDF, fetched when the popup opens */
+  var photo = {};
+  function getPhoto(e) {
+    var n = e.length === "Overnight" ? "overnight" : /sunset|romantic/i.test(e.charter) ? "sunset" : "day";
+    if (photo.n === n && (photo.bin || photo.wait)) return;
+    var p = photo = { n: n, w: 720, h: 600 };
+    p.wait = fetch("assets/img/pdf-" + n + ".jpg").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+      var u = new Uint8Array(b), s = ""; for (var i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+      p.bin = s;
+    }).catch(function () { p.wait = null; });
+  }
+  /* what every charter includes, read from the page's own "Always included" list */
+  function included(K, top, bottom) {
+    var C = K.C, L = K.L, R = K.R, h = Math.min(top - bottom, 208), pic = photo.bin && h >= 96,
+      items = [].map.call(document.querySelectorAll(".pkg__incl .ticks li"), function (li) { return li.textContent.trim(); });
+    if (!items.length || h < 66) return;
+    var pw = pic ? (h > 150 ? 218 : 180) : 0, x = L + (pic ? pw + 22 : 0), cols = pic ? 1 : 2, cw = (R - x - (cols - 1) * 20) / cols, per = Math.ceil(items.length / cols), z = 10.5, rows, need;
+    do { z -= 0.5; rows = items.map(function (t) { return K.wrap(t, z, cw - 17, false); });
+      need = 0; for (var c = 0; c < cols; c++) need = Math.max(need, rows.slice(c * per, (c + 1) * per).reduce(function (n, r) { return n + r.length * z * 1.22; }, 0));
+    } while (z > 7 && need + (per - 1) * 3 > h - 18);
+    if (pic) K.photo(photo, L, top - h, pw, h, 12);
+    K.text(x, top - 8, "ALWAYS INCLUDED", 8, true, C.ocean, 1.4);
+    var gap = Math.min(9, (h - 18 - need) / Math.max(1, per - 1));
+    for (var k = 0; k < cols; k++) { var yy = top - 18 - z, xx = x + k * (cw + 20);
+      rows.slice(k * per, (k + 1) * per).forEach(function (r) {
+        K.ops.push(K.rgb(C.ocean) + " RG 1.5 w 1 J 1 j " + [xx + 1, yy + z * 0.32, "m", xx + 3.6, yy + 0.4, "l", xx + 9, yy + z * 0.68, "l S"].join(" "));
+        r.forEach(function (t) { K.text(xx + 17, yy, t, z, false, C.navy); yy -= z * 1.22; }); yy -= gap;
+      });
+    }
+  }
 
   function pdf(e, who) {
     var K = WMPdf(), C = K.C, L = K.L, R = K.R, H = K.H, y = H - 150;
@@ -127,7 +169,7 @@
     /* the breakdown */
     K.text(L, y, "YOUR ESTIMATE", 8, true, C.ocean, 1.4); y -= 12;
     function line(yy) { K.ops.push(K.rgb(C.rule) + " RG 0.6 w " + L + " " + yy + " m " + R + " " + yy + " l S"); }
-    var row = Math.min(38, (y - 262) / e.lines.length), tight = row < 34; /* long lists: the small print goes beside the item, not under it */
+    var n = e.lines.length, row = n < 3 ? 38 : n < 5 ? 27 : n < 7 ? 25 : Math.min(38, (y - 262) / n), tight = row < 34; /* long lists: the small print goes beside the item, not under it */
     e.lines.forEach(function (l) {
       line(y); var m = y - row / 2, w = K.text(L, m + (l[2] && !tight ? 2 : -4), l[0], 11.5, true, C.navy);
       if (l[2]) K.text(tight ? L + w + 10 : L, m - (tight ? 4 : 11), l[2], 9, false, C.muted);
@@ -146,6 +188,7 @@
     y -= 14; K.rrect(L, y - 36, bw, 36, 18, "#edb84f"); K.text(L + 28, y - 22, b, 10.5, true, C.navy, 0.6); K.link(L, y - 33, bw, 33, new URL(e.url, location.href).href);
     K.text(L + bw + 18, y - 14, "Nett, with no GST or service charge.", 9, false, C.muted);
     K.text(L + bw + 18, y - 27, "The Captain will confirm the final price with you directly.", 9, false, C.muted);
+    included(K, y - 36 - 22, 126);
     /* footer */
     K.wave(104, 5, -1); K.disp(L, 66, "Ready to set sail?", 15, "#ffffff");
     K.text(L, 49, "Tap the gold button to check your date, or message the Captain directly.", 9, false, C.aqua);

@@ -36,7 +36,7 @@
   }
   var C = { navy: "#14233a", ocean: "#2e4f6b", sky: "#84acd9", aqua: "#d3d8dd", foam: "#eef0f2", muted: "#5e6877", rule: "#dde2e8" };
   window.WMPdf = function () {
-    var W = 595, H = 842, ops = [], links = [], navy = C.navy;
+    var W = 595, H = 842, ops = [], links = [], imgs = [], navy = C.navy;
     function rgb(hex) { return [1, 3, 5].map(function (i) { return +(parseInt(hex.substr(i, 2), 16) / 255).toFixed(3); }).join(" "); }
     function rect(x, y, w, h, col) { ops.push(rgb(col) + " rg " + x + " " + y + " " + w + " " + h + " re f"); }
     function rrect(x, y, w, h, r, col) {
@@ -77,17 +77,24 @@
         "13 w 14 128 m 29.66 128 41.34 88 57 88 c 72.66 88 84.34 128 100 128 c 115.66 128 127.34 88 143 88 c 158.66 88 170.34 128 186 128 c S Q");
     }
     function circ(x, yy, r) { var k = r * 0.5523; return [x + r, yy, "m", x + r, yy + k, x + k, yy + r, x, yy + r, "c", x - k, yy + r, x - r, yy + k, x - r, yy, "c", x - r, yy - k, x - k, yy - r, x, yy - r, "c", x + k, yy - r, x + r, yy - k, x + r, yy, "c"].join(" "); }
+    function photo(j, x, y, w, h, r) { /* j = { bin, w, h }: a JPEG filling the rounded box, cropped evenly like CSS "cover" */
+      if (imgs.indexOf(j) < 0) imgs.push(j);
+      var s = Math.max(w / j.w, h / j.h), iw = j.w * s, ih = j.h * s, k = r * 0.448;
+      ops.push("q " + [x + r, y, "m", x + w - r, y, "l", x + w - k, y, x + w, y + k, x + w, y + r, "c", x + w, y + h - r, "l", x + w, y + h - k, x + w - k, y + h, x + w - r, y + h, "c",
+        x + r, y + h, "l", x + k, y + h, x, y + h - k, x, y + h - r, "c", x, y + r, "l", x, y + k, x + k, y, x + r, y, "c", "W n"].join(" ") +
+        " " + iw.toFixed(2) + " 0 0 " + ih.toFixed(2) + " " + (x - (iw - w) / 2).toFixed(2) + " " + (y - (ih - h) / 2).toFixed(2) + " cm /I" + imgs.indexOf(j) + " Do Q");
+    }
     function save(title) {
       var stream = ops.join("\n");
       var objs = [
         "<< /Type /Catalog /Pages 2 0 R >>",
         "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [" + links.join(" ") + "] >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 4 0 R /F2 5 0 R >>" + (imgs.length ? " /XObject << " + imgs.map(function (j, i) { return "/I" + i + " " + (8 + i) + " 0 R"; }).join(" ") + " >>" : "") + " >> /Contents 6 0 R /Annots [" + links.join(" ") + "] >>",
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
         "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream",
         "<< /Title (" + enc(title) + ") /Author (Waga Mari) /Producer (wagamari.com) >>"
-      ];
+      ].concat(imgs.map(function (j) { return "<< /Type /XObject /Subtype /Image /Width " + j.w + " /Height " + j.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + j.bin.length + " >>\nstream\n" + j.bin + "\nendstream"; }));
       var out = "%PDF-1.4\n%âãÏÓ\n", offs = [];
       objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
       var xr = out.length;
@@ -98,6 +105,6 @@
       for (var i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
       return new Blob([bytes], { type: "application/pdf" });
     }
-    return { W: W, H: H, L: 48, R: W - 48, C: C, ops: ops, tw: tw, wrap: wrap, fit: fit, rgb: rgb, rect: rect, rrect: rrect, text: text, textR: textR, disp: disp, dispW: dispW, link: link, wave: wave, logo: logo, circ: circ, save: save };
+    return { W: W, H: H, L: 48, R: W - 48, C: C, ops: ops, tw: tw, wrap: wrap, fit: fit, rgb: rgb, rect: rect, rrect: rrect, text: text, textR: textR, disp: disp, dispW: dispW, link: link, wave: wave, logo: logo, circ: circ, photo: photo, save: save };
   };
 })();
