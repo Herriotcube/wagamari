@@ -104,7 +104,8 @@ def svg(w, h, body):
     + swimmer(528, 104, 10, top="#e4572e") + swimmer(588, 146, -24, "#7a4a28", top="#2fa38f") + swimmer(646, 86, 30, "#c79a55", top="#8b5fbf") + swimmer(712, 138, 60, top="#3b82c4")
     + '<use href="#tender" transform="translate(912 178) scale(-1.25 1.25)"/>'
     + paddler(800, 282, -8)
-    + crew(652, 142, 180, True) + crew(636, 286, -97, True) + crew(1044, 170, 180)  # two in the water, one on the beach
+    + crew(652, 142, 180, True) + crew(636, 286, -97, True)  # two in the water
+    + swimmer(134, 143, 8, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(134, 199, -10, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180)  # front deck
     + num(1, 38, 112) + num(2, 356, 170) + num(2, 936, 202) + num(3, 596, 92) + num(4, 734, 290) + num(5, 868, 138) + num(6, 444, 234)))
 
 # phone: turned upright, whole boat so the anchor shows
@@ -124,5 +125,6 @@ def svg(w, h, body):
     + swimmer(62, 238, 10, top="#e4572e") + swimmer(124, 262, -24, "#7a4a28", top="#2fa38f") + swimmer(270, 226, 60, top="#3b82c4") + swimmer(84, 300, 30, "#c79a55", top="#8b5fbf")
     + '<use href="#tender" transform="translate(150 398) scale(1.2)"/>'
     + paddler(294, 374, -6)
-    + crew(164, 228, 150, True) + crew(152, 366, -50, True) + crew(160, 508, -90)
+    + crew(164, 228, 150, True) + crew(152, 366, -50, True)
+    + swimmer(160, -25, 96, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(200, -25, 84, "#c79a55", True, "#e4572e", "#2fa38f") + crew(180, 15, -90)
     + num(1, 54, -90) + num(2, 180, 121) + num(2, 276, 422) + num(3, 32, 284) + num(4, 230, 372) + num(5, 72, 394) + num(6, 122, 204) + "</g>"))

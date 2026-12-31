@@ -344,7 +344,7 @@ PACKAGES = [
         "safety": {
             "title": "Safety first,<br><span class=\"turq\">always</span>",
             "intro": "Jumping off the boat is the best part of camp and the part parents ask us about most. This is how we look after your child in the water.",
-            "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat and a paddleboarder in a life jacket. A second crew member watches from the tender. Two more team members are in the water, one with the swimmers and one beside the mat. The fifth is on the beach. A dotted line shows the group swim to the beach with the tender alongside.",
+            "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat and a paddleboarder in a life jacket. A second crew member watches from the tender. Two more team members are in the water, one with the swimmers and one beside the mat. The fifth is on the front deck with two children. A dotted line shows the group swim to the beach with the tender alongside.",
             "points": [
                 ("All engines off", "The main boat's engines are never on while we swim or do watersports. Our tender turns its engine off completely before it gets close to swimmers."),
                 ("All eyes on the water", "Campers are under constant supervision in the water. One team member watches from the boat and another from the tender at all times."),
