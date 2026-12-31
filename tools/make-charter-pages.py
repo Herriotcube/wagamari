@@ -379,9 +379,9 @@ GOOD_TO_KNOW = [
 
 # Captain Martijn's qualifications with the issuers' logos (same list as #trust on the homepage). Herriot has permission to show the logos.
 CERTS = """<ul class="certs">
-          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-mpa.webp" width="248" height="260" alt="Maritime and Port Authority of Singapore logo"></span><div><b>Powered Pleasure Craft Driving Licence (PPCDL)</b><small>Maritime and Port Authority of Singapore, for pleasure craft under 24 metres</small></div></li>
-          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-issa.webp" width="260" height="260" alt="International Sailing Schools Association logo"></span><div><b>Master of Yacht Unlimited</b><small>International Sailing Schools Association (ISSA)</small></div></li>
-          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-cwo.webp" width="395" height="200" alt="CWO, Commissie Watersport Opleidingen, logo"></span><div><b>CWO 4 keelboat instructor</b><small>Commissie Watersport Opleidingen, the Netherlands</small></div></li>
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-mpa.webp?v=2" width="248" height="260" alt="Maritime and Port Authority of Singapore logo"></span><div><b>Powered Pleasure Craft Driving Licence (PPCDL)</b><small>Maritime and Port Authority of Singapore, for pleasure craft under 24 metres</small></div></li>
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-issa.webp?v=2" width="260" height="260" alt="International Sailing Schools Association logo"></span><div><b>Master of Yacht Unlimited</b><small>International Sailing Schools Association (ISSA)</small></div></li>
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-cwo.webp?v=2" width="395" height="200" alt="CWO, Commissie Watersport Opleidingen, logo"></span><div><b>CWO 4 keelboat instructor</b><small>Commissie Watersport Opleidingen, the Netherlands</small></div></li>
         </ul>"""
 # Icons for the highlighted safety box ("trust"): .h is the filled shape, .p the navy detail lines
 TRUST_ICONS = {
