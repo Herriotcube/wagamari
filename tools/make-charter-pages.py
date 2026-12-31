@@ -313,8 +313,7 @@ PACKAGES = [
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
         # MOCKUP: every trust__blank is a missing fact. Fill or remove them all before this goes live (same facts as #trust on the homepage).
         "papers": [
-            ("The boat", 'Vessel licence, Maritime and Port Authority of Singapore <span class="trust__blank">Licence number</span>'),
-            ("Captain Martijn Piket", '<span class="trust__blank">Skipper qualification</span> <span class="trust__blank">Certificate number</span>'),
+            ("The boat", "Singapore Commercial Pleasure Craft Licence (SZH), Maritime and Port Authority of Singapore"),
             ("Every camper on board", 'Passenger insurance <span class="trust__blank">Insurer</span> <span class="trust__blank">Cover amount</span>'),
             ("The camp leader", "CPR/AED-trained"),
         ],
@@ -378,6 +377,12 @@ GOOD_TO_KNOW = [
 ]
 
 
+# Captain Martijn's qualifications with the issuers' logos (same list as #trust on the homepage). Herriot has permission to show the logos.
+CERTS = """<ul class="certs">
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-mpa.webp" width="248" height="260" alt="Maritime and Port Authority of Singapore logo"></span><div><b>Powered Pleasure Craft Driving Licence (PPCDL)</b><small>Maritime and Port Authority of Singapore, for pleasure craft under 24 metres</small></div></li>
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-issa.webp" width="260" height="260" alt="International Sailing Schools Association logo"></span><div><b>Master of Yacht Unlimited</b><small>International Sailing Schools Association (ISSA)</small></div></li>
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-cwo.webp" width="395" height="200" alt="CWO, Commissie Watersport Opleidingen, logo"></span><div><b>CWO 4 keelboat instructor</b><small>Commissie Watersport Opleidingen, the Netherlands</small></div></li>
+        </ul>"""
 # Icons for the highlighted safety box ("trust"): .h is the filled shape, .p the navy detail lines
 TRUST_ICONS = {
     "cpr": '<path class="h" d="M12 21C5.5 16.2 2.5 12.6 2.5 8.7A5.2 5.2 0 0 1 12 5.8a5.2 5.2 0 0 1 9.5 2.9c0 3.9-3 7.5-9.5 12.3Z"/><path class="p" d="M5.5 12h3.7l1.6-3.2 2.6 5.8 1.5-2.6h3.6"/>',
@@ -544,6 +549,7 @@ def page(pkg, head, foot, waves):
         papers = f"""<div class="wrap pkg__sec"><div class="papers">
     <div><h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp. See <a href="index.html#trust">why people trust us</a>.</p></div>
     <dl>{rows}</dl>
+    <div class="papers__captain"><h3>Captain Martijn's qualifications</h3>{CERTS}</div>
   </div></div>"""
     gallery = ""
     if pkg.get("gallery"):
