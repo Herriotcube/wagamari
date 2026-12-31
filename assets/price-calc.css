@@ -71,3 +71,4 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
 @media (max-width: 360px) { .pc-inf { grid-template-columns: 44px 30px 44px; } .pc-inf span { grid-column: 1 / -1; } }
 @media (max-width: 390px) { .pc-t { font-size: 8.4vw; } }
 @media (max-width: 340px) { .pc-g input { display: none; } }
+@media (max-width: 340px) { .pkg .pc .pc-h { font-size: 16px; } .pc-tog { gap: 10px; } }
