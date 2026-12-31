@@ -48,9 +48,10 @@ def palm(x, y, r=13):
     return f'<g transform="translate({x} {y})" fill="#3f7d5a">{leaves}<circle r="2.5" fill="#2c5c41"/></g>'
 
 def paddler(x, y, turn=0):  # paddleboarder kneeling, life jacket on
-    return (f'<g transform="translate({x} {y}) rotate({turn})"><path d="M-40 0C-38 -11 -20 -12 4 -12C26 -12 38 -8 44 0C38 8 26 12 4 12C-20 12 -38 11 -40 0Z" fill="#fff"/>'
-            f'<path d="M-30 0H34" stroke="{SKY}" stroke-width="3"/><path d="M12 -30L6 24" stroke="{NAVY}" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="5.500" cy="26" rx="4" ry="7" fill="{NAVY}"/>'
-            f'<path d="M-2 -8L10 -14M-2 8L8 11" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/><rect x="-14" y="-11" width="18" height="22" rx="6" fill="#ff8a3d" stroke="{NAVY}" stroke-width="1"/>'
+    return (f'<g transform="translate({x} {y}) rotate({turn})"><path d="M-40 0C-38 -11 -20 -12 4 -12C26 -12 38 -8 44 0C38 8 26 12 4 12C-20 12 -38 11 -40 0Z" fill="#fff"/><path d="M-30 0H34" stroke="{SKY}" stroke-width="3"/>'
+            f'<g class="stroke"><path d="M12 -30L6 24" stroke="{NAVY}" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="5.500" cy="26" rx="4" ry="7" fill="{NAVY}"/>'
+            '<path d="M-2 -8L10 -14M-2 8L8 11" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/></g>'
+            f'<rect x="-14" y="-11" width="18" height="22" rx="6" fill="#ff8a3d" stroke="{NAVY}" stroke-width="1"/>'
             f'<path d="M-9 -11V11" stroke="{NAVY}" stroke-width="2"/><circle cx="1" r="7" fill="#3a2a20"/></g>')
 
 # Animation. A track is a list of (second, x, y, heading) stops; heading 0 = right, 90 = down. Between stops people move
@@ -95,6 +96,7 @@ class Moves:
                 + "@keyframes kick{from{transform:scaleX(.86)}to{transform:scaleX(1.06)}}@keyframes arms{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}"
                 + f".swim .legs{{animation:legs {LOOP}s linear infinite}}.swim .ring{{animation:ring {LOOP}s linear infinite}}"
                 + ".kick{animation:kick .7s ease-in-out infinite alternate}.arms{animation:arms 1.1s ease-in-out infinite alternate}"
+                + ".stroke{animation:stroke 1.2s ease-in-out infinite alternate}@keyframes stroke{from{transform:translate(5px,0) rotate(7deg)}to{transform:translate(-5px,0) rotate(-9deg)}}"
                 + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>")
 
 GATHER, GO, SHORE, LAND, LEAVE, BACK, NEAR = 8, 11, 17.5, 19, 23.5, 25.5, 31  # seconds
@@ -151,6 +153,9 @@ def save(name, w, h, body, moves):
 
 def wide():
     mv = Moves()
+    # paddles a round of its own near the boat; always on the other side when the tender turns
+    PADDLE = [(0, 890, 304, 0), (3, 926, 292, -20), (5, 940, 274, -90), (7, 922, 266, -175), (9, 892, 290, -205), (12, 852, 306, -182), (17, 806, 304, -180),
+              (19.5, 786, 294, -190), (22, 780, 298, -270), (24, 800, 307, -345), (26, 832, 307, -360), (31, 882, 305, -360)]
     def kid(home, row, sand, h0, **look):
         x, y = row
         return mv(trip(home, (650 + x, 112 + y), (945 + x, 118 + y), sand, h0, 360, 180), swimmer(0, 0, 0, **look), 180)
@@ -166,7 +171,7 @@ def wide():
         + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
         + crew(636, 286, -97, True)  # stays with the children on the mat
         + swimmer(131, 143, 4, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(131, 199, -4, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180, arms=SIDES)  # front deck
-        + mv([(0, 842, 304, -8), (8, 845, 302, -5), (17, 842, 305, -9), (26, 839, 303, -6)], paddler(0, 0))
+        + mv(PADDLE, paddler(0, 0)) + mv([(t, x - 66, min(y + 8, 316), 0) for t, x, y, _ in PADDLE], num(4, 0, 0), spin=False)
         + '<g class="swim">'
         + kid((574, 68), (-4, -22), (1050, 124), 190, top="#e4572e") + kid((638, 148), (0, 22), (1048, 180), 156, hair="#7a4a28", top="#2fa38f")
         + kid((652, 82), (48, -22), (1086, 128), 210, hair="#c79a55", top="#8b5fbf") + kid((712, 126), (52, 22), (1086, 182), 240, top="#3b82c4")
@@ -175,7 +180,7 @@ def wide():
         + mv([(0, 776, 230, 0), (GO, 776, 230, 0), (SHORE, 908, 232, 0), (LAND + 1, 910, 232, 0), (LEAVE, 910, 232, 180), (BACK, 908, 232, 180), (NEAR, 776, 230, 180), (LOOP - .5, 776, 230, 360)], TEAM_BOAT)
         + mv([(0, 846, 230, 0), (GO, 846, 230, 0), (SHORE, 976, 232, 0), (BACK, 976, 232, 0), (NEAR, 846, 230, 0)], num(2, 0, 0), spin=False)
         + mv([(0, 613, 44, 0), (GATHER, 613, 44, 0), (GO, 672, 46, 0), (SHORE, 924, 48, 0), (BACK, 924, 48, 0), (NEAR, 672, 46, 0), (LOOP - .8, 613, 44, 0)], num(3, 0, 0), spin=False)
-        + num(1, 38, 112) + num(2, 356, 170) + num(4, 774, 312) + num(5, 976, 52) + num(6, 444, 234))
+        + num(1, 38, 112) + num(2, 356, 170) + num(5, 976, 52) + num(6, 444, 234))
     save("camps-safety-map", 1120, 340, body, mv)
 
 def tall():  # phone: turned upright, whole boat so the anchor shows
@@ -196,7 +201,8 @@ def tall():  # phone: turned upright, whole boat so the anchor shows
         + swimmer(205, 314, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(255, 307, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
         + crew(170, 366, -55, True)
         + swimmer(159, -27, 92, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(201, -27, 88, "#c79a55", True, "#e4572e", "#2fa38f") + crew(180, 15, -90, arms=SIDES)
-        + mv([(0, 294, 374, -6), (8, 299, 371, -3), (17, 294, 376, -7), (26, 290, 373, -4)], paddler(0, 0))
+        + mv([(0, 308, 374, -90), (3, 318, 350, -90), (9, 320, 252, -90), (11, 314, 230, -180), (13, 316, 240, -270), (21, 320, 350, -270), (23, 308, 376, -270), (25.5, 302, 382, -360), (28, 306, 378, -450)], paddler(0, 0))
+        + mv([(0, 244, 376, 0), (2.5, 266, 380, 0), (5, 312, 384, 0), (9, 318, 316, 0), (10, 280, 262, 0), (11, 250, 236, 0), (14, 250, 232, 0), (17, 312, 228, 0), (21, 320, 286, 0), (23, 312, 312, 0), (24.5, 262, 346, 0), (26, 238, 374, 0), (31, 242, 376, 0)], num(4, 0, 0), spin=False)
         + '<g class="swim">'
         + kid((58, 236), (-22, 26), (66, 546), 190, top="#e4572e") + kid((116, 262), (22, 22), (168, 546), 156, hair="#7a4a28", top="#2fa38f")
         + kid((66, 304), (-22, 72), (100, 548), 210, hair="#c79a55", top="#8b5fbf") + kid((114, 322), (22, 68), (134, 545), 240, top="#3b82c4")
@@ -204,7 +210,7 @@ def tall():  # phone: turned upright, whole boat so the anchor shows
         + mv([(0, 196, 428, 180), (GO, 196, 428, 180), (SHORE, 208, 450, 100), (LEAVE, 208, 450, 100), (BACK, 208, 450, 100), (NEAR, 196, 428, 180)], TEAM_BOAT)
         + mv([(0, 268, 428, 0), (GO, 268, 428, 0), (SHORE, 254, 460, 0), (BACK, 254, 460, 0), (NEAR, 268, 428, 0)], num(2, 0, 0), spin=False)
         + mv([(0, 24, 270, 0), (GATHER, 24, 270, 0), (GO, 22, 366, 0), (SHORE, 22, 476, 0), (BACK, 22, 476, 0), (NEAR, 22, 366, 0), (LOOP - .8, 24, 270, 0)], num(3, 0, 0), spin=False)
-        + num(1, 54, -90) + num(2, 180, 121) + num(4, 230, 372) + num(5, 28, 540) + num(6, 122, 204) + "</g>")
+        + num(1, 54, -90) + num(2, 180, 121) + num(5, 28, 540) + num(6, 122, 204) + "</g>")
     save("camps-safety-map-phone", 360, 694, body, mv)
 
 wide()
