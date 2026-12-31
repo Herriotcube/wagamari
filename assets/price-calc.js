@@ -118,7 +118,7 @@
   function mount(box) {
     var type = box.getAttribute("data-type"), max = type === "overnight" ? 6 : 28, ch = box.getAttribute("data-charter"), hrs = type === "hours", date = "";
     box.innerHTML =
-      '<h2 class="pc-h"><button type="button" class="pc-tog" aria-expanded="false" aria-controls="pc-body"><svg class="pc-tog__i" viewBox="3 1.5 18 21" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8v3H8zM8 13.5h.01M12 13.5h.01M16 13.5v4M8 17.5h.01M12 17.5h.01"/></svg><span class="pc-tog__t">Calculate <span class="turq">your price</span><small>Your group, your extras, your total</small></span><span class="pc-tog__b"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>' +
+      '<h2 class="pc-h"><button type="button" class="pc-tog" aria-expanded="false" aria-controls="pc-body"><svg class="pc-tog__i" viewBox="3 1.5 18 21" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8v3H8zM8 13.5h.01M12 13.5h.01M16 13.5v4M8 17.5h.01M12 17.5h.01"/></svg><span class="pc-tog__t">Build <span class="turq">your quote</span><small>Your group, your extras, your total</small></span><span class="pc-tog__b"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>' +
       '<div class="pc__body" id="pc-body" hidden><div class="pc__in">' +
       '<div class="pc-f pc-ch"><span>Your charter</span><b>' + ch.replace(/ \(.*/, "").replace("&", "&amp;") + "</b></div>" +
       (type === "overnight" ? '<fieldset><legend>Which night?</legend><button type="button" class="pc-date pc-date--pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick your date</button></fieldset>' : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
@@ -127,7 +127,7 @@
       '<fieldset><legend>Food &amp; drinks <small>optional</small></legend><div class="pc-row">' +
       [["bbq", "Signature BBQ"], ["buffet", "Buffet"], ["drinks", "Free-flow drinks"], ["slushy", "Slushy cocktails"], ["grill", "Grill service"]].filter(function (o) { return type !== "overnight" || (o[0] !== "bbq" && o[0] !== "grill"); }).map(function (o) { return foodChip(o[0], o[1], type === "overnight"); }).join("") + "</div>" +
       '<p class="pc-say" hidden></p><div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + "</div></fieldset>" +
-      '</div><a class="pc__bar" href="#pc-out"><span>Your estimate</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
+      '</div><a class="pc__bar" href="#pc-out"><span>Your <i>charter </i>quote</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
     /* Closed until asked for: the bar itself, or any link to #price, opens it */
     var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
     function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : "Open"; }
@@ -154,14 +154,14 @@
       var btn = date || !window.WMCal ? '<a class="btn btn--pink btn--dates" href="' + href + '">' + (date ? (q.quote ? "Enquire about this date" : "Enquire with this price") : cal) + "</a>" + (date ? '<p class="pc-when"><b>' + niceDate(date) + '</b><button type="button" class="pc-cal" aria-haspopup="dialog">Change date</button></p>' : "")
         : '<button type="button" class="btn btn--pink btn--dates pc-cal" aria-haspopup="dialog">' + cal + "</button>";
       box.querySelector(".pc__bar b").textContent = q.quote ? "On request" : money(q.total);
-      say(box.querySelector(".pc-live"), q.quote ? "Price on request" : "Estimate " + money(q.total));
-      if (q.quote) { out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t pc-t--w">On request</p><p class="pc-n">New Year\'s Eve and National Day are priced individually. Send us your plans and Captain Martijn will come back with a quote.</p>' + btn; return; }
+      say(box.querySelector(".pc-live"), q.quote ? "Price on request" : "Quote " + money(q.total));
+      if (q.quote) { out.innerHTML = '<p class="pc-k">Your charter quote</p><p class="pc-t pc-t--w">On request</p><p class="pc-n">New Year\'s Eve and National Day are priced individually. Send us your plans and Captain Martijn will come back with a quote.</p>' + btn; return; }
       var bn = suggest(pay), fs = []; /* for the PDF (price-pdf.js) */
       if (st.food.bbq) fs.push("Signature BBQ"); if (st.food.buffet) fs.push("Buffet menu " + buf.m + (bn > 15 && buf.m2 && buf.m2 !== buf.m ? " and " + buf.m2 : "") + " for " + bn + " guests"); if (st.food.drinks) fs.push(st.food.drinks === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks"); if (st.food.slushy) fs.push("Slushy cocktails"); if (st.food.grill) fs.push("Grill service");
       est = { charter: ch, date: date, day: date ? niceDate(date) + " " + date.slice(0, 4) : type === "overnight" ? "Date to be confirmed" : day === "we" ? "Weekend or public holiday" : "Monday to Friday", guests: g, infants: inf, food: fs.join(", "),
         length: type === "overnight" ? "Overnight" : type === "full" ? "8 hours" : st.hours + " hours" + (st.late ? ", until " + (st.late === 24 ? "midnight" : "11 pm") : ""), lines: q.lines, total: q.total, each: pay > 1 ? Math.round(q.total / pay) : 0, url: href };
       var other = type !== "overnight" && day === "we" ? q.total - quote(Object.assign({}, st, { day: "wd" })).total : 0;
-      out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t">' + money(q.total) + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
+      out.innerHTML = '<p class="pc-k">Your charter quote</p><p class="pc-t">' + money(q.total) + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
         (q.spare ? '<p class="pc-tip">You can bring ' + s(q.spare, "more guest") + " at no extra charter cost.</p>" : other > 0 ? '<p class="pc-tip">Go Monday to Friday and save ' + money(other) + ".</p>" : g === max && type !== "overnight" ? '<p class="pc-tip">More than 28? <a href="larger-groups-charters.html">We can sail with two or more yachts</a>.</p>' : "") +
         (pay > 1 ? '<p class="pc-pp">' + money(Math.round(q.total / pay)) + " per guest" + (inf ? "<small>not counting little ones</small>" : "") + "</p>" : "") +
         btn + '<button type="button" class="pc-pdf"><img class="pdfi" src="assets/img/pdf-icon.png?v=2" alt="" width="26" height="26">Save as PDF</button><p class="pc-n">Nett, with no GST or service charge.<br>The Captain will confirm the final price with you directly.</p>';
@@ -219,7 +219,7 @@
     var q = { type: t, guests: g, infants: inf, hours: st.hours, late: late, food: { bbq: F("#fd-bbq").checked, grill: F("#fd-grill").checked, slushy: F("#fd-slushy").checked, buffet: bf && bu, drinks: dr && (drink || true) } };
     function at(d) { q.day = d; return quote(q); }
     function amt(z) { return (z.from ? "from " : "") + money(z.total); }
-    var h, txt = "", top = function (v) { return '<div class="pe__top"><span>Your estimate</span>' + (v ? "<strong>" + v + "</strong>" : "") + "</div>"; };
+    var h, txt = "", top = function (v) { return '<div class="pe__top"><span>Your charter quote</span>' + (v ? "<strong>" + v + "</strong>" : "") + "</div>"; };
     if (t === "groups" || (day === "quote" && t !== "camp")) {
       txt = "On request";
       h = top(txt) + "<p>" + (t === "groups" ? "Every multi-yacht charter is quoted for your group." : "New Year's Eve and National Day are priced individually.") + "</p>";
@@ -232,7 +232,7 @@
       h = top((z.from ? "<small>from</small> " : "") + money(z.total)) + '<ul class="pc-l">' + rows(z) + "</ul><p>Nett, with no GST or service charge.<br>The Captain will confirm the final price with you directly.</p>";
     }
     eo.innerHTML = h;
-    say(est.querySelector(".pc-live"), txt ? "Estimate " + txt : "");
+    say(est.querySelector(".pc-live"), txt ? "Quote " + txt : "");
     F('[name="estimate"]').value = txt;
     F('[name="length"]').value = t === "hours" ? st.hours + " hours" + (late ? ", finishing at " + (late === 24 ? "midnight" : "11 pm") : "") : "";
     var z2 = sets(suggest(Math.max(1, g - inf))), mm = bu.m2 || bu.m;
