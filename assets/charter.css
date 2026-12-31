@@ -262,10 +262,10 @@ html:root .safe .turq { color: var(--aqua); }
 .safe__team b { display: block; margin-top: 8px; font-size: 16px; text-align: center; color: #fff; }
 .safe__map { display: block; width: 100%; height: auto; }
 .safe__pts { list-style: none; counter-reset: s; margin: 0; padding: clamp(26px, 4vw, 44px) clamp(22px, 4vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(24px, 4vw, 56px); }
-.safe__pts li { counter-increment: s; }
-.safe__pts li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 50%; background: #fff; color: var(--navy); font: 800 17px/1 var(--body, Figtree), sans-serif; }
-.safe__pts h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.25; color: #fff; }
-.safe__pts p { margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, .82); }
+.safe__pts li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; }
+.safe__pts li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; grid-row: 1 / 3; border-radius: 50%; background: #fff; color: var(--navy); font: 800 17px/1 var(--body, Figtree), sans-serif; }
+.safe__pts h3 { align-self: center; min-height: 36px; display: flex; align-items: center; margin: 0 0 4px; font-size: 17px; line-height: 1.25; color: #fff; }
+.safe__pts p { grid-column: 2; margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, .82); }
 .safe__pts p strong { font-weight: 700; color: #fff; }
 @media (max-width: 1000px) { .safe__pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .safe__head { grid-template-columns: 1fr; } }
@@ -278,10 +278,6 @@ html:root .safe .turq { color: var(--aqua); }
   .safe__team svg { flex: 1 1 0; width: 0; }
   .safe__buoy { width: 2.8em; height: 2.8em; margin-block: 0; }
   .safe__pts { grid-template-columns: 1fr; gap: 24px; }
-  .safe__pts li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; }
-  .safe__pts li::before { grid-row: 1 / 3; margin: 0; }
-  .safe__pts h3 { align-self: center; min-height: 36px; display: flex; align-items: center; margin: 0 0 4px; }
-  .safe__pts p { grid-column: 2; }
 }
 /* Licensed and insured (teens camps): short version of the homepage trust section */
 .papers { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
