@@ -1,14 +1,14 @@
-/* Homepage: the "Build your quote" triangle lands on the island strip, on three limes running for their lives. See quote-land.js */
+/* Homepage: the "Build your quote" triangle lands on the island strip, on a lemon, a lime and an orange running for their lives. See quote-land.js */
 @keyframes q-land { 30% { translate: 0 9px; } 62% { translate: 0 -3px; } } /* the strip gives a little */
 .q-land #charters > .pc, .q-land #charters + .ticker-tilt { animation: q-land .5s ease-out; }
 
-/* the limes: their track has the strip's own box and tilt, so left/top follow the strip's upper edge */
+/* the fruit: their track has the strip's own box and tilt, so left/top follow the strip's upper edge */
 .q-track { position: absolute; left: -6vw; top: 0; width: 112vw; height: 100%; transform: rotate(calc(-1 * var(--q-a))); pointer-events: none; }
-.q-lime { position: absolute; left: 0; bottom: 100%; width: calc(var(--q-up) * var(--z)); margin-bottom: -2px; overflow: visible; transform-origin: 50% 100%; }
-.q-lime .leg { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .q-lime .shoe { stroke: var(--dates); stroke-width: 9; stroke-linecap: round; }
-.q-lime .arm { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linecap: round; }
+.q-fruit { position: absolute; left: 0; bottom: 100%; width: calc(var(--q-up) * var(--z)); margin-bottom: -2px; overflow: visible; transform-origin: 50% 100%; }
+.q-fruit .leg { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .q-fruit .shoe { stroke: var(--dates); stroke-width: 9; stroke-linecap: round; }
+.q-fruit .arm { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linecap: round; }
 .q-juice, .q-wheel { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
-.q-juice { width: 14px; height: 14px; margin: -7px; background: #b5dc4e; border-radius: 50% 50% 50% 8%; }
+.q-juice { width: 14px; height: 14px; margin: -7px; border-radius: 50% 50% 50% 8%; }
 .q-wheel { width: 44px; height: 44px; margin: -22px; overflow: visible; }
 
 /* the logo boat, waiting under the strip with three empty glasses */
