@@ -549,7 +549,7 @@ def page(pkg, head, foot, waves):
         papers = f"""<div class="wrap pkg__sec"><div class="papers">
     <div><h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp. See <a href="index.html#trust">why people trust us</a>.</p></div>
     <dl>{rows}</dl>
-    <div class="papers__captain"><h3>Captain Martijn's qualifications</h3>{CERTS}</div>
+    <div class="papers__captain"><h3>The Captain's qualifications</h3>{CERTS}</div>
   </div></div>"""
     gallery = ""
     if pkg.get("gallery"):
