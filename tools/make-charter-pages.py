@@ -19,6 +19,7 @@ SITE = "https://wagamari.com"
 
 INCLUDED = [
     "Captain and crew, fuel and the whole boat to yourselves",
+    "Life jackets for guests of all ages and sizes",
     "Two stand-up paddleboards, one kayak and a giant floating mat",
     "Fishing rods (bait on request)",
     "10 or 18 kg of ice, bottled water, cups, glasses and plates",
@@ -36,6 +37,7 @@ PACKAGES = [
     {
         "id": "WM-HALF-DAY",
         "slug": "charter-half-day",
+        "calc": ("hours", 5, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Half-day Catamaran Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour catamaran charter in Singapore with captain and crew. Sail from Sentosa Cove to the Southern Islands, swim, paddle and BBQ. From S$1,059.",
         "card": ("Half-day escape", "4 hours"),
@@ -62,6 +64,7 @@ PACKAGES = [
     {
         "id": "WM-SUNSET",
         "slug": "charter-sunset",
+        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Sunset & Skyline Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour sunset cruise on a sailing catamaran in Singapore. Anchor off the Southern Islands, then see the Marina Bay skyline at night. From S$1,059.",
         "card": ("Sunset & skyline", "Evening · 4 hours"),
@@ -88,6 +91,7 @@ PACKAGES = [
     {
         "id": "WM-FULL-DAY",
         "slug": "charter-full-day",
+        "calc": ("full", 5, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Full-day Island Hopping Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 8-hour catamaran charter around Lazarus, St John's and Kusu islands, with captain, crew, water toys and lunch at anchor. From S$1,900.",
         "card": ("Full-day island hopping", "8 hours"),
@@ -115,6 +119,7 @@ PACKAGES = [
     {
         "id": "WM-OVERNIGHT",
         "slug": "charter-overnight",
+        "calc": ("overnight", 4, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Overnight Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Sleep on board a private catamaran in Singapore: 4 pm to 10 am, three ensuite cabins, BBQ dinner and breakfast included. S$3,600 for up to 6 guests.",
         "card": ("Overnight at anchor", "4 pm – 10 am"),
@@ -147,6 +152,7 @@ PACKAGES = [
     {
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
+        "calc": ("hours", 2, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Yacht Proposal, Wedding & ROM Singapore · Waga Mari",
         "seo_desc": "Yacht proposals, weddings, ROM ceremonies and anniversaries on a private catamaran in Singapore. Just the two of you or up to 28 guests, from S$1,059.",
         "card": ("Romantic voyages", "Tailored"),
@@ -156,9 +162,9 @@ PACKAGES = [
         "feed_image": "assets/img/romantic-proposal-product.jpg?v=2",  # crop without the sail lettering
         "arch_image": "assets/img/romantic-sunset-proposal.jpg",  # "Just ask." band photo (Herriot)
         "name": "Romantic Voyages: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
-        "h1": 'Romantic <span class="turq">voyages</span>',
-        "long_title": True,
-        "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
+        "h1": 'Yacht proposals &amp; <span class="turq">weddings</span>',
+        "long_title": "two",  # half-size, so two lines match the other banners,
+        "lead": "A sunset proposal, a yacht wedding in Singapore or simply a day that belongs to the two of you. Tell us your plan and we'll make it happen.",
         "desc": "Private catamaran charter on Waga Mari for proposals, weddings on board, anniversaries and romantic days out, from One Degree 15 Marina, Sentosa Cove. Tailored to you, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/romantic-proposal.jpg?v=4",
         "alt": "A marriage proposal on deck under a Will You Marry Me sail",
@@ -169,7 +175,7 @@ PACKAGES = [
         "plan": [
             ("Your idea", "Tell us what you have in mind", "A proposal, a wedding on board, an anniversary or a surprise for someone special. Share the plan and we'll work out the details with you."),
             ("The details", "We can do just about anything", "No idea is too crazy. Just ask, and we'll help you make it happen on board."),
-            ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your closest people."),
+            ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your family and friends."),
             ("The moment", "Sunset and skyline", "Time it for the sun sinking over the water, or for the city skyline lighting up behind you."),
         ],
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
@@ -177,7 +183,7 @@ PACKAGES = [
         "occasions": [
             ("Yacht proposals", ["We've hosted multiple proposals on board. Ask the question at anchor off the Southern Islands, on the bow nets at sunset, or with the Singapore skyline lighting up behind you.",
                                  "A yacht proposal starts from S$1,059 for four hours on a weekday, with the whole boat to yourselves. Let us know if it's a surprise, and tell us if you'd like flowers, a photographer or music."]),
-            ("Weddings &amp; ROM on board", ["We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset. There's room for up to 28 guests.",
+            ("Yacht weddings &amp; ROM", ["Yacht weddings for up to 28 guests. We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset.",
                                           "Planning your ROM solemnisation on a yacht? A ceremony away from the Registry of Marriages needs a licensed solemniser, whom you invite yourselves. Please check the requirements for a ceremony on board with the Registry before you book. Wedding and ROM photo shoots are welcome too."]),
             ("Anniversaries for two", ["A yacht for just the two of you: swim in a quiet lagoon, have dinner at the cockpit table and sail home past the city lights.",
                                        'The weekday price is the same for two guests as for five. To make a night of it, <a href="charter-overnight.html">sleep on board</a> at anchor in St John\'s Bay.']),
@@ -190,16 +196,17 @@ PACKAGES = [
     {
         "id": "WM-CELEBRATIONS",
         "slug": "celebrations-charters",
+        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Birthday & Corporate Yacht Party Singapore · Waga Mari",
-        "seo_desc": "Host a yacht birthday party, team day or family reunion on a private catamaran in Singapore. Up to 28 guests, from S$1,059, with BBQ and buffet options.",
+        "seo_desc": "Plan a yacht party in Singapore on a private catamaran: birthdays, team days and family reunions. Up to 28 guests, from S$1,059, with BBQ or buffet.",
         "card": ("Celebrations & corporate", "Up to 28 guests"),
         "related": ["larger-groups-charters", "charter-sunset", "charter-full-day", "charter-half-day"],
         "og": "assets/img/og-celebrations.jpg?v=1",
         "enquiry": "Celebration or corporate",
         "name": "Celebrations & Corporate Private Yacht Charters, Singapore",
-        "h1": 'Celebrations &amp; <span class="turq">corporate</span>',
-        "long_title": True,
-        "lead": "Birthdays, team days, client hosting and family reunions. Room for 28 on deck, a shaded cockpit for the long table, and catering sized to your crowd.",
+        "h1": 'Yacht parties &amp; <span class="turq">corporate charters</span>',
+        "long_title": "two",  # half-size, so two lines match the other banners,
+        "lead": "Host your yacht party in Singapore: birthdays, team days, client hosting and reunions. Room for 28 on deck and catering sized to your crowd.",
         "desc": "Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/celebrations-hawaiian.jpg",  # page only (Herriot 2026-12-15, was bow-party); homepage card keeps celebrations-night.jpg
         "feed_image": "assets/img/celebrations-night.jpg",
@@ -207,6 +214,22 @@ PACKAGES = [
         "pos": "46% 50%",
         "price": 1059,
         "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
+        # The 11 Herriot agreed from the full customer list. Herriot has permission to use the logos (2026-12-31).
+        # A None file shows as a dashed blank (logo still missing). Hollandse School is now called Holland International School.
+        "corporate": {
+            "title": 'Corporate <span class="turq">charters</span>',
+            "text": "Take the team out for the day or host your clients at sunset. The whole catamaran is yours, with captain, crew and catering taken care of.",
+            "uses": [("Team days", "Swimming, paddleboarding and a long lunch at anchor"),
+                     ("Client hosting", "Sundowners, then the Singapore skyline lighting up"),
+                     ("Company celebrations", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>')],
+            "clients_title": "They have all sailed with us!",
+            # Herriot's order (2026-12-31)
+            "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", "deloitte"), ("Caterpillar", "caterpillar"), ("HP", "hp"),
+                        ("Lufthansa", "lufthansa"), ("DBS", "dbs"), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
+            "schools_title": "Schools on board",
+            "schools": [("Holland International School", "holland-international-school.webp"), ("Dover Court International School", "dover-court.webp"),
+                        ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("St.Gallen Institute of Management in Asia", "st-gallen-singapore")],
+        },
         "plan_title": "Made for the big days",
         "plan": [
             ("Birthdays", "A party on the water", "Sail out to the Southern Islands, swim and paddle at anchor, then cake and drinks on deck as the sun goes down."),
@@ -218,7 +241,7 @@ PACKAGES = [
         ],
         "occasions_title": "Birthday &amp; yacht parties",
         "occasions": [
-            ("Yacht birthday parties", ["From a first birthday to a sixtieth, you get the whole catamaran: bow nets, a shaded cockpit, an air-conditioned saloon and the sea to jump into.",
+            ("Yacht birthday parties", ["Planning a yacht birthday party in Singapore? From a first birthday to a sixtieth, you get the whole catamaran: bow nets, a shaded cockpit, an air-conditioned saloon and the sea to jump into.",
                                        'Bring the cake and we\'ll look after the rest of the table with our <a href="menu.html#bbq">BBQ</a> or a <a href="menu.html#buffet">halal-certified buffet</a>.']),
             ("Private boat parties", ["Hen and stag parties, farewells, reunions or simply a good excuse. Play your own music on two JBL PartyBox speakers and bring your own drinks with no corkage fee.",
                                       'Or let us stock the bar with <a href="menu.html#drinks">free-flow drinks</a> and <a href="menu.html#slushies">slushy frozen cocktails</a>.']),
@@ -304,6 +327,11 @@ PACKAGES = [
         "pos": "50% 40%",
         "facts": [("Works out at", "S$175 per day"), ("When", "April, June, July and August"),
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
+        "papers": [
+            ("The boat", "Singapore Commercial Pleasure Craft Licence (SZH), Maritime and Port Authority of Singapore"),
+            ("Insurance", "Liability (P&amp;I) cover of up to US$500 million. It includes swimming, paddleboarding and other activities in the water, as well as activities on land."),
+            ("The camp leader", "CPR/AED-trained"),
+        ],
         "trust": [("cpr", "CPR/AED-trained camp leader"), ("jacket", "Life jackets for everyone")],
         "plan_title": "What they get up to",
         "plan": [
@@ -316,12 +344,12 @@ PACKAGES = [
         "safety": {
             "title": "Safety first,<br><span class=\"turq\">always</span>",
             "intro": "Jumping off the boat is the best part of camp and the part parents ask us about most. This is how we look after your child in the water.",
-            "map_alt": "Drawing of the swim area seen from above: the catamaran at anchor, a crew member on lookout at the back, campers in life jackets inside a ring of rope and buoys. The tender sits between them and passing boats",
+            "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat. A dotted line shows the group swim to the beach with the tender alongside.",
             "points": [
-                ("All engines off", "Nobody gets in until we're at anchor with the engines off. The tender keeps watch outside the swim area, so other boats stay well clear."),
-                ("A marked swim area", "Floating rope and bright buoys show campers how far they can go and show other boats where to keep out. <strong>Life jackets are worn on the water at all times.</strong>"),
-                ("All eyes on the water", "Campers are under constant supervision in the water. Two crew members keep watch, one at the back of the boat and one in the tender. That is their only job until everyone is back on board. Our camp leader is CPR/AED-trained."),
-                ("Everyone counted", "Campers swim in buddy pairs. We count them in and we count them out. The boat doesn't move until every child is accounted for."),
+                ("All engines off", "The main boat's engines are never on while we swim or do watersports. Our tender turns its engine off completely before it gets close to swimmers."),
+                ("All eyes on the water", "Campers are under constant supervision in the water. One crew member is always on lookout and their job is to watch the kids at all times."),
+                ("We stay together", "Nobody swims away from the boat on their own. When we swim to the beach, we all go together and the tender comes with us."),
+                ("Everyone counted", "We take no more than 16 kids and we know them all by name. We count them many times a day. A full camp has five team members on board, about one for every three kids."),
             ],
         },
         "splits": [
@@ -377,6 +405,12 @@ GOOD_TO_KNOW = [
 
 # Lifebuoy with the Waga Mari logo inside, beside the "Safety first" heading
 LIFEBUOY = '<svg class="safe__buoy" viewBox="-90 -90 180 180" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8"><circle cx="-62" cy="-62" r="12"/><circle cx="-62" cy="62" r="12"/><circle cx="62" cy="-62" r="12"/><circle cx="62" cy="62" r="12"/></g><circle r="86" fill="var(--navy)"/><path fill="currentColor" fill-rule="evenodd" d="M89 0A89 89 0 1 1 -89 0A89 89 0 1 1 89 0ZM54 0A54 54 0 1 0 -54 0A54 54 0 1 0 54 0ZM77.0 25.0A81 81 0 0 1 25.0 77.0L19.5 56.7A60 60 0 0 0 56.7 19.5ZM-25.0 77.0A81 81 0 0 1 -77.0 25.0L-56.7 19.5A60 60 0 0 0 -19.5 56.7ZM-77.0 -25.0A81 81 0 0 1 -25.0 -77.0L-19.5 -56.7A60 60 0 0 0 -56.7 -19.5ZM25.0 -77.0A81 81 0 0 1 77.0 -25.0L56.7 -19.5A60 60 0 0 0 19.5 -56.7Z"/><g transform="scale(.42) translate(-100 -70)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="14" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/><path stroke-width="9" d="M6 70H194"/><path stroke-width="14" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></g></svg>'
+# Captain Martijn's qualifications with the issuers' logos (same list as #trust on the homepage). Herriot has permission to show the logos.
+CERTS = """<ul class="certs">
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-mpa.webp?v=2" width="248" height="260" alt="Maritime and Port Authority of Singapore logo"></span><div><b>Powered Pleasure Craft Driving Licence (PPCDL)</b><small>Maritime and Port Authority of Singapore, for pleasure craft under 24 metres</small></div></li>
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-issa.webp?v=2" width="260" height="260" alt="International Sailing Schools Association logo"></span><div><b>Master of Yacht Unlimited</b><small>International Sailing Schools Association (ISSA)</small></div></li>
+          <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-cwo.webp?v=2" width="395" height="200" alt="CWO, Commissie Watersport Opleidingen, logo"></span><div><b>CWO 4 keelboat instructor</b><small>Commissie Watersport Opleidingen, the Netherlands</small></div></li>
+        </ul>"""
 # Icons for the highlighted safety box ("trust"): .h is the filled shape, .p the navy detail lines
 TRUST_ICONS = {
     "cpr": '<path class="h" d="M12 21C5.5 16.2 2.5 12.6 2.5 8.7A5.2 5.2 0 0 1 12 5.8a5.2 5.2 0 0 1 9.5 2.9c0 3.9-3 7.5-9.5 12.3Z"/><path class="p" d="M5.5 12h3.7l1.6-3.2 2.6 5.8 1.5-2.6h3.6"/>',
@@ -466,14 +500,14 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=34">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=35">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
-    cab = ("Air-conditioned saloon and three ensuite cabins" if pkg.get("cabins")
+    cab = ("Air-conditioned saloon and three ensuite cabins with bed linen and towels" if pkg.get("cabins")
            else "Air-conditioned saloon and two ensuite cabins for changing and showers")
     incl = "".join(f"<li>{html.escape(cab if i.startswith('Air-conditioned saloon') else i)}</li>" for i in pkg.get("included", INCLUDED))
     book = "index.html?charter=" + pkg["enquiry"].replace(" ", "%20").replace("&", "%26").replace("(", "%28").replace(")", "%29") + "#enquire"
@@ -513,21 +547,47 @@ def page(pkg, head, foot, waves):
     <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}{tags}
     <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
+    corp = ""
+    if pkg.get("corporate"):  # navy band under the prices: what companies book, then who has sailed
+        c = pkg["corporate"]
+        uses = "".join(f"<li><strong>{t}</strong><span>{d}</span></li>" for t, d in c["uses"])
+        def ticker(items, cls=""):  # the set twice per half, two identical halves, so the loop has no gap; copies are hidden from screen readers
+            def one(copy):
+                return "".join(
+                    (f'<li{" aria-hidden=true" if copy else ""}><img src="assets/img/clients/{f if "." in f else f + ".svg"}" alt="{"" if copy else html.escape(n)}"></li>' if f
+                     else f'<li class="logos__blank"{" aria-hidden=true" if copy else ""}>{html.escape(n)}</li>') for n, f in items)
+            reps = 4 if len(items) < 8 else 2
+            return f'<div class="logos{cls}"><ul style="--n:{len(items) * reps // 2}">{"".join(one(k) for k in range(reps))}</ul></div>'
+        corp = f"""<div class="wrap pkg__incl"><section class="corp" id="corporate">
+    <div class="corp__intro"><h2>{c["title"]}</h2><p>{c["text"]}</p>
+    <a class="btn btn--pink" href="{book}">Plan your charter <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <ul class="corp__uses">{uses}</ul>
+    <div class="corp__clients"><h3>{c["clients_title"]}</h3>{ticker(c["clients"])}
+    <h3>{c["schools_title"]}</h3>{ticker(c["schools"], " logos--back")}</div>
+  </section></div>"""
     incl_html = f"""<div class="wrap pkg__incl">
     <h2>Always included</h2>
     <ul class="ticks">{incl}</ul>
   </div>"""
     # Romantic page (Herriot): Just ask straight under the prices, then How we can help, then Always included
     safety = ""
-    if pkg.get("safety"):  # navy panel: swim-area map (tools/make-safety-map.py) with numbered points
+    if pkg.get("safety"):  # navy panel: map of a swim (tools/make-safety-map.py) with numbered points
         sf = pkg["safety"]
         pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
         safety = f"""<div class="wrap pkg__sec"><div class="safe">
     <div class="safe__head"><h2>{LIFEBUOY}<span>{sf["title"]}</span></h2><p>{sf["intro"]}</p></div>
-    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="594"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="610"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
     <ol class="safe__pts">{pts}</ol>
   </div></div>"""
-    top = "\n  ".join(x for x in ([ask, plan, occ, incl_html] if ask else [incl_html, safety, plan, occ]) if x)
+    calc = jump = ""
+    if pkg.get("calc"):  # filled in by assets/price-calc.js
+        t, g, late = pkg["calc"]
+        calc = (f'<div class="wrap pkg__incl"><div class="pc" id="price" data-price-calc data-type="{t}" data-guests="{g}" data-charter="{html.escape(pkg["enquiry"])}"'
+                + (' data-late="1"' if late else "") + '><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
+        jump = '\n      <a class="pc-jump" href="#price">Calculate your price</a>'
+        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=14">\n</head>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=17"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=8"></script>\n</body>')
+    top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [corp, calc, incl_html, safety, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
@@ -538,6 +598,14 @@ def page(pkg, head, foot, waves):
     <div class="pkg__ph">{f'<video src="{img}" poster="{img[:-4]}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{html.escape(alt)}"></video>' if img.endswith(".mp4") else f'<img loading="lazy" src="{img}" alt="{html.escape(alt)}" style="object-position:50% 25%">'}</div>
     <div><h2>{h}</h2>{"".join(f"<p>{t}</p>" for t in paras)}</div>
   </div>""" for img, alt, h, paras in pkg.get("splits", []))
+    papers = ""
+    if pkg.get("papers"):  # short version of the homepage trust section; sits well below the swim-safety block
+        rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in pkg["papers"])
+        papers = f"""<div class="wrap pkg__sec"><div class="papers">
+    <div><h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp. See <a href="index.html#trust">why people trust us</a>.</p></div>
+    <dl>{rows}</dl>
+    <div class="papers__captain"><h3>The Captain's qualifications</h3>{CERTS}</div>
+  </div></div>"""
     gallery = ""
     if pkg.get("gallery"):
         figs = "".join(f'<img loading="lazy" src="{img}" alt="{html.escape(alt)}">' for img, alt in pkg["gallery"])
@@ -563,6 +631,7 @@ def page(pkg, head, foot, waves):
     label = pkg.get("label") or ("Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}")
     cta = pkg.get("cta", "Check dates and enquire")
     cta_cls = " btn--dates" if cta.startswith("Check dates") else ""  # date checks are gold (theme.css)
+    cta_cal = '<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' if cta_cls else ""  # calendar icon (moves not on hover: price-calc.css)
     small = pkg.get("small", 'Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.')
     food_sec = "" if pkg.get("food") is False else f"""<div class="wrap pkg__sec">
     <h2>Food &amp; drinks</h2>
@@ -574,7 +643,7 @@ def page(pkg, head, foot, waves):
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
-    <h1{' class="h1--long"' if pkg.get('long_title') else ''}><span>{pkg['h1']}</span></h1>
+    <h1{' class="h1--long h1--two"' if pkg.get('long_title') == 'two' else ' class="h1--long"' if pkg.get('long_title') else ''}><span>{pkg['h1']}</span></h1>
     <p>{pkg['lead']}</p>
   </div>
   {waves}
@@ -587,19 +656,20 @@ def page(pkg, head, foot, waves):
       <p class="pkg__price">{price}</p>
       {rates}{trust}
       <ul class="pkg__facts">{facts}</ul>
-      <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--pink{cta_cls}" href="{book}">{cta_cal}{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{jump}
       <p class="pkg__small">{small}</p>
     </div>
   </div>
   {top}
   {cabins}
   {splits}
+  {papers}
   {gallery}
   {food_sec}
   <div class="wrap pkg__sec">
     <h2>Good to know</h2>
     <dl class="pkg__know">{know}</dl>
-    <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--pink{cta_cls}" href="{book}">{cta_cal}{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="wrap pkg__sec">
     <h2>More charters</h2>

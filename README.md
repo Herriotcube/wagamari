@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies.
 Deploy the repository root as a static site on Netlify, Vercel, Cloudflare Pages or GitHub Pages. No build command; publish directory is `/`.
 
 ## Things to know
+- **Prices**: the calculator on the charter pages and the estimate in the enquiry form read the price list at the top of `assets/price-calc.js`. When a price changes, update it there and on the pages, then run `python3 tools/check-prices.py`. Add the next year's public holidays there once a year.
 - **Colours**: palette variables are in `assets/site.css` `:root` (navy #14233a, deep #0b1626, ocean #2e4f6b, accent `--pink` #84acd9, `--turq` #33436f, aqua #d3d8dd, foam #eef0f2, off-white #fafbfc, muted #353a45). `assets/theme.css` loads after `site.css` on every page and holds the navy & metal styling (white logo, silver ticker, accent gradient bands, calmer hero).
 - `colours-test.html` and `menu-test.html` are only redirects to the real pages now.
 - **Photos** are linked from the Shopify CDN (`cdn.shopify.com/s/files/1/0520/3250/3979/files/...`). Copy them into `assets/img/` and update the `src` paths before the Shopify store is closed.

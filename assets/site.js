@@ -372,7 +372,7 @@
        "generate_lead" event, so they can be marked as a key event (conversion) in GA. */
     try {
       if (window.gtag) {
-        var ev = /^Enquiry/.test(source) ? "generate_lead" : /^News/.test(source) ? "sign_up" : /^Buffet/.test(source) ? "buffet_menu_download" : "form_submit";
+        var ev = /^Enquiry/.test(source) ? "generate_lead" : /^News/.test(source) ? "sign_up" : /^Buffet/.test(source) ? "buffet_menu_download" : /^Price/.test(source) ? "price_estimate_download" : "form_submit";
         var how = (/\(([^)]+)\)/.exec(source) || [])[1];
         gtag("event", ev, { form_source: source, method: how || undefined, charter_type: (fields && fields["Charter"]) || undefined });
       }
@@ -429,6 +429,10 @@
     var collect = function () {
       var fd = new FormData(form), o = {};
       fd.forEach(function (v, k) { if (k === "botcheck") return; o[k] = o[k] ? o[k] + ", " + v : v; });
+      /* choices from the estimate box (price-calc.js) */
+      if (o.food && o.bufmenu) o.food = o.food.replace("Buffet (halal)", "Buffet (halal) " + o.bufmenu);
+      if (o.food && o.freeflow) o.food = o.food.replace("Drinks package", o.freeflow === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks");
+      if (o.guests && o.infants) o.guests += " (" + o.infants + " aged 2 or under)";
       return o;
     };
     var compose = function (o, via) {
@@ -440,14 +444,17 @@
         o.phone ? "Phone: " + o.phone : "",
         o.date ? "Preferred date: " + o.date : "",
         o.start ? "Start time: " + o.start : "",
+        o.length ? "Length: " + o.length : "",
         o.guests ? "Guests: " + o.guests : "",
         o.charter ? "Charter: " + o.charter : "",
         o.food ? "Food & drinks: " + o.food : "",
+        o.estimate ? "Estimate shown on the website: " + o.estimate : "",
+        o.quotation ? "Quotation: " + o.quotation : "",
         o.buffet ? "\n" + (via === "email" ? "BUFFET MENU:" : "*Buffet menu:*") + "\n" + o.buffet : "",
         o.message ? "\n" + (via === "email" ? "MESSAGE:" : "*Message:*") + "\n" + o.message : ""
       ].filter(Boolean).join("\n");
     };
-    /* Guests: Waga Mari takes at most 28 guests, or 6 on an overnight charter. Anything higher is
+    /* Guests: Waga Mari takes at most 28 guests, or 6 on an overnight charter; larger groups (two or more yachts) go up to 300. Anything higher is
        brought back to the limit as you type, with a note. */
     var guestsIn = form.querySelector("#f-guests"), charterSel = form.querySelector("#f-charter");
     if (guestsIn) {
@@ -456,12 +463,13 @@
       guestsIn.insertAdjacentElement("afterend", gNote);
       var gTimer;
       var overnight = function () { return !!charterSel && /overnight/i.test(charterSel.value); };
-      var maxG = function () { return overnight() ? 6 : 28; };
-      var maxMsg = function () { return overnight() ? "Overnight charters take up to 6 guests." : "Waga Mari takes up to 28 guests."; };
+      var groups = function () { return !!charterSel && /larger/i.test(charterSel.value); };
+      var maxG = function () { return overnight() ? 6 : groups() ? 300 : 28; };
+      var maxMsg = function () { return overnight() ? "Overnight charters take up to 6 guests." : groups() ? "For more than 300 guests, please message us." : "Waga Mari takes up to 28 guests. For more, choose Larger groups."; };
       var clamp = function () {
         var n = parseInt(guestsIn.value, 10), m = maxG();
         guestsIn.max = m;
-        guestsIn.placeholder = "Up to " + m;
+        guestsIn.placeholder = groups() ? "Your group size" : "Up to " + m;
         if (n > m) {
           guestsIn.value = m;
           gNote.textContent = maxMsg();
@@ -496,7 +504,8 @@
       var hp0 = form.querySelector("[name=botcheck]");
       if (!(hp0 && hp0.checked)) WMLog(via === "email" ? (W3F_KEY ? "Enquiry (email)" : "Enquiry (email app)") : "Enquiry (WhatsApp)", {
         "Name": o.name, "Email": o.email, "Phone / WhatsApp": o.phone, "Charter date": o.date, "Start time": o.start,
-        "Guests": o.guests, "Charter": o.charter, "Food & drinks": o.food, "Buffet menu": o.buffet, "Message": o.message
+        "Guests": o.guests, "Charter": o.charter, "Food & drinks": o.food, "Buffet menu": o.buffet, "Message": o.message,
+        "Length": o.length, "Estimate": o.estimate, "Quotation": o.quotation
       });
       if (via === "email" && W3F_KEY) {
         var btns = form.querySelectorAll("button[type=submit]");
@@ -511,7 +520,7 @@
           botcheck: hp && hp.checked ? "on" : "",
           "Name": o.name || "", "Email": o.email || "", "Phone / WhatsApp": o.phone || "",
           "Preferred date": o.date || "", "Start time": o.start || "", "Guests": o.guests || "", "Charter": o.charter || "",
-          "Food & drinks": o.food || "", "Buffet menu": o.buffet || "", "Message": o.message || ""
+          "Food & drinks": o.food || "", "Buffet menu": o.buffet || "", "Length": o.length || "", "Estimate shown on the website": o.estimate || "", "Quotation": o.quotation || "", "Message": o.message || ""
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.success) throw new Error(j.message || "failed");
@@ -535,7 +544,7 @@
       var first = (o.name || "").trim().split(/\s+/)[0];
       done.querySelector(".fd-name").textContent = first ? ", " + first : "";
       done.querySelector(".fd-email").innerHTML = o.email ? ' at <b>' + esc(o.email) + '</b>' : "";
-      var rows = [["Charter", o.charter], ["Date", o.date ? new Date(o.date + "T00:00").toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : ""], ["Guests", o.guests], ["Food & drinks", o.food]];
+      var rows = [["Charter", o.charter], ["Date", o.date ? new Date(o.date + "T00:00").toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : ""], ["Guests", o.guests], ["Length", o.length], ["Food & drinks", o.food], ["Estimate", o.estimate]];
       done.querySelector(".form-done__sum").innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return "<li><span>" + r[0] + "</span><b>" + esc(r[1]) + "</b></li>"; }).join("");
       done.hidden = false; form.classList.add("is-done");
       var card = done.querySelector(".form-done__card"); if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: card.offsetHeight > window.innerHeight - 110 ? "start" : "center" });
@@ -991,12 +1000,14 @@
   var seq = 0;
   function plan() {
     var v = charter ? charter.value.toLowerCase() : "";
-    if (/half/.test(v)) return PLANS.half;
     if (/full/.test(v)) return PLANS.full;
-    return PLANS.other;
+    var pl = /half/.test(v) ? PLANS.half : PLANS.other, len = window.WMPrice && WMPrice.hours ? WMPrice.hours() : 4, fin = window.WMPrice && WMPrice.finish ? WMPrice.finish() : 0; // picked in the estimate box
+    if (fin) return { starts: [fin - len], hours: len, noButtons: true }; // finishing at 11 pm or midnight
+    if (len === 4) return pl;
+    return { starts: pl.starts.filter(function (h) { return h + len <= 23; }), hours: len, noButtons: pl.noButtons }; // back by 11 pm
   }
   function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
-  function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
+  function sgt(d, h) { return new Date(Date.parse(d + "T00:00:00+08:00") + h * 36e5); }
   function nice(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); }
   function show(cls, text, free, hours) {
     note.className = "avail-note full" + (cls ? " is-" + cls : "");
@@ -1086,8 +1097,8 @@
   if (!id || !window.ResizeObserver) return;
   var el = document.getElementById(id), gap = null;
   if (!el) return;
-  // With a date picked on another page (?qd=, quick-check.js) hold the form itself, not the section heading above it
-  if (id === "enquire" && /[?&]qd=/.test(location.search)) {
+  // With a date picked on another page (?qd=, quick-check.js) or a price worked out there (?pg=, price-calc.js) hold the form itself, not the section heading above it
+  if (id === "enquire" && /[?&](qd|pg)=/.test(location.search)) {
     var f = document.getElementById("enquiry-form"), hdr = document.querySelector(".site-header");
     if (f) { el = f; gap = (hdr ? hdr.offsetHeight : 76) + 16; }
   }
@@ -1104,8 +1115,8 @@
     if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo({ top: y, behavior: "instant" });
   }
   ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, stop, { capture: true, passive: true }); });
-  // Island cards: the browser jumps again once loaded and lands beside the card, so correct that too.
-  if (/^isle-/.test(id)) window.addEventListener("scroll", pin, { passive: true });
+  // Island cards: the browser jumps again once loaded and lands beside the card, so correct that too (and the form, arriving from a price calculator).
+  if (/^isle-/.test(id) || /[?&]pg=/.test(location.search)) window.addEventListener("scroll", pin, { passive: true });
   ro = new ResizeObserver(pin);
   ro.observe(document.body);
   window.addEventListener("load", function () { pin(); clearTimeout(timer); timer = setTimeout(stop, 4000); });

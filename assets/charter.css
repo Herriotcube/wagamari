@@ -67,10 +67,14 @@
   .pkg__split, .pkg__know, .pkg__food { grid-template-columns: 1fr; }
 }
 /* Always included: two columns on desktop and tablet */
-@media (min-width: 641px) { .pkg__incl .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } }
+/* two separate columns, not a grid: a bullet that wraps must not open a gap beside it */
+@media (min-width: 641px) { .pkg__incl .ticks { display: block; columns: 2; column-gap: 56px; } .pkg__incl .ticks li { break-inside: avoid; padding-bottom: 12px; } }
 /* Longer banner titles: smaller type on one line, in a box as tall as a normal title, so the banner keeps Getting here's height */
 .page-hero h1.h1--long { font-size: clamp(30px, 5.4vw, 72px); min-height: calc(clamp(42px, 7vw, 100px) * .92); display: flex; align-items: flex-end; }
 @media (max-width: 440px) { .page-hero h1.h1--long { font-size: clamp(42px, 7vw, 100px); min-height: 1.84em; } }
+/* longest titles: half the normal size, so two lines (three on phones) keep the banner the same height as Getting here */
+.page-hero h1.h1--two { font-size: clamp(21px, 3.5vw, 50px); }
+@media (max-width: 440px) { .page-hero h1.h1--two { font-size: 28px; min-height: 77.28px; } }
 /* Price by day type in the price card */
 .pkg__rates { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
 .pkg__rates li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 14px; background: var(--foam); }
@@ -268,3 +272,35 @@ html:root .safe .turq { color: var(--aqua); }
   .safe__pts h3 { align-self: center; min-height: 36px; display: flex; align-items: center; margin: 0 0 2px; }
   .safe__pts p { grid-column: 2; }
 }
+/* Licensed and insured (teens camps): short version of the homepage trust section */
+.papers { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+.papers h2 { margin-bottom: 14px; }
+.papers p { color: var(--muted); }
+.papers a { color: var(--ocean); font-weight: 700; }
+.papers dl { margin: 0; }
+.papers dl > div { padding: 15px 0; border-top: 1px solid var(--line); }
+.papers dl > div:first-child { padding-top: 0; border-top: 0; }
+.papers dl > div:last-child { padding-bottom: 0; }
+.papers dt { font-weight: 800; }
+.papers dd { margin: 3px 0 0; color: var(--muted); }
+.papers__captain { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid var(--line); }
+.papers__captain h3 { font-size: 20px; }
+@media (max-width: 760px) { .papers { grid-template-columns: minmax(0, 1fr); } .papers dl > div:first-child { padding-top: 15px; border-top: 1px solid var(--line); } }
+
+/* Corporate charters band (celebrations page): what companies book, then the customer names */
+.corp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 48px) clamp(28px, 5vw, 72px); padding: clamp(26px, 4.5vw, 60px) clamp(26px, 4.5vw, 60px) 0; border-radius: 26px; overflow: hidden; background: var(--navy); color: var(--white); scroll-margin-top: 96px; }
+.pkg__incl .corp h2 { margin: 0 0 16px; font-size: clamp(28px, 4.2vw, 54px); line-height: 1.05; }
+.corp .turq { color: var(--aqua); }
+.corp__intro p { margin: 0 0 24px; max-width: 44ch; font-size: 17px; color: rgba(255, 255, 255, .84); }
+.corp__uses { list-style: none; margin: 0; padding: 0; align-self: center; }
+.corp__uses li { padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .2); }
+.corp__uses li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.corp__uses strong { display: block; font-size: 18px; }
+.corp__uses span { color: rgba(255, 255, 255, .8); font-size: 16px; }
+.corp__uses a { color: var(--white); font-weight: 600; }
+.corp__clients { grid-column: 1 / -1; margin-inline: calc(-1 * clamp(26px, 4.5vw, 60px)); padding: clamp(26px, 3.4vw, 44px) clamp(26px, 4.5vw, 60px) clamp(30px, 4vw, 52px); background: var(--white); color: var(--navy); }
+.corp__clients h3 { margin: 0 0 22px; line-height: 1.2; font-size: clamp(19px, 2vw, 24px); font-weight: 800; }
+/* School logos are wide and carry small lettering, so they get more room */
+.logos--back img { max-width: 230px; }
+.corp__clients .logos + h3 { margin-top: clamp(32px, 4vw, 48px); padding-top: clamp(26px, 3vw, 36px); border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .corp { grid-template-columns: minmax(0, 1fr); } }

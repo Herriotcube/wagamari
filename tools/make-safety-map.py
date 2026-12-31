@@ -1,10 +1,10 @@
-"""Draws the two "Safety first" swim-area maps for teens-camps.html:
+"""Draws the two "Safety first" swim maps for teens-camps.html:
 assets/img/camps-safety-map.svg (wide) and camps-safety-map-phone.svg (tall)."""
-import base64, io, math
+import base64, io
 from pathlib import Path
 from PIL import Image
 OUT = Path(__file__).resolve().parent.parent / "assets/img"
-SKY, NAVY, JACKET, MAT = "#84acd9", "#14233a", "#ff8a3d", "#f3c34a"
+SKY, NAVY, MAT, SAND = "#84acd9", "#14233a", "#f3c34a", "#ead7ae"
 
 # Waga Mari from above: the deck tour's flybridge plan, turned so the bow is at the left and cut out
 # along the hull (the plan has a white background). BOAT_* is in the turned plan's 830 x 506 pixels.
@@ -30,37 +30,23 @@ TENDER = f"""<g id="tender"><path d="M0 19C10 4 22 0 36 0H66Q72 0 72 6V32Q72 38 
 <g transform="translate(50 19) rotate(180) scale(.86)"><path d="M0 -12L13 -6M0 12L-22 3" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>
 <rect x="-7" y="-15" width="13" height="30" rx="6.5" fill="{SKY}" stroke="{NAVY}" stroke-width="1.5"/>
 <circle r="8" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/><path d="M5 -6Q12 0 5 6Z" fill="#fff" stroke="{NAVY}" stroke-width="1.5"/></g></g>"""
-# Passing motorboat, pointing up, with its wake
-PASSING = """<g id="passing" opacity=".5"><path d="M20 0C32 14 36 28 36 44V72Q36 78 30 78H10Q4 78 4 72V44C4 28 8 14 20 0Z" fill="#fff"/>
-<path d="M11 40H29V56H11Z" fill="#14233a" opacity=".6"/><path d="M8 88C4 110 -4 128 -14 146M32 88C36 110 44 128 54 146" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></g>"""
-
-def swimmer(x, y, a=0, hair="#3a2a20", mat=False, shorts="#2b6cb0"):  # legs show faintly through the water, fully on the mat
+def swimmer(x, y, a=0, hair="#3a2a20", mat=False, shorts="#2b6cb0", top="#e4572e"):  # legs show faintly through the water, fully on the mat
     ring = "" if mat else '<circle r="19" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/>'
     legs = (f'<g opacity="{1 if mat else .5}" stroke-linecap="round" fill="none"><path d="M12 -5L25 -8M12 5L25 7" stroke="#f2c9a0" stroke-width="4.5"/>'
             f'<path d="M9 -4.5L15 -6M9 4.5L15 5.5" stroke="{shorts}" stroke-width="7.5"/></g>')
     return (f'<g transform="translate({x} {y}) rotate({a})">{ring}{legs}'
             f'<path d="M-6 -8L-15 -13M-6 8L-15 13" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>'
-            f'<rect x="-9" y="-10" width="20" height="20" rx="6" fill="{JACKET}"/><path d="M2 -10V10" stroke="{NAVY}" stroke-width="2"/><circle cx="-10" r="7" fill="{hair}"/></g>')
+            f'<rect x="-9" y="-10" width="20" height="20" rx="6" fill="{top}"/><circle cx="-10" r="7" fill="{hair}"/></g>')
 
-def bez(p, n):  # n evenly spaced points on a chain of cubics
-    pts = []
-    for s in p:
-        for i in range(200):
-            t = i / 200; u = 1 - t
-            pts.append(tuple(u**3*s[0][k] + 3*u*u*t*s[1][k] + 3*u*t*t*s[2][k] + t**3*s[3][k] for k in (0, 1)))
-    pts.append(p[-1][3])
-    d = [0]
-    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
-    return [pts[min(range(len(d)), key=lambda j: abs(d[j] - d[-1]*i/(n+1)))] for i in range(1, n+1)]
+def view(cone, fill):  # what the lookout sees
+    return f'<path d="{cone}" fill="{fill}"/>'
 
-def rope(p, n, seen=""):
-    path = f"M{p[0][0][0]} {p[0][0][1]}" + "".join(f"C{s[1][0]} {s[1][1]} {s[2][0]} {s[2][1]} {s[3][0]} {s[3][1]}" for s in p)
-    return (f'<path d="{path}Z" fill="{SKY}" opacity=".22"/>{seen}<path d="{path}" fill="none" stroke="#fff" stroke-width="3"/>'
-            + "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8.5" fill="{JACKET}" stroke="#fff" stroke-width="2.5"/>' for x, y in bez(p, n)))
+def palm(x, y, r=13):
+    leaves = "".join(f'<path d="M0 0Q{r*.55:.1f} {-r*.42:.1f} {r} 0Q{r*.55:.1f} {r*.2:.1f} 0 0Z" transform="rotate({k*51})"/>' for k in range(7))
+    return f'<g transform="translate({x} {y})" fill="#3f7d5a">{leaves}<circle r="2.5" fill="#2c5c41"/></g>'
 
-def view(p, cone, fill):  # what the lookout sees, kept inside the rope
-    path = f"M{p[0][0][0]} {p[0][0][1]}" + "".join(f"C{s[1][0]} {s[1][1]} {s[2][0]} {s[2][1]} {s[3][0]} {s[3][1]}" for s in p)
-    return f'<clipPath id="c"><path d="{path}Z"/></clipPath><path d="{cone}" fill="{fill}" clip-path="url(#c)"/>'
+def route(d, head):  # group swim to the beach
+    return f'<path d="{d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><path d="{head}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
 
 def num(n, x, y):
     return (f'<circle cx="{x}" cy="{y}" r="18" fill="#fff" stroke="{NAVY}" stroke-width="3"/><text x="{x}" y="{y+6.5}" text-anchor="middle" '
@@ -85,32 +71,41 @@ def ripples(pts):
     return "".join(f'<path d="M{x} {y}q9 -8 18 0t18 0t18 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".16"/>' for x, y in pts)
 
 def svg(w, h, body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{BOAT}{TENDER}{PASSING}'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{BOAT}{TENDER}'
             f'<linearGradient id="v" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<linearGradient id="vd" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
             f'<rect width="{w}" height="{h}" fill="#33507f"/>{body}</svg>\n')
 
-wide = [[(417, 91), (520, 20), (800, 10), (800, 170)], [(800, 170), (800, 330), (520, 320), (417, 249)]]
 (OUT / "camps-safety-map.svg").write_text(svg(1120, 340,
-    ripples([(70, 50), (30, 290), (250, 40), (330, 312), (860, 60), (850, 300), (1000, 290), (930, 200)])
+    ripples([(70, 50), (30, 290), (250, 40), (330, 312), (820, 50), (760, 306), (470, 300)])
+    + '<path d="M1030 0C985 50 1010 110 990 170C970 230 1000 290 975 340H1120V0Z" fill="#fff" opacity=".14"/>'
+    + f'<path d="M1050 0C1008 55 1030 110 1012 170C994 235 1022 285 1000 340H1120V0Z" fill="{SAND}"/>'
+    + palm(1082, 48, 24) + palm(1058, 92, 19) + palm(1090, 262, 26) + palm(1060, 304, 20)
+    + view("M389 170L780 -146H880V486H780Z", "url(#v)")
+    + route("M762 160C830 130 910 140 984 160", "M977 149L989 161L974 169")
     + anchor("M108 170C84 170 66 144 48 146", 38, 146)
-    + rope(wide, 11, view(wide, "M389 170L760 -150H900V490H760Z", "url(#v)"))
     + boat(420, 170) + lookout(386, 170)
     + f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
     + towline("M393 198C440 200 505 232 567 228", 567, 228)
-    + swimmer(601, 220, 170, mat=True) + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a") + swimmer(545, 110, 10) + swimmer(590, 124, -14, "#7a4a28") + swimmer(690, 120, 30, "#c79a55") + swimmer(722, 156, 60)
-    + '<use href="#tender" transform="translate(864 146) scale(1.25)"/><use href="#passing" x="1040" y="70"/>'
-    + num(1, 38, 112) + num(2, 800, 170) + num(3, 356, 170) + num(3, 908, 116) + num(4, 444, 234)))
+    + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
+    + swimmer(528, 104, 10, top="#e4572e") + swimmer(588, 146, -24, "#7a4a28", top="#2fa38f") + swimmer(646, 86, 30, "#c79a55", top="#8b5fbf") + swimmer(712, 138, 60, top="#3b82c4")
+    + '<use href="#tender" transform="translate(912 178) scale(-1.25 1.25)"/>'
+    + num(1, 38, 112) + num(2, 356, 170) + num(3, 868, 138) + num(4, 444, 234)))
 
-tall = [[(123, 175), (0, 240), (20, 400), (170, 400)], [(170, 400), (320, 400), (340, 240), (237, 175)]]
-(OUT / "camps-safety-map-phone.svg").write_text(svg(360, 594,
+# phone: turned upright, whole boat so the anchor shows
+(OUT / "camps-safety-map-phone.svg").write_text(svg(360, 610,
     '<g transform="translate(0 128)">'
-    + ripples([(16, 20), (290, 60), (278, -90), (20, 440)])
+    + ripples([(16, 20), (290, 60), (278, -90), (14, 200)])
+    + '<path d="M0 424C60 404 120 428 180 416C250 402 300 426 360 408V490H0Z" fill="#fff" opacity=".14"/>'
+    + f'<path d="M0 442C60 422 120 446 180 434C250 420 300 444 360 426V490H0Z" fill="{SAND}"/>'
+    + palm(28, 464, 19) + palm(326, 456, 21) + palm(290, 472, 15)
+    + view("M180 156L-150 330V420H510V330Z", "url(#vd)")
+    + route("M92 322C74 350 84 390 100 418", "M88 412L101 421L107 406")
     + anchor("M180 -50C180 -92 152 -118 114 -109", 104, -108)
-    + rope(tall, 9, view(tall, "M180 156L-100 330V420H460V330Z", "url(#vd)"))
     + boat(180, 178, 90, .3) + lookout(180, 153, 90)
-    + f'<rect x="150" y="296" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 208 320)"/>'
-    + towline("M203 158C196 190 184 255 204 302", 204, 302)
-    + swimmer(185, 322, 170, mat=True) + swimmer(235, 315, 14, "#c79a55", True, "#1f8a7a") + swimmer(88, 268, 10) + swimmer(120, 296, -14, "#7a4a28") + swimmer(222, 232, 60) + swimmer(258, 256, 30, "#c79a55")
-    + '<use href="#tender" transform="translate(254 413) scale(1.2)"/>'
-    + num(1, 54, -90) + num(2, 55, 341) + num(3, 180, 121) + num(3, 230, 436) + num(4, 124, 200) + "</g>"))
+    + f'<rect x="170" y="288" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 228 312)"/>'
+    + towline("M203 158C196 190 206 250 224 294", 224, 294)
+    + swimmer(205, 314, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(255, 307, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
+    + swimmer(62, 238, 10, top="#e4572e") + swimmer(124, 262, -24, "#7a4a28", top="#2fa38f") + swimmer(270, 226, 60, top="#3b82c4") + swimmer(84, 300, 30, "#c79a55", top="#8b5fbf")
+    + '<use href="#tender" transform="translate(134 356) scale(1.2)"/>'
+    + num(1, 54, -90) + num(2, 180, 121) + num(3, 50, 372) + num(4, 122, 204) + "</g>"))
