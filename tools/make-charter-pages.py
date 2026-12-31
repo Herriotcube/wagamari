@@ -214,21 +214,21 @@ PACKAGES = [
         "pos": "46% 50%",
         "price": 1059,
         "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
-        # MOCKUP: the 11 Herriot agreed from the full customer list. Herriot has permission to use the logos (2026-12-31).
-        # A None file is a logo still missing: it shows as a dashed blank. Fill them all before this goes live.
+        # The 11 Herriot agreed from the full customer list. Herriot has permission to use the logos (2026-12-31).
+        # A None file shows as a dashed blank (logo still missing). Hollandse School is now called Holland International School.
         "corporate": {
             "title": 'Corporate <span class="turq">charters</span>',
             "text": "Take the team out for the day or host your clients at sunset. The whole catamaran is yours, with captain, crew and catering taken care of.",
             "uses": [("Team days", "Swimming, paddleboarding and a long lunch at anchor"),
                      ("Client hosting", "Sundowners, then the Singapore skyline lighting up"),
                      ("Company celebrations", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>')],
-            "clients_title": "They've sailed with us",
+            "clients_title": "They have all sailed with us!",
             # Herriot's order (2026-12-31)
-            "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", None), ("Caterpillar", "caterpillar"), ("HP", "hp"),
-                        ("Lufthansa", "lufthansa"), ("DBS", None), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
+            "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", "deloitte"), ("Caterpillar", "caterpillar"), ("HP", "hp"),
+                        ("Lufthansa", "lufthansa"), ("DBS", "dbs"), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
             "schools_title": "Schools on board",
-            "schools": [("UWCSEA", None), ("Canadian International School", None), ("Dover Court International School", None),
-                        ("Hollandse School", None), ("St.Gallen Institute of Management in Asia", None)],
+            "schools": [("Holland International School", "holland-international-school.webp"), ("Dover Court International School", "dover-court.webp"),
+                        ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("University of St.Gallen", "st-gallen")],
         },
         "plan_title": "Made for the big days",
         "plan": [
@@ -530,7 +530,7 @@ def page(pkg, head, foot, waves):
         def ticker(items, cls=""):  # the set twice per half, two identical halves, so the loop has no gap; copies are hidden from screen readers
             def one(copy):
                 return "".join(
-                    (f'<li{" aria-hidden=true" if copy else ""}><img src="assets/img/clients/{f}.svg" alt="{"" if copy else html.escape(n)}"></li>' if f
+                    (f'<li{" aria-hidden=true" if copy else ""}><img src="assets/img/clients/{f if "." in f else f + ".svg"}" alt="{"" if copy else html.escape(n)}"></li>' if f
                      else f'<li class="logos__blank"{" aria-hidden=true" if copy else ""}>{html.escape(n)}</li>') for n, f in items)
             reps = 4 if len(items) < 8 else 2
             return f'<div class="logos{cls}"><ul style="--n:{len(items) * reps // 2}">{"".join(one(k) for k in range(reps))}</ul></div>'
