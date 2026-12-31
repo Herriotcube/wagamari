@@ -30,7 +30,8 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-g button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--navy) 24%, transparent); background: none; font: 600 22px/1 var(--body); color: var(--navy); cursor: pointer; }
 .pc-g button:hover { background: var(--navy); color: var(--white); }
 .pc-g output { text-align: center; font: 900 28px/1 var(--display); color: var(--navy); }
-.pc-g input { -webkit-appearance: none; appearance: none; width: calc(100% - 10px); height: 44px; margin: 0 0 0 10px; background: none; cursor: pointer; }
+.pc-sl { position: relative; margin-left: 10px; }
+.pc-g input { display: block; position: relative; z-index: 1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
 .pc-g input::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--cta) var(--p), color-mix(in srgb, var(--navy) 14%, transparent) var(--p)); }
 .pc-g input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--navy); border: 4px solid var(--white); box-shadow: 0 2px 10px rgba(11,22,38,.35); }
 .pc-g input::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--cta) var(--p), color-mix(in srgb, var(--navy) 14%, transparent) var(--p)); }
@@ -71,7 +72,13 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
 @media (max-width: 600px) { .pc-sub b { width: 100%; margin: 0; } }
 @media (max-width: 360px) { .pc-inf { grid-template-columns: 44px 30px 44px; } .pc-inf span { grid-column: 1 / -1; } }
 @media (max-width: 390px) { .pc-t { font-size: 8.4vw; } }
-@media (max-width: 340px) { .pc-g input { display: none; } }
+/* 14px = half the slider's round handle, so each mark sits under the handle's centre */
+.pc-scale { position: absolute; left: 14px; right: 14px; top: 38px; height: 0; }
+.pc-scale i { position: absolute; left: calc(var(--v) * 100%); transform: translateX(-50%); padding-top: 7px; font: 500 12px/1 var(--body); color: color-mix(in srgb, var(--navy) 72%, transparent); }
+.pc-scale i::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 5px; background: color-mix(in srgb, var(--navy) 36%, transparent); }
+.pc-g { padding-bottom: 14px; }
+@media (max-width: 372px) { .pc-scale i:nth-last-child(3) { font-size: 0; } } /* no room for "20" beside "28" */
+@media (max-width: 340px) { .pc-sl { display: none; } .pc-g { padding-bottom: 0; } }
 @media (max-width: 340px) { .pkg .pc .pc-h { font-size: 16px; } .pc-tog { gap: 10px; } }
 /* the bar is navy so it stands out on the pale page (Herriot, Dec 2026) */
 .pc { background: var(--navy); border-color: var(--navy); } .pc__in { background: var(--white); }
@@ -100,3 +107,22 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
 /* save the estimate as a PDF (price-pdf.js): quieter than the gold button */
 .pc-pdf { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 -8px; padding: 0 12px; border: 0; background: none; font: 700 15px/1 var(--body); color: var(--white); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .pc-pdf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .pc-pdf:hover { color: var(--cta); }
+/* buffet menus: what each one is, not just a letter */
+.pc-menus { display: grid; gap: 8px; margin-top: 14px; max-width: 560px; }
+.pc-mh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin: 0; font-size: 15px; }
+.pc-mh a { font-size: 14px; font-weight: 600; color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+html .pc-menu { position: relative; display: block; margin: 0; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.pc-menu input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; cursor: pointer; }
+.pc-menu__in { display: grid; grid-template: "i b p" auto "i d p" auto / 34px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 10px 14px 10px 10px; border-radius: 16px; border: 2px solid color-mix(in srgb, var(--navy) 18%, transparent); font: 500 14px/1.35 var(--body); color: var(--navy); transition: border-color .2s, background .2s; }
+.pc-menu i { grid-area: i; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--navy) 9%, transparent); font: 800 14px/1 var(--display); }
+.pc-menu b { grid-area: b; font-size: 15px; font-weight: 700; } .pc-menu small { grid-area: d; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+.pc-menu strong { grid-area: p; text-align: right; font-size: 15px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pc-menu:hover .pc-menu__in { border-color: var(--navy); }
+.pc-menu input:checked + .pc-menu__in { border-color: var(--navy); background: color-mix(in srgb, var(--cta) 20%, transparent); } .pc-menu input:checked + .pc-menu__in i { background: var(--navy); color: var(--white); }
+.pc-menu input:focus-visible + .pc-menu__in { outline: 3px solid var(--pink); outline-offset: 2px; }
+.pe .pc-menus { margin: 0 0 12px; max-width: none; } .pe .pc-mh, .pe .pc-mh a { color: var(--white); }
+.pe .pc-menu__in { color: var(--white); border-color: rgba(255,255,255,.3); } .pe .pc-menu small { color: var(--aqua); } .pe .pc-menu i { background: rgba(255,255,255,.14); }
+.pe .pc-menu:hover .pc-menu__in, .pe .pc-menu input:checked + .pc-menu__in { border-color: var(--cta); } .pe .pc-menu input:checked + .pc-menu__in i { background: var(--cta); color: var(--navy); }
+@media (max-width: 560px) { .pc-menu__in { grid-template-areas: "i b p" "i d d"; } }
+@media (max-width: 360px) { .pc-menu__in { grid-template: "i b" auto "i d" auto "i p" auto / 30px minmax(0, 1fr); gap: 0 8px; padding: 10px; } .pc-menu i { width: 30px; height: 30px; } .pc-menu strong { text-align: left; } }
+html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }

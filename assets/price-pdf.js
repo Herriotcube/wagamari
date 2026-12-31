@@ -28,7 +28,7 @@
         '<span class="bdl__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
         '<h2 tabindex="-1">Your estimate is <em>downloading</em></h2>' +
         '<p class="bdl__lead" aria-live="polite"></p>' +
-        '<div class="bdl__acts"><a class="btn btn--pink btn--dates" href="#">Check dates and enquire</a><button type="button" class="bdl__back">Back to the calculator</button></div>' +
+        '<div class="bdl__acts"><a class="btn btn--pink btn--dates" href="#"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Check dates and enquire</a><button type="button" class="bdl__back">Back to the calculator</button></div>' +
         '<p class="bdl__small">Download did not start? <button type="button" class="bdl__again">Download it again</button></p>' +
       '</div>' +
     '</div>';
