@@ -115,22 +115,20 @@
     return '<span class="pc-fd">' + chip("pc-food", v, t, 0, "checkbox").replace("<input ", '<input aria-describedby="pc-say-' + v + '" ') + '<span class="pc-bub" role="tooltip" id="pc-say-' + v + '">' + m[0] + " <b>" + m[1] + "</b></span></span>";
   }
 
-  /* Homepage: the bar is a triangle (price-calc.css). Make it just tall enough that its sloping edge clears every word, whatever
-     the screen width or the phone's text size, shrinking the words a little if it would get too tall.
-     x = how far across an item ends, u = how far its top sits above the bottom. */
+  /* Homepage: the bar is a triangle whose sloping edge is the island strip (price-calc.css). Tilt the strip just enough to clear every
+     word, whatever the screen width or the phone's text size, but never more than TILT: past that the right side keeps some height.
+     x = how far across an item ends, v = how far down. */
+  var TILT = Math.tan(10.5 * Math.PI / 180);
   function refit() { var b = document.querySelector("#charters > .pc"); if (b) fit(b); }
   function fit(box) {
-    var t = box.querySelector(".pc-tog"), w = document.createTreeWalker(t.querySelector(".pc-tog__t"), 4), need, k = 1, items = [t.querySelector(".pc-tog__i"), t.querySelector(".pc-tog__b")];
+    var t = box.querySelector(".pc-tog"), r = t.getBoundingClientRect(), w = document.createTreeWalker(t.querySelector(".pc-tog__t"), 4), left = 0, rise, spots = [], items = [t.querySelector(".pc-tog__i"), t.querySelector(".pc-tog__b")];
     while (w.nextNode()) { var rg = document.createRange(); rg.selectNodeContents(w.currentNode); items.push(rg); }
-    function look() {
-      var r = t.getBoundingClientRect(); need = 0;
-      items.forEach(function (it) { [].forEach.call(it.getClientRects(), function (q) {
-        var x = Math.min((q.right - r.left + 6) / r.width, .9);
-        if (q.width) need = Math.max(need, (r.bottom - q.top + 4 - .054 * r.width * x) / (1 - x));
-      }); });
-    }
-    do { box.style.setProperty("--k", k); look(); k -= .06; } while (need > 410 && k > .6 && innerWidth <= 780);
-    box.style.setProperty("--fit", Math.ceil(need) + "px");
+    items.forEach(function (it) { [].forEach.call(it.getClientRects(), function (q) { if (q.width) spots.push([Math.min((q.right - r.left + 8) / r.width, .95), q.bottom - r.top + 19]); }); });
+    spots.forEach(function (s) { left = Math.max(left, s[1] / (1 - s[0])); });
+    rise = Math.min(left, r.width * TILT);
+    if (rise < left) { left = 0; spots.forEach(function (s) { left = Math.max(left, rise + s[1] - rise * (1 - s[0])); }); left = Math.max(left, rise); }
+    var css = document.documentElement.style;
+    css.setProperty("--q-l", Math.ceil(left) + "px"); css.setProperty("--q-r", rise.toFixed(1) + "px"); css.setProperty("--q-a", (Math.atan(rise / r.width) * 180 / Math.PI).toFixed(3) + "deg");
   }
   /* ---------- Charter pages: <section class="pc" data-type data-guests data-charter> ----------
      On the FAQ, home and menu pages data-charters holds every charter ({ charter, type, guests, late, incl }) and the guest picks one first.

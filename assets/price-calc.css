@@ -153,21 +153,26 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 @media (min-width: 861px) and (max-width: 1160px) { .faq .pc__bar { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 58px; padding: 8px 84px 8px clamp(22px, 3.4vw, 42px); background: var(--cta); color: var(--navy); text-decoration: none; font-weight: 700; } .faq .pc__bar b { font: 900 21px/1 var(--display); } }
 @media (max-width: 340px) { .pc__bar span { display: none; } .pc__bar b { font-size: 18px; } } /* folded phones: room for the price alone */
 .mquote .pc { scroll-margin-top: 150px; } /* clear of the menu page's own tabs */
-/* Homepage: a full-width navy triangle resting on the tilted island strip (Herriot's idea). Its tall side is the left edge of the
-   screen; the top edge slopes down to a point where the strip meets the right edge. --tri is its height (price-calc.js adds --fit when
-   the words need more), 5.8vw what the strip climbs.
-   Opened, the questions sit in a panel on the same navy. The strip (z-index 4) covers the lower edge, so no gap can show. */
+/* Homepage: a full-width navy triangle, flat on top, with the island strip as its sloping edge (Herriot's sketch).
+   price-calc.js works out the slope that leaves room for the words and sets, on <html>: --q-a the strip's angle, --q-r how far it
+   climbs across the screen, --q-l the height of the triangle's left side. Phones are too narrow for a full point, so there the
+   right side keeps some height. 12px of navy tucks under the strip so no gap can show. */
+:root { --q-a: 3deg; --q-r: 5.24vw; --q-l: 200px; }
 #charters:has(> .pc) { padding-bottom: 0; }
-#charters > .pc { --tri: max(clamp(236px, 18.4vw, 370px), var(--fit, 0px)); --side: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); --side-r: max(var(--gutter-r), calc((100% - var(--wrap)) / 2 + var(--gutter-r)));
-  display: flow-root; margin-top: clamp(26px, 3vw, 48px); border: 0; border-radius: 0; clip-path: polygon(0 0, 100% calc(var(--tri) - 5.4vw), 100% 100%, 0 100%); }
-#charters > .pc .pc-tog { height: var(--tri); padding: 0 var(--side-r) calc(4vw + 16px) var(--side); align-items: flex-end; justify-content: flex-start; gap: 14px clamp(20px, 2.4vw, 32px); border-radius: 0; }
-#charters > .pc :is(.pc-h, .pc-tog, .pc-tog__t, .pc-tog__t *) { transition-property: none; } /* price-calc.js measures these straight after a change */
-#charters > .pc.pc .pc-h { font-size: clamp(26px, 3.3vw, 50px); } #charters > .pc .pc-tog small { font-size: 17px; }
-#charters > .pc .pc-tog__i { display: block; width: clamp(40px, 4.8vw, 70px); } #charters > .pc .pc-tog__t { flex: none; } #charters > .pc .pc-tog__b { margin-left: 8px; }
-#charters > .pc .pc__body { margin: 0 var(--side-r) calc(5.8vw + 44px) var(--side); border: 1px solid rgba(255,255,255,.22); border-radius: 24px; overflow: clip; }
-@media (max-width: 780px) { /* phones: stacked, so each line is longer than the one above and follows the slope */
-  #charters > .pc { --tri: max(290px, var(--fit, 0px)); } #charters > .pc .pc-tog { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 14px; padding-bottom: calc(3vw + 22px); }
-  #charters > .pc .pc-tog__t .turq { display: block; } #charters > .pc.pc .pc-h { font-size: calc(26px * var(--k, 1)); } #charters > .pc .pc-tog small { font-size: calc(15px * var(--k, 1)); } #charters > .pc .pc-tog__i { width: 36px; }
-  #charters > .pc .pc-tog__b { width: auto; margin: 0; padding: 0 14px 0 18px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
+#charters > .pc { --side: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); --side-r: max(var(--gutter-r), calc((100% - var(--wrap)) / 2 + var(--gutter-r)));
+  position: relative; z-index: 1; display: flow-root; margin-top: clamp(40px, 4.4vw, 72px); border: 0; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--q-r)), 0 100%); }
+#charters > .pc .pc-tog { align-items: flex-start; align-content: flex-start; justify-content: flex-start; gap: 12px clamp(18px, 2vw, 28px); padding: clamp(22px, 2.2vw, 36px) var(--side-r) 30px var(--side); border-radius: 0; }
+#charters > .pc .pc-tog[aria-expanded="false"] { height: calc(var(--q-l) + 12px); }
+#charters > .pc :is(.pc-h, .pc-tog, .pc-tog__t, .pc-tog__t *) { transition-property: none; } /* measured straight after a change */
+#charters > .pc.pc .pc-h { font-size: clamp(24px, 3vw, 44px); } #charters > .pc .pc-tog small { font-size: 16px; }
+#charters > .pc .pc-tog__i { display: block; width: clamp(36px, 4.2vw, 60px); } #charters > .pc .pc-tog__t { flex: none; } #charters > .pc .pc-tog__b { margin: clamp(0px, .5vw, 8px) 0 0 8px; }
+#charters > .pc .pc__body { margin: 0 var(--side-r) calc(var(--q-r) + 40px) var(--side); border: 1px solid rgba(255,255,255,.22); border-radius: 24px; overflow: clip; }
+#charters:has(> .pc) + .ticker-tilt { pointer-events: none; margin-top: calc(var(--q-r) / -2 - 12px); margin-bottom: calc(var(--q-r) / 2 - 5.8vw); scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px) + var(--q-r) / 2); }
+#charters:has(> .pc) + .ticker-tilt .marquee--ticker { pointer-events: auto; transform: rotate(calc(-1 * var(--q-a))); }
+/* the islands' dark blue, from the middle of the strip down */
+#charters:has(> .pc) + .ticker-tilt::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--q-r) / -2) 0; background: var(--deep); clip-path: polygon(100% calc(50% - var(--q-r) / 2), 100% 100%, 0 100%, 0 calc(50% + var(--q-r) / 2)); }
+@media (max-width: 700px) {
+  #charters > .pc .pc-tog { flex-wrap: wrap; gap: 12px 14px; } #charters > .pc .pc-tog__t { max-width: calc(100% - 50px); } #charters > .pc.pc .pc-h { font-size: clamp(20px, 5.6vw, 28px); } #charters > .pc .pc-tog small { font-size: 15px; } #charters > .pc .pc-tog__i { width: 34px; }
+  #charters > .pc .pc-tog__b { width: auto; margin: 0 40% 0 0; padding: 0 14px 0 18px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
 }
-@media (max-width: 340px) { #charters > .pc.pc .pc-h { font-size: calc(19px * var(--k, 1)); } #charters > .pc .pc-tog small { max-width: 10.6em; } #charters > .pc .pc-tog__i { display: none; } }
+@media (max-width: 340px) { #charters > .pc .pc-tog__i { display: none; } #charters > .pc .pc-tog__t { max-width: 100%; } }
