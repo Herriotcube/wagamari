@@ -214,6 +214,22 @@ PACKAGES = [
         "pos": "46% 50%",
         "price": 1059,
         "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
+        # The 11 Herriot agreed from the full customer list. Herriot has permission to use the logos (2026-12-31).
+        # A None file shows as a dashed blank (logo still missing). Hollandse School is now called Holland International School.
+        "corporate": {
+            "title": 'Corporate <span class="turq">charters</span>',
+            "text": "Take the team out for the day or host your clients at sunset. The whole catamaran is yours, with captain, crew and catering taken care of.",
+            "uses": [("Team days", "Swimming, paddleboarding and a long lunch at anchor"),
+                     ("Client hosting", "Sundowners, then the Singapore skyline lighting up"),
+                     ("Company celebrations", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>')],
+            "clients_title": "They have all sailed with us!",
+            # Herriot's order (2026-12-31)
+            "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", "deloitte"), ("Caterpillar", "caterpillar"), ("HP", "hp"),
+                        ("Lufthansa", "lufthansa"), ("DBS", "dbs"), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
+            "schools_title": "Schools on board",
+            "schools": [("Holland International School", "holland-international-school.webp"), ("Dover Court International School", "dover-court.webp"),
+                        ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("University of St.Gallen", "st-gallen")],
+        },
         "plan_title": "Made for the big days",
         "plan": [
             ("Birthdays", "A party on the water", "Sail out to the Southern Islands, swim and paddle at anchor, then cake and drinks on deck as the sun goes down."),
@@ -472,7 +488,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=33">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=34">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -519,6 +535,24 @@ def page(pkg, head, foot, waves):
     <div class="pkg__asktx"><h2>Just <em>ask.</em></h2>{sub}{paras}{tags}
     <a class="btn btn--pink" href="{book}">Just ask (us!) <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div></div>"""
+    corp = ""
+    if pkg.get("corporate"):  # navy band under the prices: what companies book, then who has sailed
+        c = pkg["corporate"]
+        uses = "".join(f"<li><strong>{t}</strong><span>{d}</span></li>" for t, d in c["uses"])
+        def ticker(items, cls=""):  # the set twice per half, two identical halves, so the loop has no gap; copies are hidden from screen readers
+            def one(copy):
+                return "".join(
+                    (f'<li{" aria-hidden=true" if copy else ""}><img src="assets/img/clients/{f if "." in f else f + ".svg"}" alt="{"" if copy else html.escape(n)}"></li>' if f
+                     else f'<li class="logos__blank"{" aria-hidden=true" if copy else ""}>{html.escape(n)}</li>') for n, f in items)
+            reps = 4 if len(items) < 8 else 2
+            return f'<div class="logos{cls}"><ul style="--n:{len(items) * reps // 2}">{"".join(one(k) for k in range(reps))}</ul></div>'
+        corp = f"""<div class="wrap pkg__incl"><section class="corp" id="corporate">
+    <div class="corp__intro"><h2>{c["title"]}</h2><p>{c["text"]}</p>
+    <a class="btn btn--pink" href="{book}">Plan your charter <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <ul class="corp__uses">{uses}</ul>
+    <div class="corp__clients"><h3>{c["clients_title"]}</h3>{ticker(c["clients"])}
+    <h3>{c["schools_title"]}</h3>{ticker(c["schools"], " logos--back")}</div>
+  </section></div>"""
     incl_html = f"""<div class="wrap pkg__incl">
     <h2>Always included</h2>
     <ul class="ticks">{incl}</ul>
@@ -532,7 +566,7 @@ def page(pkg, head, foot, waves):
         jump = '\n      <a class="pc-jump" href="#price">Calculate your price</a>'
         h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=14">\n</head>')
         foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=17"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=8"></script>\n</body>')
-    top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [calc, incl_html, plan, occ]) if x)
+    top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [corp, calc, incl_html, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
