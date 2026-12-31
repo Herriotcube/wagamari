@@ -422,7 +422,7 @@ def teammate(skin, hair, long=False, leader=False):  # front view, same white ca
             '<circle cx="27" cy="33" r="1.700" fill="#14233a"/><circle cx="37" cy="33" r="1.700" fill="#14233a"/><path d="M27.500 39Q32 43 36.500 39" fill="none" stroke="#14233a" stroke-width="1.800" stroke-linecap="round"/>'
             f'{locks}'
             f'<path d="M16.500 25C15 9 21 1 32 1C43 1 49 9 47.500 25Q32 20 16.500 25Z" fill="#fff"/><circle cx="32" cy="1" r="1.800" fill="#cfd8e4"/>'
-            f'{mark(32, 11.5, .107, "#14233a")}{mark(46.5, 69, .085, "#fff")}'
+            f'{mark(32, 11.8, .086, "#14233a")}{mark(46.5, 69, .085, "#fff")}'
             f'<path d="M15 25.500Q32 17 49 25.500Q51 30.500 46 29.300Q32 25.500 18 29.300Q13 30.500 15 25.500Z" fill="#84acd9"/>{whistle}</svg>')
 
 
