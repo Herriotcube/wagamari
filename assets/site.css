@@ -543,7 +543,7 @@ html:not(.js) .tour__card { grid-area: auto; }
 .food__boat .food__boat-deck { stroke-width: 4; vector-effect: none; }
 .food__boat .food__boat-line { stroke: var(--pink); stroke-width: 3.2; vector-effect: none; }
 .food__boat .food__boat-refl { stroke: var(--turq); }
-.food { padding-bottom: clamp(24px, 3.1vw, 45px); } /* the whole gap above "Why people trust us" */
+.food { padding-bottom: clamp(24px, 3.1vw, 45px); } /* the whole gap above the trust section */
 #captain { padding-top: clamp(40px, 5.5vw, 75px); }
 .food__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-bottom: clamp(60px, 9vw, 120px); }
 .food__hero > div:first-child { position: relative; z-index: 3; }
@@ -1119,7 +1119,7 @@ html.lb-open { overflow: hidden; }
 /* Phones: tables fit the card instead of scrolling sideways */
 @media (max-width: 600px) { .rates table { min-width: 0; } .rates__scroll { padding: 4px 12px 8px; } .rates th, .rates td { padding: 12px 6px; } .rates th { font-size: 10px; letter-spacing: .08em; } .rates td { font-size: 14px; } .rates td strong { font-size: 18px; } .rates td small { font-size: 12px; } }
 
-/* ---------- Why people trust us ---------- */
+/* ---------- Trust section ("You're in safe hands") ---------- */
 .trust .head { margin-bottom: clamp(28px, 4vw, 52px); }
 .trust .head h2 { font-size: clamp(36px, 6vw, 88px); }
 .trust__top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; }
