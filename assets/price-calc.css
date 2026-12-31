@@ -6,10 +6,13 @@
 @keyframes pc-in { from { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .pc__body { animation: none; } }
 .pkg .pc .pc-h { margin: 0; font-size: clamp(20px, 2.5vw, 30px); line-height: 1.1; font-weight: 900; text-transform: uppercase; }
 .pc-tog { display: flex; justify-content: space-between; align-items: center; gap: 14px 20px; width: 100%; padding: clamp(18px, 2.2vw, 26px) clamp(22px, 3.4vw, 42px); border: 0; border-radius: 23px; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; color: var(--navy); cursor: pointer; }
+.pc-tog__i { flex: none; width: clamp(28px, 3.4vw, 42px); aspect-ratio: 6 / 7; fill: none; stroke: var(--cta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pc-tog__t { flex: 1; min-width: 0; }
+@media (max-width: 480px) { .pkg .pc .pc-tog { gap: 12px; } }
+@media (max-width: 350px) { .pc-tog__i { display: none; } } /* folded phones: the heading needs the room */
 .pc-tog:focus-visible { outline: 3px solid var(--pink); outline-offset: -4px; }
 .pc-tog small { display: block; margin-top: 7px; font: 500 15px/1.4 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .pc-tog__b { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border-radius: 999px; border: 2px solid var(--navy); font: 700 15px/1 var(--body); letter-spacing: 0; text-transform: none; } .pc-tog__b i { font-style: normal; }
-.pc-tog__b svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; } .pc-tog[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pc-tog__b svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; } .pc-tog[aria-expanded="true"] .pc-tog__b svg { transform: rotate(180deg); }
 @media (hover: hover) { .pc-tog:hover .pc-tog__b { background: var(--navy); color: var(--white); } }
 @media (max-width: 480px) { .pc-tog__b { width: 44px; padding: 0; justify-content: center; } .pc-tog__b i { position: absolute; clip-path: inset(50%); } }
 .pc legend, .pc-f > label, .pc-ch > span { display: block; padding: 0; margin-bottom: 10px; font-weight: 800; font-size: 17px; color: var(--navy); }
