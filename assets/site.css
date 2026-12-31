@@ -244,6 +244,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Section heads ---------- */
 .section { padding-block: clamp(80px, 11vw, 150px); position: relative; }
+#charters { --gap: clamp(40px, 5.5vw, 75px); padding-top: var(--gap); scroll-margin-top: calc(138px - var(--gap)); } /* half the usual gap under the ticker; menu links land clear of the header and the Check dates tab */
 .section--navy { background: var(--navy); color: var(--white); }
 .section--deep { background: var(--deep); color: var(--white); }
 .section--white { background: var(--white); }
