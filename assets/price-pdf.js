@@ -145,7 +145,7 @@
     var b = "CHECK DATES AND ENQUIRE", bw = K.tw(b, 10.5, true, 0.6) + 56;
     y -= 14; K.rrect(L, y - 36, bw, 36, 18, "#edb84f"); K.text(L + 28, y - 22, b, 10.5, true, C.navy, 0.6); K.link(L, y - 33, bw, 33, new URL(e.url, location.href).href);
     K.text(L + bw + 18, y - 14, "Nett, with no GST or service charge.", 9, false, C.muted);
-    K.text(L + bw + 18, y - 27, "The Captain confirms the final price when you book.", 9, false, C.muted);
+    K.text(L + bw + 18, y - 27, "The Captain will confirm the final price with you directly.", 9, false, C.muted);
     /* footer */
     K.wave(104, 5, -1); K.disp(L, 66, "Ready to set sail?", 15, "#ffffff");
     K.text(L, 49, "Tap the gold button to check your date, or message the Captain directly.", 9, false, C.aqua);
