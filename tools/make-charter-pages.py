@@ -19,6 +19,7 @@ SITE = "https://wagamari.com"
 
 INCLUDED = [
     "Captain and crew, fuel and the whole boat to yourselves",
+    "Life jackets for guests of all ages and sizes",
     "Two stand-up paddleboards, one kayak and a giant floating mat",
     "Fishing rods (bait on request)",
     "10 or 18 kg of ice, bottled water, cups, glasses and plates",
@@ -459,7 +460,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=31">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=32">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
