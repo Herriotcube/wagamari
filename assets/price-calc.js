@@ -92,14 +92,22 @@
   function mount(box) {
     var type = box.getAttribute("data-type"), max = type === "overnight" ? 6 : 28, ch = box.getAttribute("data-charter"), hrs = type === "hours", date = "";
     box.innerHTML =
-      '<div class="pc__in"><h2>Your <span class="turq">price</span></h2>' +
+      '<h2 class="pc-h"><button type="button" class="pc-tog" aria-expanded="false" aria-controls="pc-body"><span class="pc-tog__t">Work out <span class="turq">your price</span><small>See an estimate for your group in a few taps</small></span><span class="pc-tog__b"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>' +
+      '<div class="pc__body" id="pc-body" hidden><div class="pc__in">' +
       (type === "overnight" ? "" : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
       '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><input id="pc-g" type="range" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '"></div>' + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
       (hrs ? '<fieldset><legend>How long?</legend><div class="pc-row">' + [4, 5, 6, 7, 8].map(function (h) { return chip("pc-h", h, h + " hours", h === 4); }).join("") + "</div>" + (box.getAttribute("data-late") ? lateRow("pc", 0) : "") + "</fieldset>" : "") +
       '<fieldset><legend>Food &amp; drinks <small>optional</small></legend><div class="pc-row">' +
       (type === "overnight" ? "" : chip("pc-food", "bbq", "Signature BBQ", 0, "checkbox")) + chip("pc-food", "buffet", "Buffet", 0, "checkbox") + chip("pc-food", "drinks", "Free-flow drinks", 0, "checkbox") + chip("pc-food", "slushy", "Slushy cocktails", 0, "checkbox") + (type === "overnight" ? "" : chip("pc-food", "grill", "Grill service", 0, "checkbox")) + "</div>" +
       '<div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + "</div></fieldset>" +
-      '</div><a class="pc__bar" href="#pc-out"><span>Your estimate</span><b></b></a><div class="pc__out" id="pc-out"></div><p class="pc-live" role="status"></p>';
+      '</div><a class="pc__bar" href="#pc-out"><span>Your estimate</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
+    /* Closed until asked for: the bar itself, or any link to #price, opens it */
+    var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
+    function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : "Open"; }
+    function asked() { if (location.hash === "#price" || location.hash === "#pc-out") open(true); }
+    tog.addEventListener("click", function () { open(body.hidden); });
+    document.addEventListener("click", function (e) { if (e.target.closest('a[href="#price"]')) { open(true); setTimeout(function () { tog.focus({ preventScroll: true }); }, 0); } });
+    window.addEventListener("hashchange", asked); open(false); asked();
     var out = box.querySelector(".pc__out"), rng = box.querySelector("#pc-g"), db = box.querySelector(".pc-date"), inf = 0, buf = { n: 0, m: "A", m2: "" };
     function val(n) { var e = box.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ""; }
     function has(v) { var e = box.querySelector('[name="pc-food"][value="' + v + '"]'); return !!(e && e.checked); }
