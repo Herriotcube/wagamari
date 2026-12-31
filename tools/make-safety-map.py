@@ -45,6 +45,12 @@ def palm(x, y, r=13):
     leaves = "".join(f'<path d="M0 0Q{r*.55:.1f} {-r*.42:.1f} {r} 0Q{r*.55:.1f} {r*.2:.1f} 0 0Z" transform="rotate({k*51})"/>' for k in range(7))
     return f'<g transform="translate({x} {y})" fill="#3f7d5a">{leaves}<circle r="2.5" fill="#2c5c41"/></g>'
 
+def paddler(x, y, turn=0):  # paddleboarder kneeling, life jacket on
+    return (f'<g transform="translate({x} {y}) rotate({turn})"><path d="M-40 0C-38 -11 -20 -12 4 -12C26 -12 38 -8 44 0C38 8 26 12 4 12C-20 12 -38 11 -40 0Z" fill="#fff"/>'
+            f'<path d="M-30 0H34" stroke="{SKY}" stroke-width="3"/><path d="M12 -30L6 24" stroke="{NAVY}" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="5.500" cy="26" rx="4" ry="7" fill="{NAVY}"/>'
+            f'<path d="M-2 -8L10 -14M-2 8L8 11" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/><rect x="-14" y="-11" width="18" height="22" rx="6" fill="#ff8a3d" stroke="{NAVY}" stroke-width="1"/>'
+            f'<path d="M-9 -11V11" stroke="{NAVY}" stroke-width="2"/><circle cx="1" r="7" fill="#3a2a20"/></g>')
+
 def route(d, head):  # group swim to the beach
     return f'<path d="{d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><path d="{head}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
 
@@ -77,7 +83,7 @@ def svg(w, h, body):
             f'<rect width="{w}" height="{h}" fill="#33507f"/>{body}</svg>\n')
 
 (OUT / "camps-safety-map.svg").write_text(svg(1120, 340,
-    ripples([(70, 50), (30, 290), (250, 40), (330, 312), (820, 50), (760, 306), (470, 300)])
+    ripples([(70, 50), (30, 290), (250, 40), (330, 312), (820, 50), (470, 300)])
     + '<path d="M1030 0C985 50 1010 110 990 170C970 230 1000 290 975 340H1120V0Z" fill="#fff" opacity=".14"/>'
     + f'<path d="M1050 0C1008 55 1030 110 1012 170C994 235 1022 285 1000 340H1120V0Z" fill="{SAND}"/>'
     + palm(1082, 48, 24) + palm(1058, 92, 19) + palm(1090, 262, 26) + palm(1060, 304, 20)
@@ -90,22 +96,24 @@ def svg(w, h, body):
     + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
     + swimmer(528, 104, 10, top="#e4572e") + swimmer(588, 146, -24, "#7a4a28", top="#2fa38f") + swimmer(646, 86, 30, "#c79a55", top="#8b5fbf") + swimmer(712, 138, 60, top="#3b82c4")
     + '<use href="#tender" transform="translate(912 178) scale(-1.25 1.25)"/>'
-    + num(1, 38, 112) + num(2, 356, 170) + num(3, 868, 138) + num(4, 444, 234)))
+    + paddler(800, 282, -8)
+    + num(1, 38, 112) + num(2, 356, 170) + num(2, 936, 202) + num(3, 596, 92) + num(4, 734, 290) + num(5, 868, 138) + num(6, 444, 234)))
 
 # phone: turned upright, whole boat so the anchor shows
-(OUT / "camps-safety-map-phone.svg").write_text(svg(360, 610,
+(OUT / "camps-safety-map-phone.svg").write_text(svg(360, 656,
     '<g transform="translate(0 128)">'
     + ripples([(16, 20), (290, 60), (278, -90), (14, 200)])
-    + '<path d="M0 424C60 404 120 428 180 416C250 402 300 426 360 408V490H0Z" fill="#fff" opacity=".14"/>'
-    + f'<path d="M0 442C60 422 120 446 180 434C250 420 300 444 360 426V490H0Z" fill="{SAND}"/>'
-    + palm(28, 464, 19) + palm(326, 456, 21) + palm(290, 472, 15)
+    + '<path d="M0 470C60 450 120 474 180 462C250 448 300 472 360 454V536H0Z" fill="#fff" opacity=".14"/>'
+    + f'<path d="M0 488C60 468 120 492 180 480C250 466 300 490 360 472V536H0Z" fill="{SAND}"/>'
+    + palm(28, 510, 19) + palm(326, 502, 21) + palm(290, 518, 15)
     + view("M180 156L-150 330V420H510V330Z", "url(#vd)")
-    + route("M92 322C74 350 84 390 100 418", "M88 412L101 421L107 406")
+    + route("M88 326C66 360 76 426 94 462", "M81 457L95 466L101 450")
     + anchor("M180 -50C180 -92 152 -118 114 -109", 104, -108)
     + boat(180, 178, 90, .3) + lookout(180, 153, 90)
     + f'<rect x="170" y="288" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 228 312)"/>'
     + towline("M203 158C196 190 206 250 224 294", 224, 294)
     + swimmer(205, 314, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(255, 307, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
     + swimmer(62, 238, 10, top="#e4572e") + swimmer(124, 262, -24, "#7a4a28", top="#2fa38f") + swimmer(270, 226, 60, top="#3b82c4") + swimmer(84, 300, 30, "#c79a55", top="#8b5fbf")
-    + '<use href="#tender" transform="translate(134 356) scale(1.2)"/>'
-    + num(1, 54, -90) + num(2, 180, 121) + num(3, 50, 372) + num(4, 122, 204) + "</g>"))
+    + '<use href="#tender" transform="translate(150 398) scale(1.2)"/>'
+    + paddler(294, 374, -6)
+    + num(1, 54, -90) + num(2, 180, 121) + num(2, 276, 422) + num(3, 32, 284) + num(4, 230, 372) + num(5, 72, 394) + num(6, 122, 204) + "</g>"))

@@ -335,7 +335,7 @@ PACKAGES = [
         "trust": [("cpr", "CPR/AED-trained camp leader"), ("jacket", "Life jackets for everyone")],
         "plan_title": "What they get up to",
         "plan": [
-            ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, kayaking, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
+            ("In the water", "Jump, swim and play", "Jumping off the boat, swimming and playing on the giant floating mat, plus kayaking and paddleboarding with life jackets on. The tender is in the water whenever we're at anchor."),
             ("On deck", "Sailing and knots", "Taking the helm, and learning knots like the fisherman's knot, the bowline and the clove hitch, which come in handy for pitching a tent too."),
             ("Ashore", "Island adventures", "Exploring the Southern Islands, with a BBQ and beach games."),
             ("Raft building", "Design, build and race", "Everyone sketches a raft and works out how to make it float with car tubes, wooden sticks, ropes and a variety of knots, learning the basics of materials, buoyancy and strength. Then they split into teams, build their rafts and race them."),
@@ -344,10 +344,12 @@ PACKAGES = [
         "safety": {
             "title": "Safety first,<br><span class=\"turq\">always</span>",
             "intro": "Jumping off the boat is the best part of camp and the part parents ask us about most. This is how we look after your child in the water.",
-            "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat. A dotted line shows the group swim to the beach with the tender alongside.",
+            "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat and a paddleboarder in a life jacket. A second crew member watches from the tender. A dotted line shows the group swim to the beach with the tender alongside.",
             "points": [
                 ("All engines off", "The main boat's engines are never on while we swim or do watersports. Our tender turns its engine off completely before it gets close to swimmers."),
-                ("All eyes on the water", "Campers are under constant supervision in the water. One crew member is always on lookout and their job is to watch the kids at all times."),
+                ("All eyes on the water", "Campers are under constant supervision in the water. One team member watches from the boat and another from the tender at all times."),
+                ("Confident swimmers only", "Every camper is at least 9 years old. Parents sign a form to confirm that their child can swim 100 metres on their own without getting into trouble."),
+                ("Clear life jacket rules", "<strong>Life jackets must be worn whenever the boat is moving, in the tender and for all paddleboarding and kayaking.</strong> Boards and kayaks also need our OK first. Campers may swim behind the boat and play on the mat without one, under our supervision."),
                 ("We stay together", "Nobody swims away from the boat on their own. When we swim to the beach, we all go together and the tender comes with us."),
                 ("Everyone counted", "We take no more than 16 kids and we know them all by name. We count them many times a day. A full camp has five team members on board, about one for every three kids."),
             ],
@@ -376,7 +378,7 @@ PACKAGES = [
         "food": False,
         "know": [
             ("Drop-off", 'We sail from One Degree 15 Marina, Sentosa Cove, at 9 am and are back at 2:45 pm, Monday to Friday. Meet us at Quayside Isle, dock entrance Door 4. <a href="getting-here.html">Directions and map</a>.'),
-            ("Swimming", "Campers need to be able to swim, and life jackets are worn on the water."),
+            ("Swimming", "Campers need to be able to swim 100 metres on their own and parents sign a form to confirm it. Life jackets must be worn whenever the boat is moving, in the tender and for kayaking and paddleboarding."),
             ("Food and drinks", "Lunch, morning and afternoon snacks, and drinks are included every day."),
             ("Dates", "Camps run in the school holidays in April, June, July and August. Each camp is five days, Monday to Friday. Ask us which weeks are still open."),
         ],
@@ -500,7 +502,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=35">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=36">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -576,7 +578,7 @@ def page(pkg, head, foot, waves):
         pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
         safety = f"""<div class="wrap pkg__sec"><div class="safe">
     <div class="safe__head"><h2>{LIFEBUOY}<span>{sf["title"]}</span></h2><p>{sf["intro"]}</p></div>
-    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="610"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="656"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
     <ol class="safe__pts">{pts}</ol>
   </div></div>"""
     calc = jump = ""
