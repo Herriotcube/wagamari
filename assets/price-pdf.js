@@ -165,7 +165,7 @@
     K.wave(H - 112 + up, 5, 1); K.logo(L, H - 38 + up / 2, 50, "#ffffff"); K.disp(L + 64, H - 64 + up / 2, "WAGA MARI", 17, "#ffffff", 0.06);
     K.textR(R, H - 48 + up / 2, "PRICE ESTIMATE", 8.5, true, C.sky, 1.6); K.textR(R, H - 63 + up / 2, "Quotation no. " + e.no, 10.5, true, "#ffffff"); K.textR(R, H - 77 + up / 2, today, 9, false, C.aqua);
     /* charter and total */
-    K.text(L, y, K.fit(e.charter.replace(/ \(.*\)/, "") + (e.length === "Overnight" ? " charter" : "  ·  " + e.length), 13, R - L, true), 13, true, C.navy);
+    K.text(L, y, K.fit(e.charter.replace(/ \(.*\)/, "") + (e.length === "Overnight" ? " charter" : "") + "  ·  " + e.day, 13, R - L, true), 13, true, C.navy);
     K.disp(L, y - 44, money(e.total), 36, C.navy, -0.01);
     y -= 60;
     /* prepared for */
@@ -177,7 +177,7 @@
     var nm = K.wrap(who.name, 14, c2 - c1 - 14, true); if (nm.length > 2) nm = [nm[0], nm.slice(1).join(" ")];
     nm.forEach(function (n, i) { K.text(c1, y - 40 - i * 16, K.fit(n, 14, c2 - c1 - 14, true), 14, true, C.navy); });
     lab(c2, y - 22, "EMAIL"); val(c2, y - 35, who.email, c3 - c2 - 14); lab(c2, y - 52, "PHONE / WHATSAPP"); val(c2, y - 65, who.phone, c3 - c2 - 14);
-    lab(c3, y - 22, "DAY"); val(c3, y - 35, e.day, R - c3 - 12); lab(c3, y - 52, "GUESTS"); val(c3, y - 65, e.guests + (e.infants ? " (" + e.infants + " aged 2 or under)" : ""), R - c3 - 12);
+    lab(c3, y - 22, "LENGTH"); val(c3, y - 35, e.length, R - c3 - 12); lab(c3, y - 52, "GUESTS"); val(c3, y - 65, e.guests + (e.infants ? " (" + e.infants + " aged 2 or under)" : ""), R - c3 - 12);
     y -= bh + (snug ? 24 : 30);
     /* the breakdown */
     K.text(L, y, "YOUR ESTIMATE", 8, true, C.ocean, 1.4); y -= 12;
