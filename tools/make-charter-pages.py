@@ -222,11 +222,11 @@ PACKAGES = [
             "uses": [("Team days", "Swimming, paddleboarding and a long lunch at anchor"),
                      ("Client hosting", "Sundowners, then the Singapore skyline lighting up"),
                      ("Company celebrations", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>')],
-            "clients_title": "In good company",
+            "clients_title": 'In good <span class="turq">company</span>',
             # Herriot's order (2026-12-31)
             "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", "deloitte"), ("Caterpillar", "caterpillar"), ("HP", "hp"),
                         ("Lufthansa", "lufthansa"), ("DBS", "dbs"), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
-            "schools_title": "Schools aboard",
+            "schools_title": 'Schools <span class="turq">aboard</span>',
             "schools": [("Holland International School", "holland-international-school.webp"), ("Dover Court International School", "dover-court.webp"),
                         ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("St.Gallen Institute of Management in Asia", "st-gallen-singapore")],
         },
@@ -531,7 +531,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=41">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=42">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping

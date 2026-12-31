@@ -310,7 +310,8 @@ html:root .safe .turq { color: var(--aqua); }
 .corp__uses span { color: rgba(255, 255, 255, .8); font-size: 16px; }
 .corp__uses a { color: var(--white); font-weight: 600; }
 .corp__clients { grid-column: 1 / -1; margin-inline: calc(-1 * clamp(26px, 4.5vw, 60px)); padding: clamp(26px, 3.4vw, 44px) clamp(26px, 4.5vw, 60px) clamp(30px, 4vw, 52px); background: var(--white); color: var(--navy); }
-.corp__clients h3 { margin: 0 0 22px; line-height: 1.2; font-size: clamp(19px, 2vw, 24px); font-weight: 800; }
+.corp__clients h3 { text-align: center; margin: 0 0 24px; font-size: clamp(24px, 3.4vw, 44px); font-weight: 900; line-height: 1; text-transform: uppercase; letter-spacing: -.02em; }
+.corp__clients .turq { color: var(--turq); }
 /* School logos are wide and carry small lettering, so they get more room */
 .logos--back img { max-width: 230px; }
 .corp__clients .logos + h3 { margin-top: clamp(32px, 4vw, 48px); padding-top: clamp(26px, 3vw, 36px); border-top: 1px solid var(--line); }
