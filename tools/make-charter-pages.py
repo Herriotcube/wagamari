@@ -328,9 +328,9 @@ PACKAGES = [
         "facts": [("Works out at", "S$175 per day"), ("When", "April, June, July and August"),
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
         "papers": [
-            ("The boat", "Singapore Commercial Pleasure Craft Licence SZH&nbsp;1688&nbsp;E<br>Maritime and Port Authority of Singapore"),
-            ("Insurance", "Liability (P&amp;I) cover of up to US$500 million. It includes swimming, paddleboarding and other activities in the water, as well as activities on land."),
-            ("The camp leader", "CPR/AED-trained"),
+            ("boat", "Licensed in Singapore", "Commercial Pleasure Craft Licence SZH&nbsp;1688&nbsp;E<br>Maritime and Port Authority of Singapore"),
+            ("shield", "Insured up to US$500&nbsp;million", "Liability (P&amp;I) cover. It includes swimming, paddleboarding and other activities in the water, as well as activities on land."),
+            ("heart", "CPR/AED-trained camp leader", "On every camp"),
         ],
         "trust": [("cpr", "CPR/AED-trained camp leader"), ("jacket", "Life jackets for everyone")],
         "plan_title": "What they get up to",
@@ -432,6 +432,11 @@ SAFE_TEAM = f"""<div class="safe__team"><p>Five team members on a full camp of 1
       <li><span>{teammate("#f2c9a0", "#b98546", True, True)}{teammate("#d9a273", "#1f1713", False, True)}</span><b>2 camp leaders</b></li>
     </ul></div>"""
 # Captain Martijn's qualifications with the issuers' logos (same list as #trust on the homepage). Herriot has permission to show the logos.
+PAPER_ICONS = {
+    "boat": '<path d="M12 3v13M12 4c4 2.2 6 5.8 6.6 10H12M12 7c-2.800 1.700-4.500 4-5.200 7H12M3 17.500h18l-1.800 3.200H5z"/>',
+    "shield": '<path d="M12 3l7.500 2.800v5.400c0 4.600-3 8-7.500 9.800-4.500-1.800-7.500-5.200-7.500-9.800V5.800zM8.500 12l2.500 2.500 4.500-5"/>',
+    "heart": '<path d="M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.200-8.500 11.200-8.500 11.200zM4 12h4l1.600-2.800 2.600 5.200 1.700-2.400h2.600"/>',
+}
 CERTS = """<ul class="certs">
           <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-mpa.webp?v=2" width="248" height="260" alt="Maritime and Port Authority of Singapore logo"></span><div><b>Powered Pleasure Craft Driving Licence (PPCDL)</b><small>Maritime and Port Authority of Singapore, for pleasure craft under 24 metres</small></div></li>
           <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-issa.webp?v=2" width="260" height="260" alt="International Sailing Schools Association logo"></span><div><b>Master of Yacht Unlimited</b><small>International Sailing Schools Association (ISSA)</small></div></li>
@@ -526,7 +531,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=40">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=41">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -626,10 +631,12 @@ def page(pkg, head, foot, waves):
   </div>""" for img, alt, h, paras in pkg.get("splits", []))
     papers = ""
     if pkg.get("papers"):  # short version of the homepage trust section; sits well below the swim-safety block
-        rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in pkg["papers"])
+        rows = "".join(f"""
+      <li><svg viewBox="0 0 24 24" aria-hidden="true">{PAPER_ICONS[icon]}</svg><h3>{k}</h3><p>{v}</p></li>""" for icon, k, v in pkg["papers"])
         papers = f"""<div class="wrap pkg__sec"><div class="papers">
-    <div><h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp.</p></div>
-    <dl>{rows}</dl>
+    <h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp.</p>
+    <ul class="papers__facts">{rows}
+    </ul>
     <div class="papers__captain"><h3>The Captain's qualifications</h3>{CERTS}</div>
   </div></div>"""
     gallery = ""
