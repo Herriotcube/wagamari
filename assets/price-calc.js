@@ -8,7 +8,7 @@
     wd: { base: 1059, full: 1900, incl: 5 }, we: { base: 1819, full: 3274, incl: 10 },
     guest4: 80, guest8: 144, hourPct: 20, late: 150, overnight: 3600, camp: 875,
     bbq: 50, grill: 150, slushy: 350, soft: 15, free: 65,
-    buffet: { A: 469, B: 519, C: 569, D: 669, E: 769 }, max: 28, maxOvernight: 6
+    buffet: { A: 469, B: 519, C: 569, D: 669, E: 769 }, max: 28, maxOvernight: 6, infants: 10
   };
   /* Singapore public holidays for 2027 (mom.gov.sg), plus 1 Jan 2028 */
   var PH = ["2027-01-01", "2027-02-06", "2027-02-07", "2027-02-08", "2027-03-10", "2027-03-26", "2027-05-01", "2027-05-17", "2027-05-20", "2027-08-09", "2027-10-28", "2027-12-25", "2028-01-01"];
@@ -27,7 +27,7 @@
   /* q: { type: "hours"|"full"|"overnight"|"camp"|"groups"|"", day: "wd"|"we"|"quote", guests (everyone on board), infants (2 or under, free),
           hours, late: 0|23|24 (finish time after 10 pm), food: { bbq, grill, slushy, drinks: true|"soft"|"free", buffet: null|{ n, m, m2 } } } */
   function quote(q) {
-    var L = [], from = false, g = Math.max(1, q.guests - (q.infants || 0)), f = q.food || {}, r = P[q.day], h = q.type === "full" ? 8 : q.hours || 4;
+    var L = [], from = false, g = Math.max(1, q.guests - Math.min(P.infants, q.infants || 0)), f = q.food || {}, r = P[q.day], h = q.type === "full" ? 8 : q.hours || 4;
     function add(t, n, sub) { L.push([t, n, sub || ""]); }
     if (!q.type || !q.guests) return null;
     if (q.type === "camp") add(s(g, "child").replace("childs", "children") + " × " + money(P.camp), P.camp * g, "five-day camp with food and drinks");
@@ -85,7 +85,7 @@
       '<p class="pc-hint">We suggest ' + tip + " for your group. You can order less and bring some of your own food.</p>" +
       (fixed ? "" : row(two ? "Menu for the first " + z[0] : "Menu", menus(p + "-b", m))) + (two ? row((fixed ? "Menu for the other " : "Menu for the next ") + z[1], menus(p + "-b2", b.m2 || m)) : "");
   }
-  function infantRow(n) { return '<div class="pc-inf"><span>Aged 2 or under <small>free, but they count towards the 28</small></span><button type="button" data-i="-1" aria-label="One fewer aged 2 or under">−</button><output>' + n + '</output><button type="button" data-i="1" aria-label="One more aged 2 or under">+</button></div>'; }
+  function infantRow(n) { return '<div class="pc-inf"><span>Aged 2 or under <small>free, but they count towards the 28</small></span><button type="button" data-i="-1" aria-label="One fewer aged 2 or under">−</button><output>' + n + '</output><button type="button" data-i="1"' + (n >= P.infants ? ' aria-disabled="true"' : "") + ' aria-label="One more aged 2 or under">+</button></div>'; }
   function lateRow(p, v) { return row("Finish", [[0, "By 10 pm"], [23, "11 pm"], [24, "Midnight"]].map(function (x) { return chip(p + "-late", x[0], x[1], x[0] === v); }).join("")); }
 
   /* One appetising line per option: a bubble on hover or keyboard focus, or a line under the pills where there is no hover */
@@ -128,7 +128,7 @@
       var g = +rng.value, day = date ? dayType(date) : val("pc-day") || "wd";
       rng.style.setProperty("--p", (g - 1) / (max - 1) * 100 + "%");
       box.querySelector("output").textContent = g;
-      inf = Math.min(inf, g - 1); var pay = g - inf, ir = box.querySelector(".pc-infs"); if (ir) paint(ir, infantRow(inf));
+      inf = Math.min(inf, g - 1, P.infants); var pay = g - inf, ir = box.querySelector(".pc-infs"); if (ir) paint(ir, infantRow(inf));
       paint(box.querySelector(".pc-buf"), has("buffet") ? buffetRows("pc", buf, pay) : "");
       box.querySelector(".pc-dr").hidden = !has("drinks");
       var st = { type: type, day: day, guests: g, infants: inf, hours: +val("pc-h") || 4, late: +val("pc-late") || 0, food: { bbq: has("bbq"), grill: has("grill"), slushy: has("slushy"), buffet: has("buffet") && buf, drinks: has("drinks") && (type === "overnight" ? "free" : val("pc-drinks")) } };
@@ -185,7 +185,7 @@
     var t = type(), g = +F("#f-guests").value || 0, day = dayType(F("#f-date").value), food = t !== "camp" && t !== "groups";
     var start = F('[name="start"]:checked'), bf = F("#fd-halal").checked && food, dr = F("#fd-drinks").checked && food, menu = picked();
     var late = t !== "hours" ? 0 : start ? (/to 11 pm$/.test(start.value) ? 23 : 0) : window.WMPrice.finish(), babies = food && t !== "overnight";
-    st.inf = Math.max(0, Math.min(st.inf, g - 1)); var inf = babies ? st.inf : 0;
+    st.inf = Math.max(0, Math.min(st.inf, g - 1, P.infants)); var inf = babies ? st.inf : 0;
     paint(opts, (t === "hours" ? row("How long?", [4, 5, 6, 7, 8].map(function (h) { return chip("pe-h", h, h + (h === 4 ? " hours" : " h"), h === st.hours); }).join("")) : "") +
       (t === "hours" && !half() ? lateRow("pe", st.late) : "") +
       (babies && g > 1 ? infantRow(inf) : "") +

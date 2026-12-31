@@ -96,3 +96,4 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
   .pc-fd:hover .pc-bub, .pc-fd:has(:focus-visible) .pc-bub { visibility: visible; opacity: 1; transform: none; transition-delay: .12s; }
   .pc-hush .pc-fd .pc-bub { visibility: hidden; opacity: 0; }
 } }
+.pc-inf button[aria-disabled="true"] { opacity: .35; cursor: default; }
