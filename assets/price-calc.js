@@ -92,7 +92,7 @@
   function mount(box) {
     var type = box.getAttribute("data-type"), max = type === "overnight" ? 6 : 28, ch = box.getAttribute("data-charter"), hrs = type === "hours", date = "";
     box.innerHTML =
-      '<h2 class="pc-h"><button type="button" class="pc-tog" aria-expanded="false" aria-controls="pc-body"><span class="pc-tog__t">Calculate <span class="turq">your price</span><small>See an estimate for your group in a few taps</small></span><span class="pc-tog__b"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>' +
+      '<h2 class="pc-h"><button type="button" class="pc-tog" aria-expanded="false" aria-controls="pc-body"><span class="pc-tog__t">Calculate <span class="turq">your price</span><small>Your group, your extras, your total</small></span><span class="pc-tog__b"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>' +
       '<div class="pc__body" id="pc-body" hidden><div class="pc__in">' +
       (type === "overnight" ? "" : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
       '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><input id="pc-g" type="range" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '"></div>' + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
