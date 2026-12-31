@@ -149,14 +149,17 @@
       var q = quote(st), pr = { charter: ch, pg: g, ph: st.hours }; if (date) pr.pd = date;
       var fd = Object.keys(st.food).filter(function (k) { return st.food[k]; }).map(function (k) { return st.food[k] === true ? k : k + "-" + (k === "buffet" ? buf.m + (buf.m2 || "") : st.food[k]); }); if (fd.length) pr.pf = fd.join(",");
       if (st.late) pr.pl = st.late; if (inf) pr.pi = inf;
-      var btn = '<a class="btn btn--pink btn--dates" href="index.html?' + new URLSearchParams(pr) + '#enquire">' + (date ? "Enquire with this price" : '<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Check dates and enquire') + "</a>";
+      /* No date yet: the gold button opens the calendar right here. With a date it goes to the enquiry form, choices filled in */
+      var href = "index.html?" + new URLSearchParams(pr) + "#enquire", cal = '<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Check dates and enquire';
+      var btn = date || !window.WMCal ? '<a class="btn btn--pink btn--dates" href="' + href + '">' + (date ? (q.quote ? "Enquire about this date" : "Enquire with this price") : cal) + "</a>" + (date ? '<p class="pc-when"><b>' + niceDate(date) + '</b><button type="button" class="pc-cal" aria-haspopup="dialog">Change date</button></p>' : "")
+        : '<button type="button" class="btn btn--pink btn--dates pc-cal" aria-haspopup="dialog">' + cal + "</button>";
       box.querySelector(".pc__bar b").textContent = q.quote ? "On request" : money(q.total);
       say(box.querySelector(".pc-live"), q.quote ? "Price on request" : "Estimate " + money(q.total));
       if (q.quote) { out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t pc-t--w">On request</p><p class="pc-n">New Year\'s Eve and National Day are priced individually. Send us your plans and Captain Martijn will come back with a quote.</p>' + btn; return; }
       var bn = suggest(pay), fs = []; /* for the PDF (price-pdf.js) */
       if (st.food.bbq) fs.push("Signature BBQ"); if (st.food.buffet) fs.push("Buffet menu " + buf.m + (bn > 15 && buf.m2 && buf.m2 !== buf.m ? " and " + buf.m2 : "") + " for " + bn + " guests"); if (st.food.drinks) fs.push(st.food.drinks === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks"); if (st.food.slushy) fs.push("Slushy cocktails"); if (st.food.grill) fs.push("Grill service");
       est = { charter: ch, date: date, day: date ? niceDate(date) + " " + date.slice(0, 4) : type === "overnight" ? "Date to be confirmed" : day === "we" ? "Weekend or public holiday" : "Monday to Friday", guests: g, infants: inf, food: fs.join(", "),
-        length: type === "overnight" ? "Overnight" : type === "full" ? "8 hours" : st.hours + " hours" + (st.late ? ", until " + (st.late === 24 ? "midnight" : "11 pm") : ""), lines: q.lines, total: q.total, each: pay > 1 ? Math.round(q.total / pay) : 0, url: "index.html?" + new URLSearchParams(pr) + "#enquire" };
+        length: type === "overnight" ? "Overnight" : type === "full" ? "8 hours" : st.hours + " hours" + (st.late ? ", until " + (st.late === 24 ? "midnight" : "11 pm") : ""), lines: q.lines, total: q.total, each: pay > 1 ? Math.round(q.total / pay) : 0, url: href };
       var other = type !== "overnight" && day === "we" ? q.total - quote(Object.assign({}, st, { day: "wd" })).total : 0;
       out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t">' + money(q.total) + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
         (q.spare ? '<p class="pc-tip">You can bring ' + s(q.spare, "more guest") + " at no extra charter cost.</p>" : other > 0 ? '<p class="pc-tip">Go Monday to Friday and save ' + money(other) + ".</p>" : g === max && type !== "overnight" ? '<p class="pc-tip">More than 28? <a href="larger-groups-charters.html">We can sail with two or more yachts</a>.</p>' : "") +
@@ -175,7 +178,10 @@
     box.addEventListener("click", function (e) { if (e.target.closest(".pc-pdf") && window.WMPricePdf) WMPricePdf.open(est); var b = e.target.closest("[data-s]"); if (b) { rng.value = +rng.value + +b.getAttribute("data-s"); draw(); }
       b = e.target.closest("[data-i]"); if (b) { inf = Math.max(0, inf + +b.getAttribute("data-i")); draw(); } });
     function setDate(d) { date = d; var t = dayType(d); db.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" && type !== "overnight" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
-    if (db) db.addEventListener("click", function () { if (window.WMCal) WMCal.open(db, { value: date, plan: WMCal.planFor(type, +val("pc-h") || 4, +val("pc-late") || 0), onPick: setDate }); });
+    function pick(b, then) { if (window.WMCal) WMCal.open(b, { value: date, plan: WMCal.planFor(type, +val("pc-h") || 4, +val("pc-late") || 0), onPick: function (d) { setDate(d); if (then) then(); } }); }
+    if (db) db.addEventListener("click", function () { pick(db); });
+    /* From the estimate side: the redraw replaces the button, so the focus moves to the enquire button that took its place */
+    out.addEventListener("click", function (e) { var b = e.target.closest(".pc-cal"); if (b) pick(b, function () { out.querySelector("a.btn--dates").focus({ preventScroll: true }); }); });
     draw();
   }
   document.querySelectorAll("[data-price-calc]").forEach(mount);
