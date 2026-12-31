@@ -72,3 +72,7 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
 @media (max-width: 390px) { .pc-t { font-size: 8.4vw; } }
 @media (max-width: 340px) { .pc-g input { display: none; } }
 @media (max-width: 340px) { .pkg .pc .pc-h { font-size: 16px; } .pc-tog { gap: 10px; } }
+/* the bar is navy so it stands out on the pale page (Herriot, Dec 2026) */
+.pc { background: var(--navy); border-color: var(--navy); } .pc__in { background: var(--white); }
+.pc-tog, .pc-tog small { color: var(--white); } .pc .pc-tog .turq { color: var(--cta); } .pc-tog__b { border-color: var(--white); }
+@media (hover: hover) { .pc-tog:hover .pc-tog__b { background: var(--white); color: var(--navy); } }
