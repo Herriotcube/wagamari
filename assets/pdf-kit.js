@@ -15,14 +15,31 @@
     }
     return o;
   }
+  /* Chinese, Tamil and the like are not in the built-in font: the device's own fonts draw those lines, stored as a sharp one-colour picture */
+  function odd(t) { for (var i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255 && !WIN[t[i]]) return true; return false; }
+  function face(px, bold) { return (bold ? "700 " : "400 ") + px + "px Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif"; }
+  var pen;
+  function oddW(t, size, bold) { pen = pen || document.createElement("canvas").getContext("2d"); pen.font = face(100, bold); return pen.measureText(t).width * size / 100; }
+  function oddPic(t, size, bold) { /* 1 bit per dot, 8 dots per point */
+    var z = 8, w = Math.ceil((oddW(t, size, bold) + 2) * z), h = Math.ceil(size * 1.6 * z), cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    var g = cv.getContext("2d"); g.font = face(size * z, bold); g.fillText(t, z, size * 1.15 * z);
+    var d = g.getImageData(0, 0, w, h).data, s = "";
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x += 8) { var b = 0; for (var i = 0; i < 8; i++) if (x + i < w && d[((y * w) + x + i) * 4 + 3] > 127) b |= 128 >> i; s += String.fromCharCode(b); }
+    return { mask: true, bin: s, w: w, h: h, pw: w / z, ph: h / z, drop: size * 0.45 };
+  }
   function tw(t, size, bold, sp) {
+    if (odd(t)) return oddW(t, size, bold);
     var w = 0, tb = bold ? HB : HW;
     for (var i = 0; i < t.length; i++) { var c = code(t[i]); w += (c >= 32 ? tb[c - 32] || 556 : 556); }
     return w * size / 1000 + (sp || 0) * t.length;
   }
   function wrap(t, size, width, bold) {
     var out = [], line = "";
-    t.split(" ").forEach(function (w) {
+    t.split(" ").reduce(function (a, w) { /* a long run without spaces (Chinese) may break anywhere */
+      if (!odd(w) || tw(w, size, bold) <= width) { a.push(w); return a; }
+      var part = ""; Array.from(w).forEach(function (c) { if (part && tw(part + c, size, bold) > width) { a.push(part); part = c; } else part += c; });
+      a.push(part); return a;
+    }, []).forEach(function (w) {
       var tryL = line ? line + " " + w : w;
       if (line && tw(tryL, size, bold) > width) { out.push(line); line = w; } else line = tryL;
     });
@@ -31,12 +48,12 @@
   }
   function fit(t, size, width, bold) {
     if (tw(t, size, bold) <= width) return t;
-    while (t.length > 1 && tw(t + "…", size, bold) > width) t = t.slice(0, -1);
+    while (t.length > 1 && tw(t + "…", size, bold) > width) t = Array.from(t).slice(0, -1).join("");
     return t + "…";
   }
   var C = { navy: "#14233a", ocean: "#2e4f6b", sky: "#84acd9", aqua: "#d3d8dd", foam: "#eef0f2", muted: "#5e6877", rule: "#dde2e8" };
   window.WMPdf = function () {
-    var W = 595, H = 842, ops = [], links = [], navy = C.navy;
+    var W = 595, H = 842, ops = [], links = [], imgs = [], navy = C.navy;
     function rgb(hex) { return [1, 3, 5].map(function (i) { return +(parseInt(hex.substr(i, 2), 16) / 255).toFixed(3); }).join(" "); }
     function rect(x, y, w, h, col) { ops.push(rgb(col) + " rg " + x + " " + y + " " + w + " " + h + " re f"); }
     function rrect(x, y, w, h, r, col) {
@@ -45,6 +62,11 @@
         x + r, y + h, "l", x + k, y + h, x, y + h - k, x, y + h - r, "c", x, y + r, "l", x, y + k, x + k, y, x + r, y, "c", "f"].join(" "));
     }
     function text(x, y, t, size, bold, col, sp) {
+      if (odd(t)) {
+        var o = oddPic(t, size, bold); imgs.push(o);
+        ops.push("q " + rgb(col) + " rg " + o.pw + " 0 0 " + o.ph + " " + (x - 1) + " " + (y - o.drop).toFixed(2) + " cm /I" + (imgs.length - 1) + " Do Q");
+        return oddW(t, size, bold);
+      }
       ops.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + rgb(col) + " rg " + (sp || 0) + " Tc " + x + " " + y + " Td (" + enc(t) + ") Tj ET");
       return tw(t, size, bold, sp);
     }
@@ -77,17 +99,24 @@
         "13 w 14 128 m 29.66 128 41.34 88 57 88 c 72.66 88 84.34 128 100 128 c 115.66 128 127.34 88 143 88 c 158.66 88 170.34 128 186 128 c S Q");
     }
     function circ(x, yy, r) { var k = r * 0.5523; return [x + r, yy, "m", x + r, yy + k, x + k, yy + r, x, yy + r, "c", x - k, yy + r, x - r, yy + k, x - r, yy, "c", x - r, yy - k, x - k, yy - r, x, yy - r, "c", x + k, yy - r, x + r, yy - k, x + r, yy, "c"].join(" "); }
+    function photo(j, x, y, w, h, r) { /* j = { bin, w, h }: a JPEG filling the rounded box, cropped evenly like CSS "cover" */
+      if (imgs.indexOf(j) < 0) imgs.push(j);
+      var s = Math.max(w / j.w, h / j.h), iw = j.w * s, ih = j.h * s, k = r * 0.448;
+      ops.push("q " + [x + r, y, "m", x + w - r, y, "l", x + w - k, y, x + w, y + k, x + w, y + r, "c", x + w, y + h - r, "l", x + w, y + h - k, x + w - k, y + h, x + w - r, y + h, "c",
+        x + r, y + h, "l", x + k, y + h, x, y + h - k, x, y + h - r, "c", x, y + r, "l", x, y + k, x + k, y, x + r, y, "c", "W n"].join(" ") +
+        " " + iw.toFixed(2) + " 0 0 " + ih.toFixed(2) + " " + (x - (iw - w) / 2).toFixed(2) + " " + (y - (ih - h) / 2).toFixed(2) + " cm /I" + imgs.indexOf(j) + " Do Q");
+    }
     function save(title) {
       var stream = ops.join("\n");
       var objs = [
         "<< /Type /Catalog /Pages 2 0 R >>",
         "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [" + links.join(" ") + "] >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 4 0 R /F2 5 0 R >>" + (imgs.length ? " /XObject << " + imgs.map(function (j, i) { return "/I" + i + " " + (8 + i) + " 0 R"; }).join(" ") + " >>" : "") + " >> /Contents 6 0 R /Annots [" + links.join(" ") + "] >>",
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
         "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream",
-        "<< /Title (" + enc(title) + ") /Author (Waga Mari) /Producer (wagamari.com) >>"
-      ];
+        "<< /Title " + (odd(title) ? "<FEFF" + title.split("").map(function (c) { return ("000" + c.charCodeAt(0).toString(16)).slice(-4); }).join("") + ">" : "(" + enc(title) + ")") + " /Author (Waga Mari) /Producer (wagamari.com) >>"
+      ].concat(imgs.map(function (j) { return "<< /Type /XObject /Subtype /Image /Width " + j.w + " /Height " + j.h + (j.mask ? " /ImageMask true /BitsPerComponent 1 /Decode [1 0]" : " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode") + " /Length " + j.bin.length + " >>\nstream\n" + j.bin + "\nendstream"; }));
       var out = "%PDF-1.4\n%âãÏÓ\n", offs = [];
       objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
       var xr = out.length;
@@ -98,6 +127,6 @@
       for (var i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
       return new Blob([bytes], { type: "application/pdf" });
     }
-    return { W: W, H: H, L: 48, R: W - 48, C: C, ops: ops, tw: tw, wrap: wrap, fit: fit, rgb: rgb, rect: rect, rrect: rrect, text: text, textR: textR, disp: disp, dispW: dispW, link: link, wave: wave, logo: logo, circ: circ, save: save };
+    return { W: W, H: H, L: 48, R: W - 48, C: C, ops: ops, tw: tw, wrap: wrap, fit: fit, rgb: rgb, rect: rect, rrect: rrect, text: text, textR: textR, disp: disp, dispW: dispW, link: link, wave: wave, logo: logo, circ: circ, photo: photo, save: save };
   };
 })();
