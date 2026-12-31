@@ -185,3 +185,6 @@ html .bdl__go:hover { box-shadow: 0 14px 34px rgba(250, 15, 0, .38); }
 }
 /* Larger groups photo on phones: darker wash under the long text so it stays readable over the busy decks */
 @media (max-width: 640px) { .charter--full::before { background: linear-gradient(180deg, transparent 10%, color-mix(in srgb, var(--deep) 70%, transparent) 40%, color-mix(in srgb, var(--deep) 95%, transparent) 100%); } }
+/* Acrobat PDF icon on every PDF button (Herriot has permission to use it). The white edge keeps it clear of the red button */
+html img.pdfi { flex: none; display: block; width: 26px; height: 26px; border-radius: 6px; box-shadow: 0 0 0 1.5px #fff; }
+.share-btn--pdf .pdfi, .bpick__pdf .pdfi, .pc-pdf .pdfi { margin-right: 3px; }

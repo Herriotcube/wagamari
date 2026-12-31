@@ -166,7 +166,7 @@
           '<div class="field"><label for="bdl-guests">Guests<span class="req" aria-hidden="true">*</span></label><input id="bdl-guests" name="guests" type="number" min="1" max="28" inputmode="numeric" required placeholder="Up to 28"></div>' +
           '<label class="bdl__hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label>' +
           '<p class="bdl__err full" aria-live="polite"></p>' +
-          '<button type="submit" class="btn btn--pink full bdl__go">Download my menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>' +
+          '<button type="submit" class="btn btn--pink full bdl__go"><img class="pdfi" src="assets/img/pdf-icon.png?v=2" alt="" width="26" height="26"> Download my menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>' +
           '<p class="bdl__small full">Captain Martijn gets a copy of your picks to help plan your day. We never share your details. <a href="privacy.html">Privacy policy</a></p>' +
         '</form>' +
       '</div>' +

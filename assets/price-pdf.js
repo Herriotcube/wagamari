@@ -20,7 +20,7 @@
           '<div class="field full"><label for="ppd-email">Email<span class="req" aria-hidden="true">*</span></label><input id="ppd-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>' +
           '<div class="field full"><label for="ppd-phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label><input id="ppd-phone" name="phone" type="tel" required autocomplete="tel" maxlength="30" placeholder="+65"></div>' +
           '<label class="bdl__hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label>' +
-          '<button type="submit" class="btn btn--pink full bdl__go">Save as PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>' +
+          '<button type="submit" class="btn btn--pink full bdl__go"><img class="pdfi" src="assets/img/pdf-icon.png?v=2" alt="" width="26" height="26"> Save as PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>' +
           '<p class="bdl__small full">The Captain gets a copy of your estimate to help plan your day. We never share your details. <a href="privacy.html">Privacy policy</a></p>' +
         '</form>' +
       '</div>' +
@@ -39,7 +39,8 @@
 
   function open(e) {
     est = e; back = document.activeElement;
-    $(".bdl__eye").textContent = e.charter + " · " + money(e.total);
+    /* no-break spaces keep each part whole when the line wraps on a phone */
+    $(".bdl__eye").textContent = [e.charter, e.date || e.length !== "Overnight" ? { "Monday to Friday": "Mon to Fri", "Weekend or public holiday": "Weekend or holiday" }[e.day] || e.day : "", e.guests + (e.guests > 1 ? " guests" : " guest"), money(e.total)].filter(Boolean).map(function (x) { return x.replace(/ /g, "\u00a0"); }).join("\u00a0· ");
     $(".bdl__acts a").href = e.url;
     var c = saved(), f = form.elements;
     ["name", "email", "phone"].forEach(function (k) { if (!f[k].value && c[k]) f[k].value = c[k]; });
