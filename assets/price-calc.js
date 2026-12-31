@@ -174,7 +174,7 @@
   var est = document.createElement("div"); est.className = "pe full";
   est.innerHTML = '<div class="pe__opts"></div><div class="pe__out"></div><p class="pc-live" role="status"></p>';
   F(".form__actions").insertAdjacentElement("beforebegin", est);
-  ["length", "estimate", "bufmenu", "freeflow", "infants"].forEach(function (n) { var h = document.createElement("input"); h.type = "hidden"; h.name = n; form.appendChild(h); });
+  ["length", "estimate", "bufmenu", "freeflow", "infants", "quotation"].forEach(function (n) { var h = document.createElement("input"); h.type = "hidden"; h.name = n; form.appendChild(h); });
   var st, opts = est.querySelector(".pe__opts"), eo = est.querySelector(".pe__out");
   function fresh() { st = { hours: 4, buf: { n: 0, m: "", m2: "" }, drinks: "", late: 0, inf: 0 }; }
   function typeOf(v) { return /full/i.test(v) ? "full" : /overnight/i.test(v) ? "overnight" : /camp/i.test(v) ? "camp" : /larger/i.test(v) ? "groups" : "hours"; }
@@ -232,7 +232,8 @@
   fresh();
 
   /* Choices made in a charter page's calculator (site.js has already picked the charter) */
-  var u = new URLSearchParams(location.search), g0 = parseInt(u.get("pg"), 10);
+  var u = new URLSearchParams(location.search), pq = u.get("pq") || ""; if (/^\d{11}$/.test(pq)) F('[name="quotation"]').value = pq; /* from a saved estimate PDF */
+  var g0 = parseInt(u.get("pg"), 10);
   if (g0 > 0) {
     F("#f-guests").value = Math.min(g0, type() === "overnight" ? P.maxOvernight : P.max);
     st.hours = Math.min(8, Math.max(4, parseInt(u.get("ph"), 10) || 4)); st.late = { 23: 23, 24: 24 }[u.get("pl")] || 0; st.inf = Math.max(0, parseInt(u.get("pi"), 10) || 0);

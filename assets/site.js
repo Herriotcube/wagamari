@@ -449,6 +449,7 @@
         o.charter ? "Charter: " + o.charter : "",
         o.food ? "Food & drinks: " + o.food : "",
         o.estimate ? "Estimate shown on the website: " + o.estimate : "",
+        o.quotation ? "Quotation: " + o.quotation : "",
         o.buffet ? "\n" + (via === "email" ? "BUFFET MENU:" : "*Buffet menu:*") + "\n" + o.buffet : "",
         o.message ? "\n" + (via === "email" ? "MESSAGE:" : "*Message:*") + "\n" + o.message : ""
       ].filter(Boolean).join("\n");
@@ -504,7 +505,7 @@
       if (!(hp0 && hp0.checked)) WMLog(via === "email" ? (W3F_KEY ? "Enquiry (email)" : "Enquiry (email app)") : "Enquiry (WhatsApp)", {
         "Name": o.name, "Email": o.email, "Phone / WhatsApp": o.phone, "Charter date": o.date, "Start time": o.start,
         "Guests": o.guests, "Charter": o.charter, "Food & drinks": o.food, "Buffet menu": o.buffet, "Message": o.message,
-        "Length": o.length, "Estimate": o.estimate
+        "Length": o.length, "Estimate": o.estimate, "Quotation": o.quotation
       });
       if (via === "email" && W3F_KEY) {
         var btns = form.querySelectorAll("button[type=submit]");
@@ -519,7 +520,7 @@
           botcheck: hp && hp.checked ? "on" : "",
           "Name": o.name || "", "Email": o.email || "", "Phone / WhatsApp": o.phone || "",
           "Preferred date": o.date || "", "Start time": o.start || "", "Guests": o.guests || "", "Charter": o.charter || "",
-          "Food & drinks": o.food || "", "Buffet menu": o.buffet || "", "Length": o.length || "", "Estimate shown on the website": o.estimate || "", "Message": o.message || ""
+          "Food & drinks": o.food || "", "Buffet menu": o.buffet || "", "Length": o.length || "", "Estimate shown on the website": o.estimate || "", "Quotation": o.quotation || "", "Message": o.message || ""
         };
         post("https://api.web3forms.com/submit", data).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.success) throw new Error(j.message || "failed");
