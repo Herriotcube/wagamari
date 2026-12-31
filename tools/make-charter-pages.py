@@ -407,18 +407,23 @@ GOOD_TO_KNOW = [
 
 # Lifebuoy with the Waga Mari logo inside, beside the "Safety first" heading
 LIFEBUOY = '<svg class="safe__buoy" viewBox="-90 -90 180 180" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8"><circle cx="-62" cy="-62" r="12"/><circle cx="-62" cy="62" r="12"/><circle cx="62" cy="-62" r="12"/><circle cx="62" cy="62" r="12"/></g><circle r="86" fill="var(--navy)"/><path fill="currentColor" fill-rule="evenodd" d="M89 0A89 89 0 1 1 -89 0A89 89 0 1 1 89 0ZM54 0A54 54 0 1 0 -54 0A54 54 0 1 0 54 0ZM77.0 25.0A81 81 0 0 1 25.0 77.0L19.5 56.7A60 60 0 0 0 56.7 19.5ZM-25.0 77.0A81 81 0 0 1 -77.0 25.0L-56.7 19.5A60 60 0 0 0 -19.5 56.7ZM-77.0 -25.0A81 81 0 0 1 -25.0 -77.0L-19.5 -56.7A60 60 0 0 0 -56.7 -19.5ZM25.0 -77.0A81 81 0 0 1 77.0 -25.0L56.7 -19.5A60 60 0 0 0 19.5 -56.7Z"/><g transform="scale(.42) translate(-100 -70)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="14" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/><path stroke-width="9" d="M6 70H194"/><path stroke-width="14" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></g></svg>'
+def mark(x, y, scale, colour):  # Waga Mari logo, middle at x, y (188 wide before scaling)
+    return (f'<g transform="translate({x} {y}) scale({scale}) translate(-100 -70)" fill="none" stroke="{colour}" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="17" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/>'
+            '<path stroke-width="12" d="M6 70H194"/><path stroke-width="17" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></g>')
+
+
 def teammate(skin, hair, long=False, leader=False):  # front view, same white cap and light blue top as the team in the safety map
     back = f'<path d="M15 24C13 44 14 50 17 54H47C50 50 51 44 49 24Z" fill="{hair}"/>' if long else f'<path d="M18 20V32H46V20Z" fill="{hair}"/>'
     locks = (f'<path d="M19 26C15 36 14 50 17 62Q22 63 24 58C21 48 20 38 21 27ZM45 26C49 36 50 50 47 62Q42 63 40 58C43 48 44 38 43 27Z" fill="{hair}"/>'
              '<path d="M24.500 31.500L22.800 30M39.500 31.500L41.200 30" stroke="#14233a" stroke-width="1.200" stroke-linecap="round"/>' if long else "")
     whistle = ('<path d="M24 52L32 66L40 52" fill="none" stroke="#f3c34a" stroke-width="2.5" stroke-linejoin="round"/><rect x="27.500" y="65" width="9" height="7" rx="3" fill="#f3c34a"/>' if leader else "")
-    return (f'<svg viewBox="0 0 64 80" aria-hidden="true" focusable="false">{back}<path d="M4 80V68C4 57 12 52 22 51H42C52 52 60 57 60 68V80Z" fill="#84acd9"/>'
+    return (f'<svg viewBox="2 -1 60 81" aria-hidden="true" focusable="false">{back}<path d="M4 80V68C4 57 12 52 22 51H42C52 52 60 57 60 68V80Z" fill="#84acd9"/>'
             f'<path d="M26 42H38V51C38 57 26 57 26 51Z" fill="{skin}"/><path d="M19 24H45V32C45 41 39 47 32 47C25 47 19 41 19 32Z" fill="{skin}"/>'
             '<circle cx="27" cy="33" r="1.700" fill="#14233a"/><circle cx="37" cy="33" r="1.700" fill="#14233a"/><path d="M27.500 39Q32 43 36.500 39" fill="none" stroke="#14233a" stroke-width="1.800" stroke-linecap="round"/>'
             f'{locks}'
-            f'<path d="M18 25C17 13 23 8.500 32 8.500C41 8.500 47 13 46 25Q32 20 18 25Z" fill="#fff"/><circle cx="32" cy="8.500" r="1.800" fill="#cfd8e4"/>'
-            '<path d="M26 15.500q1.500 -2.500 3 0t3 0t3 0t3 0M26 18.500q1.500 2.500 3 0t3 0t3 0t3 0" fill="none" stroke="#14233a" stroke-width="1.200" stroke-linecap="round"/>'
-            f'<path d="M17.500 25.500Q32 17.500 46.500 25.500Q48 29.500 44 28.500Q32 25 20 28.500Q16 29.500 17.500 25.500Z" fill="#84acd9"/>{whistle}</svg>')
+            f'<path d="M16.500 25C15 9 21 1 32 1C43 1 49 9 47.500 25Q32 20 16.500 25Z" fill="#fff"/><circle cx="32" cy="1" r="1.800" fill="#cfd8e4"/>'
+            f'{mark(32, 11.5, .107, "#14233a")}{mark(46.5, 69, .085, "#fff")}'
+            f'<path d="M15 25.500Q32 17 49 25.500Q51 30.500 46 29.300Q32 25.500 18 29.300Q13 30.500 15 25.500Z" fill="#84acd9"/>{whistle}</svg>')
 
 
 # The five team members of a full camp, in the head of the safety panel
