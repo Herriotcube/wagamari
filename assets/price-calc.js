@@ -115,6 +115,23 @@
     return '<span class="pc-fd">' + chip("pc-food", v, t, 0, "checkbox").replace("<input ", '<input aria-describedby="pc-say-' + v + '" ') + '<span class="pc-bub" role="tooltip" id="pc-say-' + v + '">' + m[0] + " <b>" + m[1] + "</b></span></span>";
   }
 
+  /* Homepage: the bar is a triangle (price-calc.css). Make it just tall enough that its sloping edge clears every word, whatever
+     the screen width or the phone's text size, shrinking the words a little if it would get too tall.
+     x = how far across an item ends, u = how far its top sits above the bottom. */
+  function refit() { var b = document.querySelector("#charters > .pc"); if (b) fit(b); }
+  function fit(box) {
+    var t = box.querySelector(".pc-tog"), w = document.createTreeWalker(t.querySelector(".pc-tog__t"), 4), need, k = 1, items = [t.querySelector(".pc-tog__i"), t.querySelector(".pc-tog__b")];
+    while (w.nextNode()) { var rg = document.createRange(); rg.selectNodeContents(w.currentNode); items.push(rg); }
+    function look() {
+      var r = t.getBoundingClientRect(); need = 0;
+      items.forEach(function (it) { [].forEach.call(it.getClientRects(), function (q) {
+        var x = Math.min((q.right - r.left + 6) / r.width, .9);
+        if (q.width) need = Math.max(need, (r.bottom - q.top + 4 - .054 * r.width * x) / (1 - x));
+      }); });
+    }
+    do { box.style.setProperty("--k", k); look(); k -= .06; } while (need > 410 && k > .6 && innerWidth <= 780);
+    box.style.setProperty("--fit", Math.ceil(need) + "px");
+  }
   /* ---------- Charter pages: <section class="pc" data-type data-guests data-charter> ----------
      On the FAQ, home and menu pages data-charters holds every charter ({ charter, type, guests, late, incl }) and the guest picks one first.
      Switching swaps in a fresh box; keep carries over what they had already chosen. */
@@ -135,6 +152,7 @@
       [["bbq", "Signature BBQ"], ["buffet", "Buffet"], ["drinks", "Free-flow drinks"], ["slushy", "Slushy cocktails"], ["grill", "Grill service"]].filter(function (o) { return type !== "overnight" || (o[0] !== "bbq" && o[0] !== "grill"); }).map(function (o) { return foodChip(o[0], o[1], type === "overnight"); }).join("") + "</div>" +
       '<p class="pc-say" hidden></p><div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + "</div></fieldset>" +
       '</div><a class="pc__bar" href="#pc-out"><span>Your <i>charter </i>quote</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
+    if (box.matches("#charters > .pc")) { fit(box); if (!keep) { if (document.fonts) document.fonts.ready.then(refit); addEventListener("resize", refit); } }
     /* Closed until asked for: the bar itself, or any link to #price, opens it */
     var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
     function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : "Open"; }
