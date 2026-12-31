@@ -602,7 +602,7 @@ def page(pkg, head, foot, waves):
         pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
         safety = f"""<div class="wrap pkg__sec"><div class="safe">
     <div class="safe__head"><h2>{LIFEBUOY}<span>{sf["title"]}</span></h2><div><p>{sf["intro"]}</p>{SAFE_TEAM}</div></div>
-    <picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/img/camps-safety-map-phone-still.svg?v=2" width="360" height="718"><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/camps-safety-map-still.svg?v=2" width="1120" height="340"><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg?v=2" width="360" height="718"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg?v=2" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/img/camps-safety-map-phone-still.svg?v=3" width="360" height="718"><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/camps-safety-map-still.svg?v=3" width="1120" height="340"><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg?v=3" width="360" height="718"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg?v=3" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
     <ol class="safe__pts">{pts}</ol>
   </div></div>"""
     calc = jump = ""
