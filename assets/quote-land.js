@@ -41,7 +41,7 @@
     return { e: e, legs: e.querySelectorAll(".leg"), shoes: e.querySelectorAll(".shoe"), arms: e.querySelectorAll(".arm"), eyes: e.querySelector(".eyes"), slice: add('<svg class="q-wheel" viewBox="-22 -22 44 44">' + wheel(FRUIT[i]) + "</svg>") };
   });
 
-  var at = null, run = 0, busy = false, up, wide, tilt, flights = [];
+  var at = null, run = 0, busy = false, still, up, wide, tilt, flights = [];
   function measure() {
     var css = getComputedStyle(box());
     wide = track.offsetWidth; up = parseFloat(css.marginTop) - Math.min(48, Math.max(30, innerWidth * .03)); tilt = Math.atan(parseFloat(getComputedStyle(root).getPropertyValue("--q-r")) / innerWidth) || 0;
@@ -87,9 +87,11 @@
     pose();
     if (at === 1 && was !== null && was < 1) { root.classList.add("q-land"); splat(); }
     else if (at < .9) { root.classList.remove("q-land"); serve(false); flights.forEach(function (f) { f.cancel(); }); flights = []; }
-    busy = at !== to || run !== go; if (busy) requestAnimationFrame(step);
+    busy = at !== to || run !== go; if (busy) requestAnimationFrame(step); else rest();
   }
-  function kick() { if (!busy) { busy = true; requestAnimationFrame(step); } }
+  /* Page standing still: they glance left and right (q-still in quote-land.css) until it moves again */
+  function rest() { clearTimeout(still); still = setTimeout(function () { track.classList.add("q-still"); }, 250); }
+  function kick() { clearTimeout(still); track.classList.remove("q-still"); if (!busy) { busy = true; requestAnimationFrame(step); } }
   measure(); step();
   addEventListener("scroll", kick, { passive: true });
   addEventListener("resize", function () { measure(); pose(); kick(); });
