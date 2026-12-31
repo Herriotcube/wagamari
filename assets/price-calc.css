@@ -60,4 +60,4 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
 .pe .pc-inf { margin: 0 0 12px; max-width: none; } .pe .pc-inf small { color: var(--aqua); } .pe .pc-inf button { border-color: rgba(255,255,255,.4); }
 @media (max-width: 600px) { .pc-sub b { width: 100%; margin: 0; } }
 @media (max-width: 360px) { .pc-inf { grid-template-columns: 44px 30px 44px; } .pc-inf span { grid-column: 1 / -1; } }
-@media (max-width: 390px) { .pc-t { font-size: 9.6vw; } }
+@media (max-width: 390px) { .pc-t { font-size: 8.4vw; } }
