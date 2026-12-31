@@ -223,8 +223,9 @@ PACKAGES = [
                      ("Client hosting", "Sundowners, then the Singapore skyline lighting up"),
                      ("Company celebrations", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>')],
             "clients_title": "They've sailed with us",
-            "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("DBS", None), ("Deloitte", None), ("HP", "hp"), ("Dell", "dell"),
-                        ("KLM", "klm"), ("Lufthansa", "lufthansa"), ("InterContinental Hotels", "intercontinental"), ("Caterpillar", "caterpillar"), ("Burger King", "burger-king")],
+            # Herriot's order (2026-12-31)
+            "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", None), ("Caterpillar", "caterpillar"), ("HP", "hp"),
+                        ("Lufthansa", "lufthansa"), ("DBS", None), ("KLM", "klm"), ("Burger King", "burger-king"), ("InterContinental Hotels Group", "intercontinental")],
             "schools_title": "Schools on board",
             "schools": [("UWCSEA", None), ("Canadian International School", None), ("Dover Court International School", None),
                         ("Hollandse School", None), ("St.Gallen Institute of Management in Asia", None)],
