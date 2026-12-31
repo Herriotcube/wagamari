@@ -311,6 +311,13 @@ PACKAGES = [
         "pos": "50% 40%",
         "facts": [("Works out at", "S$175 per day"), ("When", "April, June, July and August"),
                   ("Days", "Monday to Friday"), ("Times", "9 am – 2:45 pm"), ("Ages", "9 to 15"), ("Requirements", "Able to swim"), ("Food and drinks", "Lunch, snacks and drinks"), ("Departs", "One Degree 15 Marina")],
+        # MOCKUP: every trust__blank is a missing fact. Fill or remove them all before this goes live (same facts as #trust on the homepage).
+        "papers": [
+            ("The boat", 'Vessel licence, Maritime and Port Authority of Singapore <span class="trust__blank">Licence number</span>'),
+            ("Captain Martijn Piket", '<span class="trust__blank">Skipper qualification</span> <span class="trust__blank">Certificate number</span>'),
+            ("Every camper on board", 'Passenger insurance <span class="trust__blank">Insurer</span> <span class="trust__blank">Cover amount</span>'),
+            ("The camp leader", "CPR/AED-trained"),
+        ],
         "trust": [("cpr", "CPR/AED-trained camp leader"), ("jacket", "Life jackets for everyone")],
         "plan_title": "What they get up to",
         "plan": [
@@ -460,7 +467,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=32">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=33">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -531,6 +538,13 @@ def page(pkg, head, foot, waves):
     <div class="pkg__ph">{f'<video src="{img}" poster="{img[:-4]}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{html.escape(alt)}"></video>' if img.endswith(".mp4") else f'<img loading="lazy" src="{img}" alt="{html.escape(alt)}" style="object-position:50% 25%">'}</div>
     <div><h2>{h}</h2>{"".join(f"<p>{t}</p>" for t in paras)}</div>
   </div>""" for img, alt, h, paras in pkg.get("splits", []))
+    papers = ""
+    if pkg.get("papers"):  # short version of the homepage trust section; sits well below the swim-safety block
+        rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in pkg["papers"])
+        papers = f"""<div class="wrap pkg__sec"><div class="papers">
+    <div><h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp. See <a href="index.html#trust">why people trust us</a>.</p></div>
+    <dl>{rows}</dl>
+  </div></div>"""
     gallery = ""
     if pkg.get("gallery"):
         figs = "".join(f'<img loading="lazy" src="{img}" alt="{html.escape(alt)}">' for img, alt in pkg["gallery"])
@@ -588,6 +602,7 @@ def page(pkg, head, foot, waves):
   {top}
   {cabins}
   {splits}
+  {papers}
   {gallery}
   {food_sec}
   <div class="wrap pkg__sec">

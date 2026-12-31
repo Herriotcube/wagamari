@@ -246,3 +246,17 @@
 .pkg__occ .pkg__tile p + p { margin-top: 12px; }
 .pkg__occ a { color: var(--ocean); font-weight: 700; }
 @media (max-width: 860px) { .pkg__occ { grid-template-columns: 1fr; } }
+/* Licensed and insured (teens camps): short version of the homepage trust section */
+.papers { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+.papers h2 { margin-bottom: 14px; }
+.papers p { color: var(--muted); }
+.papers a { color: var(--ocean); font-weight: 700; }
+.papers dl { margin: 0; }
+.papers dl > div { padding: 15px 0; border-top: 1px solid var(--line); }
+.papers dl > div:first-child { padding-top: 0; border-top: 0; }
+.papers dl > div:last-child { padding-bottom: 0; }
+.papers dt { font-weight: 800; }
+.papers dd { margin: 3px 0 0; color: var(--muted); }
+/* Mockup only: marks a fact we still need */
+.papers .trust__blank { display: inline-block; padding: 3px 12px; margin: 2px 4px 2px 0; border: 1.5px dashed #a56f06; border-radius: 8px; background: #fdf1d8; color: #6b4703; font: 600 15px/1.4 var(--body); }
+@media (max-width: 760px) { .papers { grid-template-columns: minmax(0, 1fr); } .papers dl > div:first-child { padding-top: 15px; border-top: 1px solid var(--line); } }
