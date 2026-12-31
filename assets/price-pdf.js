@@ -105,11 +105,11 @@
   });
 
   /* Waga-Mari-estimate-Herriot-Stobo-16-jan-2027-8-guests.pdf (Herriot's format): name in capital initials, the rest lower case.
-     Plain letters only, so it is safe on every device; a name in another alphabet is left out */
+     accents and symbols come out, other alphabets stay */
   function fileName(e, name) {
     var odd = { "ß": "ss", "ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe", "ı": "i" };
     var who = name.toLowerCase().replace(/[ßøłđæœı]/g, function (c) { return odd[c]; }).normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "").replace(/(^|-)[a-z]/g, function (c) { return c.toUpperCase(); });
+      .normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").replace(/^(.{40}).*/u, "$1").replace(/-+$/, "").replace(/(^|-)[a-z]/g, function (c) { return c.toUpperCase(); });
     var d = e.date && e.date.split("-"), day = d ? [+d[2], "jan feb mar apr may jun jul aug sep oct nov dec".split(" ")[d[1] - 1], d[0]].join("-") :
       e.length === "Overnight" ? "overnight" : e.day === "Monday to Friday" ? "mon-to-fri" : "weekend-or-holiday";
     return ["Waga-Mari-estimate", who, day, e.guests + (e.guests > 1 ? "-guests" : "-guest")].filter(Boolean).join("-") + ".pdf";

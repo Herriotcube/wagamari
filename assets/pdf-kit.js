@@ -15,14 +15,31 @@
     }
     return o;
   }
+  /* Chinese, Tamil and the like are not in the built-in font: the device's own fonts draw those lines, stored as a sharp one-colour picture */
+  function odd(t) { for (var i = 0; i < t.length; i++) if (t.charCodeAt(i) > 255 && !WIN[t[i]]) return true; return false; }
+  function face(px, bold) { return (bold ? "700 " : "400 ") + px + "px Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif"; }
+  var pen;
+  function oddW(t, size, bold) { pen = pen || document.createElement("canvas").getContext("2d"); pen.font = face(100, bold); return pen.measureText(t).width * size / 100; }
+  function oddPic(t, size, bold) { /* 1 bit per dot, 8 dots per point */
+    var z = 8, w = Math.ceil((oddW(t, size, bold) + 2) * z), h = Math.ceil(size * 1.6 * z), cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    var g = cv.getContext("2d"); g.font = face(size * z, bold); g.fillText(t, z, size * 1.15 * z);
+    var d = g.getImageData(0, 0, w, h).data, s = "";
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x += 8) { var b = 0; for (var i = 0; i < 8; i++) if (x + i < w && d[((y * w) + x + i) * 4 + 3] > 127) b |= 128 >> i; s += String.fromCharCode(b); }
+    return { mask: true, bin: s, w: w, h: h, pw: w / z, ph: h / z, drop: size * 0.45 };
+  }
   function tw(t, size, bold, sp) {
+    if (odd(t)) return oddW(t, size, bold);
     var w = 0, tb = bold ? HB : HW;
     for (var i = 0; i < t.length; i++) { var c = code(t[i]); w += (c >= 32 ? tb[c - 32] || 556 : 556); }
     return w * size / 1000 + (sp || 0) * t.length;
   }
   function wrap(t, size, width, bold) {
     var out = [], line = "";
-    t.split(" ").forEach(function (w) {
+    t.split(" ").reduce(function (a, w) { /* a long run without spaces (Chinese) may break anywhere */
+      if (!odd(w) || tw(w, size, bold) <= width) { a.push(w); return a; }
+      var part = ""; Array.from(w).forEach(function (c) { if (part && tw(part + c, size, bold) > width) { a.push(part); part = c; } else part += c; });
+      a.push(part); return a;
+    }, []).forEach(function (w) {
       var tryL = line ? line + " " + w : w;
       if (line && tw(tryL, size, bold) > width) { out.push(line); line = w; } else line = tryL;
     });
@@ -31,7 +48,7 @@
   }
   function fit(t, size, width, bold) {
     if (tw(t, size, bold) <= width) return t;
-    while (t.length > 1 && tw(t + "…", size, bold) > width) t = t.slice(0, -1);
+    while (t.length > 1 && tw(t + "…", size, bold) > width) t = Array.from(t).slice(0, -1).join("");
     return t + "…";
   }
   var C = { navy: "#14233a", ocean: "#2e4f6b", sky: "#84acd9", aqua: "#d3d8dd", foam: "#eef0f2", muted: "#5e6877", rule: "#dde2e8" };
@@ -45,6 +62,11 @@
         x + r, y + h, "l", x + k, y + h, x, y + h - k, x, y + h - r, "c", x, y + r, "l", x, y + k, x + k, y, x + r, y, "c", "f"].join(" "));
     }
     function text(x, y, t, size, bold, col, sp) {
+      if (odd(t)) {
+        var o = oddPic(t, size, bold); imgs.push(o);
+        ops.push("q " + rgb(col) + " rg " + o.pw + " 0 0 " + o.ph + " " + (x - 1) + " " + (y - o.drop).toFixed(2) + " cm /I" + (imgs.length - 1) + " Do Q");
+        return oddW(t, size, bold);
+      }
       ops.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + rgb(col) + " rg " + (sp || 0) + " Tc " + x + " " + y + " Td (" + enc(t) + ") Tj ET");
       return tw(t, size, bold, sp);
     }
@@ -93,8 +115,8 @@
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
         "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream",
-        "<< /Title (" + enc(title) + ") /Author (Waga Mari) /Producer (wagamari.com) >>"
-      ].concat(imgs.map(function (j) { return "<< /Type /XObject /Subtype /Image /Width " + j.w + " /Height " + j.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + j.bin.length + " >>\nstream\n" + j.bin + "\nendstream"; }));
+        "<< /Title " + (odd(title) ? "<FEFF" + title.split("").map(function (c) { return ("000" + c.charCodeAt(0).toString(16)).slice(-4); }).join("") + ">" : "(" + enc(title) + ")") + " /Author (Waga Mari) /Producer (wagamari.com) >>"
+      ].concat(imgs.map(function (j) { return "<< /Type /XObject /Subtype /Image /Width " + j.w + " /Height " + j.h + (j.mask ? " /ImageMask true /BitsPerComponent 1 /Decode [1 0]" : " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode") + " /Length " + j.bin.length + " >>\nstream\n" + j.bin + "\nendstream"; }));
       var out = "%PDF-1.4\n%âãÏÓ\n", offs = [];
       objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
       var xr = out.length;
