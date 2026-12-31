@@ -23,7 +23,7 @@
   function sgtToday() { var n = new Date(Date.now() + 8 * 3600e3); return iso(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); }
   function parts(s) { return { y: +s.slice(0, 4), m: +s.slice(5, 7) - 1, d: +s.slice(8, 10) }; }
   function addDays(s, n) { var p = parts(s), t = new Date(Date.UTC(p.y, p.m, p.d + n)); return iso(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); }
-  function at(d, h) { return new Date(d + "T" + pad(h) + ":00:00+08:00"); }
+  function at(d, h) { return new Date(Date.parse(d + "T00:00:00+08:00") + h * 36e5); }
   function longName(s) { return new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); }
   function phone() { return window.matchMedia("(max-width: 860px)").matches; }
 
@@ -135,8 +135,8 @@
     setTimeout(function () { document.addEventListener("pointerdown", outside, true); }, 0);
     var fb = el.querySelector('[tabindex="0"]'); if (fb) fb.focus({ preventScroll: true });
   }
-  // Departure times for a full day, or for a charter of 4 to 8 hours that is back by 11 pm
-  function planFor(type, len) { return type === "full" ? { starts: [9, 10, 11], hours: 8 } : { starts: HALF.starts.filter(function (h) { return h + len <= 23; }), hours: len }; }
+  // Departure times for a full day, or for a charter of 4 to 8 hours that is back by 11 pm, or finishes at fin (23 or 24)
+  function planFor(type, len, fin) { return fin ? { starts: [fin - len], hours: len } : type === "full" ? { starts: [9, 10, 11], hours: 8 } : { starts: HALF.starts.filter(function (h) { return h + len <= 23; }), hours: len }; }
   window.WMCal = { planFor: planFor, open: open, close: function () { close(false); }, isOpen: function () { return !!el; } };
 
   // Enquiry form: swap the native date field for a button that opens the picker
@@ -154,7 +154,7 @@
     if (input.form) input.form.addEventListener("reset", function () { setTimeout(sync, 0); });
     btn.addEventListener("click", function () {
       var v = charter ? charter.value.toLowerCase() : "";
-      open(btn, { value: input.value, plan: planFor(/full/.test(v) ? "full" : "", window.WMPrice && WMPrice.hours ? WMPrice.hours() : 4),
+      open(btn, { value: input.value, plan: planFor(/full/.test(v) ? "full" : "", window.WMPrice && WMPrice.hours ? WMPrice.hours() : 4, window.WMPrice && WMPrice.finish ? WMPrice.finish() : 0),
         onPick: function (d) { input.value = d; input.dispatchEvent(new Event("change", { bubbles: true })); } });
     });
   }

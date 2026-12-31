@@ -430,8 +430,9 @@
       var fd = new FormData(form), o = {};
       fd.forEach(function (v, k) { if (k === "botcheck") return; o[k] = o[k] ? o[k] + ", " + v : v; });
       /* choices from the estimate box (price-calc.js) */
-      if (o.food && o.bufmenu) o.food = o.food.replace("Buffet (halal)", "Buffet (halal) menu " + o.bufmenu);
+      if (o.food && o.bufmenu) o.food = o.food.replace("Buffet (halal)", "Buffet (halal) " + o.bufmenu);
       if (o.food && o.freeflow) o.food = o.food.replace("Drinks package", o.freeflow === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks");
+      if (o.guests && o.infants) o.guests += " (" + o.infants + " aged 2 or under)";
       return o;
     };
     var compose = function (o, via) {
@@ -999,12 +1000,13 @@
   function plan() {
     var v = charter ? charter.value.toLowerCase() : "";
     if (/full/.test(v)) return PLANS.full;
-    var pl = /half/.test(v) ? PLANS.half : PLANS.other, len = window.WMPrice && WMPrice.hours ? WMPrice.hours() : 4; // length picked in the estimate box
+    var pl = /half/.test(v) ? PLANS.half : PLANS.other, len = window.WMPrice && WMPrice.hours ? WMPrice.hours() : 4, fin = window.WMPrice && WMPrice.finish ? WMPrice.finish() : 0; // picked in the estimate box
+    if (fin) return { starts: [fin - len], hours: len, noButtons: true }; // finishing at 11 pm or midnight
     if (len === 4) return pl;
     return { starts: pl.starts.filter(function (h) { return h + len <= 23; }), hours: len, noButtons: pl.noButtons }; // back by 11 pm
   }
   function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am"); }
-  function sgt(d, h) { return new Date(d + "T" + (h < 10 ? "0" : "") + h + ":00:00+08:00"); }
+  function sgt(d, h) { return new Date(Date.parse(d + "T00:00:00+08:00") + h * 36e5); }
   function nice(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); }
   function show(cls, text, free, hours) {
     note.className = "avail-note full" + (cls ? " is-" + cls : "");
