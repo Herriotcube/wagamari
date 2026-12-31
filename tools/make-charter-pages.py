@@ -19,6 +19,7 @@ SITE = "https://wagamari.com"
 
 INCLUDED = [
     "Captain and crew, fuel and the whole boat to yourselves",
+    "Life jackets for guests of all ages and sizes",
     "Two stand-up paddleboards, one kayak and a giant floating mat",
     "Fishing rods (bait on request)",
     "10 or 18 kg of ice, bottled water, cups, glasses and plates",
@@ -36,6 +37,7 @@ PACKAGES = [
     {
         "id": "WM-HALF-DAY",
         "slug": "charter-half-day",
+        "calc": ("hours", 5, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Half-day Catamaran Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour catamaran charter in Singapore with captain and crew. Sail from Sentosa Cove to the Southern Islands, swim, paddle and BBQ. From S$1,059.",
         "card": ("Half-day escape", "4 hours"),
@@ -62,6 +64,7 @@ PACKAGES = [
     {
         "id": "WM-SUNSET",
         "slug": "charter-sunset",
+        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Sunset & Skyline Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 4-hour sunset cruise on a sailing catamaran in Singapore. Anchor off the Southern Islands, then see the Marina Bay skyline at night. From S$1,059.",
         "card": ("Sunset & skyline", "Evening · 4 hours"),
@@ -88,6 +91,7 @@ PACKAGES = [
     {
         "id": "WM-FULL-DAY",
         "slug": "charter-full-day",
+        "calc": ("full", 5, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Full-day Island Hopping Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Private 8-hour catamaran charter around Lazarus, St John's and Kusu islands, with captain, crew, water toys and lunch at anchor. From S$1,900.",
         "card": ("Full-day island hopping", "8 hours"),
@@ -115,6 +119,7 @@ PACKAGES = [
     {
         "id": "WM-OVERNIGHT",
         "slug": "charter-overnight",
+        "calc": ("overnight", 4, False),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Overnight Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Sleep on board a private catamaran in Singapore: 4 pm to 10 am, three ensuite cabins, BBQ dinner and breakfast included. S$3,600 for up to 6 guests.",
         "card": ("Overnight at anchor", "4 pm – 10 am"),
@@ -147,6 +152,7 @@ PACKAGES = [
     {
         "id": "WM-ROMANTIC",
         "slug": "romantic-charters",
+        "calc": ("hours", 2, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Yacht Proposal, Wedding & ROM Singapore · Waga Mari",
         "seo_desc": "Yacht proposals, weddings, ROM ceremonies and anniversaries on a private catamaran in Singapore. Just the two of you or up to 28 guests, from S$1,059.",
         "card": ("Romantic voyages", "Tailored"),
@@ -156,9 +162,9 @@ PACKAGES = [
         "feed_image": "assets/img/romantic-proposal-product.jpg?v=2",  # crop without the sail lettering
         "arch_image": "assets/img/romantic-sunset-proposal.jpg",  # "Just ask." band photo (Herriot)
         "name": "Romantic Voyages: Private Yacht for Proposals, Weddings and Anniversaries, Singapore",
-        "h1": 'Romantic <span class="turq">voyages</span>',
-        "long_title": True,
-        "lead": "Proposals, weddings on board, anniversaries or simply a day that belongs to the two of you. Tell us what you'd like and we'll make it happen.",
+        "h1": 'Yacht proposals &amp; <span class="turq">weddings</span>',
+        "long_title": "two",  # half-size, so two lines match the other banners,
+        "lead": "A sunset proposal, a yacht wedding in Singapore or simply a day that belongs to the two of you. Tell us your plan and we'll make it happen.",
         "desc": "Private catamaran charter on Waga Mari for proposals, weddings on board, anniversaries and romantic days out, from One Degree 15 Marina, Sentosa Cove. Tailored to you, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/romantic-proposal.jpg?v=4",
         "alt": "A marriage proposal on deck under a Will You Marry Me sail",
@@ -169,7 +175,7 @@ PACKAGES = [
         "plan": [
             ("Your idea", "Tell us what you have in mind", "A proposal, a wedding on board, an anniversary or a surprise for someone special. Share the plan and we'll work out the details with you."),
             ("The details", "We can do just about anything", "No idea is too crazy. Just ask, and we'll help you make it happen on board."),
-            ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your closest people."),
+            ("On the water", "Find your spot", "Sail out to the Southern Islands and drop anchor somewhere quiet, just the two of you or with your family and friends."),
             ("The moment", "Sunset and skyline", "Time it for the sun sinking over the water, or for the city skyline lighting up behind you."),
         ],
         "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests")],
@@ -177,7 +183,7 @@ PACKAGES = [
         "occasions": [
             ("Yacht proposals", ["We've hosted multiple proposals on board. Ask the question at anchor off the Southern Islands, on the bow nets at sunset, or with the Singapore skyline lighting up behind you.",
                                  "A yacht proposal starts from S$1,059 for four hours on a weekday, with the whole boat to yourselves. Let us know if it's a surprise, and tell us if you'd like flowers, a photographer or music."]),
-            ("Weddings &amp; ROM on board", ["We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset. There's room for up to 28 guests.",
+            ("Yacht weddings &amp; ROM", ["Yacht weddings for up to 28 guests. We've hosted wedding ceremonies on Waga Mari. Say your vows on deck with your closest people around you, then stay on for the BBQ, a toast and the sunset.",
                                           "Planning your ROM solemnisation on a yacht? A ceremony away from the Registry of Marriages needs a licensed solemniser, whom you invite yourselves. Please check the requirements for a ceremony on board with the Registry before you book. Wedding and ROM photo shoots are welcome too."]),
             ("Anniversaries for two", ["A yacht for just the two of you: swim in a quiet lagoon, have dinner at the cockpit table and sail home past the city lights.",
                                        'The weekday price is the same for two guests as for five. To make a night of it, <a href="charter-overnight.html">sleep on board</a> at anchor in St John\'s Bay.']),
@@ -190,16 +196,17 @@ PACKAGES = [
     {
         "id": "WM-CELEBRATIONS",
         "slug": "celebrations-charters",
+        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
         "seo_title": "Birthday & Corporate Yacht Party Singapore · Waga Mari",
-        "seo_desc": "Host a yacht birthday party, team day or family reunion on a private catamaran in Singapore. Up to 28 guests, from S$1,059, with BBQ and buffet options.",
+        "seo_desc": "Plan a yacht party in Singapore on a private catamaran: birthdays, team days and family reunions. Up to 28 guests, from S$1,059, with BBQ or buffet.",
         "card": ("Celebrations & corporate", "Up to 28 guests"),
         "related": ["larger-groups-charters", "charter-sunset", "charter-full-day", "charter-half-day"],
         "og": "assets/img/og-celebrations.jpg?v=1",
         "enquiry": "Celebration or corporate",
         "name": "Celebrations & Corporate Private Yacht Charters, Singapore",
-        "h1": 'Celebrations &amp; <span class="turq">corporate</span>',
-        "long_title": True,
-        "lead": "Birthdays, team days, client hosting and family reunions. Room for 28 on deck, a shaded cockpit for the long table, and catering sized to your crowd.",
+        "h1": 'Yacht parties &amp; <span class="turq">corporate charters</span>',
+        "long_title": "two",  # half-size, so two lines match the other banners,
+        "lead": "Host your yacht party in Singapore: birthdays, team days, client hosting and reunions. Room for 28 on deck and catering sized to your crowd.",
         "desc": "Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
         "image": "assets/img/celebrations-hawaiian.jpg",  # page only (Herriot 2026-12-15, was bow-party); homepage card keeps celebrations-night.jpg
         "feed_image": "assets/img/celebrations-night.jpg",
@@ -218,7 +225,7 @@ PACKAGES = [
         ],
         "occasions_title": "Birthday &amp; yacht parties",
         "occasions": [
-            ("Yacht birthday parties", ["From a first birthday to a sixtieth, you get the whole catamaran: bow nets, a shaded cockpit, an air-conditioned saloon and the sea to jump into.",
+            ("Yacht birthday parties", ["Planning a yacht birthday party in Singapore? From a first birthday to a sixtieth, you get the whole catamaran: bow nets, a shaded cockpit, an air-conditioned saloon and the sea to jump into.",
                                        'Bring the cake and we\'ll look after the rest of the table with our <a href="menu.html#bbq">BBQ</a> or a <a href="menu.html#buffet">halal-certified buffet</a>.']),
             ("Private boat parties", ["Hen and stag parties, farewells, reunions or simply a good excuse. Play your own music on two JBL PartyBox speakers and bring your own drinks with no corkage fee.",
                                       'Or let us stock the bar with <a href="menu.html#drinks">free-flow drinks</a> and <a href="menu.html#slushies">slushy frozen cocktails</a>.']),
@@ -453,14 +460,14 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=30">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=32">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
         h = h.replace("</head>", '<script type="application/ld+json">\n'
                       + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n</head>")
     facts = "".join(f"<li><span>{k}</span><strong>{v}</strong></li>" for k, v in pkg["facts"])
-    cab = ("Air-conditioned saloon and three ensuite cabins" if pkg.get("cabins")
+    cab = ("Air-conditioned saloon and three ensuite cabins with bed linen and towels" if pkg.get("cabins")
            else "Air-conditioned saloon and two ensuite cabins for changing and showers")
     incl = "".join(f"<li>{html.escape(cab if i.startswith('Air-conditioned saloon') else i)}</li>" for i in pkg.get("included", INCLUDED))
     book = "index.html?charter=" + pkg["enquiry"].replace(" ", "%20").replace("&", "%26").replace("(", "%28").replace(")", "%29") + "#enquire"
@@ -505,7 +512,15 @@ def page(pkg, head, foot, waves):
     <ul class="ticks">{incl}</ul>
   </div>"""
     # Romantic page (Herriot): Just ask straight under the prices, then How we can help, then Always included
-    top = "\n  ".join(x for x in ([ask, plan, occ, incl_html] if ask else [incl_html, plan, occ]) if x)
+    calc = jump = ""
+    if pkg.get("calc"):  # filled in by assets/price-calc.js
+        t, g, late = pkg["calc"]
+        calc = (f'<div class="wrap pkg__incl"><div class="pc" id="price" data-price-calc data-type="{t}" data-guests="{g}" data-charter="{html.escape(pkg["enquiry"])}"'
+                + (' data-late="1"' if late else "") + '><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
+        jump = '\n      <a class="pc-jump" href="#price">Calculate your price</a>'
+        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=13">\n</head>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=16"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=8"></script>\n</body>')
+    top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [calc, incl_html, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
@@ -541,6 +556,7 @@ def page(pkg, head, foot, waves):
     label = pkg.get("label") or ("Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}")
     cta = pkg.get("cta", "Check dates and enquire")
     cta_cls = " btn--dates" if cta.startswith("Check dates") else ""  # date checks are gold (theme.css)
+    cta_cal = '<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' if cta_cls else ""  # calendar icon (moves not on hover: price-calc.css)
     small = pkg.get("small", 'Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.')
     food_sec = "" if pkg.get("food") is False else f"""<div class="wrap pkg__sec">
     <h2>Food &amp; drinks</h2>
@@ -552,7 +568,7 @@ def page(pkg, head, foot, waves):
     body = f"""<main>
 <section class="page-hero page-hero--slim">
   <div class="wrap">
-    <h1{' class="h1--long"' if pkg.get('long_title') else ''}><span>{pkg['h1']}</span></h1>
+    <h1{' class="h1--long h1--two"' if pkg.get('long_title') == 'two' else ' class="h1--long"' if pkg.get('long_title') else ''}><span>{pkg['h1']}</span></h1>
     <p>{pkg['lead']}</p>
   </div>
   {waves}
@@ -565,7 +581,7 @@ def page(pkg, head, foot, waves):
       <p class="pkg__price">{price}</p>
       {rates}{trust}
       <ul class="pkg__facts">{facts}</ul>
-      <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--pink{cta_cls}" href="{book}">{cta_cal}{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{jump}
       <p class="pkg__small">{small}</p>
     </div>
   </div>
@@ -577,7 +593,7 @@ def page(pkg, head, foot, waves):
   <div class="wrap pkg__sec">
     <h2>Good to know</h2>
     <dl class="pkg__know">{know}</dl>
-    <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--pink{cta_cls}" href="{book}">{cta_cal}{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="wrap pkg__sec">
     <h2>More charters</h2>

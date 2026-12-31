@@ -1,0 +1,264 @@
+/* Waga Mari price calculator: one price list and one quote function, used by the calculator on the charter pages
+   ([data-price-calc], written by tools/make-charter-pages.py) and the live estimate in the enquiry form.
+   Changing a price: change it in P below AND in the page text, then run tools/check-prices.py, which compares the two.
+   Once a year: add the next year's public holidays (mom.gov.sg) to PH.
+   Links from the charter pages: index.html?charter=<option>&pg=guests&ph=hours&pf=food&pl=23|24 (late finish)&pi=aged 2 or under&pd=date#enquire */
+(function () {
+  var P = {
+    wd: { base: 1059, full: 1900, incl: 5 }, we: { base: 1819, full: 3274, incl: 10 },
+    guest4: 80, guest8: 144, hourPct: 20, late: 150, overnight: 3600, camp: 875,
+    bbq: 50, grill: 150, slushy: 350, soft: 15, free: 65,
+    buffet: { A: 469, B: 519, C: 569, D: 669, E: 769 }, max: 28, maxOvernight: 6, infants: 10
+  };
+  /* Singapore public holidays for 2027 (mom.gov.sg), plus 1 Jan 2028 */
+  var PH = ["2027-01-01", "2027-02-06", "2027-02-07", "2027-02-08", "2027-03-10", "2027-03-26", "2027-05-01", "2027-05-17", "2027-05-20", "2027-08-09", "2027-10-28", "2027-12-25", "2028-01-01"];
+  function dayType(d) {
+    if (!d) return "";
+    if (/-(12-31|08-09)$/.test(d)) return "quote";
+    var w = new Date(d + "T12:00:00Z").getUTCDay();
+    return w === 0 || w === 6 || PH.indexOf(d) > -1 ? "we" : "wd";
+  }
+  function money(n) { var c = Math.round(n * 100) / 100; return "S$" + c.toLocaleString("en-US", c % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+  function s(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  /* Buffets come for 10 guests plus steps of 5: one set for 10 or 15, two sets (a menu each) from 20 to 30 */
+  var SIZES = [10, 15, 20, 25, 30];
+  function sets(n) { return n <= 15 ? [n] : n === 20 ? [10, 10] : n === 25 ? [15, 10] : [15, 15]; }
+  function suggest(g) { return Math.min(30, Math.max(10, Math.ceil(g / 5) * 5)); }
+  /* What each buffet menu is, in a line (the dishes are on menu.html) */
+  var MENUS = { A: ["The classic", "Local favourites, from coffee chicken to chilled cheng tng"], B: ["Classic with extras", "Menu A plus a fresh salad to start and a sweet treat to finish"],
+    C: ["The wider spread", "Choose from chicken rendang, mala prawns and laksa goreng, with two desserts"], D: ["The hearty spread", "Menu C plus beef, lamb or duck and a richer dessert list"],
+    E: ["The premium spread", "Choose from Angus beef cheek, baby lobster, scallops and salmon"] };
+  /* q: { type: "hours"|"full"|"overnight"|"camp"|"groups"|"", day: "wd"|"we"|"quote", guests (everyone on board), infants (2 or under, free),
+          hours, late: 0|23|24 (finish time after 10 pm), food: { bbq, grill, slushy, drinks: true|"soft"|"free", buffet: null|{ m, m2 } } } */
+  function quote(q) {
+    var L = [], from = false, g = Math.max(1, q.guests - Math.min(P.infants, q.infants || 0)), f = q.food || {}, r = P[q.day], h = q.type === "full" ? 8 : q.hours || 4;
+    function add(t, n, sub) { L.push([t, n, sub || ""]); }
+    if (!q.type || !q.guests) return null;
+    if (q.type === "camp") add(s(g, "child").replace("childs", "children") + " × " + money(P.camp), P.camp * g, "five-day camp with food and drinks");
+    else if (q.type === "groups" || q.day === "quote") return { quote: true };
+    else if (q.type === "overnight") add("Overnight charter", P.overnight, "BBQ dinner, breakfast and soft drinks included");
+    else {
+      if (!r) return null;
+      var x = Math.max(0, g - r.incl), base = h >= 8 ? r.full : r.base, pg = h >= 8 ? P.guest8 : P.guest4;
+      add((h >= 8 ? "Full day, 8 hours" : "4-hour charter"), base, (q.day === "wd" ? "Mon to Fri" : "weekend or public holiday") + ", includes " + r.incl + " guests");
+      if (x) add(s(x, "extra guest") + " × " + money(pg), x * pg);
+      if (h > 4 && h < 8) add(s(h - 4, "extra hour"), (base + x * pg) * P.hourPct * (h - 4) / 100, P.hourPct + "% of the 4-hour total each");
+      if (q.late) add("Finishing at " + (q.late === 24 ? "midnight" : "11 pm"), P.late * (q.late - 22), s(q.late - 22, "hour") + " after 10 pm" + (q.late > 23 ? " × " + money(P.late) : ""));
+    }
+    var charter = L.reduce(function (a, l) { return a + l[1]; }, 0);
+    if (q.type !== "camp") {
+      if (f.bbq && q.type !== "overnight") add("Signature BBQ", P.bbq * g, s(g, "guest") + " × " + money(P.bbq));
+      if (f.grill && q.type !== "overnight") add("Grill service", P.grill, "you bring it, we grill it");
+      if (f.buffet) {
+        var b = f.buffet, any = !b.m, m1 = b.m || "A", m2 = b.m2 || m1, z = sets(suggest(g));
+        from = from || any;
+        if (z.length === 1 || m1 === m2) { var n = z[0] + (z[1] || 0); add(any ? "Buffet, from" : "Buffet menu " + m1, P.buffet[m1] * n / 10, "for " + n + " guests, " + money(P.buffet[m1]) + " per 10"); }
+        else z.forEach(function (n, k) { var m = k ? m2 : m1; add("Buffet menu " + m, P.buffet[m] * n / 10, "for " + n + " guests, " + money(P.buffet[m]) + " per 10"); });
+      }
+      if (f.drinks) {
+        var dAny = f.drinks === true, dh = q.type === "overnight" ? 4 : h, dp = (f.drinks === "free" || (dAny && q.type === "overnight") ? P.free : P.soft) * (100 + P.hourPct * (dh - 4)) / 100;
+        from = from || (dAny && q.type !== "overnight");
+        add(f.drinks === "free" || q.type === "overnight" ? "Free-flow prosecco, wine and beer" : dAny ? "Free-flow drinks, from" : "Free-flow soft drinks", dp * g, s(g, "guest") + " × " + money(dp) + ", " + dh + " hours");
+      }
+      if (f.slushy) add("Slushy cocktails", P.slushy, "5 litres");
+    }
+    var total = L.reduce(function (a, l) { return a + l[1]; }, 0);
+    return { lines: L, total: total, charter: charter, from: from, spare: r && q.type !== "camp" && q.type !== "overnight" ? Math.max(0, r.incl - g) : 0 };
+  }
+  window.WMPrice = { P: P, quote: quote, dayType: dayType, money: money };
+
+  /* Screen readers hear just the new total, once the visitor pauses */
+  function say(el, t) { clearTimeout(el._t); if (el._was === undefined) { el._was = t; return; } el._t = setTimeout(function () { if (t !== el._was) { el._was = t; el.textContent = t; } }, 700); }
+  function rows(q) { return q.lines.map(function (l) { return "<li><span>" + l[0] + (l[2] ? "<small>" + l[2] + "</small>" : "") + "</span><b>" + money(l[1]) + "</b></li>"; }).join(""); }
+  function niceDate(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); }
+  function chip(n, v, t, on, type) { return '<label class="pc-chip"><input type="' + (type || "radio") + '" name="' + n + '" value="' + v + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label>"; }
+
+  /* Redraw a block of choices only when they change, keeping the keyboard focus on the same choice */
+  function paint(el, h) {
+    if (el._h === h) return; el._h = h;
+    var a = document.activeElement, q = a && el.contains(a) ? (a.name ? '[name="' + a.name + '"][value="' + a.value + '"]' : a.hasAttribute("data-i") ? '[data-i="' + a.getAttribute("data-i") + '"]' : "") : "";
+    el.innerHTML = h;
+    if (q) { var b = el.querySelector(q); if (b) b.focus({ preventScroll: true }); }
+  }
+  function row(label, inner) { return '<div class="pc-sub" role="group" aria-label="' + label + '"><b>' + label + "</b>" + inner + "</div>"; }
+  /* Light scale under the guest slider: every number for small charters, else 1, 10, 20 and the maximum with plain ticks between */
+  function scale(max) {
+    var t = "", v;
+    for (v = 1; v <= max; v++) if (max < 11 || v === 1 || v === max || v % 5 === 0) t += '<i style="--v:' + (v - 1) / (max - 1) + '">' + (max < 11 || v === 1 || v === max || v % 10 === 0 ? v : "") + "</i>";
+    return '<span class="pc-scale" aria-hidden="true">' + t + "</span>";
+  }
+  /* p = field name prefix, b = { m, m2 }, fixed = menu already picked on the menu page. The size follows the group (Herriot: no "Buffet for" choice) */
+  function buffetRows(p, b, g, fixed) {
+    var n = suggest(g), m = fixed || b.m, z = sets(n), m2 = z.length > 1 && m && b.m2 && b.m2 !== m ? b.m2 : "", n1 = m2 ? z[0] : n;
+    return '<p class="pc-hint">' + (g <= 10 ? "Priced for 10 guests, our smallest buffet." : "Priced for " + n + " guests to suit your group. Want less? Just tell us when you enquire.") + "</p>" +
+      (fixed ? "" : '<div class="pc-menus" role="group" aria-label="Choose a menu"><p class="pc-mh"><b>' + (m2 ? "Menu for the first " + n1 : "Choose a menu") + '</b><a href="menu.html#buffet" target="_blank" rel="noopener">See every dish</a></p>' +
+        Object.keys(MENUS).map(function (x) {
+          return '<label class="pc-menu"><input type="radio" name="' + p + '-b" value="' + x + '"' + (x === m ? " checked" : "") + '><span class="pc-menu__in"><i>' + x + "</i><b>" + MENUS[x][0] + "</b><strong>" + money(P.buffet[x] * n1 / 10) + "</strong><small>" + MENUS[x][1] + "</small></span></label>";
+        }).join("") + "</div>") +
+      (z.length > 1 && m ? row("Mix in a second menu?", chip(p + "-b2", "", "No", !m2) + Object.keys(MENUS).filter(function (x) { return x !== m; }).map(function (x) { return chip(p + "-b2", x, x, x === m2); }).join("")) +
+        (m2 ? '<p class="pc-hint">Menu ' + m + " for " + z[0] + " guests and menu " + m2 + " for " + z[1] + ".</p>" : "") : "");
+  }
+  function infantRow(n) { return '<div class="pc-inf"><span>Aged 2 or under <small>free, but they count towards the 28</small></span><button type="button" data-i="-1" aria-label="One fewer aged 2 or under">−</button><output>' + n + '</output><button type="button" data-i="1"' + (n >= P.infants ? ' aria-disabled="true"' : "") + ' aria-label="One more aged 2 or under">+</button></div>'; }
+  function lateRow(p, v) { return row("Finish", [[0, "By 10 pm"], [23, "11 pm"], [24, "Midnight"]].map(function (x) { return chip(p + "-late", x[0], x[1], x[0] === v); }).join("")); }
+
+  /* One appetising line per option: a bubble on hover or keyboard focus, or a line under the pills where there is no hover */
+  function promo(v, night) {
+    return { bbq: ["Ribeye, baby back ribs and burgers from Huber's Butchery, grilled on deck. Guests talk about it all the way home.", money(P.bbq) + " per guest"],
+      buffet: ["Five halal-certified menus, from coffee chicken to seafood laksa goreng, served hot on board.", "From " + money(P.buffet.A) + " for 10 guests"],
+      drinks: night ? ["Prosecco, wine and beer, chilled and poured for four hours.", money(P.free) + " per guest"] : ["Prosecco, wine and beer, or just soft drinks, chilled and poured for your whole charter.", "From " + money(P.soft) + " per guest for 4 hours"],
+      slushy: ["Spritz, margarita, rum punch or Montegroni, frozen and straight from our slushy machine.", money(P.slushy) + " per 5 litres"],
+      grill: ["You bring it, we grill it! Our crew does the cooking while you enjoy your day at sea.", money(P.grill)] }[v];
+  }
+  function foodChip(v, t, night) {
+    var m = promo(v, night);
+    return '<span class="pc-fd">' + chip("pc-food", v, t, 0, "checkbox").replace("<input ", '<input aria-describedby="pc-say-' + v + '" ') + '<span class="pc-bub" role="tooltip" id="pc-say-' + v + '">' + m[0] + " <b>" + m[1] + "</b></span></span>";
+  }
+
+  /* ---------- Charter pages: <section class="pc" data-type data-guests data-charter> ---------- */
+  function mount(box) {
+    var type = box.getAttribute("data-type"), max = type === "overnight" ? 6 : 28, ch = box.getAttribute("data-charter"), hrs = type === "hours", date = "";
+    box.innerHTML =
+      '<h2 class="pc-h"><button type="button" class="pc-tog" aria-expanded="false" aria-controls="pc-body"><span class="pc-tog__t">Calculate <span class="turq">your price</span><small>Your group, your extras, your total</small></span><span class="pc-tog__b"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>' +
+      '<div class="pc__body" id="pc-body" hidden><div class="pc__in">' +
+      '<div class="pc-f pc-ch"><span>Your charter</span><b>' + ch.replace(/ \(.*/, "").replace("&", "&amp;") + "</b></div>" +
+      (type === "overnight" ? '<fieldset><legend>Which night?</legend><button type="button" class="pc-date pc-date--pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick your date</button></fieldset>' : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
+      '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><div class="pc-sl"><input id="pc-g" type="range" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '">' + scale(max) + "</div></div>" + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
+      (hrs ? '<fieldset><legend>How long?</legend><div class="pc-row">' + [4, 5, 6, 7, 8].map(function (h) { return chip("pc-h", h, h + (h === 4 ? " hours" : "&nbsp;h"), h === 4); }).join("") + "</div>" + (box.getAttribute("data-late") ? lateRow("pc", 0) : "") + "</fieldset>" : "") +
+      '<fieldset><legend>Food &amp; drinks <small>optional</small></legend><div class="pc-row">' +
+      [["bbq", "Signature BBQ"], ["buffet", "Buffet"], ["drinks", "Free-flow drinks"], ["slushy", "Slushy cocktails"], ["grill", "Grill service"]].filter(function (o) { return type !== "overnight" || (o[0] !== "bbq" && o[0] !== "grill"); }).map(function (o) { return foodChip(o[0], o[1], type === "overnight"); }).join("") + "</div>" +
+      '<p class="pc-say" hidden></p><div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + "</div></fieldset>" +
+      '</div><a class="pc__bar" href="#pc-out"><span>Your estimate</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
+    /* Closed until asked for: the bar itself, or any link to #price, opens it */
+    var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
+    function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : "Open"; }
+    function asked() { if (location.hash === "#price" || location.hash === "#pc-out") open(true); }
+    tog.addEventListener("click", function () { open(body.hidden); });
+    document.addEventListener("click", function (e) { if (e.target.closest('a[href="#price"]')) { open(true); setTimeout(function () { tog.focus({ preventScroll: true }); }, 0); } });
+    window.addEventListener("hashchange", asked); open(false); asked();
+    var out = box.querySelector(".pc__out"), rng = box.querySelector("#pc-g"), db = box.querySelector(".pc-date"), inf = 0, est, buf = { m: "A", m2: "" };
+    function val(n) { var e = box.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ""; }
+    function has(v) { var e = box.querySelector('[name="pc-food"][value="' + v + '"]'); return !!(e && e.checked); }
+    function draw() {
+      var g = +rng.value, day = date ? dayType(date) : val("pc-day") || "wd";
+      rng.style.setProperty("--p", (g - 1) / (max - 1) * 100 + "%");
+      box.querySelector("output").textContent = g;
+      inf = Math.min(inf, g - 1, P.infants); var pay = g - inf, ir = box.querySelector(".pc-infs"); if (ir) paint(ir, infantRow(inf));
+      paint(box.querySelector(".pc-buf"), has("buffet") ? buffetRows("pc", buf, pay) : "");
+      box.querySelector(".pc-dr").hidden = !has("drinks");
+      var st = { type: type, day: day, guests: g, infants: inf, hours: +val("pc-h") || 4, late: +val("pc-late") || 0, food: { bbq: has("bbq"), grill: has("grill"), slushy: has("slushy"), buffet: has("buffet") && buf, drinks: has("drinks") && (type === "overnight" ? "free" : val("pc-drinks")) } };
+      var q = quote(st), pr = { charter: ch, pg: g, ph: st.hours }; if (date) pr.pd = date;
+      var fd = Object.keys(st.food).filter(function (k) { return st.food[k]; }).map(function (k) { return st.food[k] === true ? k : k + "-" + (k === "buffet" ? buf.m + (buf.m2 || "") : st.food[k]); }); if (fd.length) pr.pf = fd.join(",");
+      if (st.late) pr.pl = st.late; if (inf) pr.pi = inf;
+      var btn = '<a class="btn btn--pink btn--dates" href="index.html?' + new URLSearchParams(pr) + '#enquire">' + (date ? "Enquire with this price" : '<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Check dates and enquire') + "</a>";
+      box.querySelector(".pc__bar b").textContent = q.quote ? "On request" : money(q.total);
+      say(box.querySelector(".pc-live"), q.quote ? "Price on request" : "Estimate " + money(q.total));
+      if (q.quote) { out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t pc-t--w">On request</p><p class="pc-n">New Year\'s Eve and National Day are priced individually. Send us your plans and Captain Martijn will come back with a quote.</p>' + btn; return; }
+      var bn = suggest(pay), fs = []; /* for the PDF (price-pdf.js) */
+      if (st.food.bbq) fs.push("Signature BBQ"); if (st.food.buffet) fs.push("Buffet menu " + buf.m + (bn > 15 && buf.m2 && buf.m2 !== buf.m ? " and " + buf.m2 : "") + " for " + bn + " guests"); if (st.food.drinks) fs.push(st.food.drinks === "free" ? "Free flow: prosecco, wine & beer" : "Free flow: soft drinks"); if (st.food.slushy) fs.push("Slushy cocktails"); if (st.food.grill) fs.push("Grill service");
+      est = { charter: ch, date: date, day: date ? niceDate(date) + " " + date.slice(0, 4) : type === "overnight" ? "Date to be confirmed" : day === "we" ? "Weekend or public holiday" : "Monday to Friday", guests: g, infants: inf, food: fs.join(", "),
+        length: type === "overnight" ? "Overnight" : type === "full" ? "8 hours" : st.hours + " hours" + (st.late ? ", until " + (st.late === 24 ? "midnight" : "11 pm") : ""), lines: q.lines, total: q.total, each: pay > 1 ? Math.round(q.total / pay) : 0, url: "index.html?" + new URLSearchParams(pr) + "#enquire" };
+      var other = type !== "overnight" && day === "we" ? q.total - quote(Object.assign({}, st, { day: "wd" })).total : 0;
+      out.innerHTML = '<p class="pc-k">Your estimate</p><p class="pc-t">' + money(q.total) + '</p><ul class="pc-l">' + rows(q) + "</ul>" +
+        (q.spare ? '<p class="pc-tip">You can bring ' + s(q.spare, "more guest") + " at no extra charter cost.</p>" : other > 0 ? '<p class="pc-tip">Go Monday to Friday and save ' + money(other) + ".</p>" : g === max && type !== "overnight" ? '<p class="pc-tip">More than 28? <a href="larger-groups-charters.html">We can sail with two or more yachts</a>.</p>' : "") +
+        (pay > 1 ? '<p class="pc-pp">' + money(Math.round(q.total / pay)) + " per guest" + (inf ? "<small>not counting little ones</small>" : "") + "</p>" : "") +
+        btn + '<button type="button" class="pc-pdf"><img class="pdfi" src="assets/img/pdf-icon.png?v=2" alt="" width="26" height="26">Save as PDF</button><p class="pc-n">Nett, with no GST or service charge.<br>The Captain will confirm the final price with you directly.</p>';
+    }
+    box.addEventListener("input", function (e) { if (e.target.name === "pc-day") { date = ""; db.textContent = "or pick your date"; db.classList.remove("on"); }
+      var n = e.target.name, v = e.target.value; if (n === "pc-food") { var sy = box.querySelector(".pc-say"); sy.hidden = !e.target.checked; sy.innerHTML = e.target.checked ? box.querySelector("#pc-say-" + v).innerHTML : ""; } if (n === "pc-b") buf.m = v; if (n === "pc-b2") buf.m2 = v; draw(); });
+    /* Keep an open bubble inside the white panel; Escape hides it until the pointer or focus moves on */
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.classList.add("pc-hush"); });
+    ["pointerover", "focusin"].forEach(function (t) { box.addEventListener(t, function (e) {
+      var f = e.target.closest(".pc-fd"), bub = f && f.querySelector(".pc-bub"); if (!f) return;
+      box.classList.remove("pc-hush");
+      f.style.setProperty("--dx", Math.min(0, box.querySelector(".pc__in").getBoundingClientRect().right - 16 - f.getBoundingClientRect().left - bub.offsetWidth) + "px");
+    }); });
+    box.addEventListener("click", function (e) { if (e.target.closest(".pc-pdf") && window.WMPricePdf) WMPricePdf.open(est); var b = e.target.closest("[data-s]"); if (b) { rng.value = +rng.value + +b.getAttribute("data-s"); draw(); }
+      b = e.target.closest("[data-i]"); if (b) { inf = Math.max(0, inf + +b.getAttribute("data-i")); draw(); } });
+    function setDate(d) { date = d; var t = dayType(d); db.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" && type !== "overnight" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
+    if (db) db.addEventListener("click", function () { if (window.WMCal) WMCal.open(db, { value: date, plan: WMCal.planFor(type, +val("pc-h") || 4, +val("pc-late") || 0), onPick: setDate }); });
+    draw();
+  }
+  document.querySelectorAll("[data-price-calc]").forEach(mount);
+
+  /* ---------- Enquiry form: an estimate box that reads the form's own fields ----------
+     Hidden fields carry the result to site.js, which adds them to the message: length, estimate, bufmenu, freeflow, infants. */
+  var form = document.getElementById("enquiry-form");
+  if (!form) return;
+  var F = function (q) { return form.querySelector(q); };
+  var est = document.createElement("div"); est.className = "pe full";
+  est.innerHTML = '<div class="pe__opts"></div><div class="pe__out"></div><p class="pc-live" role="status"></p>';
+  F(".form__actions").insertAdjacentElement("beforebegin", est);
+  ["length", "estimate", "bufmenu", "freeflow", "infants", "quotation"].forEach(function (n) { var h = document.createElement("input"); h.type = "hidden"; h.name = n; form.appendChild(h); });
+  var st, opts = est.querySelector(".pe__opts"), eo = est.querySelector(".pe__out");
+  function fresh() { st = { hours: 4, buf: { m: "", m2: "" }, drinks: "", late: 0, inf: 0 }; }
+  function typeOf(v) { return /full/i.test(v) ? "full" : /overnight/i.test(v) ? "overnight" : /camp/i.test(v) ? "camp" : /larger/i.test(v) ? "groups" : "hours"; }
+  function type() { return typeOf(F("#f-charter").value); }
+  /* Dishes picked on the menu page (site.js .fbuf box) already say which menu */
+  function picked() { var b = F(".fbuf:not([hidden]) .fbuf__head b"), m = b && /Menu ([A-E])/.exec(b.textContent); return m ? m[1] : ""; }
+  /* Charter length for the calendar check in site.js and date-picker.js */
+  function half() { return /half/i.test(F("#f-charter").value); }
+  window.WMPrice.hours = function () { return type() === "hours" ? st.hours : 4; };
+  window.WMPrice.finish = function () { return type() === "hours" && !half() ? st.late : 0; };
+  function upd() {
+    var t = type(), g = +F("#f-guests").value || 0, day = dayType(F("#f-date").value), food = t !== "camp" && t !== "groups";
+    var start = F('[name="start"]:checked'), bf = F("#fd-halal").checked && food, dr = F("#fd-drinks").checked && food, menu = picked();
+    var late = t !== "hours" ? 0 : start ? (/to 11 pm$/.test(start.value) ? 23 : 0) : window.WMPrice.finish(), babies = food && t !== "overnight";
+    st.inf = Math.max(0, Math.min(st.inf, g - 1, P.infants)); var inf = babies ? st.inf : 0;
+    paint(opts, (t === "hours" ? row("How long?", [4, 5, 6, 7, 8].map(function (h) { return chip("pe-h", h, h + (h === 4 ? " hours" : " h"), h === st.hours); }).join("")) : "") +
+      (t === "hours" && !half() ? lateRow("pe", st.late) : "") +
+      (babies && g > 1 ? infantRow(inf) : "") +
+      (bf ? buffetRows("pe", st.buf, Math.max(1, g - inf), menu) : "") +
+      (dr && t !== "overnight" ? row("Which free flow?", chip("pe-d", "soft", "Soft drinks", st.drinks === "soft") + chip("pe-d", "free", "Prosecco, wine and beer", st.drinks === "free")) : ""));
+    var bu = { m: menu || st.buf.m, m2: st.buf.m2 }, drink = t === "overnight" ? "free" : st.drinks;
+    var q = { type: t, guests: g, infants: inf, hours: st.hours, late: late, food: { bbq: F("#fd-bbq").checked, grill: F("#fd-grill").checked, slushy: F("#fd-slushy").checked, buffet: bf && bu, drinks: dr && (drink || true) } };
+    function at(d) { q.day = d; return quote(q); }
+    function amt(z) { return (z.from ? "from " : "") + money(z.total); }
+    var h, txt = "", top = function (v) { return '<div class="pe__top"><span>Your estimate</span>' + (v ? "<strong>" + v + "</strong>" : "") + "</div>"; };
+    if (t === "groups" || (day === "quote" && t !== "camp")) {
+      txt = "On request";
+      h = top(txt) + "<p>" + (t === "groups" ? "Every multi-yacht charter is quoted for your group." : "New Year's Eve and National Day are priced individually.") + "</p>";
+    } else if (!g) h = top() + "<p>" + (t === "camp" ? "Add the number of children" : t === "overnight" ? "Add your guests" : "Add your guests and date") + " to see your price.</p>";
+    else if (!day && t !== "overnight" && t !== "camp") {
+      var a = at("wd"), b = at("we"); txt = amt(a) + " Mon to Fri or " + amt(b) + " weekend/public holiday";
+      h = top() + '<div class="pe__two"><p>Mon to Fri<strong>' + amt(a) + "</strong></p><p>Weekend or public holiday<strong>" + amt(b) + "</strong></p></div><p>Pick a date to see the full breakdown.</p>";
+    } else {
+      var z = at(day || "wd"); txt = amt(z);
+      h = top((z.from ? "<small>from</small> " : "") + money(z.total)) + '<ul class="pc-l">' + rows(z) + "</ul><p>Nett, with no GST or service charge.<br>The Captain will confirm the final price with you directly.</p>";
+    }
+    eo.innerHTML = h;
+    say(est.querySelector(".pc-live"), txt ? "Estimate " + txt : "");
+    F('[name="estimate"]').value = txt;
+    F('[name="length"]').value = t === "hours" ? st.hours + " hours" + (late ? ", finishing at " + (late === 24 ? "midnight" : "11 pm") : "") : "";
+    var z2 = sets(suggest(Math.max(1, g - inf))), mm = bu.m2 || bu.m;
+    F('[name="bufmenu"]').value = !bf || !g ? "" : z2.length === 1 || !bu.m || mm === bu.m ? (bu.m ? "menu " + bu.m + " " : "") + "for " + (z2[0] + (z2[1] || 0)) + " guests" : "menu " + bu.m + " for " + z2[0] + " + menu " + mm + " for " + z2[1] + " guests";
+    F('[name="infants"]').value = inf || "";
+    F('[name="freeflow"]').value = dr ? drink : "";
+  }
+  form.addEventListener("input", function (e) {
+    var n = e.target.name, v = e.target.value;
+    if (n === "pe-h") st.hours = +v; else if (n === "pe-b") st.buf.m = v; else if (n === "pe-b2") st.buf.m2 = v; else if (n === "pe-d") st.drinks = v; else if (n === "pe-late") st.late = +v;
+    upd();
+    if ((n === "pe-h" || n === "pe-late") && F("#f-date").value) F("#f-date").dispatchEvent(new Event("change", { bubbles: true })); // the calendar check follows the length
+  });
+  form.addEventListener("change", upd);
+  form.addEventListener("click", function (e) { if (e.target.closest(".fbuf button")) setTimeout(upd, 0); var b = e.target.closest("[data-i]"); if (b) { st.inf = Math.max(0, st.inf + +b.getAttribute("data-i")); upd(); } });
+  form.addEventListener("reset", function () { setTimeout(function () { fresh(); upd(); }, 0); });
+  fresh();
+
+  /* Choices made in a charter page's calculator (site.js has already picked the charter) */
+  var u = new URLSearchParams(location.search), pq = u.get("pq") || ""; if (/^\d{11}$/.test(pq)) F('[name="quotation"]').value = pq; /* from a saved estimate PDF */
+  var g0 = parseInt(u.get("pg"), 10);
+  if (g0 > 0) {
+    F("#f-guests").value = Math.min(g0, type() === "overnight" ? P.maxOvernight : P.max);
+    st.hours = Math.min(8, Math.max(4, parseInt(u.get("ph"), 10) || 4)); st.late = { 23: 23, 24: 24 }[u.get("pl")] || 0; st.inf = Math.max(0, parseInt(u.get("pi"), 10) || 0);
+    var ids = { bbq: "#fd-bbq", grill: "#fd-grill", slushy: "#fd-slushy", buffet: "#fd-halal", drinks: "#fd-drinks" };
+    (u.get("pf") || "").split(",").forEach(function (x) {
+      var k = x.split("-"); if (!ids.hasOwnProperty(k[0])) return;
+      var c = F(ids[k[0]]); if (!c.checked) { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); }
+      var bm = k[0] === "buffet" && /^([A-E])([A-E]?)(10|15|20|25|30)?$/.exec(k[1] || ""); if (bm) st.buf = { m: bm[1], m2: bm[2] }; /* older links also carry a size */
+      if (k[0] === "drinks" && /^(soft|free)$/.test(k[1])) st.drinks = k[1];
+    });
+    if (/^\d{4}-\d{2}-\d{2}$/.test(u.get("pd") || "")) { F("#f-date").value = u.get("pd"); F("#f-date").dispatchEvent(new Event("change", { bubbles: true })); }
+  }
+  upd();
+})();
