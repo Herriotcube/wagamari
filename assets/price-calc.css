@@ -53,6 +53,9 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-l small { display: block; font-size: 13.5px; opacity: .78; } .pc-l b { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pc-tip { margin: 0 0 18px; font-weight: 600; font-size: 15.5px; color: var(--pink); }
 .pc__out .btn { align-self: stretch; justify-content: center; margin-top: auto; } .pc__out .pc-pp + .btn { margin-top: 0; }
+.pc-when { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 12px; margin: 8px 0 0; font-size: 15px; color: var(--white); }
+.pc-when .pc-cal { min-height: 44px; padding: 0 4px; border: 0; background: none; font: 700 15px/1 var(--body); color: var(--aqua); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .pc-when .pc-cal:hover { color: var(--cta); }
+.pc-when + .pc-pdf { margin-top: 0; }
 .pc-n { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--aqua); } .pc-t--w + .pc-n { margin: 0 0 22px; }
 /* In the enquiry form: questions on the form's own white, only the estimate itself is navy (Herriot: match the calculator) */
 .pe { position: relative; } .pe__opts { color: var(--navy); margin-bottom: 18px; }
