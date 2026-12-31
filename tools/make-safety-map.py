@@ -166,7 +166,7 @@ def wide():
         + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
         + crew(636, 286, -97, True)  # stays with the children on the mat
         + swimmer(131, 143, 4, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(131, 199, -4, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180, arms=SIDES)  # front deck
-        + mv([(0, 800, 296, -8), (8, 808, 292, -5), (17, 800, 297, -9), (26, 793, 294, -6)], paddler(0, 0))
+        + mv([(0, 882, 298, -8), (8, 888, 295, -5), (17, 882, 299, -9), (26, 876, 296, -6)], paddler(0, 0))
         + '<g class="swim">'
         + kid((574, 68), (-4, -22), (1050, 124), 190, top="#e4572e") + kid((638, 148), (0, 22), (1048, 180), 156, hair="#7a4a28", top="#2fa38f")
         + kid((652, 82), (48, -22), (1086, 128), 210, hair="#c79a55", top="#8b5fbf") + kid((712, 126), (52, 22), (1086, 182), 240, top="#3b82c4")
@@ -175,7 +175,7 @@ def wide():
         + mv([(0, 776, 230, 0), (GO, 776, 230, 0), (SHORE, 908, 232, 0), (LAND + 1, 910, 232, 0), (LEAVE, 910, 232, 180), (BACK, 908, 232, 180), (NEAR, 776, 230, 180), (LOOP - .5, 776, 230, 360)], TEAM_BOAT)
         + mv([(0, 846, 230, 0), (GO, 846, 230, 0), (SHORE, 976, 232, 0), (BACK, 976, 232, 0), (NEAR, 846, 230, 0)], num(2, 0, 0), spin=False)
         + mv([(0, 613, 44, 0), (GATHER, 613, 44, 0), (GO, 672, 46, 0), (SHORE, 924, 48, 0), (BACK, 924, 48, 0), (NEAR, 672, 46, 0), (LOOP - .8, 613, 44, 0)], num(3, 0, 0), spin=False)
-        + num(1, 38, 112) + num(2, 356, 170) + num(4, 734, 298) + num(5, 976, 52) + num(6, 444, 234))
+        + num(1, 38, 112) + num(2, 356, 170) + num(4, 812, 302) + num(5, 976, 52) + num(6, 444, 234))
     save("camps-safety-map", 1120, 340, body, mv)
 
 def tall():  # phone: turned upright, whole boat so the anchor shows
