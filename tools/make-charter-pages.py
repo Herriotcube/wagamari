@@ -19,6 +19,7 @@ SITE = "https://wagamari.com"
 
 INCLUDED = [
     "Captain and crew, fuel and the whole boat to yourselves",
+    "Life jackets for guests of all ages and sizes",
     "Two stand-up paddleboards, one kayak and a giant floating mat",
     "Fishing rods (bait on request)",
     "10 or 18 kg of ice, bottled water, cups, glasses and plates",
