@@ -628,7 +628,7 @@ def page(pkg, head, foot, waves):
     if pkg.get("papers"):  # short version of the homepage trust section; sits well below the swim-safety block
         rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in pkg["papers"])
         papers = f"""<div class="wrap pkg__sec"><div class="papers">
-    <div><h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp. See <a href="index.html#trust">why people trust us</a>.</p></div>
+    <div><h2>Licensed and <span class="turq">insured</span></h2><p>The paperwork behind every camp.</p></div>
     <dl>{rows}</dl>
     <div class="papers__captain"><h3>The Captain's qualifications</h3>{CERTS}</div>
   </div></div>"""
