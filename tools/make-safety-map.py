@@ -1,7 +1,7 @@
 """Draws the two "Safety first" swim maps for teens-camps.html:
 assets/img/camps-safety-map.svg (wide) and camps-safety-map-phone.svg (tall), plus a -still.svg of each.
 The swimmers play behind the boat, swim to the beach together with a team member and the tender, and swim back.
-The still pictures (reduced motion, or the pause button) show the group on its way to the beach."""
+The still pictures (reduced motion) show the group on its way to the beach."""
 import base64, io, math
 from pathlib import Path
 from PIL import Image
@@ -81,7 +81,7 @@ class Moves:
         def tf(t, unit):
             x, y, a = pose(track, t)
             px, deg = ("px", "deg") if unit else ("", "")
-            return f"translate({x:.1f}{px},{y:.1f}{px})" + (f" rotate({a + turn:.0f}{deg})" if spin else "")
+            return f"translate({x:.1f}{px},{y:.1f}{px})" + (f" rotate({round(a + turn, 1):g}{deg})" if spin else "")
         frames = "".join(f"{100 * k * STEP / LOOP:.2f}%{{transform:{tf(k * STEP, True)}}}" for k in range(int(LOOP / STEP) + 1))
         self.css.append(f"@keyframes m{self.n}{{{frames}}}.m{self.n}{{animation:m{self.n} {LOOP}s linear infinite}}")
         return f'<g class="m{self.n}" transform="{tf(STILL_AT, False)}">{body}</g>'
@@ -98,6 +98,15 @@ class Moves:
                 + ".kick{animation:kick .7s ease-in-out infinite alternate}.arms{animation:arms 1.1s ease-in-out infinite alternate}"
                 + ".stroke{animation:stroke 1.2s ease-in-out infinite alternate}@keyframes stroke{from{transform:translate(5px,0) rotate(7deg)}to{transform:translate(-5px,0) rotate(-9deg)}}"
                 + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>")
+
+def sway(x, y, low, high, rounds, shift=0):  # swing gently around x, y: from low to high degrees and back
+    return [(t, x, y, (low + high) / 2 - (high - low) / 2 * math.cos(2 * math.pi * (rounds * t / LOOP + shift))) for t in range(LOOP)]
+
+def afloat(mv, boat_end, knot, swing, turn, line, mat):
+    """The mat drifts on its line: line and mat swing around the back of the boat, and the mat turns a little around its knot."""
+    def around(x, y, body):
+        return f'<g transform="translate({-x} {-y})">{body}</g>'
+    return mv(sway(*boat_end, *swing), around(*boat_end, mv(sway(*knot, *turn), around(*knot, mat)) + line))
 
 GATHER, GO, SHORE, LAND, LEAVE, BACK, NEAR = 8, 11, 17.5, 19, 23.5, 25.5, 31  # seconds
 
@@ -156,6 +165,8 @@ def wide():
     # two rounds near the boat; on the other side whenever the tender turns
     PADDLE = [(0, 904, 298, 0), (2, 930, 298, 0), (4, 930, 297, -180), (8.5, 784, 300, -180), (10.5, 784, 298, -360), (15, 928, 299, -360), (17, 926, 299, -540),
               (20.5, 790, 300, -540), (23, 788, 298, -720), (29, 890, 299, -720)]
+    BESIDE = [(t + n * 17, x, y, a) for n in (0, 1) for t, x, y, a in  # up and down beside the mat, facing it at each end
+              [(0, 660, 280, -97), (2, 660, 281, -97), (3.2, 652, 286, -187), (6.8, 594, 292, -187), (8, 588, 288, -97), (10.5, 588, 287, -97), (11.7, 596, 292, -7), (15.3, 652, 285, -7)]]
     def kid(home, row, sand, h0, **look):
         x, y = row
         return mv(trip(home, (650 + x, 112 + y), (945 + x, 118 + y), sand, h0, 360, 180), swimmer(0, 0, 0, **look), 180)
@@ -166,10 +177,10 @@ def wide():
         + view("M389 170L780 -146H880V486H780Z", "url(#v)")
         + anchor("M108 170C84 170 66 144 48 146", 38, 146)
         + boat(420, 170) + lookout(386, 170)
-        + f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
-        + towline("M393 198C440 200 505 232 567 228", 567, 228)
-        + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
-        + crew(636, 286, -97, True)  # stays with the children on the mat
+        + afloat(mv, (393, 198), (567, 228), (0, 4, 3), (-2, 4, 4, .3), towline("M393 198C440 200 505 232 567 228", 567, 228),
+            f'<rect x="560" y="196" width="130" height="50" rx="12" fill="{MAT}" transform="rotate(-7 625 221)"/>'
+            + swimmer(601, 220, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(655, 213, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
+            + mv(BESIDE, crew(0, 0, 0, True)))  # swims along with the children on the mat
         + swimmer(131, 143, 4, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(131, 199, -4, "#c79a55", True, "#e4572e", "#2fa38f") + crew(181, 171, 180, arms=SIDES)  # front deck
         + mv(PADDLE, paddler(0, 0)) + mv([(t, x - 66, min(y + 8, 316), 0) for t, x, y, _ in PADDLE], num(4, 0, 0), spin=False)
         + '<g class="swim">'
@@ -191,6 +202,8 @@ def tall():  # phone: turned upright, whole boat so the anchor shows
               [(0, 316, 368, -90), (5, 321, 244, -90), (6, 315, 232, -180), (7, 319, 242, -270), (12, 318, 362, -270), (13, 310, 372, -360)]]
     FOUR = [((t + n * 14) * LAP, x, y, 0) for n in (0, 1) for t, x, y in
             [(0, 246, 376), (1.5, 288, 388), (3, 319, 366), (5, 319, 304), (5.7, 288, 256), (6.6, 250, 230), (8.3, 296, 200), (10, 321, 238), (11.5, 320, 282), (12.5, 280, 338), (13.3, 246, 372)]]
+    BESIDE = [(t + n * 17, x, y, a) for n in (0, 1) for t, x, y, a in  # to the right only while the paddler is up beside the mat
+              [(0, 178, 366, -75), (3, 178, 366, -75), (4, 184, 368, -5), (6.8, 236, 363, -5), (7.8, 240, 361, -92), (9.5, 240, 361, -92), (10.5, 234, 363, -182), (13.3, 186, 368, -182), (14.3, 178, 366, -75)]]
     def kid(home, row, sand, h0, **look):
         x, y = row
         return mv(trip(home, (84 + x, 318 + y), (84 + x, 452 + y), sand, h0, 90, 270), swimmer(0, 0, 0, **look), 180)
@@ -202,10 +215,10 @@ def tall():  # phone: turned upright, whole boat so the anchor shows
         + view("M180 156L-150 330V420H510V330Z", "url(#vd)")
         + anchor("M180 -50C180 -92 152 -118 114 -109", 104, -108)
         + boat(180, 178, 90, .3) + lookout(180, 153, 90)
-        + f'<rect x="170" y="288" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 228 312)"/>'
-        + towline("M203 158C196 190 206 250 224 294", 224, 294)
-        + swimmer(205, 314, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(255, 307, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
-        + crew(170, 366, -55, True)
+        + afloat(mv, (203, 158), (224, 294), (0, 4, 3), (-4, 4, 4, .3), towline("M203 158C196 190 206 250 224 294", 224, 294),
+            f'<rect x="170" y="288" width="116" height="48" rx="12" fill="{MAT}" transform="rotate(-6 228 312)"/>'
+            + swimmer(205, 314, 170, mat=True, top="#3b82c4", shorts="#1c3b6b") + swimmer(255, 307, 14, "#c79a55", True, "#1f8a7a", "#e4572e")
+            + mv(BESIDE, crew(0, 0, 0, True)))
         + swimmer(159, -27, 92, mat=True, top="#8b5fbf", shorts="#1c3b6b") + swimmer(201, -27, 88, "#c79a55", True, "#e4572e", "#2fa38f") + crew(180, 15, -90, arms=SIDES)
         + mv(PADDLE, paddler(0, 0)) + mv(FOUR, num(4, 0, 0), spin=False)
         + '<g class="swim">'
