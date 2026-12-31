@@ -1,8 +1,17 @@
 /* Price calculator on the charter pages (.pc) and the estimate in the enquiry form (.pe). See price-calc.js */
-.pc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); background: var(--white); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; scroll-margin-top: 96px; }
+.pc { background: var(--white); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; scroll-margin-top: 96px; }
 .pc fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .pc__in { padding: clamp(22px, 3.4vw, 42px); display: grid; gap: 26px; align-content: start; }
-.pkg .pc h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); font-weight: 900; text-transform: uppercase; }
+.pc__body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); border-top: 1px solid var(--line); animation: pc-in .3s ease; } .pc__body[hidden] { display: none; }
+@keyframes pc-in { from { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .pc__body { animation: none; } }
+.pkg .pc .pc-h { margin: 0; font-size: clamp(20px, 2.5vw, 30px); line-height: 1.1; font-weight: 900; text-transform: uppercase; }
+.pc-tog { display: flex; justify-content: space-between; align-items: center; gap: 14px 20px; width: 100%; padding: clamp(18px, 2.2vw, 26px) clamp(22px, 3.4vw, 42px); border: 0; border-radius: 23px; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; color: var(--navy); cursor: pointer; }
+.pc-tog:focus-visible { outline: 3px solid var(--pink); outline-offset: -4px; }
+.pc-tog small { display: block; margin-top: 7px; font: 500 15px/1.4 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.pc-tog__b { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border-radius: 999px; border: 2px solid var(--navy); font: 700 15px/1 var(--body); letter-spacing: 0; text-transform: none; } .pc-tog__b i { font-style: normal; }
+.pc-tog__b svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; } .pc-tog[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (hover: hover) { .pc-tog:hover .pc-tog__b { background: var(--navy); color: var(--white); } }
+@media (max-width: 480px) { .pc-tog__b { width: 44px; padding: 0; justify-content: center; } .pc-tog__b i { position: absolute; clip-path: inset(50%); } }
 .pc legend, .pc-f > label { display: block; padding: 0; margin-bottom: 10px; font-weight: 800; font-size: 17px; color: var(--navy); }
 .pc legend small { font-weight: 500; font-size: 14px; color: var(--muted); margin-left: 4px; }
 .pc-row, .pc-sub { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -45,7 +54,7 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pe__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; } .pe__top span { font-weight: 700; } .pe__top strong { font: 900 clamp(24px, 2.6vw, 30px)/1.1 var(--display); } .pe__top small { font: 600 15px var(--body); }
 .pe .pc-l { margin: 12px 0; } .pe p { font-size: 14px; line-height: 1.45; color: var(--aqua); }
 .pe__two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; align-items: end; } .pe__two strong { display: block; color: var(--white); font: 900 clamp(17px, 2vw, 22px)/1.3 var(--display); }
-@media (max-width: 860px) { .pc { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .pc__body { grid-template-columns: minmax(0, 1fr); } }
 .pc { overflow: clip; } .pc__out { scroll-margin-top: 90px; } .pc__out .btn { text-align: center; }
 .pc__bar { display: none; }
 /* phones: the running total stays at the bottom of the screen while you choose */
@@ -61,3 +70,4 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
 @media (max-width: 600px) { .pc-sub b { width: 100%; margin: 0; } }
 @media (max-width: 360px) { .pc-inf { grid-template-columns: 44px 30px 44px; } .pc-inf span { grid-column: 1 / -1; } }
 @media (max-width: 390px) { .pc-t { font-size: 8.4vw; } }
+@media (max-width: 340px) { .pc-g input { display: none; } }
