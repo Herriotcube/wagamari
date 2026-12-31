@@ -246,6 +246,20 @@
 .pkg__occ .pkg__tile p + p { margin-top: 12px; }
 .pkg__occ a { color: var(--ocean); font-weight: 700; }
 @media (max-width: 860px) { .pkg__occ { grid-template-columns: 1fr; } }
+/* Licensed and insured (teens camps): short version of the homepage trust section */
+.papers { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+.papers h2 { margin-bottom: 14px; }
+.papers p { color: var(--muted); }
+.papers a { color: var(--ocean); font-weight: 700; }
+.papers dl { margin: 0; }
+.papers dl > div { padding: 15px 0; border-top: 1px solid var(--line); }
+.papers dl > div:first-child { padding-top: 0; border-top: 0; }
+.papers dl > div:last-child { padding-bottom: 0; }
+.papers dt { font-weight: 800; }
+.papers dd { margin: 3px 0 0; color: var(--muted); }
+.papers__captain { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid var(--line); }
+.papers__captain h3 { font-size: 20px; }
+@media (max-width: 760px) { .papers { grid-template-columns: minmax(0, 1fr); } .papers dl > div:first-child { padding-top: 15px; border-top: 1px solid var(--line); } }
 
 /* Corporate charters band (celebrations page): what companies book, then the customer names */
 .corp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 48px) clamp(28px, 5vw, 72px); padding: clamp(26px, 4.5vw, 60px) clamp(26px, 4.5vw, 60px) 0; border-radius: 26px; overflow: hidden; background: var(--navy); color: var(--white); scroll-margin-top: 96px; }
