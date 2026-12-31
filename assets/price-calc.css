@@ -39,8 +39,9 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-k { font-weight: 700; font-size: 16px; color: var(--aqua); }
 .pc-t { font: 900 clamp(38px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.02em; margin-top: 6px; } .pc-t--w { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 14px; }
 .pc-t + .pc-l { margin-top: 18px; }
-.pc-pp { margin: auto 0 16px; font-weight: 800; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.25; color: var(--white); text-align: center; }
-.pc-pp b { font: 900 clamp(26px, 2.6vw, 32px)/1.1 var(--display); white-space: nowrap; } .pc-pp small { display: block; margin-top: 4px; font-weight: 500; font-size: 14px; color: var(--aqua); }
+.pc-pp { margin: auto 0 14px; padding: 15px 12px 14px; border-radius: 16px; background: var(--cta); color: var(--navy); font: 900 clamp(23px, 2.15vw, 29px)/1.1 var(--display); letter-spacing: -.02em; text-transform: uppercase; text-align: center; }
+.pc-pp small { display: block; margin-top: 6px; font: 600 14px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
+@media (max-width: 340px) { .pc-pp { font-size: 19px; } }
 .pc-l { list-style: none; margin: 0 0 18px; padding: 0; }
 .pc-l li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.18); font-size: 15.5px; line-height: 1.35; }
 .pc-l li:last-child { border-bottom: 1px solid rgba(255,255,255,.18); }
@@ -85,3 +86,17 @@ html .pe .pe { position: relative; } .pe__opts:empty { display: none; }
   .pc__in > fieldset > legend small { margin: 0; }
   .pc-date { justify-self: start; margin-top: 4px; }
 }
+/* what each food and drinks option is: a bubble on hover, a line under the pills on touch screens and narrow panels */
+.pc-fd { position: relative; display: inline-flex; } .pc-bub { display: none; }
+.pc-say { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--foam); font-size: 14.5px; line-height: 1.45; color: var(--navy); } .pc-say[hidden] { display: none; }
+@media (hover: hover) { @container (min-width: 400px) {
+  .pc-say { display: none; }
+  .pc-bub { display: block; visibility: hidden; opacity: 0; position: absolute; z-index: 5; left: var(--dx, 0px); bottom: calc(100% + 10px); width: 280px; padding: 13px 16px; border-radius: 14px; background: var(--navy); color: var(--white); font: 500 14.5px/1.45 var(--body); box-shadow: 0 10px 30px rgba(11,22,38,.28); transform: translateY(4px); transition: opacity .15s, transform .15s, visibility .15s; pointer-events: none; }
+  .pc-bub b { display: block; margin-top: 5px; color: var(--cta); } .pc-bub::after { content: ""; position: absolute; left: calc(34px - var(--dx, 0px)); top: 100%; border: 8px solid transparent; border-top-color: var(--navy); border-bottom: 0; }
+  .pc-fd:hover .pc-bub, .pc-fd:has(:focus-visible) .pc-bub { visibility: visible; opacity: 1; transform: none; transition-delay: .12s; }
+  .pc-hush .pc-fd .pc-bub { visibility: hidden; opacity: 0; }
+} }
+.pc-inf button[aria-disabled="true"] { opacity: .35; cursor: default; }
+/* save the estimate as a PDF (price-pdf.js): quieter than the gold button */
+.pc-pdf { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 -8px; padding: 0 12px; border: 0; background: none; font: 700 15px/1 var(--body); color: var(--white); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pc-pdf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .pc-pdf:hover { color: var(--cta); }
