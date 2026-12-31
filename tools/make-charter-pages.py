@@ -194,34 +194,33 @@ PACKAGES = [
         },
     },
     {
-        "id": "WM-CELEBRATIONS",
-        "slug": "celebrations-charters",
-        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
-        "seo_title": "Birthday & Corporate Yacht Party Singapore · Waga Mari",
-        "seo_desc": "Plan a yacht party in Singapore on a private catamaran: birthdays, team days and family reunions. Up to 28 guests, from S$1,059, with BBQ or buffet.",
-        "card": ("Celebrations & corporate", "Up to 28 guests"),
-        "related": ["larger-groups-charters", "charter-sunset", "charter-full-day", "charter-half-day"],
-        "og": "assets/img/og-celebrations.jpg?v=1",
-        "enquiry": "Celebration or corporate",
-        "name": "Celebrations & Corporate Private Yacht Charters, Singapore",
-        "h1": 'Yacht parties &amp; <span class="turq">corporate charters</span>',
-        "long_title": "two",  # half-size, so two lines match the other banners,
-        "lead": "Host your yacht party in Singapore: birthdays, team days, client hosting and reunions. Room for 28 on deck and catering sized to your crowd.",
-        "desc": "Private catamaran charter on Waga Mari for birthdays, team days, client hosting and family reunions, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
-        "image": "assets/img/celebrations-hawaiian.jpg",  # page only (Herriot 2026-12-15, was bow-party); homepage card keeps celebrations-night.jpg
-        "feed_image": "assets/img/celebrations-night.jpg",
-        "alt": "A Hawaiian-themed party on the bow with leis, bunting and a pink flamingo float",
-        "pos": "46% 50%",
+        "id": "WM-CORPORATE",
+        "slug": "corporate-charters",  # own page since 2026-12-31 (Herriot), was a band on the celebrations page
+        "calc": ("hours", 5, True),
+        "seo_title": "Corporate Yacht Charter Singapore · Waga Mari",
+        "seo_desc": "Corporate yacht charter in Singapore for team building, client entertainment and company parties. Up to 28 guests on a private catamaran, from S$1,059.",
+        "card": ("Corporate charters", "Up to 28 guests"),
+        "related": ["larger-groups-charters", "charter-full-day", "charter-sunset", "celebrations-charters"],
+        "og": "assets/img/og-corporate.jpg?v=1",
+        "enquiry": "Corporate charter",
+        "name": "Corporate Private Yacht Charters, Singapore",
+        "h1": 'Corporate yacht <span class="turq">charters</span>',
+        "long_title": "two",
+        "lead": "Take the team out for the day or host your clients at sunset. A private catamaran in Singapore for up to 28 guests, with catering sized to your group.",
+        "desc": "Private catamaran charter on Waga Mari for team building days, client entertainment and company celebrations, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
+        "image": "assets/img/bd-team-sundowners.jpg",
+        "alt": "A group of colleagues with drinks on the foredeck at golden hour",
+        "pos": "50% 55%",
         "price": 1059,
         "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
         # The 11 Herriot agreed from the full customer list. Herriot has permission to use the logos (2026-12-31).
         # A None file shows as a dashed blank (logo still missing). Hollandse School is now called Holland International School.
         "corporate": {
-            "title": 'Corporate <span class="turq">charters</span>',
-            "text": "Take the team out for the day or host your clients at sunset. The whole catamaran is yours, with captain, crew and catering taken care of.",
-            "uses": [("Team days", "Swimming, paddleboarding and a long lunch at anchor"),
-                     ("Client hosting", "Sundowners, then the Singapore skyline lighting up"),
-                     ("Company celebrations", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>')],
+            "title": 'A day out of <span class="turq">the office</span>',
+            "text": "The whole catamaran is yours, with captain, crew and catering taken care of. Tell us how many are coming and what you have in mind and we'll take it from there.",
+            "uses": [("Your group", 'Up to 28 guests on board, or <a href="larger-groups-charters.html">join two or more yachts</a>'),
+                     ("Your schedule", "Any length from four hours, any day of the week, from 7 am to 11 pm"),
+                     ("Your catering", '<a href="menu.html#bbq">BBQ</a> grilled on board or a <a href="menu.html#buffet">halal-certified buffet</a>, with free-flow drinks if you like')],
             "clients_title": 'In good <span class="turq">company</span>',
             # Herriot's order (2026-12-31)
             "clients": [("Google", "google"), ("Microsoft", "microsoft"), ("Dell", "dell"), ("Deloitte", "deloitte"), ("Caterpillar", "caterpillar"), ("HP", "hp"),
@@ -230,11 +229,53 @@ PACKAGES = [
             "schools": [("Holland International School", "holland-international-school.webp"), ("Dover Court International School", "dover-court.webp"),
                         ("UWCSEA", "uwcsea"), ("Canadian International School", "canadian-international-school"), ("St.Gallen Institute of Management in Asia", "st-gallen-singapore")],
         },
+        "plan_title": "What companies book",
+        "plan": [
+            ("Team days", "Get everyone on board", "Sail out to the Southern Islands for swimming, paddleboarding and a long lunch at anchor. No meeting rooms, no agenda unless you bring one."),
+            ("Client hosting", "Impress your guests", "Sundowners at anchor, then the Singapore skyline lighting up across the water on the way home."),
+            ("Company parties", "Something to toast", "A good year, a big win or a farewell. Bring your own music and drinks, with no corkage fee, or let us stock the bar."),
+            ("The details", "We'll help you make it happen", "We don't organise your event, but we know people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch and make sure it all works on board."),
+        ],
+        "plan_photos": [
+            ("bd-team-boarding.jpg", "A big group in white cheering on the marina pontoon before boarding", "50% 50%", "tour-swim-platforms.jpg", "Guests on paddleboards and a floating mat behind the boat"),
+            ("bd-client-skyline.jpg", "Guests on the foredeck at dusk with the Marina Bay skyline lighting up", "50% 62%", "bd-client-table.jpg", "The saloon table set for lunch with flowers, plates and a menu card"),
+            ("celebrations-night.jpg", "A big group raising drinks on deck at night under string lights, with the city skyline behind", "60% 60%", "larger-groups-photo.jpg", "Two catamarans tied together at anchor with guests swimming between them"),
+        ],
+        "occasions_title": "Planning your day",
+        "occasions": [
+            ("Team building on the water", ["Two stand-up paddleboards, a kayak and a giant floating mat are included in every charter, so there's plenty to do together once we drop anchor.",
+                                            'Prefer to stay dry? There\'s a shaded cockpit, bow nets to lie on and an air-conditioned saloon. See <a href="charter-full-day.html">full-day island hopping</a>.']),
+            ("Client entertainment", ["A private boat gives you hours of uninterrupted time with your guests. Our crew looks after the sailing while you look after the conversation.",
+                                      'For the skyline at its best, choose a late afternoon start. See <a href="charter-sunset.html">Sunset &amp; skyline</a>.']),
+            ("What a corporate charter costs", ["Four hours for 20 guests on a weekday is S$2,259. A full day for the same group is S$4,060. Both include captain, crew, fuel, paddleboards, kayak and floating mat.",
+                                                'Food and drinks are extra. Bringing more than 28? A trading firm recently hosted 85 guests on <a href="larger-groups-charters.html">three yachts joined together</a>.']),
+        ],
+        "rates": [("Mon to Fri", "S$1,059", "4 hours, includes 5 guests"), ("Sat, Sun &amp; public holidays", "S$1,819", "4 hours, includes 10 guests"), ("Full day, Mon to Fri", "S$1,900", "8 hours, includes 5 guests"), ("Full day, Sat, Sun &amp; public holidays", "S$3,274", "8 hours, includes 10 guests")],
+    },
+    {
+        "id": "WM-CELEBRATIONS",
+        "slug": "celebrations-charters",
+        "calc": ("hours", 5, True),  # price calculator: type, guests to start with, offer the 11 pm finish
+        "seo_title": "Birthday & Yacht Party Charter Singapore · Waga Mari",
+        "seo_desc": "Plan a yacht party in Singapore on a private catamaran: birthdays, family reunions and themed parties. Up to 28 guests, from S$1,059, with BBQ or buffet.",
+        "card": ("Celebrations", "Up to 28 guests"),
+        "related": ["corporate-charters", "larger-groups-charters", "charter-sunset", "charter-full-day"],
+        "og": "assets/img/og-celebrations.jpg?v=2",
+        "enquiry": "Celebration",
+        "name": "Celebrations: Private Yacht Party Charters, Singapore",
+        "h1": 'Yacht parties &amp; <span class="turq">celebrations</span>',
+        "long_title": "two",  # half-size, so two lines match the other banners,
+        "lead": "Host your yacht party in Singapore: birthdays, family reunions, themed parties or simply a good excuse. Room for 28 on deck and catering sized to your crowd.",
+        "desc": "Private catamaran charter on Waga Mari for birthdays, family reunions and themed parties, for up to 28 guests, from One Degree 15 Marina, Sentosa Cove. Any length, from S$1,059 for four hours on weekdays.",
+        "image": "assets/img/celebrations-hawaiian.jpg",  # page only (Herriot 2026-12-15, was bow-party); homepage card keeps celebrations-night.jpg
+        "feed_image": "assets/img/celebrations-night.jpg",
+        "alt": "A Hawaiian-themed party on the bow with leis, bunting and a pink flamingo float",
+        "pos": "46% 50%",
+        "price": 1059,
+        "facts": [("Length", "Any length, from 4 hours"), ("Guests", "Up to 28"), ("Extra guests", "S$80 each (4 hours)"), ("Extra hours", "20% of your total, from S$211.80")],
         "plan_title": "Made for the big days",
         "plan": [
             ("Birthdays", "A party on the water", "Sail out to the Southern Islands, swim and paddle at anchor, then cake and drinks on deck as the sun goes down."),
-            ("Team days", "Out of the office", "Get the whole team on board for swimming, paddleboarding and a long lunch at the cockpit table."),
-            ("Client hosting", "Impress your guests", "Sundowners at anchor, then the Singapore skyline lighting up across the water."),
             ("Family reunions", "Everyone together", "Room for 28 on deck, from grandparents to kids, with life jackets in every size."),
             ("Themed parties", "Dress the part", "Hawaiian shirts, matching outfits, a pink flamingo or two. Bring the theme and the deck makes the backdrop."),
             ("The details", "We'll help you make it happen", "We don't organise your event, but we know people we trust: florists, photographers, event organisers, even a magician. We'll put you in touch and make sure it all works on board."),
@@ -251,8 +292,6 @@ PACKAGES = [
         # "Made for the big days" rows: (main photo, alt, object-position, second photo, alt) per plan item (Herriot's picks, 2026-12-15)
         "plan_photos": [
             ("bd-birthday-lights.jpg", "HAPPY BDAY marquee lights and a birthday cake under a ceiling of balloons in the saloon", "50% 60%", "bd-birthday-lunch.jpg", "Friends cheering around a birthday lunch at the table"),
-            ("bd-team-sundowners.jpg", "A group of colleagues with drinks on the foredeck at golden hour", "50% 55%", "bd-team-pontoon.jpg", "A big group in white cheering on the marina pontoon before boarding"),
-            ("bd-client-table.jpg", "The saloon table set for lunch with flowers, plates and a menu card", "50% 60%", "bd-client-skyline.jpg", "Guests on the foredeck at dusk with the Marina Bay skyline lighting up"),
             ("bd-family-cakes.jpg", "Three generations around the cockpit table with three birthday cakes", "50% 50%", "bd-family-platters.jpg", "Guests holding up platters of food in the galley"),
             ("bd-theme-lavender.jpg", "A group in matching lavender outfits posing by the mast", "50% 45%", "celebrations-bow-party.jpg", "A group of friends posing on the bow nets at sunset, giving thumbs up"),
         ],
@@ -264,7 +303,7 @@ PACKAGES = [
         "seo_title": "Large Group Yacht Charter Singapore · Waga Mari",
         "seo_desc": "Too many guests for one boat? Charter two or more yachts in Singapore, joined at anchor and catered throughout. For corporate events, teams and schools.",
         "card": ("Larger groups", "Two or more yachts"),
-        "related": ["celebrations-charters", "charter-full-day", "charter-sunset", "teens-camps"],
+        "related": ["corporate-charters", "celebrations-charters", "charter-full-day", "teens-camps"],
         "og": "assets/img/og-larger-groups.jpg?v=3",
         "enquiry": "Larger groups (two or more yachts)",
         "price": 3958,  # feed/JSON-LD from price: weekday 4h, 28 guests on Waga Mari + 5 on a second yacht (Herriot 2026-12-15)
@@ -477,7 +516,7 @@ CALC_PAGES = {"faq.html": "h3", "index.html": "h3", "menu.html": "h2"}
 
 def shared_calc(page_html):
     """Fills the calc markers on CALC_PAGES with a calculator that offers every charter, and keeps its file versions in step."""
-    order = ["Half-day (4 hours)", "Full day", "Sunset & skyline", "Overnight", "Celebration or corporate", "Romantic voyages"]  # as in the enquiry form
+    order = ["Half-day (4 hours)", "Full day", "Sunset & skyline", "Overnight", "Corporate charter", "Celebration", "Romantic voyages"]  # as in the enquiry form
     pk = sorted((p for p in PACKAGES if p.get("calc")), key=lambda p: order.index(p["enquiry"]))
     data = [{"charter": p["enquiry"], "type": p["calc"][0], "guests": p["calc"][1], "late": p["calc"][2], "incl": included(p)} for p in pk]
     versions = re.findall(r"assets/((?:price-calc|price-pdf|pdf-kit|pdf-popup|date-picker)\.(?:js|css))\?v=(\d+)", page_html)
