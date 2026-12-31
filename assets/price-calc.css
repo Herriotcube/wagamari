@@ -183,3 +183,4 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 .pc-tog[aria-expanded="false"] .pc-tog__b { background: var(--dates); border-color: var(--dates); color: var(--on-dates); }
 @media (hover: hover) { .pc-tog[aria-expanded="false"]:hover .pc-tog__b { background: var(--white); border-color: var(--white); color: var(--navy); } }
 .pc-bbq + .pc-buf:not(:empty) .pc-sub:first-child { margin-top: 18px; }
+.pe .pc-np + .pc-hint { margin-top: -6px; }
