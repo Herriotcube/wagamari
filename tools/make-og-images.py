@@ -37,7 +37,7 @@ CARDS = [
     ("og-teens-camps.jpg", "camps-helm.jpg", "50% 40%", "Charters 4|Teens", "camps.",
      "School holiday camps of sailing, kayaking<br>and island adventures, ages 9 to 15", "Waga Mari · Holiday camps"),
     ("og-safe-hands.jpg", "captain-helm.jpg", "0% 40%", "You're in", "safe hands.",
-     "Licensed in Singapore and insured<br>up to US$500m, with a qualified captain", "Waga Mari · Yacht charters"),
+     "Licensed and insured in Singapore<br>with a fully qualified captain", "Waga Mari · Yacht charters"),
 ]
 
 LOGO = ('<svg viewBox="0 0 200 140" width="148" fill="none" stroke-linecap="round">'
