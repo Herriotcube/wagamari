@@ -372,7 +372,7 @@
        "generate_lead" event, so they can be marked as a key event (conversion) in GA. */
     try {
       if (window.gtag) {
-        var ev = /^Enquiry/.test(source) ? "generate_lead" : /^News/.test(source) ? "sign_up" : /^Buffet/.test(source) ? "buffet_menu_download" : "form_submit";
+        var ev = /^Enquiry/.test(source) ? "generate_lead" : /^News/.test(source) ? "sign_up" : /^Buffet/.test(source) ? "buffet_menu_download" : /^Price/.test(source) ? "price_estimate_download" : "form_submit";
         var how = (/\(([^)]+)\)/.exec(source) || [])[1];
         gtag("event", ev, { form_source: source, method: how || undefined, charter_type: (fields && fields["Charter"]) || undefined });
       }

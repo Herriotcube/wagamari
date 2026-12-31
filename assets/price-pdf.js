@@ -1,0 +1,160 @@
+/* Price estimate PDF: "Save as PDF" in the calculator (price-calc.js) asks for the guest's details first, saves the estimate
+   as a one-page PDF (pdf-kit.js) and passes the lead on: Web3Forms email + contacts sheet, as the buffet menu PDF does.
+   WMPricePdf.open(est) with est: { charter, day, date, guests, infants, length, food, lines, total, each, url } */
+(function () {
+  if (!window.WMPdf) return;
+  var W3F_KEY = "bd2d9ee9-fc77-4b9f-a568-3cc030022b07", CKEY = "wm-contact"; /* same key and saved details as buffet-pick.js */
+  var est, last, back, money = WMPrice.money;
+  var dl = document.createElement("div");
+  dl.className = "bdl"; dl.hidden = true;
+  dl.innerHTML =
+    '<div class="bdl__scrim"></div>' +
+    '<div class="bdl__card" role="dialog" aria-modal="true" aria-labelledby="ppd-t" tabindex="-1">' +
+      '<button type="button" class="bdl__x" aria-label="Close">&times;</button>' +
+      '<div class="bdl__ask">' +
+        '<p class="bdl__eye"></p>' +
+        '<h2 id="ppd-t">Save your <em>estimate</em></h2>' +
+        '<p class="bdl__lead">Add your details and we\'ll put them on your PDF, ready to share with your group.</p>' +
+        '<form class="bdl__form" novalidate>' +
+          '<div class="field full"><label for="ppd-name">Name<span class="req" aria-hidden="true">*</span></label><input id="ppd-name" name="name" required autocomplete="name" maxlength="80"></div>' +
+          '<div class="field full"><label for="ppd-email">Email<span class="req" aria-hidden="true">*</span></label><input id="ppd-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>' +
+          '<div class="field full"><label for="ppd-phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label><input id="ppd-phone" name="phone" type="tel" required autocomplete="tel" maxlength="30" placeholder="+65"></div>' +
+          '<label class="bdl__hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label>' +
+          '<button type="submit" class="btn btn--pink full bdl__go">Save as PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>' +
+          '<p class="bdl__small full">The Captain gets a copy of your estimate to help plan your day. We never share your details. <a href="privacy.html">Privacy policy</a></p>' +
+        '</form>' +
+      '</div>' +
+      '<div class="bdl__done" hidden>' +
+        '<span class="bdl__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+        '<h2 tabindex="-1">Your estimate is <em>downloading</em></h2>' +
+        '<p class="bdl__lead" aria-live="polite"></p>' +
+        '<div class="bdl__acts"><a class="btn btn--pink btn--dates" href="#">Check dates and enquire</a><button type="button" class="bdl__back">Back to the calculator</button></div>' +
+        '<p class="bdl__small">Download did not start? <button type="button" class="bdl__again">Download it again</button></p>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(dl);
+  function $(q) { return dl.querySelector(q); }
+  var card = $(".bdl__card"), form = $("form"), ask = $(".bdl__ask"), done = $(".bdl__done"), msg = $(".bdl__done .bdl__lead");
+  function saved() { try { return JSON.parse(localStorage.getItem(CKEY) || "{}") || {}; } catch (e) { return {}; } }
+
+  function open(e) {
+    est = e; back = document.activeElement;
+    $(".bdl__eye").textContent = e.charter + " · " + money(e.total);
+    $(".bdl__acts a").href = e.url;
+    var c = saved(), f = form.elements;
+    ["name", "email", "phone"].forEach(function (k) { if (!f[k].value && c[k]) f[k].value = c[k]; });
+    ask.hidden = false; done.hidden = true; dl.hidden = false; card.scrollTop = 0; card.setAttribute("aria-labelledby", "ppd-t");
+    document.documentElement.classList.add("bdl-open");
+    requestAnimationFrame(function () { dl.classList.add("is-in"); });
+    setTimeout(function () { (["name", "email", "phone"].map(function (k) { return f[k]; }).filter(function (i) { return !i.value; })[0] || $(".bdl__go")).focus({ preventScroll: true }); }, 60);
+  }
+  function close() {
+    dl.classList.remove("is-in"); document.documentElement.classList.remove("bdl-open");
+    setTimeout(function () { dl.hidden = true; }, 200);
+    var b = back && back.isConnected ? back : document.querySelector(".pc-pdf"); if (b) b.focus({ preventScroll: true });
+  }
+  [".bdl__x", ".bdl__scrim", ".bdl__back"].forEach(function (q) { $(q).addEventListener("click", close); });
+  dl.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+    if (e.key === "Tab") { /* keep Tab inside the popup */
+      var f = [].filter.call(card.querySelectorAll("a[href], button, input:not([tabindex='-1'])"), function (x) { return x.offsetParent !== null; }), a = document.activeElement;
+      if (e.shiftKey && (a === f[0] || !card.contains(a) || a === card)) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  if (window.WMCheck) WMCheck(form);
+
+  function download() {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(last.blob); a.download = last.name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  $(".bdl__again").addEventListener("click", function () { if (last) download(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (window.WMCheck) WMCheck.run(form);
+    if (!form.reportValidity()) return;
+    var f = form.elements, c = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() }, bot = f.botcheck.checked;
+    var keep = Object.assign(saved(), c, { guests: String(est.guests) }); if (est.date) keep.date = est.date;
+    try { localStorage.setItem(CKEY, JSON.stringify(keep)); } catch (e) {}
+    last = { blob: pdf(est, c), name: "waga-mari-price-estimate.pdf" };
+    download();
+    ask.hidden = true; done.hidden = false; card.scrollTop = 0; $(".bdl__done h2").id = "ppd-d"; card.setAttribute("aria-labelledby", "ppd-d");
+    msg.textContent = "Thanks, " + c.name.split(/\s+/)[0] + ". Your estimate is saved as a PDF, ready to share with your group.";
+    $(".bdl__done h2").focus({ preventScroll: true });
+    if (bot) return;
+    var guests = est.guests + (est.infants ? " (" + est.infants + " aged 2 or under)" : ""), total = money(est.total);
+    if (window.WMLog) WMLog("Price estimate PDF", {
+      "Name": c.name, "Email": c.email, "Phone / WhatsApp": c.phone, "Charter date": est.date, "Guests": guests, "Charter": est.charter, "Food & drinks": est.food, "Length": est.length, "Estimate": total
+    });
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_key: W3F_KEY, subject: "Price estimate download: " + est.charter + ", " + total + " (" + c.name + ")", from_name: "Waga Mari website", replyto: c.email, botcheck: "",
+        "Name": c.name, "Email": c.email, "Phone / WhatsApp": c.phone, "Charter": est.charter, "Day": est.day, "Length": est.length, "Guests": guests,
+        "What happened": "Saved a price estimate PDF from the calculator (no enquiry sent yet)",
+        "Estimate": est.lines.map(function (l) { return l[0] + (l[2] ? " (" + l[2] + ")" : "") + ": " + money(l[1]); }).join("\n") + "\nTotal: " + total
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.success) throw new Error("failed");
+      msg.textContent += " The Captain has a copy too.";
+    }).catch(function () { msg.textContent += " To book, message us on WhatsApp +65 9640 6311 or send an enquiry."; });
+  });
+
+  function pdf(e, who) {
+    var K = WMPdf(), C = K.C, L = K.L, R = K.R, H = K.H, y = H - 150;
+    var today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    /* header */
+    K.wave(H - 112, 5, 1); K.logo(L, H - 38, 50, "#ffffff"); K.disp(L + 64, H - 64, "WAGA MARI", 17, "#ffffff", 0.06);
+    K.textR(R, H - 55, "PRICE ESTIMATE", 8.5, true, C.sky, 1.6); K.textR(R, H - 69, today, 9, false, C.aqua);
+    /* charter and total */
+    K.text(L, y, K.fit(e.charter.replace(/ \(.*\)/, "") + (e.length === "Overnight" ? " charter" : "  ·  " + e.length), 13, R - L, true), 13, true, C.navy);
+    K.disp(L, y - 44, money(e.total), 36, C.navy, -0.01);
+    y -= 60;
+    /* prepared for */
+    var bh = 78, c1 = L + 20, c2 = L + 214, c3 = L + 392;
+    K.rrect(L, y - bh, R - L, bh, 10, C.foam);
+    function lab(x, yy, t) { K.text(x, yy, t, 7, true, C.ocean, 1.1); }
+    function val(x, yy, t, max) { var z = 10; while (z > 7.5 && K.tw(t, z, false) > max) z -= 0.5; K.text(x, yy, K.fit(t, z, max, false), z, false, C.navy); }
+    lab(c1, y - 22, "PREPARED FOR");
+    var nm = K.wrap(who.name, 14, c2 - c1 - 14, true); if (nm.length > 2) nm = [nm[0], nm.slice(1).join(" ")];
+    nm.forEach(function (n, i) { K.text(c1, y - 40 - i * 16, K.fit(n, 14, c2 - c1 - 14, true), 14, true, C.navy); });
+    lab(c2, y - 22, "EMAIL"); val(c2, y - 35, who.email, c3 - c2 - 14); lab(c2, y - 52, "PHONE / WHATSAPP"); val(c2, y - 65, who.phone, c3 - c2 - 14);
+    lab(c3, y - 22, "DAY"); val(c3, y - 35, e.day, R - c3 - 12); lab(c3, y - 52, "GUESTS"); val(c3, y - 65, e.guests + (e.infants ? " (" + e.infants + " aged 2 or under)" : ""), R - c3 - 12);
+    y -= bh + 30;
+    /* the breakdown */
+    K.text(L, y, "YOUR ESTIMATE", 8, true, C.ocean, 1.4); y -= 12;
+    function line(yy) { K.ops.push(K.rgb(C.rule) + " RG 0.6 w " + L + " " + yy + " m " + R + " " + yy + " l S"); }
+    var row = Math.min(38, (y - 262) / e.lines.length), tight = row < 34; /* long lists: the small print goes beside the item, not under it */
+    e.lines.forEach(function (l) {
+      line(y); var m = y - row / 2, w = K.text(L, m + (l[2] && !tight ? 2 : -4), l[0], 11.5, true, C.navy);
+      if (l[2]) K.text(tight ? L + w + 10 : L, m - (tight ? 4 : 11), l[2], 9, false, C.muted);
+      K.textR(R, m - 4, money(l[1]), 11.5, true, C.navy); y -= row;
+    });
+    line(y); K.text(L, y - 22, "Total", 13, true, C.navy); K.textR(R, y - 22, money(e.total), 13, true, C.navy); y -= 40;
+    /* per guest */
+    if (e.each) {
+      var t = money(e.each) + " PER GUEST", w = K.dispW(t, 20, -0.01);
+      K.rrect(L, y - 48, R - L, 48, 12, C.sky); K.disp((L + R - w) / 2, y - (e.infants ? 26 : 31), t, 20, C.navy, -0.01);
+      if (e.infants) { var s = "not counting little ones"; K.text((L + R - K.tw(s, 9, false)) / 2, y - 39, s, 9, false, C.navy); }
+      y -= 48;
+    }
+    /* enquire button and small print */
+    var b = "CHECK DATES AND ENQUIRE", bw = K.tw(b, 10.5, true, 0.6) + 56;
+    y -= 14; K.rrect(L, y - 36, bw, 36, 18, "#edb84f"); K.text(L + 28, y - 22, b, 10.5, true, C.navy, 0.6); K.link(L, y - 33, bw, 33, new URL(e.url, location.href).href);
+    K.text(L + bw + 18, y - 14, "Nett, with no GST or service charge.", 9, false, C.muted);
+    K.text(L + bw + 18, y - 27, "The Captain confirms the final price when you book.", 9, false, C.muted);
+    /* footer */
+    K.wave(104, 5, -1); K.disp(L, 66, "Ready to set sail?", 15, "#ffffff");
+    K.text(L, 49, "Tap the gold button to check your date, or message the Captain directly.", 9, false, C.aqua);
+    var x = L;
+    [["WhatsApp +65 9640 6311", "https://wa.me/6596406311"], ["contact@yachtcharters.sg", "mailto:contact@yachtcharters.sg"], ["wagamari.com", "https://wagamari.com/"]].forEach(function (it, i) {
+      if (i) x += K.text(x, 30, "   ·   ", 9.5, false, C.sky);
+      var w = K.text(x, 30, it[0], 9.5, true, "#ffffff"); K.link(x, 30, w, 9.5, it[1]); x += w;
+    });
+    K.text(L, 14, "Waga Mari  ·  UEN 202039366R  ·  1003 Bukit Timah Road, Singapore 596288", 7, false, "#8d9bb0"); K.logo(R - 34, 76, 34, C.sky);
+    return K.save("Waga Mari price estimate for " + who.name);
+  }
+  window.WMPricePdf = { open: open };
+})();
