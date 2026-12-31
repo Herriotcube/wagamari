@@ -156,18 +156,19 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 /* Homepage: a full-width navy triangle, flat on top, with the island strip as its sloping edge (Herriot's sketch).
    price-calc.js works out the slope that leaves room for the words and sets, on <html>: --q-a the strip's angle, --q-r how far it
    climbs across the screen, --q-l the height of the triangle's left side. Phones are too narrow for a full point, so there the
-   right side keeps some height. 12px of navy tucks under the strip so no gap can show. */
-:root { --q-a: 3deg; --q-r: 5.24vw; --q-l: 200px; }
+   right side keeps some height. It floats --q-up above the strip and drops onto it as the page scrolls (land() in price-calc.js);
+   landed, 4px of navy tucks under the strip so no gap can show. */
+:root { --q-a: 3deg; --q-r: 5.24vw; --q-l: 200px; --q-up: clamp(84px, 9.5vw, 150px); }
 #charters:has(> .pc) { padding-bottom: 0; }
 #charters > .pc { --side: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); --side-r: max(var(--gutter-r), calc((100% - var(--wrap)) / 2 + var(--gutter-r)));
-  position: relative; z-index: 1; display: flow-root; margin-top: clamp(40px, 4.4vw, 72px); border: 0; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--q-r)), 0 100%); }
+  position: relative; z-index: 1; display: flow-root; margin-top: calc(clamp(30px, 3vw, 48px) + var(--q-up)); border: 0; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--q-r)), 0 100%); }
 #charters > .pc .pc-tog { align-items: flex-start; align-content: flex-start; justify-content: flex-start; gap: 12px clamp(18px, 2vw, 28px); padding: clamp(22px, 2.2vw, 36px) var(--side-r) 30px var(--side); border-radius: 0; }
-#charters > .pc .pc-tog[aria-expanded="false"] { height: calc(var(--q-l) + 12px); }
+#charters > .pc .pc-tog[aria-expanded="false"] { height: var(--q-l); }
 #charters > .pc :is(.pc-h, .pc-tog, .pc-tog__t, .pc-tog__t *) { transition-property: none; } /* measured straight after a change */
 #charters > .pc.pc .pc-h { font-size: clamp(24px, 3vw, 44px); } #charters > .pc .pc-tog small { font-size: 16px; }
 #charters > .pc .pc-tog__i { display: block; width: clamp(36px, 4.2vw, 60px); } #charters > .pc .pc-tog__t { flex: none; } #charters > .pc .pc-tog__b { margin: clamp(0px, .5vw, 8px) 0 0 8px; }
 #charters > .pc .pc__body { margin: 0 var(--side-r) calc(var(--q-r) + 40px) var(--side); border: 1px solid rgba(255,255,255,.22); border-radius: 24px; overflow: clip; }
-#charters:has(> .pc) + .ticker-tilt { pointer-events: none; margin-top: calc(var(--q-r) / -2 - 12px); margin-bottom: calc(var(--q-r) / 2 - 5.8vw); scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px) + var(--q-r) / 2); }
+#charters:has(> .pc) + .ticker-tilt { pointer-events: none; margin-top: calc(var(--q-r) / -2 - 4px); margin-bottom: calc(var(--q-r) / 2 - 5.8vw); scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px) + var(--q-r) / 2); }
 #charters:has(> .pc) + .ticker-tilt .marquee--ticker { pointer-events: auto; transform: rotate(calc(-1 * var(--q-a))); }
 /* the islands' dark blue, from the middle of the strip down */
 #charters:has(> .pc) + .ticker-tilt::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--q-r) / -2) 0; background: var(--deep); clip-path: polygon(100% calc(50% - var(--q-r) / 2), 100% 100%, 0 100%, 0 calc(50% + var(--q-r) / 2)); }
@@ -176,3 +177,8 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
   #charters > .pc .pc-tog__b { width: auto; margin: 0 40% 0 0; padding: 0 14px 0 18px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
 }
 @media (max-width: 340px) { #charters > .pc .pc-tog__i { display: none; } #charters > .pc .pc-tog__t { max-width: 100%; } }
+@keyframes q-land { 30% { translate: 0 9px; } 62% { translate: 0 -3px; } } /* the strip gives a little as the triangle lands */
+.q-land #charters > .pc, .q-land #charters + .ticker-tilt { animation: q-land .5s ease-out; }
+/* the Open pill is gold like "Check your dates"; once open it goes quiet again, so the gold button inside stands out */
+.pc-tog[aria-expanded="false"] .pc-tog__b { background: var(--dates); border-color: var(--dates); color: var(--on-dates); }
+@media (hover: hover) { .pc-tog[aria-expanded="false"]:hover .pc-tog__b { background: var(--white); border-color: var(--white); color: var(--navy); } }
