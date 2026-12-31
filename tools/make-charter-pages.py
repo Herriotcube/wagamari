@@ -335,12 +335,25 @@ PACKAGES = [
         "trust": [("cpr", "CPR/AED-trained camp leader"), ("jacket", "Life jackets for everyone")],
         "plan_title": "What they get up to",
         "plan": [
-            ("In the water", "Jump, swim and play", "Jumping off the boat, swimming, kayaking, paddleboarding and the giant floating mat, with life jackets on and the tender in the water whenever we're at anchor."),
+            ("In the water", "Jump, swim and play", "Jumping off the boat, swimming and playing on the giant floating mat, plus kayaking and paddleboarding with life jackets on. The tender is in the water whenever we're at anchor."),
             ("On deck", "Sailing and knots", "Taking the helm, and learning knots like the fisherman's knot, the bowline and the clove hitch, which come in handy for pitching a tent too."),
             ("Ashore", "Island adventures", "Exploring the Southern Islands, with a BBQ and beach games."),
             ("Raft building", "Design, build and race", "Everyone sketches a raft and works out how to make it float with car tubes, wooden sticks, ropes and a variety of knots, learning the basics of materials, buoyancy and strength. Then they split into teams, build their rafts and race them."),
             ("Off grid", "New friends, no screens", "So busy having fun that they make new friends and forget all about their phones and tablets."),
         ],
+        "safety": {
+            "title": "Safety first,<br><span class=\"turq\">always</span>",
+            "intro": "Jumping off the boat is the best part of camp and the part parents ask us about most. This is how we look after your child in the water.",
+            "map_alt": "Drawing seen from above: the catamaran at anchor, a crew member on lookout at the back, children swimming and playing on the floating mat close behind the boat and a paddleboarder in a life jacket. A second crew member watches from the tender. Two more team members are in the water, one with the swimmers and one beside the mat. The fifth is on the front deck with two children. A dotted line shows the group swim to the beach with the tender alongside.",
+            "points": [
+                ("All engines off", "The main boat's engines are never on while we swim or do watersports. Our tender turns its engine off completely before it gets close to swimmers."),
+                ("All eyes on the water", "Campers are under constant supervision in the water. At least one team member watches from the boat and another from the tender at all times."),
+                ("Confident swimmers only", "Every camper is at least 9 years old. Parents sign a form to confirm that their child can swim 100 metres on their own without getting into trouble."),
+                ("Clear life jacket rules", "<strong>Life jackets must be worn whenever the boat is moving, in the tender and for all paddleboarding and kayaking.</strong> Boards and kayaks also need our OK first. Campers may swim behind the boat and play on the mat without one, under our supervision."),
+                ("We stay together", "Nobody swims away from the boat on their own. When we swim to the beach, we all go together and the tender comes with us."),
+                ("Everyone counted", "We take no more than 16 kids and we know them all by name. We count them many times a day. A full camp has five team members: three crew and two camp leaders on board. That's about one for every three kids."),
+            ],
+        },
         "splits": [
             ("assets/img/camps-captain-helm.jpg", "Captain Martijn at the helm with a laughing camper beside him", "How it started",
              ["Captain Martijn Piket came up with Charters 4 Teens in early 2021, after seeing how much children loved the water on charters during the Covid-19 pandemic.",
@@ -365,7 +378,7 @@ PACKAGES = [
         "food": False,
         "know": [
             ("Drop-off", 'We sail from One Degree 15 Marina, Sentosa Cove, at 9 am and are back at 2:45 pm, Monday to Friday. Meet us at Quayside Isle, dock entrance Door 4. <a href="getting-here.html">Directions and map</a>.'),
-            ("Swimming", "Campers need to be able to swim, and life jackets are worn on the water."),
+            ("Swimming", "Campers need to be able to swim 100 metres on their own and parents sign a form to confirm it. Life jackets must be worn whenever the boat is moving, in the tender and for kayaking and paddleboarding."),
             ("Food and drinks", "Lunch, morning and afternoon snacks, and drinks are included every day."),
             ("Dates", "Camps run in the school holidays in April, June, July and August. Each camp is five days, Monday to Friday. Ask us which weeks are still open."),
         ],
@@ -392,6 +405,32 @@ GOOD_TO_KNOW = [
 ]
 
 
+# Lifebuoy with the Waga Mari logo inside, beside the "Safety first" heading
+LIFEBUOY = '<svg class="safe__buoy" viewBox="-90 -90 180 180" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8"><circle cx="-62" cy="-62" r="12"/><circle cx="-62" cy="62" r="12"/><circle cx="62" cy="-62" r="12"/><circle cx="62" cy="62" r="12"/></g><circle r="86" fill="var(--navy)"/><path fill="currentColor" fill-rule="evenodd" d="M89 0A89 89 0 1 1 -89 0A89 89 0 1 1 89 0ZM54 0A54 54 0 1 0 -54 0A54 54 0 1 0 54 0ZM77.0 25.0A81 81 0 0 1 25.0 77.0L19.5 56.7A60 60 0 0 0 56.7 19.5ZM-25.0 77.0A81 81 0 0 1 -77.0 25.0L-56.7 19.5A60 60 0 0 0 -19.5 56.7ZM-77.0 -25.0A81 81 0 0 1 -25.0 -77.0L-19.5 -56.7A60 60 0 0 0 -56.7 -19.5ZM25.0 -77.0A81 81 0 0 1 77.0 -25.0L56.7 -19.5A60 60 0 0 0 19.5 -56.7Z"/><g transform="scale(.42) translate(-100 -70)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="14" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/><path stroke-width="9" d="M6 70H194"/><path stroke-width="14" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></g></svg>'
+def mark(x, y, scale, colour):  # Waga Mari logo, middle at x, y (188 wide before scaling)
+    return (f'<g transform="translate({x} {y}) scale({scale}) translate(-100 -70)" fill="none" stroke="{colour}" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="17" d="M14 12C29.66 12 41.34 52 57 52C72.66 52 84.34 12 100 12C115.66 12 127.34 52 143 52C158.66 52 170.34 12 186 12"/>'
+            '<path stroke-width="12" d="M6 70H194"/><path stroke-width="17" d="M14 128C29.66 128 41.34 88 57 88C72.66 88 84.34 128 100 128C115.66 128 127.34 88 143 88C158.66 88 170.34 128 186 128"/></g>')
+
+
+def teammate(skin, hair, long=False, leader=False):  # front view, same white cap and light blue top as the team in the safety map
+    back = f'<path d="M15 24C13 44 14 50 17 54H47C50 50 51 44 49 24Z" fill="{hair}"/>' if long else f'<path d="M18 20V32H46V20Z" fill="{hair}"/>'
+    locks = (f'<path d="M19 26C15 36 14 50 17 62Q22 63 24 58C21 48 20 38 21 27ZM45 26C49 36 50 50 47 62Q42 63 40 58C43 48 44 38 43 27Z" fill="{hair}"/>'
+             '<path d="M24.500 31.500L22.800 30M39.500 31.500L41.200 30" stroke="#14233a" stroke-width="1.200" stroke-linecap="round"/>' if long else "")
+    whistle = ('<path d="M24 52L32 66L40 52" fill="none" stroke="#f3c34a" stroke-width="2.5" stroke-linejoin="round"/><rect x="27.500" y="65" width="9" height="7" rx="3" fill="#f3c34a"/>' if leader else "")
+    return (f'<svg viewBox="2 -1 60 81" aria-hidden="true" focusable="false">{back}<path d="M4 80V68C4 57 12 52 22 51H42C52 52 60 57 60 68V80Z" fill="#84acd9"/>'
+            f'<path d="M26 42H38V51C38 57 26 57 26 51Z" fill="{skin}"/><path d="M19 24H45V32C45 41 39 47 32 47C25 47 19 41 19 32Z" fill="{skin}"/>'
+            '<circle cx="27" cy="33" r="1.700" fill="#14233a"/><circle cx="37" cy="33" r="1.700" fill="#14233a"/><path d="M27.500 39Q32 43 36.500 39" fill="none" stroke="#14233a" stroke-width="1.800" stroke-linecap="round"/>'
+            f'{locks}'
+            f'<path d="M16.500 25C15 9 21 1 32 1C43 1 49 9 47.500 25Q32 20 16.500 25Z" fill="#fff"/><circle cx="32" cy="1" r="1.800" fill="#cfd8e4"/>'
+            f'{mark(32, 11.8, .086, "#14233a")}{mark(46.5, 69, .085, "#fff")}'
+            f'<path d="M15 25.500Q32 17 49 25.500Q51 30.500 46 29.300Q32 25.500 18 29.300Q13 30.500 15 25.500Z" fill="#84acd9"/>{whistle}</svg>')
+
+
+# The five team members of a full camp, in the head of the safety panel
+SAFE_TEAM = f"""<div class="safe__team"><p>Five team members on a full camp of 16 children</p><ul>
+      <li><span>{teammate("#e8b88f", "#5a3a25")}{teammate("#a86f47", "#1f1713")}{teammate("#f2c9a0", "#9a5630", True)}</span><b>3 crew</b></li>
+      <li><span>{teammate("#f2c9a0", "#b98546", True, True)}{teammate("#d9a273", "#1f1713", False, True)}</span><b>2 camp leaders</b></li>
+    </ul></div>"""
 # Captain Martijn's qualifications with the issuers' logos (same list as #trust on the homepage). Herriot has permission to show the logos.
 CERTS = """<ul class="certs">
           <li><span class="certs__logo"><img loading="lazy" src="assets/img/logo-mpa.webp?v=2" width="248" height="260" alt="Maritime and Port Authority of Singapore logo"></span><div><b>Powered Pleasure Craft Driving Licence (PPCDL)</b><small>Maritime and Port Authority of Singapore, for pleasure craft under 24 metres</small></div></li>
@@ -487,7 +526,7 @@ def page(pkg, head, foot, waves):
         +         '<meta name="twitter:card" content="summary_large_image">\n'
     )
     h = re.sub(r"<title>.*?<meta name=\"twitter:card\"[^>]*>\n", lambda m: meta, head, flags=re.S)
-    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=34">\n</head>')
+    h = h.replace("</head>", '<link rel="stylesheet" href="assets/charter.css?v=38">\n</head>')
     if pkg.get("just_ask"):  # italic serif accent for the "Just ask." band
         h = h.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,800&display=swap">\n</head>')
     if pkg.get("feed", True):  # Product data only for fixed-price packages listed on Google Shopping
@@ -557,6 +596,15 @@ def page(pkg, head, foot, waves):
     <ul class="ticks">{incl}</ul>
   </div>"""
     # Romantic page (Herriot): Just ask straight under the prices, then How we can help, then Always included
+    safety = ""
+    if pkg.get("safety"):  # navy panel: map of a swim (tools/make-safety-map.py) with numbered points
+        sf = pkg["safety"]
+        pts = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in sf["points"])
+        safety = f"""<div class="wrap pkg__sec"><div class="safe">
+    <div class="safe__head"><h2>{LIFEBUOY}<span>{sf["title"]}</span></h2><div><p>{sf["intro"]}</p>{SAFE_TEAM}</div></div>
+    <picture><source media="(max-width: 600px)" srcset="assets/img/camps-safety-map-phone.svg" width="360" height="656"><img class="safe__map" loading="lazy" src="assets/img/camps-safety-map.svg" width="1120" height="340" alt="{html.escape(sf["map_alt"])}"></picture>
+    <ol class="safe__pts">{pts}</ol>
+  </div></div>"""
     calc = jump = ""
     if pkg.get("calc"):  # filled in by assets/price-calc.js
         t, g, late = pkg["calc"]
@@ -565,7 +613,7 @@ def page(pkg, head, foot, waves):
         jump = '\n      <a class="pc-jump" href="#price">Calculate your price</a>'
         h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=14">\n</head>')
         foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=17"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=8"></script>\n</body>')
-    top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [corp, calc, incl_html, plan, occ]) if x)
+    top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [corp, calc, incl_html, safety, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
         cabins = """<div class="wrap pkg__sec pkg__split">
