@@ -517,8 +517,8 @@ def page(pkg, head, foot, waves):
         calc = (f'<div class="wrap pkg__incl"><div class="pc" id="price" data-price-calc data-type="{t}" data-guests="{g}" data-charter="{html.escape(pkg["enquiry"])}"'
                 + (' data-late="1"' if late else "") + '><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
         jump = '\n      <a class="pc-jump" href="#price">Calculate your price</a>'
-        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=10">\n</head>')
-        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=14"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=7"></script>\n</body>')
+        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=11">\n</head>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=15"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=8"></script>\n</body>')
     top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [calc, incl_html, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
@@ -555,6 +555,7 @@ def page(pkg, head, foot, waves):
     label = pkg.get("label") or ("Private charter · from" if len(pkg["rates"]) > 1 else f"Private charter · {pkg['rates'][0][0].lower()}")
     cta = pkg.get("cta", "Check dates and enquire")
     cta_cls = " btn--dates" if cta.startswith("Check dates") else ""  # date checks are gold (theme.css)
+    cta_cal = '<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' if cta_cls else ""  # calendar icon (moves not on hover: price-calc.css)
     small = pkg.get("small", 'Prices are nett, with no GST or service charge. Pay by <a href="paynow.html">PayNow</a> or bank transfer, or by card for an additional 3% fee. See all <a href="index.html#rates">rates</a> and our <a href="terms.html">terms</a>.')
     food_sec = "" if pkg.get("food") is False else f"""<div class="wrap pkg__sec">
     <h2>Food &amp; drinks</h2>
@@ -579,7 +580,7 @@ def page(pkg, head, foot, waves):
       <p class="pkg__price">{price}</p>
       {rates}{trust}
       <ul class="pkg__facts">{facts}</ul>
-      <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{jump}
+      <a class="btn btn--pink{cta_cls}" href="{book}">{cta_cal}{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{jump}
       <p class="pkg__small">{small}</p>
     </div>
   </div>
@@ -591,7 +592,7 @@ def page(pkg, head, foot, waves):
   <div class="wrap pkg__sec">
     <h2>Good to know</h2>
     <dl class="pkg__know">{know}</dl>
-    <a class="btn btn--pink{cta_cls}" href="{book}">{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--pink{cta_cls}" href="{book}">{cta_cal}{cta} <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="wrap pkg__sec">
     <h2>More charters</h2>
