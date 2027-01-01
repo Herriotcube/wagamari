@@ -104,6 +104,13 @@
         (m2 ? '<p class="pc-hint">Menu ' + m + " for " + z[0] + " guests and menu " + m2 + " for " + z[1] + ".</p>" : "") : "");
   }
   function infantRow(n) { return '<div class="pc-inf"><span>Aged 2 or under <small>free, but they count towards the 28</small></span><button type="button" data-i="-1" aria-label="One fewer aged 2 or under">−</button><output>' + n + '</output><button type="button" data-i="1"' + (n >= P.infants ? ' aria-disabled="true"' : "") + ' aria-label="One more aged 2 or under">+</button></div>'; }
+  /* Guests included in the charter price and what one more costs, for the slider and the line under it. null: no set number (priced on request) */
+  function allowance(type, day, h) {
+    if (type === "overnight") return { n: P.maxOvernight, t: "Up to <b>" + P.maxOvernight + " guests included</b>, all at the same price." };
+    var r = P[day]; if (!r) return null;
+    h = type === "full" ? 8 : h;
+    return { n: r.incl, t: "<b>" + r.incl + " guests included</b> " + (day === "wd" ? "Monday to Friday" : "on a weekend or public holiday") + ", then " + money(h >= 8 ? P.guest8 : P.guest4 * (100 + P.hourPct * (h - 4)) / 100) + " per extra guest" + (h > 4 ? " for " + h + " hours" : "") + "." };
+  }
   /* How many people the BBQ or free flow is for (Martijn: a part of the group is fine): k = "bbq" | "drinks", n = the guest's own number (0 = everyone), g = paying guests */
   function paxRow(k, n, g) {
     var v = forN(n, g), t = k === "bbq" ? "BBQ" : "Free flow";
@@ -159,7 +166,7 @@
       (one ? '<fieldset><legend>Which charter?</legend><div class="pc-row">' + all.map(function (c, i) { return chip("pc-charter", i, short(c.charter), i === at); }).join("") + "</div>" + (own && own !== one ? '<p class="pc-hint">Your quote is now for <b>' + short(ch) + "</b>. The rest of this page is about <b>" + short(own.charter) + '</b>. <a href="' + one.page + '" target="_blank" rel="noopener">See the ' + short(ch) + " page</a></p>" : "") + "</fieldset>"
         : "") +
       (type === "overnight" ? '<fieldset><legend>Which night?</legend><button type="button" class="pc-date pc-date--pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick your date</button></fieldset>' : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
-      '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><div class="pc-sl"><input id="pc-g" type="range" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '">' + scale(max) + "</div></div>" + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
+      '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><div class="pc-sl"><input id="pc-g" type="range" aria-describedby="pc-inc" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '">' + scale(max) + '<span class="pc-in" aria-hidden="true"></span></div><p class="pc-hint pc-inc" id="pc-inc"></p></div>' + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
       (hrs ? '<fieldset><legend>How long?</legend><div class="pc-row">' + [4, 5, 6, 7, 8].map(function (h) { return chip("pc-h", h, h + (h === 4 ? " hours" : "&nbsp;h"), h === 4); }).join("") + "</div>" + (box.getAttribute("data-late") ? lateRow("pc", 0) : "") + "</fieldset>" : "") +
       '<fieldset><legend>Food &amp; drinks <small>optional</small></legend><div class="pc-row">' +
       [["bbq", "Signature BBQ"], ["buffet", "Buffet"], ["drinks", "Free-flow drinks"], ["slushy", "Slushy cocktails"], ["grill", "Grill service"]].filter(function (o) { return type !== "overnight" || (o[0] !== "bbq" && o[0] !== "grill"); }).map(function (o) { return foodChip(o[0], o[1], type === "overnight"); }).join("") + "</div>" +
@@ -185,11 +192,15 @@
     }
     function draw() {
       var g = +rng.value, day = date ? dayType(date) : val("pc-day") || "wd";
-      rng.style.setProperty("--p", (g - 1) / (max - 1) * 100 + "%");
+      rng.style.setProperty("--p", (g - 1) / (max - 1));
       box.querySelector("output").textContent = g;
       inf = Math.min(inf, g - 1, P.infants); var pay = g - inf, ir = box.querySelector(".pc-infs"); if (ir) paint(ir, infantRow(inf));
       paint(box.querySelector(".pc-buf"), has("buffet") ? buffetRows("pc", buf, pay, "", np.buffet) : "");
       paint(box.querySelector(".pc-bbq"), has("bbq") ? paxRow("bbq", np.bbq, pay) : ""); paint(box.querySelector(".pc-drn"), has("drinks") ? paxRow("drinks", np.drinks, pay) : "");
+      var al = allowance(type, day, +val("pc-h") || 4), ic = box.querySelector(".pc-in"), edge = al ? Math.min(max, al.n + inf) : 0; /* little ones are free, so they stretch the included part */
+      rng.style.setProperty("--i", al ? (edge - 1) / (max - 1) : 1); ic.style.setProperty("--i", al ? (edge - 1) / (max - 1) : 1); ic.hidden = !al;
+      ic.innerHTML = al ? "<b>" + al.n + " included" + (inf && type !== "overnight" ? " + " + inf + " free" : "") + "</b>" : "";
+      paint(box.querySelector(".pc-inc"), al ? al.t : "Priced individually on this date, whatever your group size.");
       box.querySelector(".pc-dr").hidden = !has("drinks");
       var st = { type: type, day: day, guests: g, infants: inf, hours: +val("pc-h") || 4, late: +val("pc-late") || 0, np: np, food: { bbq: has("bbq"), grill: has("grill"), slushy: has("slushy"), buffet: has("buffet") && buf, drinks: has("drinks") && (type === "overnight" ? "free" : val("pc-drinks")) } };
       var q = quote(st), pr = { charter: ch, pg: g, ph: st.hours }; if (date) pr.pd = date;
