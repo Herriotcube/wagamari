@@ -203,7 +203,7 @@
       rng.style.setProperty("--i", al ? (edge - 1) / (max - 1) : 1); ic.style.setProperty("--i", al ? (edge - 1) / (max - 1) : 1); ic.hidden = !al;
       ic.innerHTML = al ? "<b>" + al.n + " included" + (inf && type !== "overnight" ? " + " + inf + " free" : "") + "</b>" : "";
       paint(box.querySelector(".pc-inc"), al ? al.t : "Priced individually on this date, whatever your group size.");
-      var rt = box.querySelector(".pc-rate"); if (rt) paint(rt, open ? "Showing Monday to Friday prices until you pick a date." : day === "wd" ? "The Monday to Friday price applies." : day === "quote" ? "This date is priced individually." : (PH.indexOf(date) > -1 ? "It's a public holiday, so the" : "The") + " weekend price applies.");
+      var rt = box.querySelector(".pc-rate"); if (rt) paint(rt, open ? "" : day === "wd" ? "The Monday to Friday price applies." : day === "quote" ? "This date is priced individually." : (PH.indexOf(date) > -1 ? "It's a public holiday, so the" : "The") + " weekend price applies.");
       box.querySelector(".pc-dr").hidden = !has("drinks");
       var st = { type: type, day: day, guests: g, infants: inf, hours: +val("pc-h") || 4, late: +val("pc-late") || 0, np: np, food: { bbq: has("bbq"), grill: has("grill"), slushy: has("slushy"), buffet: has("buffet") && buf, drinks: has("drinks") && (type === "overnight" ? "free" : val("pc-drinks")) } };
       var q = quote(st), pr = { charter: ch, pg: g, ph: st.hours }; if (date) pr.pd = date;

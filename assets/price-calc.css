@@ -48,6 +48,7 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-t { font: 900 clamp(38px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.02em; margin-top: 6px; } .pc-t--w { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 14px; }
 .pc-t small { font: 700 18px/1 var(--body); letter-spacing: 0; color: var(--aqua); }
 .pc__bar b { white-space: nowrap; } .pc__bar small { font: 700 14px/1 var(--body); letter-spacing: 0; }
+.pc-rate:empty { display: none; }
 .pc-tip + .pc-tip { margin-top: -10px; }
 .pc-t + .pc-l { margin-top: 18px; }
 .pc-pp { margin: auto 0 14px; padding: 15px 12px 14px; border-radius: 16px; background: var(--cta); color: var(--navy); font: 900 clamp(23px, 2.15vw, 29px)/1.1 var(--display); letter-spacing: -.02em; text-transform: uppercase; text-align: center; }

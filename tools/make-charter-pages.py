@@ -688,8 +688,8 @@ def page(pkg, head, foot, waves):
         calc = (f'<div class="wrap pkg__incl"><div class="pc" id="price" data-price-calc data-at="{own}" data-own="{own}" data-charters=\'' + html.escape(json.dumps(data, ensure_ascii=False))
                 + '\'><noscript>See <a href="index.html#rates">all rates</a> to work out your price.</noscript></div></div>')
         jump = '\n      <a class="pc-jump" href="#price">Build your quote</a>'
-        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=23">\n</head>')
-        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=27"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=11"></script>\n</body>')
+        h = h.replace("</head>", '<link rel="stylesheet" href="assets/date-picker.css?v=4">\n<link rel="stylesheet" href="assets/pdf-popup.css?v=2">\n<link rel="stylesheet" href="assets/price-calc.css?v=24">\n</head>')
+        foot = foot.replace("</body>", '<script src="assets/date-picker.js?v=7"></script>\n<script src="assets/price-calc.js?v=28"></script>\n<script src="assets/pdf-kit.js?v=3"></script>\n<script src="assets/price-pdf.js?v=11"></script>\n</body>')
     top = "\n  ".join(x for x in ([ask, calc, plan, occ, incl_html] if ask else [corp, calc, incl_html, safety, plan, occ]) if x)
     cabins = ""
     if pkg.get("cabins"):
