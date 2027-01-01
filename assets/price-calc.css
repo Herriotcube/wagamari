@@ -46,6 +46,9 @@ html .pc-chip { margin: 0; letter-spacing: 0; text-transform: none; position: re
 .pc-k { font-weight: 700; font-size: 16px; color: var(--aqua); } .pc-k b { display: block; margin: 5px 0 2px; font: 800 20px/1.2 var(--body); color: var(--cta); }
 .pc .pc-hint b { font-weight: 700; color: var(--navy); } .pc .pc-hint a { font-weight: 700; color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; }
 .pc-t { font: 900 clamp(38px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.02em; margin-top: 6px; } .pc-t--w { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 14px; }
+.pc-t small { font: 700 18px/1 var(--body); letter-spacing: 0; color: var(--aqua); }
+.pc__bar b { white-space: nowrap; } .pc__bar small { font: 700 14px/1 var(--body); letter-spacing: 0; }
+.pc-tip + .pc-tip { margin-top: -10px; }
 .pc-t + .pc-l { margin-top: 18px; }
 .pc-pp { margin: auto 0 14px; padding: 15px 12px 14px; border-radius: 16px; background: var(--cta); color: var(--navy); font: 900 clamp(23px, 2.15vw, 29px)/1.1 var(--display); letter-spacing: -.02em; text-transform: uppercase; text-align: center; }
 .pc-pp small { display: block; margin-top: 6px; font: 600 14px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
