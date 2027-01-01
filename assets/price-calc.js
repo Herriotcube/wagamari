@@ -109,7 +109,7 @@
     if (type === "overnight") return { n: P.maxOvernight, t: "Up to <b>" + P.maxOvernight + " guests included</b>, all at the same price." };
     var r = P[day]; if (!r) return null;
     h = type === "full" ? 8 : h;
-    return { n: r.incl, t: "<b>" + r.incl + " guests included</b> " + (day === "wd" ? "Monday to Friday" : "on a weekend or public holiday") + ", then " + money(h >= 8 ? P.guest8 : P.guest4 * (100 + P.hourPct * (h - 4)) / 100) + " per extra guest" + (h > 4 ? " for " + h + " hours" : "") + "." };
+    return { n: r.incl, t: "<b>" + r.incl + " guests included</b> " + (day === "wd" ? "Monday to Friday" : "on a weekend or public holiday") + ".<br>Then " + money(h >= 8 ? P.guest8 : P.guest4 * (100 + P.hourPct * (h - 4)) / 100) + " per extra guest" + (h > 4 ? " for " + h + " hours" : "") + "." };
   }
   /* How many people the BBQ or free flow is for (Martijn: a part of the group is fine): k = "bbq" | "drinks", n = the guest's own number (0 = everyone), g = paying guests */
   function paxRow(k, n, g) {
