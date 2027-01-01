@@ -103,7 +103,7 @@
       (z.length > 1 && m ? row("Mix in a second menu?", chip(p + "-b2", "", "No", !m2) + Object.keys(MENUS).filter(function (x) { return x !== m; }).map(function (x) { return chip(p + "-b2", x, x, x === m2); }).join("")) +
         (m2 ? '<p class="pc-hint">Menu ' + m + " for " + z[0] + " guests and menu " + m2 + " for " + z[1] + ".</p>" : "") : "");
   }
-  function infantRow(n) { return '<div class="pc-inf"><span>Aged 2 or under <small>free, but they count towards the 28</small></span><button type="button" data-i="-1" aria-label="One fewer aged 2 or under">−</button><output>' + n + '</output><button type="button" data-i="1"' + (n >= P.infants ? ' aria-disabled="true"' : "") + ' aria-label="One more aged 2 or under">+</button></div>'; }
+  function infantRow(n) { return '<div class="pc-inf"><span>Aged 2 or under <small>Free, but they count towards the total capacity (' + P.max + ' guests)</small></span><button type="button" data-i="-1" aria-label="One fewer aged 2 or under">−</button><output>' + n + '</output><button type="button" data-i="1"' + (n >= P.infants ? ' aria-disabled="true"' : "") + ' aria-label="One more aged 2 or under">+</button></div>'; }
   /* Guests included in the charter price and what one more costs, for the slider and the line under it. null: no set number (priced on request) */
   function allowance(type, day, h) {
     if (type === "overnight") return { n: P.maxOvernight, t: "Up to <b>" + P.maxOvernight + " guests included</b>, all at the same price." };
