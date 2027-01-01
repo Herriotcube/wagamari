@@ -41,7 +41,7 @@
     est = e; back = document.activeElement;
     getPhoto(e);
     /* no-break spaces keep each part whole when the line wraps on a phone */
-    $(".bdl__eye").textContent = [e.charter, e.date || e.length !== "Overnight" ? { "Monday to Friday": "Mon to Fri", "Weekend or public holiday": "Weekend or holiday" }[e.day] || e.day : "", e.guests + (e.guests > 1 ? " guests" : " guest"), money(e.total)].filter(Boolean).map(function (x) { return x.replace(/ /g, "\u00a0"); }).join("\u00a0· ");
+    $(".bdl__eye").textContent = [e.charter, e.date || e.length !== "Overnight" ? { "Monday to Friday price": "Mon to Fri price", "Weekend or public holiday": "Weekend or holiday" }[e.day] || e.day : "", e.guests + (e.guests > 1 ? " guests" : " guest"), money(e.total)].filter(Boolean).map(function (x) { return x.replace(/ /g, "\u00a0"); }).join("\u00a0· ");
     $(".bdl__acts a").href = e.url;
     var c = saved(), f = form.elements;
     ["name", "email", "phone"].forEach(function (k) { if (!f[k].value && c[k]) f[k].value = c[k]; });
@@ -114,7 +114,7 @@
     var who = name.toLowerCase().replace(/[ßøłđæœı]/g, function (c) { return odd[c]; }).normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "")
       .normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").replace(/^(.{40}).*/u, "$1").replace(/-+$/, "").replace(/(^|-)[a-z]/g, function (c) { return c.toUpperCase(); });
     var d = e.date && e.date.split("-"), day = d ? [+d[2], "jan feb mar apr may jun jul aug sep oct nov dec".split(" ")[d[1] - 1], d[0]].join("-") :
-      e.length === "Overnight" ? "overnight" : e.day === "Monday to Friday" ? "mon-to-fri" : "weekend-or-holiday";
+      e.length === "Overnight" ? "overnight" : e.day === "Monday to Friday price" ? "mon-to-fri" : "weekend-or-holiday";
     return ["Waga-Mari-quote", who, day, e.guests + (e.guests > 1 ? "-guests" : "-guest")].filter(Boolean).join("-") + ".pdf";
   }
   /* Quotation number, Herriot's format YYYYMMDD###: today's date in Singapore, then 001 to 999. The site has no server to count
