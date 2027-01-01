@@ -122,6 +122,8 @@
   function setSize(np, v, g) { np.buffet = +v === suggest(g) ? 0 : +v; }
   function lateRow(p, v) { return row("Finish", [[0, "By 10 pm"], [23, "11 pm"], [24, "Midnight"]].map(function (x) { return chip(p + "-late", x[0], x[1], x[0] === v); }).join("")); }
 
+  /* A real date settles weekday or weekend, so the calendar button comes first, beside the day choices (Herriot) */
+  var PICK = '<button type="button" class="pc-date" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Pick your date</span></button>';
   function short(name) { return name.replace(/ \(.*/, "").replace("&", "&amp;"); }
   /* One appetising line per option: a bubble on hover or keyboard focus, or a line under the pills where there is no hover */
   function promo(v, night) {
@@ -165,7 +167,7 @@
       '<div class="pc__body" id="pc-body" hidden><div class="pc__in">' +
       (one ? '<fieldset><legend>Which charter?</legend><div class="pc-row">' + all.map(function (c, i) { return chip("pc-charter", i, short(c.charter), i === at); }).join("") + "</div>" + (own && own !== one ? '<p class="pc-hint">Your quote is now for <b>' + short(ch) + "</b>. The rest of this page is about <b>" + short(own.charter) + '</b>. <a href="' + one.page + '" target="_blank" rel="noopener">See the ' + short(ch) + " page</a></p>" : "") + "</fieldset>"
         : "") +
-      (type === "overnight" ? '<fieldset><legend>Which night?</legend><button type="button" class="pc-date pc-date--pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick your date</button></fieldset>' : '<fieldset><legend>Which day?</legend><div class="pc-row">' + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div><button type="button" class="pc-date">or pick your date</button></fieldset>') +
+      (type === "overnight" ? '<fieldset><legend>Which night?</legend>' + PICK + '</fieldset>' : '<fieldset><legend>Which day?</legend><div class="pc-row">' + PICK + chip("pc-day", "wd", "Mon to Fri", 1) + chip("pc-day", "we", "Weekend or public holiday") + '</div></fieldset>') +
       '<div class="pc-f"><label for="pc-g">How many guests?</label><div class="pc-g"><button type="button" data-s="-1" aria-label="One guest fewer">−</button><output for="pc-g"></output><button type="button" data-s="1" aria-label="One guest more">+</button><div class="pc-sl"><input id="pc-g" type="range" aria-describedby="pc-inc" min="1" max="' + max + '" value="' + box.getAttribute("data-guests") + '">' + scale(max) + '<span class="pc-in" aria-hidden="true"></span></div><p class="pc-hint pc-inc" id="pc-inc"></p></div>' + (type === "overnight" ? "" : '<div class="pc-infs"></div>') + "</div>" +
       (hrs ? '<fieldset><legend>How long?</legend><div class="pc-row">' + [4, 5, 6, 7, 8].map(function (h) { return chip("pc-h", h, h + (h === 4 ? " hours" : "&nbsp;h"), h === 4); }).join("") + "</div>" + (box.getAttribute("data-late") ? lateRow("pc", 0) : "") + "</fieldset>" : "") +
       '<fieldset><legend>Food &amp; drinks <small>optional</small></legend><div class="pc-row">' +
@@ -180,7 +182,7 @@
     tog.addEventListener("click", function () { open(body.hidden); });
     document.addEventListener("click", function (e) { if (e.target.closest('a[href="#price"]')) { open(true); setTimeout(function () { tog.focus({ preventScroll: true }); }, 0); } });
     window.addEventListener("hashchange", asked); open(!!keep); if (keep) { body.style.animation = "none"; box.querySelector(".pc-live")._was = ""; } else asked();
-    var out = box.querySelector(".pc__out"), rng = box.querySelector("#pc-g"), db = box.querySelector(".pc-date"), inf = 0, est, buf = { m: "A", m2: "" }, np = { bbq: 0, drinks: 0, buffet: 0 }, want = 0; /* want: the guest's own number, kept when a smaller charter caps it */
+    var out = box.querySelector(".pc__out"), rng = box.querySelector("#pc-g"), db = box.querySelector(".pc-date"), dt = db.querySelector("span"), inf = 0, est, buf = { m: "A", m2: "" }, np = { bbq: 0, drinks: 0, buffet: 0 }, want = 0; /* want: the guest's own number, kept when a smaller charter caps it */
     function val(n) { var e = box.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ""; }
     function has(v) { var e = box.querySelector('[name="pc-food"][value="' + v + '"]'); return !!(e && e.checked); }
     function set(n, v) { var e = box.querySelector('[name="' + n + '"][value="' + v + '"]'); if (e) e.checked = true; }
@@ -223,7 +225,7 @@
         (pay > 1 ? '<p class="pc-pp">' + money(Math.round(q.total / pay)) + " per guest" + (inf ? "<small>not counting little ones</small>" : "") + "</p>" : "") +
         btn + '<button type="button" class="pc-pdf"><img class="pdfi" src="assets/img/pdf-icon.png?v=2" alt="" width="26" height="26">Save as PDF</button><p class="pc-n">Nett, with no GST or service charge.<br>The Captain will confirm the final price with you directly.</p>';
     }
-    box.addEventListener("input", function (e) { if (e.target.name === "pc-charter") return swap(+e.target.value); if (e.target === rng) want = +rng.value; if (e.target.name === "pc-day") { date = ""; db.textContent = "or pick your date"; db.classList.remove("on"); }
+    box.addEventListener("input", function (e) { if (e.target.name === "pc-charter") return swap(+e.target.value); if (e.target === rng) want = +rng.value; if (e.target.name === "pc-day") { date = ""; dt.textContent = "Pick your date"; db.classList.remove("on"); }
       var n = e.target.name, v = e.target.value; if (n === "pc-food") { var sy = box.querySelector(".pc-say"); sy.hidden = !e.target.checked; sy.innerHTML = e.target.checked ? box.querySelector("#pc-say-" + v).innerHTML : ""; } if (n === "pc-b") buf.m = v; if (n === "pc-b2") buf.m2 = v; if (n === "pc-bn") setSize(np, v, rng.value - inf); draw(); });
     /* Keep an open bubble inside the white panel; Escape hides it until the pointer or focus moves on */
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.classList.add("pc-hush"); });
@@ -235,7 +237,7 @@
     box.addEventListener("click", function (e) { if (e.target.closest(".pc-pdf") && window.WMPricePdf) WMPricePdf.open(est); var b = e.target.closest("[data-s]"); if (b) { rng.value = want = +rng.value + +b.getAttribute("data-s"); draw(); }
       b = e.target.closest("[data-i]"); if (b) { inf = Math.max(0, inf + +b.getAttribute("data-i")); draw(); }
       b = e.target.closest("[data-n]"); if (b) { setPax(np, b, rng.value - inf); draw(); } });
-    function setDate(d) { date = d; var t = dayType(d); db.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" && type !== "overnight" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
+    function setDate(d) { date = d; var t = dayType(d); dt.textContent = niceDate(d) + (PH.indexOf(d) > -1 && t !== "quote" && type !== "overnight" ? " (public holiday)" : ""); db.classList.add("on"); box.querySelectorAll('[name="pc-day"]').forEach(function (r) { r.checked = r.value === t; }); draw(); }
     function pick(b, then) { if (window.WMCal) WMCal.open(b, { value: date, plan: WMCal.planFor(type, +val("pc-h") || 4, +val("pc-late") || 0), onPick: function (d) { setDate(d); if (then) then(); } }); }
     if (db) db.addEventListener("click", function () { pick(db); });
     /* From the estimate side: the redraw replaces the button, so the focus moves to the enquire button that took its place */
