@@ -186,9 +186,11 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 #charters:has(> .pc) + .ticker-tilt .marquee--ticker { pointer-events: auto; transform: rotate(calc(-1 * var(--q-a))); }
 /* the islands' dark blue, from the middle of the strip down */
 #charters:has(> .pc) + .ticker-tilt::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--q-r) / -2) 0; background: var(--deep); clip-path: polygon(100% calc(50% - var(--q-r) / 2), 100% 100%, 0 100%, 0 calc(50% + var(--q-r) / 2)); }
+/* the button says "Get my price" here and is bigger than on the other pages */
+#charters > .pc .pc-tog__b { min-height: 54px; margin: 0; padding: 0 18px 0 26px; font-size: 18px; white-space: nowrap; } #charters > .pc .pc-tog__b svg { width: 24px; height: 24px; }
 @media (max-width: 700px) {
   #charters > .pc .pc-tog { flex-wrap: wrap; gap: 12px 14px; } #charters > .pc .pc-tog__t { max-width: calc(100% - 50px); } #charters > .pc.pc .pc-h { font-size: clamp(20px, 5.6vw, 28px); } #charters > .pc .pc-tog small { font-size: 15px; } #charters > .pc .pc-tog__i { width: 34px; }
-  #charters > .pc .pc-tog__b { width: auto; margin: 0 40% 0 0; padding: 0 14px 0 18px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
+  #charters > .pc .pc-tog__b { width: auto; min-height: 52px; margin: 0 20% 0 0; padding: 0 16px 0 22px; font-size: 17px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
 }
 @media (max-width: 340px) { #charters > .pc .pc-tog__i { display: none; } #charters > .pc .pc-tog__t { max-width: 100%; } }
 /* the Open pill is gold like "Check your dates"; once open it goes quiet again, so the gold button inside stands out */
