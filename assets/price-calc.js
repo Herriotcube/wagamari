@@ -145,10 +145,10 @@
      word, whatever the screen width or the phone's text size, but never more than TILT: past that the right side keeps some height.
      x = how far across an item ends, v = how far down. */
   var TILT = Math.tan(10.5 * Math.PI / 180), WIDE = Math.tan(12.6 * Math.PI / 180); /* WIDE: computer screens, so the triangle still ends in a point beside the long button */
-  function ask(box) { return box.matches("#charters > .pc") ? "Get my price" : "Open"; }
+  var ASK = "LET'S GO!"; /* the closed bar's button, on every page */
   function refit() { var b = document.querySelector("#charters > .pc"); if (b) fit(b); }
   function fit(box) {
-    var word = box.querySelector(".pc-tog__b i"), said = word.textContent; word.textContent = ask(box); /* measure the closed bar, also while it is open */
+    var word = box.querySelector(".pc-tog__b i"), said = word.textContent; word.textContent = ASK; /* measure the closed bar, also while it is open */
     var t = box.querySelector(".pc-tog"), r = t.getBoundingClientRect(), w = document.createTreeWalker(t.querySelector(".pc-tog__t"), 4), left = 0, rise, spots = [], items = [t.querySelector(".pc-tog__i"), t.querySelector(".pc-tog__b")];
     while (w.nextNode()) { var rg = document.createRange(); rg.selectNodeContents(w.currentNode); items.push(rg); }
     items.forEach(function (it) { [].forEach.call(it.getClientRects(), function (q) { if (q.width) spots.push([Math.min((q.right - r.left + 8) / r.width, .95), q.bottom - r.top + 22]); }); });
@@ -183,7 +183,7 @@
     if (box.matches("#charters > .pc")) { fit(box); if (!keep) { if (document.fonts) document.fonts.ready.then(refit); addEventListener("resize", refit); } }
     /* Closed until asked for: the bar itself, or any link to #price, opens it */
     var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
-    function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : ask(box); }
+    function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : ASK; }
     function asked() { if (location.hash === "#price" || location.hash === "#pc-out") { open(true); var d = box.closest("details"); if (d && !d.open) { d.open = true; box.scrollIntoView(); } } }
     tog.addEventListener("click", function () { open(body.hidden); });
     document.addEventListener("click", function (e) { if (e.target.closest('a[href="#price"]')) { open(true); setTimeout(function () { tog.focus({ preventScroll: true }); }, 0); } });
