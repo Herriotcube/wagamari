@@ -17,7 +17,7 @@
 @keyframes q-look { 0%, 100% { transform: translate(0, 4px); } 14%, 40% { transform: translate(-4.5px, 4.5px); } 56%, 84% { transform: translate(6px, 4.5px); } }
 
 /* the logo boat, waiting under the strip with three empty glasses */
-.q-boat { position: absolute; z-index: -1; right: max(var(--gutter-r), calc((100% - var(--wrap)) / 2 + var(--gutter-r))); bottom: calc(var(--q-r) / -2 - 22px); width: clamp(116px, 14.5vw, 216px); overflow: visible; pointer-events: none; animation: q-bob 5s ease-in-out infinite; transform-origin: 50% 90%; }
+.q-boat { position: absolute; z-index: -1; right: max(var(--gutter-r), calc((100% - var(--wrap)) / 2 + var(--gutter-r))); bottom: calc(var(--q-r) / -2 - 42px); width: clamp(116px, 14.5vw, 216px); overflow: visible; pointer-events: none; animation: q-bob 5s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes q-bob { 0%, 100% { transform: rotate(-1deg); } 50% { transform: translateY(3px) rotate(1deg); } }
 .q-boat__in > path, .q-boat > path { fill: none; stroke: var(--white); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .q-boat .sail { fill: rgba(255,255,255,.14); } .q-boat .flag { fill: var(--pink); stroke: var(--pink); }
