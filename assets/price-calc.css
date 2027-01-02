@@ -11,7 +11,7 @@ html .pc.pc .pc-h { margin: 0; font-size: clamp(20px, 2.5vw, 30px); line-height:
 @media (max-width: 350px) { .pc-tog__i { display: none; } } /* folded phones: the heading needs the room */
 .pc-tog:focus-visible { outline: 3px solid var(--pink); outline-offset: -4px; }
 .pc-tog small { display: block; margin-top: 7px; font: 500 15px/1.4 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
-.pc-tog__b { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border-radius: 999px; border: 2px solid var(--navy); font: 700 15px/1 var(--body); letter-spacing: 0; text-transform: none; } .pc-tog__b i { font-style: normal; }
+.pc-tog__b { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border-radius: 999px; border: 2px solid var(--navy); font: 700 15px/1 var(--body); letter-spacing: 0; text-transform: none; white-space: nowrap; } .pc-tog__b i { font-style: normal; }
 .pc-tog__b svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; } .pc-tog[aria-expanded="true"] .pc-tog__b svg { transform: rotate(180deg); }
 @media (hover: hover) { .pc-tog:hover .pc-tog__b { background: var(--navy); color: var(--white); } }
 @media (max-width: 480px) { .pc-tog__b { width: 44px; padding: 0; justify-content: center; } .pc-tog__b i { position: absolute; clip-path: inset(50%); } }
@@ -186,7 +186,7 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 #charters:has(> .pc) + .ticker-tilt .marquee--ticker { pointer-events: auto; transform: rotate(calc(-1 * var(--q-a))); }
 /* the islands' dark blue, from the middle of the strip down */
 #charters:has(> .pc) + .ticker-tilt::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--q-r) / -2) 0; background: var(--deep); clip-path: polygon(100% calc(50% - var(--q-r) / 2), 100% 100%, 0 100%, 0 calc(50% + var(--q-r) / 2)); }
-/* the button says "Get my price" here and is bigger than on the other pages */
+/* the button is bigger here than on the other pages */
 #charters > .pc .pc-tog__b { min-height: 54px; margin: 0; padding: 0 18px 0 26px; font-size: 18px; white-space: nowrap; } #charters > .pc .pc-tog__b svg { width: 24px; height: 24px; }
 @media (max-width: 700px) {
   #charters > .pc .pc-tog { flex-wrap: wrap; gap: 12px 14px; } #charters > .pc .pc-tog__t { max-width: calc(100% - 50px); } #charters > .pc.pc .pc-h { font-size: clamp(20px, 5.6vw, 28px); } #charters > .pc .pc-tog small { font-size: 15px; } #charters > .pc .pc-tog__i { width: 34px; }
