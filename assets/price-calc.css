@@ -193,6 +193,26 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
   #charters > .pc .pc-tog__b { width: auto; min-height: 52px; margin: 0 20% 0 0; padding: 0 16px 0 22px; font-size: 17px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
 }
 @media (max-width: 340px) { #charters > .pc .pc-tog__i { display: none; } #charters > .pc .pc-tog__t { max-width: 100%; } }
+/* closed, the triangle is a knife coming down on the fruit (Herriot, Jan 2027): the blade starts at --h, with a shine, a lighter sharp side and the
+   gold edge; left of it the handle is a navy outline shaded in light blue (.pc-knife, drawn in price-calc.js). Open, it is the plain navy panel again. */
+#charters > .pc { --ico: clamp(36px, 4.2vw, 60px); --gap: clamp(34px, 2.6vw, 42px); --h: calc(var(--side) + var(--ico) + var(--gap) - 12px); --l: clamp(12px, 2.4vw, 44px); --rv: 16px; --cut: linear-gradient(90deg, transparent var(--h), #000 0); }
+#charters > .pc .pc-tog { column-gap: var(--gap); }
+.pc-knife { display: none; }
+#charters > .pc:has([aria-expanded="false"]) { background: none; }
+#charters > .pc:has([aria-expanded="false"])::after { -webkit-mask: var(--cut); mask: var(--cut); }
+#charters > .pc .pc-tog[aria-expanded="false"] { position: relative; isolation: isolate; }
+#charters > .pc .pc-tog[aria-expanded="false"]::before { content: ""; position: absolute; z-index: -2; inset: 0; -webkit-mask: var(--cut); mask: var(--cut);
+  background: linear-gradient(calc(180deg - var(--q-a)), transparent calc(50% + (var(--q-l) - var(--q-r)) * .49 - 34px), rgba(190,212,238,.36) 0, rgba(190,212,238,.2)),
+    linear-gradient(108deg, transparent 56%, rgba(255,255,255,.12) 0 61%, transparent 0 63%, rgba(255,255,255,.08) 0 65%, transparent 0), linear-gradient(180deg, #2b4162, var(--navy) 62%); }
+#charters > .pc .pc-tog[aria-expanded="false"] .pc-knife { display: block; position: absolute; z-index: -1; left: var(--l); top: 2px; width: calc(var(--h) - var(--l)); aspect-ratio: 1.75; max-height: 116px; overflow: visible; fill: none; stroke: var(--navy); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.pc-knife path { vector-effect: non-scaling-stroke; }
+#charters > .pc .pc-tog[aria-expanded="false"]::after { content: ""; position: absolute; z-index: -1; left: var(--l); top: 2px; width: calc(var(--h) - var(--l)); aspect-ratio: 1.75; max-height: 116px; --dot: radial-gradient(circle, var(--hole) calc(var(--rv) / 2 - 3.5px), var(--navy) calc(var(--rv) / 2 - 3px) calc(var(--rv) / 2), transparent calc(var(--rv) / 2 + .5px)); --hole: #f4f8fc;
+  background: var(--dot) 20% 34%, var(--dot) 47% 34%, var(--dot) 74% 34%; background-size: 20px 20px; background-repeat: no-repeat; }
+@media (max-width: 1379px) { #charters > .pc { --rv: 8px; } #charters > .pc .pc-tog[aria-expanded="false"]::after { --hole: var(--navy); background-size: 12px 12px; } }
+#charters > .pc .pc-tog[aria-expanded="false"] .pc-tog__i { visibility: hidden; } /* the rivets take its place; it is back once open */
+@media (max-width: 700px) { #charters > .pc { --ico: 34px; --gap: 26px; --l: 6px; --rv: 6px; } #charters > .pc .pc-tog .pc-tog__t { max-width: calc(100% - 60px); } #charters > .pc .pc-tog .pc-tog__b { margin-left: 60px; margin-right: 0; }
+  #charters > .pc .pc-tog[aria-expanded="false"] .pc-knife { stroke-width: 3; } #charters > .pc .pc-tog[aria-expanded="false"] .pc-knife, #charters > .pc .pc-tog[aria-expanded="false"]::after { aspect-ratio: 1.4; } }
+@media (max-width: 340px) { #charters > .pc { --ico: 0px; --gap: 12px; --l: 3px; } #charters > .pc .pc-tog { padding-left: 32px; } #charters > .pc .pc-tog .pc-tog__t { max-width: 100%; } #charters > .pc .pc-tog .pc-tog__b { margin-left: 0; } #charters > .pc .pc-tog[aria-expanded="false"]::after, .pc-knife .co { display: none; } #charters > .pc .pc-tog[aria-expanded="false"] .pc-knife { aspect-ratio: 1.15; } }
 /* the Open pill is gold like "Check your dates"; once open it goes quiet again, so the gold button inside stands out */
 .pc-tog[aria-expanded="false"] .pc-tog__b { background: var(--dates); border-color: var(--dates); color: var(--on-dates); }
 @media (hover: hover) { .pc-tog[aria-expanded="false"]:hover .pc-tog__b { background: var(--white); border-color: var(--white); color: var(--navy); } }
