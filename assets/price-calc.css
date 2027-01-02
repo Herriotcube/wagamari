@@ -173,6 +173,9 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
 #charters:has(> .pc) { padding-bottom: 0; }
 #charters > .pc { --side: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); --side-r: max(var(--gutter-r), calc((100% - var(--wrap)) / 2 + var(--gutter-r)));
   position: relative; z-index: 1; display: flow-root; margin-top: calc(clamp(30px, 3vw, 48px) + var(--q-up)); border: 0; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--q-r)), 0 100%); }
+/* gold along the sloping edge only (Herriot, Jan 2027); landed, its bottom 4px are under the strip */
+#charters > .pc::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--dates); --gold: clamp(9px, .75vw, 13px);
+  clip-path: polygon(0 calc(100% - var(--gold)), 100% calc(100% - var(--q-r) - var(--gold)), 100% calc(100% - var(--q-r)), 0 100%); }
 #charters > .pc .pc-tog { align-items: flex-start; align-content: flex-start; justify-content: flex-start; gap: 12px clamp(18px, 2vw, 28px); padding: clamp(22px, 2.2vw, 36px) var(--side-r) 30px var(--side); border-radius: 0; }
 #charters > .pc .pc-tog[aria-expanded="false"] { height: var(--q-l); }
 #charters > .pc :is(.pc-h, .pc-tog, .pc-tog__t, .pc-tog__t *) { transition-property: none; } /* measured straight after a change */
