@@ -516,7 +516,7 @@ CALC_PAGES = {"faq.html": "h3", "index.html": "h3", "menu.html": "h2"}
 
 def calc_data():
     """Every charter the calculator can price, for its "Which charter?" question (data-charters, read by assets/price-calc.js)."""
-    order = ["Half-day (4 hours)", "Full day", "Sunset & skyline", "Overnight", "Corporate charter", "Celebration", "Romantic voyages"]  # as in the enquiry form
+    order = ["Half-day (4 hours)", "Full day", "Sunset & skyline", "Overnight", "Celebration", "Corporate charter", "Romantic voyages"]  # as in the enquiry form
     pk = sorted((p for p in PACKAGES if p.get("calc")), key=lambda p: order.index(p["enquiry"]))
     return [{"charter": p["enquiry"], "type": p["calc"][0], "guests": p["calc"][1], "late": p["calc"][2], "incl": included(p), "page": p["slug"] + ".html"} for p in pk]
 
