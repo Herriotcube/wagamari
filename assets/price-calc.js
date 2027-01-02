@@ -181,8 +181,8 @@
       '<p class="pc-say" hidden></p><div class="pc-bbq"></div><div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + '<div class="pc-drn"></div></div></fieldset>' +
       '</div><a class="pc__bar" href="#pc-out"><span>Your <i>charter </i>quote</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
     if (box.matches("#charters > .pc")) {
-      /* the knife's handle; sm is for narrower screens, where only its end fits */
-      box.querySelector(".pc-tog").insertAdjacentHTML("beforeend", '<svg class="pc-knife" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="lg" d="M-9 0H100V100C90 100 88 80 66 77C44 74 26 92 -9 103"/><path class="sm" d="M-20 0H100V100C88 86 50 84 -20 86"/></svg>');
+      /* the knife's handle: outline, the collar beside the blade (the rivets are in price-calc.css) */
+      box.querySelector(".pc-tog").insertAdjacentHTML("beforeend", '<svg class="pc-knife" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0H10C3 0 0 8 0 22C0 46 1 70 3 86C4 98 9 102 15 97C27 87 38 76 58 75C78 74 86 82 92 94C94 98 97 100 100 100Z"/><path class="co" d="M92 0V93"/></svg>');
       fit(box); if (!keep) { if (document.fonts) document.fonts.ready.then(refit); addEventListener("resize", refit); } }
     /* Closed until asked for: the bar itself, or any link to #price, opens it */
     var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
