@@ -193,6 +193,26 @@ html .btn:hover svg.cal { transform: none; } .btn svg.cal { flex: none; }
   #charters > .pc .pc-tog__b { width: auto; min-height: 52px; margin: 0 20% 0 0; padding: 0 16px 0 22px; font-size: 17px; } #charters > .pc .pc-tog__b i { position: static; clip-path: none; }
 }
 @media (max-width: 340px) { #charters > .pc .pc-tog__i { display: none; } #charters > .pc .pc-tog__t { max-width: 100%; } }
+/* closed, the triangle is a knife coming down on the fruit (Herriot, Jan 2027): the blade starts at --h, with a shine, a lighter sharp side and the
+   gold edge; left of it the handle is only a light blue outline (.pc-knife, drawn in price-calc.js). Open, it is the plain navy panel again. */
+#charters > .pc { --ico: clamp(36px, 4.2vw, 60px); --gap: clamp(34px, 2.6vw, 42px); --h: calc(var(--side) + var(--ico) + var(--gap) - 12px); --hh: clamp(148px, calc(9.4vw + 26px), 190px); --cut: linear-gradient(90deg, transparent var(--h), #000 0); }
+#charters > .pc .pc-tog { column-gap: var(--gap); }
+.pc-knife { display: none; }
+#charters > .pc:has([aria-expanded="false"]) { background: none; }
+#charters > .pc:has([aria-expanded="false"])::after { -webkit-mask: var(--cut); mask: var(--cut); }
+#charters > .pc .pc-tog[aria-expanded="false"] { position: relative; isolation: isolate; }
+#charters > .pc .pc-tog[aria-expanded="false"]::before { content: ""; position: absolute; z-index: -2; inset: 0; -webkit-mask: var(--cut); mask: var(--cut);
+  background: linear-gradient(calc(180deg - var(--q-a)), transparent calc(50% + (var(--q-l) - var(--q-r)) * .49 - 34px), rgba(190,212,238,.36) 0, rgba(190,212,238,.2)),
+    linear-gradient(108deg, transparent 56%, rgba(255,255,255,.12) 0 61%, transparent 0 63%, rgba(255,255,255,.08) 0 65%, transparent 0), linear-gradient(180deg, #2b4162, var(--navy) 62%); }
+#charters > .pc .pc-tog[aria-expanded="false"] .pc-knife { display: block; position: absolute; z-index: -1; left: 0; top: 2px; width: var(--h); height: var(--hh); overflow: visible; fill: none; stroke: var(--cta); stroke-width: 4; stroke-linejoin: round; }
+.pc-knife path { vector-effect: non-scaling-stroke; } .pc-knife .sm { display: none; }
+#charters > .pc .pc-tog[aria-expanded="false"]::after { content: ""; position: absolute; z-index: -1; left: 0; top: 2px; width: var(--h); height: calc(var(--hh) * .97); --rivet: radial-gradient(circle, transparent 6px, var(--cta) 6.5px 9px, transparent 9.5px);
+  background: linear-gradient(var(--cta), var(--cta)) calc(100% - 13px) 0 / 3px 100% no-repeat; }
+@media (min-width: 1560px) { #charters > .pc .pc-tog[aria-expanded="false"]::after { background: linear-gradient(var(--cta), var(--cta)) calc(100% - 13px) 0 / 3px 100% no-repeat, var(--rivet) 14% 52px / 24px 24px no-repeat, var(--rivet) 46% 52px / 24px 24px no-repeat; } }
+@media (max-width: 1379px) { .pc-knife .lg { display: none; } .pc-knife .sm { display: inline; } #charters > .pc .pc-tog[aria-expanded="false"]::after { height: calc(var(--hh) * .89); } }
+@media (max-width: 700px) { #charters > .pc { --ico: 34px; --gap: 26px; --hh: 116px; } #charters > .pc .pc-tog .pc-tog__t { max-width: calc(100% - 60px); } #charters > .pc .pc-tog .pc-tog__b { margin-left: 60px; margin-right: 0; }
+  #charters > .pc .pc-tog[aria-expanded="false"] .pc-knife { stroke-width: 3; } #charters > .pc .pc-tog[aria-expanded="false"]::after { background: none; } }
+@media (max-width: 340px) { #charters > .pc { --ico: 0px; --gap: 12px; } #charters > .pc .pc-tog { padding-left: 32px; } #charters > .pc .pc-tog .pc-tog__t { max-width: 100%; } #charters > .pc .pc-tog .pc-tog__b { margin-left: 0; } }
 /* the Open pill is gold like "Check your dates"; once open it goes quiet again, so the gold button inside stands out */
 .pc-tog[aria-expanded="false"] .pc-tog__b { background: var(--dates); border-color: var(--dates); color: var(--on-dates); }
 @media (hover: hover) { .pc-tog[aria-expanded="false"]:hover .pc-tog__b { background: var(--white); border-color: var(--white); color: var(--navy); } }

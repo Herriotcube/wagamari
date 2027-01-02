@@ -180,7 +180,10 @@
       [["bbq", "Signature BBQ"], ["buffet", "Buffet"], ["drinks", "Free-flow drinks"], ["slushy", "Slushy cocktails"], ["grill", "Grill service"]].filter(function (o) { return type !== "overnight" || (o[0] !== "bbq" && o[0] !== "grill"); }).map(function (o) { return foodChip(o[0], o[1], type === "overnight"); }).join("") + "</div>" +
       '<p class="pc-say" hidden></p><div class="pc-bbq"></div><div class="pc-buf"></div><div class="pc-dr" hidden>' + (type === "overnight" ? '<p class="pc-hint">Soft drinks are already included. This adds prosecco, wine and beer.</p>' : row("Drinks", chip("pc-drinks", "soft", "Soft drinks", 1) + chip("pc-drinks", "free", "Prosecco, wine and beer"))) + '<div class="pc-drn"></div></div></fieldset>' +
       '</div><a class="pc__bar" href="#pc-out"><span>Your <i>charter </i>quote</span><b></b></a><div class="pc__out" id="pc-out"></div></div><p class="pc-live" role="status"></p>';
-    if (box.matches("#charters > .pc")) { fit(box); if (!keep) { if (document.fonts) document.fonts.ready.then(refit); addEventListener("resize", refit); } }
+    if (box.matches("#charters > .pc")) {
+      /* the knife's handle; sm is for narrower screens, where only its end fits */
+      box.querySelector(".pc-tog").insertAdjacentHTML("beforeend", '<svg class="pc-knife" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="lg" d="M-9 0H100V100C90 100 88 80 66 77C44 74 26 92 -9 103"/><path class="sm" d="M-20 0H100V100C88 86 50 84 -20 86"/></svg>');
+      fit(box); if (!keep) { if (document.fonts) document.fonts.ready.then(refit); addEventListener("resize", refit); } }
     /* Closed until asked for: the bar itself, or any link to #price, opens it */
     var tog = box.querySelector(".pc-tog"), body = box.querySelector(".pc__body");
     function open(on) { body.hidden = !on; tog.setAttribute("aria-expanded", on); tog.querySelector("i").textContent = on ? "Close" : ASK; }
